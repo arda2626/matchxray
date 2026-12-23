@@ -1,2 +1,2 @@
-// Botun ve kanalın adı, @ olmadan
-window.AYAR={bot:'',kanal:''};
+// Botun ve kanalın adı, @ olmadan. Kanal yazılmadan kanala hiçbir şey gönderilmez
+window.AYAR={bot:'GetMatchXrayBot',kanal:''};

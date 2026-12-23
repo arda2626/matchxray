@@ -8,7 +8,6 @@ permissions:
 concurrency: kanal
 jobs:
   gonder:
-    if: ${{ vars.KANAL != '' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -18,8 +17,6 @@ jobs:
       - run: node paylas.mjs
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
-          KANAL: ${{ vars.KANAL }}
-          BOT_ADI: ${{ vars.BOT_ADI }}
       - if: always()
         run: |
           [ -f gonderilen.json ] || exit 0

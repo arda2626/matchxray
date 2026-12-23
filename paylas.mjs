@@ -3,7 +3,8 @@
 import {writeFileSync,readFileSync,existsSync} from 'node:fs';
 import {oku,maclar,ihtimal,tuttu} from './hesap.mjs';
 const DENE=process.argv.includes('--dene'),tar=process.argv.find(x=>/^20\d\d-/.test(x)),now=tar?+new Date(tar):Date.now();
-const V=oku(),M=maclar(V),T=V.T,by=Object.fromEntries(M.map(m=>[m.id,m])),bot=process.env.BOT_ADI||'',kanal=process.env.KANAL||'@kanal';
+const V=oku(),M=maclar(V),T=V.T,by=Object.fromEntries(M.map(m=>[m.id,m])),ayar=k=>readFileSync('ayar.js','utf8').match(new RegExp(k+":'([^']*)'"))?.[1]||'',bot=ayar('bot'),kanal='@'+ayar('kanal');
+if(!DENE&&kanal==='@'){console.log('Kanal adı ayar.js içinde yok, gönderim yapılmadı');process.exit()}
 const D='gonderilen.json',K=existsSync(D)?JSON.parse(readFileSync(D,'utf8')):[];
 const tr=(t,o)=>new Date(t).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul',...o}),gun=t=>new Date(t).toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'}),e=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const carp=l=>l.reduce((x,o)=>x*o.p,1),yuz=v=>'%'+(v<.1?(v*100).toLocaleString('tr-TR',{maximumFractionDigits:1}):Math.round(v*100));
