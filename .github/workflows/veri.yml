@@ -30,5 +30,12 @@ jobs:
         run: |
           git config user.name github-actions
           git config user.email github-actions@users.noreply.github.com
-          git add veri.js
-          git diff --cached --quiet || { git commit -m "Günlük maç verisi"; git pull --rebase; git push; }
+          # araya başka bir güncelleme girdiyse en yeni dosyanın üzerine yeniden işlenir
+          for i in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            node guncelle.mjs "$RUNNER_TEMP/yeni.json"
+            git add veri.js && git commit -qm "Günlük maç verisi"
+            git push && exit 0
+            sleep 5
+          done
+          echo "::error::Güncelleme gönderilemedi"; exit 1
