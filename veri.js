@@ -1,5 +1,5 @@
 window.VERI={
-"at":"2026-12-23T19:00Z",
+"at":"2026-12-23T19:29Z",
 "R":{},
 "NT":{"pt":"İhtimaller averajlardan hesaplandı. Bazı takımların gol sayısı yaklaşıktır.","nl":"İhtimaller takımların gollerinden hesaplandı.","be":"İhtimaller takımların gollerinden hesaplandı.","sc":"İhtimaller takımların gollerinden hesaplandı.","tr":"İhtimaller takımların gollerinden hesaplandı.","el":"İhtimaller takımların sayı averajından hesaplanan kaba tahmindir.","en":"Yeni eklenen maçların ihtimalleri takımların gollerinden hesaplandı.","it":"Yeni eklenen maçların ihtimalleri takımların gollerinden hesaplandı.","ck":"Kupa ihtimalleri takımların lig karnesinden hesaplanan kaba tahmindir. Alt lig takımlarında daha da kabadır.","fk":"Kupa ihtimalleri takımların lig karnesinden hesaplanan kaba tahmindir. Alt lig takımlarında daha da kabadır.","lk":"Kupa ihtimalleri takımların lig karnesinden hesaplanan kaba tahmindir. Alt lig takımlarında daha da kabadır.","ik":"Kupa ihtimalleri takımların lig karnesinden hesaplanan kaba tahmindir. Alt lig takımlarında daha da kabadır.","ue":"İhtimaller takımların lig karnesinden ve gruptaki puanından hesaplanan kaba tahmindir.","cl":"Bazı maçların ihtimali takımların lig karnesinden ve gruptaki puanından hesaplanan kaba tahmindir.","es":"Yeni eklenen maçların ihtimalleri takımların gollerinden hesaplandı.","de":"Yeni eklenen maçların ihtimalleri takımların gollerinden hesaplandı.","fr":"Yeni eklenen maçların ihtimalleri takımların gollerinden hesaplandı.","ch":"Yeni eklenen maçların ihtimalleri takımların gollerinden hesaplandı.","gr":"Yeni eklenen maçların ihtimalleri takımların gollerinden hesaplandı.","sa":"Yeni eklenen maçların ihtimalleri takımların gollerinden hesaplandı."},
 "LG":{"tr":"Süper Lig","cl":"Şampiyonlar Ligi","ue":"Avrupa Ligi","en":"Premier Lig","es":"La Liga","it":"Serie A","de":"Bundesliga","fr":"Ligue 1","ck":"İspanya Kupası","fk":"FA Cup","lk":"İngiltere Lig Kupası","ik":"İtalya Kupası","ch":"Championship","nl":"Hollanda Ligi","pt":"Portekiz Ligi","be":"Belçika Ligi","sc":"İskoçya Ligi","gr":"Yunanistan Ligi","sa":"Suudi Ligi","nb":"NBA","el":"EuroLeague","nf":"NFL","nh":"NHL"},
@@ -1401,7 +1401,8 @@ window.VERI={
 ["sa-FAYTAA","sa","saFAY","saTAA","2027-01-22T12:40Z",[53.8,25.2,20.9],[1.58,0.88]],
 ["sa-HAZITT","sa","saHAZ","saITT","2027-01-22T15:20Z",[26.1,22.4,51.5],[1.29,1.89]],
 ["tr-TSKAS","tr","trTS","trKAS","2027-01-22T17:00Z",[56.1,25,18.9],[1.6,0.81]],
-["sa-AHLHIL","sa","saAHL","saHIL","2027-01-22T17:00Z",[29.2,20.9,49.8],[1.59,2.11]]
+["sa-AHLHIL","sa","saAHL","saHIL","2027-01-22T17:00Z",[29.2,20.9,49.8],[1.59,2.11]],
+["nl-EXCSIT","nl","nlEXC","nlSIT","2027-01-22T19:00Z",[38.8,24.6,36.6],[1.49,1.44]]
 ],
 "KUP":["ck","fk","lk","ik"],
 "UES":{
