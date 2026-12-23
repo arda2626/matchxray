@@ -1,0 +1,36 @@
+// Her gün 2-3 tahmin listesini kanala gönderir, biten listelerin sonucunu yazar.
+// Gizli anahtar GitHub Secrets'tan okunur, dosyaya yazılmaz. Deneme: node paylas.mjs --dene [tarih]
+import {writeFileSync,readFileSync,existsSync} from 'node:fs';
+import {oku,maclar,ihtimal,tuttu} from './hesap.mjs';
+const DENE=process.argv.includes('--dene'),tar=process.argv.find(x=>/^20\d\d-/.test(x)),now=tar?+new Date(tar):Date.now();
+const V=oku(),M=maclar(V),T=V.T,by=Object.fromEntries(M.map(m=>[m.id,m])),bot=process.env.BOT_ADI||'',kanal=process.env.KANAL||'@kanal';
+const D='gonderilen.json',K=existsSync(D)?JSON.parse(readFileSync(D,'utf8')):[];
+const tr=(t,o)=>new Date(t).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul',...o}),gun=t=>new Date(t).toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'}),e=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const carp=l=>l.reduce((x,o)=>x*o.p,1),yuz=v=>'%'+(v<.1?(v*100).toLocaleString('tr-TR',{maximumFractionDigits:1}):Math.round(v*100));
+const ne=(m,k)=>/^[UA]\d/.test(k)?`${k.slice(1).replace('.',',')} sayı ${k[0]==='U'?'üstü':'altı'}`:k==='ust'?'3 ya da daha çok gol':k==='kg'?'iki takım da gol atar':T[k==='0'?m.h:m.a][0]+' kazanır';
+const ALT='18 yaş üstü içindir. Model tahminidir, kesin değildir. Bahis tavsiyesi değildir.';
+// en az 20 dakika sonra başlayan maçlar; yeterli liste çıkmazsa pencere bir gün uzar
+function listeler(saat){
+  const w=M.filter(m=>m.t>now+20*6e4&&m.t<now+saat*36e5&&!V.R[m.id]),used=new Set(K.flatMap(x=>x.l.map(o=>o.id)));
+  const en=(ks,lo,hi,n,s)=>w.filter(m=>!used.has(m.id)&&(!s||m.s===s)).map(m=>(typeof ks==='function'?ks(m):ks).filter(k=>m.d||m.n&&/^[UA]/.test(k)||k.length===1).map(k=>({id:m.id,k,p:ihtimal(m,k)})).filter(o=>o.p>=lo&&o.p<=hi).sort((a,b)=>b.p-a.p)[0]).filter(Boolean).sort((a,b)=>b.p-a.p).slice(0,n);
+  const o=[],al=(ad,l,min)=>{if(l.length>=min){o.push({ad,l});l.forEach(x=>used.add(x.id))}};
+  al('Günün üçlüsü',en(['0','2','ust','kg'],.55,.9,3),2);
+  al('Bol gol beklenenler',en(['ust'],.58,1,3,'fut'),2);
+  al('Basketbolda toplam sayı',en(m=>m.n?['U'+m.n.c,'A'+m.n.c]:[],.58,1,3,'bas'),2);
+  al('Sürpriz ikili',en(['0','2'],.25,.4,2),2);
+  if(o.length<3)al('Günün ikilisi',en(['0','2','ust','kg'],.5,.9,2),2);
+  return o.slice(0,3)}
+let L=[];for(const s of[24,36,48,72]){L=listeler(s);if(L.length>1)break}
+const metin=x=>[`<b>${x.ad}</b>`,`Hepsinin tutma ihtimali: <b>${yuz(carp(x.l))}</b>`,'',...x.l.flatMap(o=>{const m=by[o.id];return[`<b>${e(ne(m,o.k))}</b> (%${Math.round(o.p*100)})`,`${e(T[m.h][0])} - ${e(T[m.a][0])}`,`${e(V.LG[m.lg])}, ${tr(m.t,{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}`,'']}),`<i>${ALT}</i>`].join('\n');
+// bütün maçları biten ama sonucu yazılmamış listeler
+const biten=K.filter(x=>!x.b&&x.l.every(o=>V.R[o.id]&&by[o.id])),son=()=>{const t=K.filter(x=>x.b),k=t.filter(x=>x.b==='t').length,bek=t.reduce((s,x)=>s+carp(x.l),0);return[`<b>Biten tahminler</b>`,'',...biten.flatMap(x=>[`<b>${x.ad}</b> (${tr(x.at,{day:'numeric',month:'long'})}): ${x.b==='t'?'tuttu':'tutmadı'}`,...x.l.map(o=>`${tuttu(V.R[o.id],o.k)?'✓':'✗'} ${e(ne(by[o.id],o.k))}, skor ${V.R[o.id].join('-')}`),'']),`Bugüne kadar ${t.length} listeden ${k} tanesi tuttu. Model ${bek.toLocaleString('tr-TR',{maximumFractionDigits:1})} tane bekliyordu.`].join('\n')};
+async function api(m,b={}){const r=await(await fetch(`https://api.telegram.org/bot${process.env.BOT_TOKEN.trim()}/${m}`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)})).json();if(!r.ok)throw Error(`Telegram reddetti, ${m}: ${r.description}`);return r.result}
+const yolla=async(text,l)=>{const b={chat_id:kanal,text,parse_mode:'HTML',link_preview_options:{is_disabled:true},...(bot?{reply_markup:{inline_keyboard:[[{text:'Uygulamada aç',url:`https://t.me/${bot}?startapp=${l?'m_'+l[0].id:'kup'}`}]]}}:{})};if(DENE)console.log(text+'\n----');else await api('sendMessage',b)},yaz=()=>DENE||writeFileSync(D,JSON.stringify(K,null,1)+'\n');
+if(!DENE){if(!process.env.BOT_TOKEN)throw Error('BOT_TOKEN gizli bilgisi girilmemiş');const me=await api('getMe'),u=await api('getChatMember',{chat_id:kanal,user_id:me.id});if(!u.can_post_messages)throw Error('Bot kanalda mesaj gönderme izinli yönetici değil')}
+if(biten.length){for(const x of biten)x.b=x.l.every(o=>tuttu(V.R[o.id],o.k))?'t':'y';await yolla(son());yaz()}
+const bugun=gun(now),var_=K.filter(x=>x.gun===bugun).length;
+// günde bir kez; daha önce paylaşılmış aynı liste tekrar gitmez
+const anahtar=l=>l.map(o=>o.id+o.k).sort().join();const eski=new Set(K.map(x=>anahtar(x.l)));
+if(!var_)for(const x of L.filter(x=>!eski.has(anahtar(x.l)))){await yolla(metin(x),x.l);K.push({gun:bugun,at:now,ad:x.ad,l:x.l.map(o=>({...o,p:+o.p.toFixed(3)}))});yaz()}
+console.log(var_?'Bugünün listeleri zaten gönderilmiş':`${L.length} liste hazırlandı`,'|',biten.length,'sonuç');
+if(M.filter(m=>m.t>now).length<12)console.log('::warning::Yaklaşan maç azaldı, veri.js güncellenmeli');

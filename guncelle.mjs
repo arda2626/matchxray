@@ -1,0 +1,35 @@
+// Günlük veri güncellemesi: node guncelle.mjs yeni.json
+// yeni.json: {"sonuc":{"maç kimliği":[ev,dep]},
+//  "puan":{"trGS":[sıra,puan,G,B,M]} (ABD sporları ve EuroLeague: [sıra,0,G,B ya da uzatma yenilgisi,M]),
+//  "cl":{"trGS":[sıra,puan,G,B,M]}, "gol":{"trGS":[maç,attığı,yediği]} (nb ve el için toplam sayılar; alt/üst bundan hesaplanır), "not":{"pt":"açıklama ya da boş"},
+//  "takim":{"clXYZ":{"ad":"...","renk":"d8001c fff"}},
+//  "mac":[{"lg":"nb","h":"nbBOS","a":"nbMIA","t":"2026-12-25T19:30Z","p":[ev,beraberlik,dep]}]}
+// p yoksa ihtimal takım karnelerinden hesaplanır (kaba); iki sonuçlu sporlarda beraberlik 0 yazılır.
+import {readFileSync,writeFileSync} from 'node:fs';
+import {oku,dist,Fi} from './hesap.mjs';
+const V=oku(),Y=JSON.parse(readFileSync(process.argv[2],'utf8')),hata=[],int=v=>Number.isInteger(v)&&v>=0,by=()=>Object.fromEntries(V.M.map(m=>[m[0],m]));
+const spor=Object.fromEntries(Object.entries(V.SP).flatMap(([k,v])=>v[1].map(l=>[l,k]))),lig=k=>/^[A-Z]/.test(k)?'en':k.slice(0,2);
+for(const[k,v]of Object.entries(Y.takim||{})){if(!/^([a-z]{2})?[A-Z0-9]{2,5}$/.test(k)||!v.ad||!/^[0-9a-f]{3,6} [0-9a-f]{3,6}$/.test(v.renk||''))hata.push('takım '+k);else{V.T[k]??=[v.ad,0,0,0,0,0];V.KIT[k]??=v.renk}}
+for(const[k,v]of Object.entries(Y.puan||{})){if(!V.T[k]||v.length!==5||!v.every(int))hata.push('puan '+k);else V.T[k]=[V.T[k][0],...v]}
+for(const[k,v]of Object.entries(Y.cl||{})){if(!V.T[k]||v.length!==5||v[2]*3+v[3]!==v[1])hata.push('cl '+k);else V.CLS[k]=v}
+for(const[k,v]of Object.entries(Y.gol||{})){if(!V.T[k]||v.length!==3||!v.every(int))hata.push('gol '+k);else V.G[k]=v}
+for(const[k,v]of Object.entries(Y.not||{}))v?V.NT[k]=v:delete V.NT[k];
+for(const[k,v]of Object.entries(Y.sonuc||{})){const m=by()[k];if(!m||v.length!==2||!v.every(int)||Date.now()<+new Date(m[4])+90*6e4||(spor[m[1]]!=='fut'&&spor[m[1]]!=='ame'&&v[0]===v[1]))hata.push('sonuç '+k);else V.R[k]=v}
+function tahmin(m){const s=spor[m.lg];
+  if(s==='fut'){const l=m.lg==='cl'?null:m.lg,H=V.G[m.h],A=V.G[m.a];if(!l||!H||!A)return null;const x=Object.entries(V.G).filter(([k])=>lig(k)===l).map(z=>z[1]),av=x.reduce((q,z)=>q+z[1],0)/x.reduce((q,z)=>q+z[0],0),st=(g,n)=>(g+6*av)/(n+6)/av,L=[av*1.13*st(H[1],H[0])*st(A[2],A[0]),av*.87*st(A[1],A[0])*st(H[2],H[0])].map(v=>+v.toFixed(2));return[dist(...L).p.map(v=>+(v*100).toFixed(1)),L]}
+  if(s==='bas'&&V.G[m.h]&&V.G[m.a]){const f=k=>(V.G[k][1]-V.G[k][2])/(V.G[k][0]+5),v=+(100*Fi((f(m.h)-f(m.a)+(m.lg==='nb'?2.2:3.5))/12.5)).toFixed(1);return[[v,0,+(100-v).toFixed(1)],0]}
+  const[k,ev]={nb:[8,1.3],el:[5,1.6],nf:[4,1.2],nh:[18,1.17]}[m.lg],w=t=>{const[, , ,g,b,l]=V.T[t],y=m.lg==='nh'?l+b:l;return(g+k)/(g+y+2*k)},o=w(m.h)/(1-w(m.h))*(1-w(m.a))/w(m.a)*ev,v=+(100*o/(1+o)).toFixed(1);return[[v,0,+(100-v).toFixed(1)],0]}
+let ek=0,gun=0;
+for(const m of Y.mac||[]){const t=+new Date(m.t),iki=spor[m.lg]!=='fut';
+  if(!spor[m.lg]||!V.T[m.h]||!V.T[m.a]||m.h===m.a||!t||!/Z$/.test(m.t)||(m.lg==='cl'&&(!V.CLS[m.h]||!V.CLS[m.a]))||(m.p&&(m.p.length!==3||Math.abs(m.p.reduce((a,b)=>a+b)-100)>1||(iki&&m.p[1]!==0)))){hata.push('maç '+JSON.stringify(m));continue}
+  const q=m.p?[m.p,0]:tahmin(m);if(!q){hata.push('ihtimal yok '+m.h+' '+m.a);continue}
+  const z=[m.lg,m.h,m.a,m.t,...q,...(!m.p&&iki?[1]:[])],e=V.M.find(x=>x[1]===m.lg&&x[2]===m.h&&x[3]===m.a&&Math.abs(new Date(x[4])-t)<3*864e5);
+  // başlamış maçın ihtimali değiştirilmez
+  if(e){if(+new Date(e[4])>Date.now()&&!V.R[e[0]]){V.M[V.M.indexOf(e)]=[e[0],...z];gun++}continue}
+  let id=(m.lg==='en'?'':m.lg+'-')+m.h.replace(/^[a-z]{2}/,'')+m.a.replace(/^[a-z]{2}/,'');if(by()[id])id+='-'+m.t.slice(5,10).replace('-','');V.M.push([id,...z]);ek++}
+if(hata.length){console.error('Dosya değişmedi. Düzelt:\n'+hata.join('\n'));process.exit(1)}
+// 45 günden eski maçlar sonuçlarıyla birlikte kalkar
+V.M=V.M.filter(m=>+new Date(m[4])>Date.now()-45*864e5).sort((a,b)=>new Date(a[4])-new Date(b[4]));for(const k in V.R)if(!by()[k])delete V.R[k];
+V.at=new Date().toISOString().slice(0,16)+'Z';const J=JSON.stringify,sat=v=>Object.keys(v).length?'{\n'+Object.entries(v).map(([k,x])=>J(k)+':'+J(x)).join(',\n')+'\n}':'{}';
+writeFileSync('veri.js','window.VERI={\n'+Object.entries(V).map(([k,v])=>J(k)+':'+(['T','G','R','CLS'].includes(k)?sat(v):k==='M'?'[\n'+v.map(x=>J(x)).join(',\n')+'\n]':J(v))).join(',\n')+'\n};\n');
+console.log(`${ek} yeni maç, ${gun} güncellenen maç, ${Object.keys(Y.sonuc||{}).length} sonuç. Toplam ${V.M.length} maç.`);

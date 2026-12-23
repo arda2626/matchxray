@@ -1,0 +1,29 @@
+name: Kanala günlük tahminler
+on:
+  schedule:
+    - cron: '23 9 * * *' # her gün 12.23 (Türkiye)
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: kanal
+jobs:
+  gonder:
+    if: ${{ vars.KANAL != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node paylas.mjs
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          KANAL: ${{ vars.KANAL }}
+          BOT_ADI: ${{ vars.BOT_ADI }}
+      - if: always()
+        run: |
+          [ -f gonderilen.json ] || exit 0
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add gonderilen.json
+          git diff --cached --quiet || { git commit -m "Gönderilenler"; git pull --rebase; git push; }

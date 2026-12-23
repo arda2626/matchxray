@@ -1,0 +1,17 @@
+// Sayfadaki ihtimal hesabının aynısı; kanal paylaşımı ve günlük güncelleme kullanır
+import {readFileSync} from 'node:fs';
+export const oku=(f='veri.js')=>JSON.parse(readFileSync(f,'utf8').replace(/^window\.VERI=/,'').replace(/;\s*$/,''));
+const poi=(l,n=10)=>{const r=[Math.exp(-l)];for(let k=1;k<=n;k++)r.push(r[k-1]*l/k);return r};
+export function dist(lh,la){const x=poi(lh),y=poi(la),p=[0,0,0];let over=0,both=0,sum=0;
+  x.forEach((q,i)=>y.forEach((w,j)=>{const v=q*w;sum+=v;p[i>j?0:i===j?1:2]+=v;if(i+j>2)over+=v;if(i&&j)both+=v}));
+  return{p:p.map(v=>v/sum),over:over/sum,both:both/sum}}
+export function fit(p){let b=[1.4,1.1],st=.4;const er=(l,m)=>dist(l,m).p.reduce((s,v,i)=>s+(v-p[i]/100)**2,0);let e=er(...b);
+  while(st>.002){let mv=false;for(const[i,j]of[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1]]){const c=[Math.max(.1,b[0]+i*st),Math.max(.1,b[1]+j*st)],f=er(...c);if(f<e){e=f;b=c;mv=true}}if(!mv)st/=2}return b}
+// basketbolda toplam sayı: iki takımın attığı ve yediği sayıların lig ortalamasına göre birleşimi
+export const SS={nb:18,el:15.5};
+export const Fi=x=>{const t=1/(1+.2316419*Math.abs(x)),d=.3989423*Math.exp(-x*x/2)*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return x>0?1-d:d};
+export function toplam(G,lg,h,a){const z=Object.entries(G).filter(([k])=>k.startsWith(lg)).map(x=>x[1]),o=z.reduce((s,x)=>s+x[1],0)/z.reduce((s,x)=>s+x[0],0),f=k=>{const[n,p,q]=G[k];return(p+q-2*o*n)/(n+6)};return{t:2*o+f(h)+f(a),c:Math.floor(2*o)+.5}}
+export const maclar=V=>{const S=Object.fromEntries(Object.entries(V.SP).flatMap(([k,v])=>v[1].map(l=>[l,k])));
+  return V.M.map(([id,lg,h,a,t,p,l,est])=>({id,lg,h,a,t:+new Date(t),p,s:S[lg],est,d:S[lg]==='fut'?dist(...(l||fit(p))):null,n:SS[lg]&&V.G[h]&&V.G[a]?toplam(V.G,lg,h,a):null}))};
+export const ihtimal=(m,k)=>/^[UA]\d/.test(k)?(v=>k[0]==='U'?v:1-v)(Fi((m.n.t-+k.slice(1))/SS[m.lg])):k==='ust'?m.d.over:k==='kg'?m.d.both:m.p[+k]/100;
+export const tuttu=(r,k)=>/^[UA]\d/.test(k)?(r[0]+r[1]>+k.slice(1))===(k[0]==='U'):k==='ust'?r[0]+r[1]>2:k==='kg'?r[0]>0&&r[1]>0:+k===(r[0]>r[1]?0:r[0]===r[1]?1:2);
