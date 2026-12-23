@@ -18,6 +18,7 @@ const sayfa=(baslik,ac,yol,ic,ld='',st='',uy=KOK)=>`<!DOCTYPE html>
 `;
 const bar=(ad,v)=>`<div class="b"><span>${e(ad)}</span><b>%${v}</b><i><u style="width:${v}%"></u></i></div>`;
 const SA=existsSync('saha.js')?JSON.parse(readFileSync('saha.js','utf8').replace(/^window\.SAHA=/,'').replace(/;\s*$/,'')):{F:{},S:{},C:{},M:{}};
+if(existsSync('eksik.js')){const x=JSON.parse(readFileSync('eksik.js','utf8').replace(/^window\.EKSIK=/,'').replace(/;\s*$/,''));if(now-new Date(x.at)<10*GUN)Object.assign(SA.S,x.S)}
 // takım renkleri; koyu zeminde okunsun diye karartılır ya da açılır
 const rgb=x=>{x=x.length<4?x.replace(/./g,'$&$&'):x;return[0,2,4].map(i=>parseInt(x.substr(i,2),16))},renk=(k,l)=>{const c=(V.KIT[k]||'5b6478').split(' ').map(rgb).find(c=>Math.max(...c)-Math.min(...c)>50)||[110,120,140],y=(.3*c[0]+.59*c[1]+.11*c[2])/255,z=l?Math.max(1,.5/Math.max(y,.05)):Math.min(1,.26/Math.max(y,.05));return`rgb(${c.map(v=>Math.round(Math.min(255,v*z+(l&&z>1?18:0)))).join()})`},iki=m=>` style="--h:${renk(m.h)};--a:${renk(m.a)}"`,
 kartM=(m,y)=>{const p=r3(m.p);return`<a class="mc" href="${y}">${[[m.H,p[0]],[m.A,p[2]]].map(([n,v],i)=>`<p${v<p[i?0:2]?' class="z"':''}><span>${e(n)}</span><b>%${v}</b></p>`).join('')}<small>${saat(m.t)}${m.s==='fut'?`, beraberlik %${p[1]}`:''}</small><span class="tr"><i style="flex:${p[0]};background:${renk(m.h,1)}"></i>${m.s==='fut'?`<i style="flex:${p[1]}"></i>`:''}<i style="flex:${p[2]};background:${renk(m.a,1)}"></i></span></a>`};
