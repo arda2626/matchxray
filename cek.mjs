@@ -1,9 +1,10 @@
 // NBA, NFL, NHL, Şampiyonlar Ligi ve beş büyük ligin skor, fikstür ve puan durumunu ESPN'in açık adresinden alır.
-// Anahtar gerekmez. node cek.mjs yeni.json, ardından node guncelle.mjs yeni.json
+// Anahtar gerekmez. node cek.mjs yeni.json, ardından node guncelle.mjs yeni.json ve node ist.mjs yeni.json
+// GERI=160 ortam değişkeni, korner ve kart istatistiği için geçmiş 160 günü de tarar (tek seferlik doldurma).
 // Takımlar ADIYLA eşleşir; eşleşmeyen takım atlanır ve uyarı olarak yazılır.
 import {writeFileSync} from 'node:fs';
 import {oku} from './hesap.mjs';
-const V=oku(),now=Date.now(),GUN=864e5,cikti=process.argv[2]||'yeni.json';
+const V=oku(),now=Date.now(),GUN=864e5,GERI=Math.max(6,+process.env.GERI||6),cikti=process.argv[2]||'yeni.json';
 const LIG={nb:'basketball/nba',nf:'football/nfl',nh:'hockey/nhl',cl:'soccer/uefa.champions',en:'soccer/eng.1',es:'soccer/esp.1',it:'soccer/ita.1',de:'soccer/ger.1',fr:'soccer/fra.1',tr:'soccer/tur.1',nl:'soccer/ned.1',pt:'soccer/por.1',be:'soccer/bel.1',sc:'soccer/sco.1',ch:'soccer/eng.2',gr:'soccer/gre.1',sa:'soccer/ksa.1',ue:'soccer/uefa.europa',ck:'soccer/esp.copa_del_rey',fk:'soccer/eng.fa',lk:'soccer/eng.league_cup',ik:'soccer/ita.coppa_italia'};
 // listede olmayan takımın kendiliğinden eklendiği ligler; kupalarda ve Avrupa Ligi'nde takımlar şu liglerde aranır
 const YENI=['ch','gr','sa','ue','ck','fk','lk','ik'],KUP={ck:['es','ck'],fk:['en','ch','fk'],lk:['en','ch','lk'],ik:['it','ik'],ue:['en','es','it','de','fr','nl','pt','be','sc','tr','gr','ue']};
@@ -30,12 +31,12 @@ async function al(url){for(let i=0;;i++)try{const r=await fetch(url,{signal:Abor
 // önce bütün aralık tek istekte istenir; kaynak kabul etmezse gün gün alınır
 let gunluk=false;
 async function maclar(yol,ileri){const u=`https://site.api.espn.com/apis/site/v2/sports/${yol}/scoreboard?dates=`;
-  if(!gunluk)try{return(await al(u+gor(now-6*GUN)+'-'+gor(now+ileri*GUN)+'&limit=300')).events||[]}catch(e){if(!e.son)throw e;gunluk=true;console.log('::notice::Toplu istek kabul edilmedi, gün gün alınıyor: '+e.message.replace(/\s+/g,' '))}
-  const g=Array.from({length:ileri+7},(_,i)=>gor(now+(i-6)*GUN)),o=new Map();let hatali=0,son;
+  if(!gunluk)try{return(await al(u+gor(now-GERI*GUN)+'-'+gor(now+ileri*GUN)+'&limit=300')).events||[]}catch(e){if(!e.son)throw e;gunluk=true;console.log('::notice::Toplu istek kabul edilmedi, gün gün alınıyor: '+e.message.replace(/\s+/g,' '))}
+  const g=Array.from({length:ileri+GERI+1},(_,i)=>gor(now+(i-GERI)*GUN)),o=new Map();let hatali=0,son;
   for(let i=0;i<g.length;i+=9)for(const x of await Promise.allSettled(g.slice(i,i+9).map(d=>al(u+d))))if(x.status==='fulfilled')for(const e of x.value.events||[])o.set(e.id??o.size,e);else{hatali++;son=x.reason}
   if(hatali===g.length)throw son;if(hatali)uyar(`${yol}: ${hatali} günün maçları alınamadı`);return[...o.values()]}
 const satirlar=x=>[...(x?.standings?.entries||[]),...(x?.children||[]).flatMap(satirlar)];
-const Y={takim:{},sonuc:{},puan:{},cl:{},ue:{},gol:{},not:{},mac:[]};let calisan=0;
+const Y={takim:{},sonuc:{},puan:{},cl:{},ue:{},gol:{},not:{},mac:[],ist:{}};let calisan=0;
 for(const[lg,yol]of Object.entries(LIG))try{
   const D=dizin(lg),ileri=ABD.includes(lg)?14:30,bul=t=>{for(const a of[t.displayName,t.shortDisplayName,t.name]){const k=D.get(sade(a));if(k)return k}if(lg==='cl'&&yeniCl(t)||YENI.includes(lg)&&ekleT(t))return D.get(sade(t.displayName));eslesmez.add(t.displayName);return null},eslesmez=new Set(),bekle={},
   ekleT=t=>{const k=lg+String(t.abbreviation||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(!/^..[A-Z0-9]{2,5}$/.test(k)||V.T[k]||Y.takim[k]||/TBD|Winner|Loser/i.test(t.displayName))return false;
@@ -73,6 +74,12 @@ for(const[lg,yol]of Object.entries(LIG))try{
     if(!p&&!hesap)continue;
     if(!p&&!ABD.includes(lg)&&!V.NT[lg])Y.not[lg]=lg==='cl'?'Yeni eklenen maçların ihtimalleri puanlardan hesaplanan kaba tahmindir.':'Yeni eklenen maçların ihtimalleri takımların gollerinden hesaplandı.';
     Y.mac.push({lg,h,a,t:new Date(t).toISOString().slice(0,16)+'Z',...(p?{p}:{})});nm++}
+  // KORNER VE KART: biten her futbol maçından [gün, ev, dep, korner, sarı, kırmızı, faul (ev,dep), skor]; kupalar dışında
+  if(yol.startsWith('soccer/')&&!V.KUP.includes(lg)){const I=Y.ist[lg]={};for(const e of E){const c=e.competitions?.[0];if(!c?.status?.type?.completed||!/FULL_TIME|FINAL/.test(c.status.type.name))continue;
+    const C=['home','away'].map(y=>c.competitors?.find(x=>x.homeAway===y)),K=C.map(x=>x?.team&&[x.team.displayName,x.team.shortDisplayName,x.team.name].map(a=>D.get(sade(a))).find(Boolean)||null);if(C.some(x=>!x?.team)||!K[0]&&!K[1])continue;
+    const st=n=>C.map(x=>{const v=x.statistics?.find(q=>q.name===n)?.displayValue;return v==null||v===''?null:+v}),kart=n=>C.map(x=>(c.details||[]).filter(d=>d[n]&&String(d.team?.id)===String(x.team.id)).length),ko=st('wonCorners'),fa=st('foulsCommitted');
+    if(!ko.every(Number.isInteger)||!fa.every(Number.isInteger)||ko[0]+ko[1]+fa[0]+fa[1]===0)continue;
+    I[e.id]=[new Date(c.date||e.date).toISOString().slice(0,10),...K,...ko,...kart('yellowCard'),...kart('redCard'),...fa,+C[0].score,+C[1].score]}}
   if(eslesmez.size)uyar(`${lg}: eşleşmeyen takım: ${[...eslesmez].join(', ')}`);
   calisan++;console.log(`::notice::${lg}: ${E.length} kayıt, ${ns} sonuç, ${nm} yaklaşan maç, ${np} takımın puanı`)
 }catch(e){uyar(`${lg}: alınamadı (${e.message})`)}

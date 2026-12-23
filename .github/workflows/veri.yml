@@ -25,6 +25,7 @@ jobs:
           set -o pipefail
           node guncelle.mjs "$RUNNER_TEMP/yeni.json" 2>&1 | tee "$RUNNER_TEMP/ozet.txt" || { echo "::error::$(tr '\n' '|' < "$RUNNER_TEMP/ozet.txt" | cut -c1-3000)"; exit 1; }
           echo "::notice::$(cat "$RUNNER_TEMP/ozet.txt")"
+          node ist.mjs "$RUNNER_TEMP/yeni.json"
           node paylas.mjs --dene > /dev/null
       - if: ${{ !inputs.deneme }}
         run: |
@@ -34,8 +35,9 @@ jobs:
           for i in 1 2 3; do
             git fetch -q origin main && git reset -q --hard origin/main
             node guncelle.mjs "$RUNNER_TEMP/yeni.json"
+            node ist.mjs "$RUNNER_TEMP/yeni.json"
             node site.mjs
-            git add veri.js m sitemap.xml && git commit -qm "Günlük maç verisi"
+            git add veri.js ist.js ist-ham.json m sitemap.xml && git commit -qm "Günlük maç verisi"
             git push && exit 0
             sleep 5
           done
