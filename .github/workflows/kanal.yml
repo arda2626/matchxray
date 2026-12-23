@@ -8,6 +8,9 @@ on:
         description: Yalnızca izinleri kontrol et, mesaj gönderme
         type: boolean
         default: false
+      duzelt:
+        description: Görünümü yenilenecek son mesajların numaraları, virgülle
+        required: false
 permissions:
   contents: write
 concurrency: kanal
@@ -23,6 +26,7 @@ jobs:
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           KONTROL: ${{ inputs.kontrol }}
+          DUZELT: ${{ inputs.duzelt }}
       - if: always()
         run: |
           [ -f gonderilen.json ] || exit 0
