@@ -17,7 +17,7 @@ const EN={};{const f=await al('https://fantasy.premierleague.com/api/bootstrap-s
 const B='https://site.api.espn.com/apis/site/v2/sports/',M={},kirmizi=new Map();
 const son=async id=>{if(!kirmizi.has(id[1]))kirmizi.set(id[1],(async()=>{const s=await al(B+id[0]+'/summary?event='+id[1]);return(s?.keyEvents||[]).filter(k=>/Red Card/i.test(k.type?.text||'')).map(k=>[String(k.team?.id),k.participants?.[0]?.athlete?.displayName]).filter(x=>x[1])})());return kirmizi.get(id[1])};
 // takım bilgisi bir kez alınır; önce en yakın maçına bakılır. F: [sonuç, rakip, kendi-rakip skoru, ev mi], son maç günü; S: eksikler; C: son maçında kırmızı görenler
-const F={},S={},C={},is=new Map();for(const m of L){M[m.id]={...(m.v?.[0]?{y:m.v[0],k:m.v[3]}:{})};if(!F[m.h]||!F[m.a]||m.lg==='nf'){F[m.h]??=1;F[m.a]??=1;is.set(m.id,m)}}
+const F={},S={},C={},is=new Map();for(const m of L){M[m.id]={e:+m.e,...(m.v?.[0]?{y:m.v[0],k:m.v[3]}:{})};if(m.lg==='el')continue;if(!F[m.h]||!F[m.a]||m.lg==='nf'){F[m.h]??=1;F[m.a]??=1;is.set(m.id,m)}}
 for(const k in F)delete F[k];
 const bir=async m=>{const s=await al(B+m.yol+'/summary?event='+m.e);if(!s)return;
   const ids=['home','away'].map(y=>String(s.header?.competitions?.[0]?.competitors?.find(c=>c.homeAway===y)?.team?.id));
@@ -27,6 +27,10 @@ const bir=async m=>{const s=await al(B+m.yol+'/summary?event='+m.e);if(!s)return
     const x=(s.injuries||[]).find(x=>String(x.team?.id)===ids[i])?.injuries;if(x)S[k]=x.filter(x=>x.athlete&&!/Active|Probable/i.test(x.status)).sort((a,b)=>/Quest|Day/.test(a.status)-/Quest|Day/.test(b.status)).slice(0,8).map(x=>[x.athlete.displayName,DUR[x.status]||'Şüpheli',yara(x.details?.type||x.type?.description)]);
     if(m.yol.startsWith('soccer/')&&E[0]){const r=(await son([m.yol,E[0].id])).filter(x=>x[0]===ids[i]).map(x=>x[1]);if(r.length)C[k]=r}}))};
 {const q=[...is.values()];await Promise.all(Array.from({length:8},async()=>{while(q.length)await bir(q.shift())}))}
+// canlı skor için kaynak numarası; başlamış maçın bilgisi iki gün durur
+for(const[id,m]of Object.entries(eski.M||{}))if(!M[id]&&V.M.some(x=>x[0]===id&&now-new Date(x[4])<2*GUN))M[id]=m;
+for(const[id,e]of Object.entries(Y.kod||{}))if(V.M.some(x=>x[0]===id&&Math.abs(now-new Date(x[4]))<2*GUN))(M[id]??={}).e=+e;
+Object.assign(F,Y.elform||{});
 for(const k in EN)S[k]=EN[k].slice(0,8);
 // HAVA: yalnızca açık havada oynanan sporlar
 const SEM={clearsky:'Açık',fair:'Az bulutlu',partlycloudy:'Parçalı bulutlu',cloudy:'Bulutlu',fog:'Sisli',lightrain:'Hafif yağmur',rain:'Yağmur',heavyrain:'Kuvvetli yağmur',lightrainshowers:'Hafif sağanak',rainshowers:'Sağanak yağmur',heavyrainshowers:'Kuvvetli sağanak',lightsleet:'Karla karışık yağmur',sleet:'Karla karışık yağmur',heavysleet:'Karla karışık yağmur',lightsnow:'Hafif kar',snow:'Kar',heavysnow:'Yoğun kar',lightsnowshowers:'Hafif kar',snowshowers:'Kar',heavysnowshowers:'Yoğun kar'};

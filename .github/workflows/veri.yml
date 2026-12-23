@@ -21,6 +21,8 @@ jobs:
         with:
           node-version: 22
       - run: node cek.mjs "$RUNNER_TEMP/yeni.json"
+      - run: node euro.mjs "$RUNNER_TEMP/yeni.json"
+        continue-on-error: true
       - run: |
           set -o pipefail
           node guncelle.mjs "$RUNNER_TEMP/yeni.json" 2>&1 | tee "$RUNNER_TEMP/ozet.txt" || { echo "::error::$(tr '\n' '|' < "$RUNNER_TEMP/ozet.txt" | cut -c1-3000)"; exit 1; }

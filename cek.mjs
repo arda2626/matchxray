@@ -36,7 +36,7 @@ async function maclar(yol,ileri){const u=`https://site.api.espn.com/apis/site/v2
   for(let i=0;i<g.length;i+=9)for(const x of await Promise.allSettled(g.slice(i,i+9).map(d=>al(u+d))))if(x.status==='fulfilled')for(const e of x.value.events||[])o.set(e.id??o.size,e);else{hatali++;son=x.reason}
   if(hatali===g.length)throw son;if(hatali)uyar(`${yol}: ${hatali} günün maçları alınamadı`);return[...o.values()]}
 const satirlar=x=>[...(x?.standings?.entries||[]),...(x?.children||[]).flatMap(satirlar)];
-const Y={takim:{},sonuc:{},puan:{},cl:{},ue:{},gol:{},not:{},mac:[],ist:{}};let calisan=0;
+const Y={takim:{},sonuc:{},puan:{},cl:{},ue:{},gol:{},not:{},mac:[],ist:{},kod:{}};let calisan=0;
 for(const[lg,yol]of Object.entries(LIG))try{
   const D=dizin(lg),ileri=ABD.includes(lg)?14:30,bul=t=>{for(const a of[t.displayName,t.shortDisplayName,t.name]){const k=D.get(sade(a));if(k)return k}if(lg==='cl'&&yeniCl(t)||YENI.includes(lg)&&ekleT(t))return D.get(sade(t.displayName));eslesmez.add(t.displayName);return null},eslesmez=new Set(),bekle={},
   ekleT=t=>{const k=lg+String(t.abbreviation||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(!/^..[A-Z0-9]{2,5}$/.test(k)||V.T[k]||Y.takim[k]||/TBD|Winner|Loser/i.test(t.displayName))return false;
@@ -62,6 +62,7 @@ for(const[lg,yol]of Object.entries(LIG))try{
     const H=c.competitors?.find(x=>x.homeAway==='home'),A=c.competitors?.find(x=>x.homeAway==='away');if(!H?.team||!A?.team||/\bTBD\b/i.test(H.team.displayName+' '+A.team.displayName))continue;
     const h=bul(H.team),a=bul(A.team),t=+new Date(c.date||e.date);if(!h||!a||!t)continue;
     const v=V.M.find(m=>m[1]===lg&&m[2]===h&&m[3]===a&&Math.abs(new Date(m[4])-t)<3*GUN);
+    if(v)Y.kod[v[0]]=e.id;
     if(q.completed){if(!v||V.R[v[0]]||now<+new Date(v[4])+90*6e4)continue;const s=[H.score,A.score].map(Number);
       // futbolda yalnızca normal sürede biten maç; uzatmalı eleme maçının 90 dakika skoru burada yoktur
       if(!s.every(Number.isInteger)||/POSTPONED|CANCEL|ABANDON|FORFEIT/.test(q.name)||(!ABD.includes(lg)&&q.name!=='STATUS_FULL_TIME')){uyar(`${lg}: sonuç yazılmadı ${v[0]} (${q.name})`);continue}
