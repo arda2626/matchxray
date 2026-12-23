@@ -20,15 +20,26 @@ const lig=k=>/^[A-Z]/.test(k)?'en':k.slice(0,2);
 function dizin(lg){const d=new Map(),ekle=(ad,k)=>{const s=sade(ad);if(s)d.set(s,d.has(s)&&d.get(s)!==k?null:k)};
   for(const k in V.T){if(lg==='cl'?!['cl','en','es','it','de','fr','nl','pt','be','sc','tr'].includes(lig(k)):lig(k)!==lg)continue;[V.T[k][0],...(ES[k]||[])].forEach(a=>ekle(a,k))}return d}
 const uyari=[],uyar=x=>{if(!uyari.includes(x))uyari.push(x)},gor=t=>new Date(t).toISOString().slice(0,10).replace(/-/g,'');
-async function al(url){for(let i=0;;i++)try{const r=await fetch(url,{signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error('HTTP '+r.status);return await r.json()}catch(e){if(i>1)throw e;await new Promise(z=>setTimeout(z,3000*(i+1)))}}
+async function al(url){for(let i=0;;i++)try{const r=await fetch(url,{signal:AbortSignal.timeout(20000)});if(!r.ok)throw Object.assign(Error('HTTP '+r.status+' '+(await r.text()).slice(0,120)),{son:r.status>=400&&r.status<500&&r.status!==429});return await r.json()}catch(e){if(i>1||e.son)throw e;await new Promise(z=>setTimeout(z,3000*(i+1)))}}
+// önce bütün aralık tek istekte istenir; kaynak kabul etmezse gün gün alınır
+let gunluk=false;
+async function maclar(yol){const u=`https://site.api.espn.com/apis/site/v2/sports/${yol}/scoreboard?dates=`;
+  if(!gunluk)try{return(await al(u+gor(now-10*GUN)+'-'+gor(now+14*GUN)+'&limit=300')).events||[]}catch(e){if(!e.son)throw e;gunluk=true;console.log('::notice::Toplu istek kabul edilmedi, gün gün alınıyor: '+e.message.replace(/\s+/g,' '))}
+  const g=Array.from({length:25},(_,i)=>gor(now+(i-10)*GUN)),o=new Map();let hatali=0,son;
+  for(let i=0;i<g.length;i+=5)for(const x of await Promise.allSettled(g.slice(i,i+5).map(d=>al(u+d))))if(x.status==='fulfilled')for(const e of x.value.events||[])o.set(e.id??o.size,e);else{hatali++;son=x.reason}
+  if(hatali===g.length)throw son;if(hatali)uyar(`${yol}: ${hatali} günün maçları alınamadı`);return[...o.values()]}
 const satirlar=x=>[...(x?.standings?.entries||[]),...(x?.children||[]).flatMap(satirlar)];
-const Y={sonuc:{},puan:{},cl:{},gol:{},not:{},mac:[]};let calisan=0;
+const Y={takim:{},sonuc:{},puan:{},cl:{},gol:{},not:{},mac:[]};let calisan=0;
 for(const[lg,yol]of Object.entries(LIG))try{
-  const D=dizin(lg),bul=t=>{for(const a of[t.displayName,t.shortDisplayName,t.name]){const k=D.get(sade(a));if(k)return k}uyar(`${lg}: takım eşleşmedi: ${t.displayName}`);return null};
+  const D=dizin(lg),bul=t=>{for(const a of[t.displayName,t.shortDisplayName,t.name]){const k=D.get(sade(a));if(k)return k}if(lg==='cl'&&yeniCl(t))return D.get(sade(t.displayName));eslesmez.add(t.displayName);return null},eslesmez=new Set(),bekle={},
+  // Şampiyonlar Ligi'nde veri.js'te olmayan takım, rengi ve puanı kaynakta varsa eklenir
+  yeniCl=t=>{const s=bekle[t.displayName],k='cl'+String(t.abbreviation||'').toUpperCase(),c=String(t.color||'').toLowerCase(),c2=String(t.alternateColor||'ffffff').toLowerCase();
+    if(!s||!/^cl[A-Z0-9]{2,5}$/.test(k)||V.T[k]||Y.takim[k]||!/^[0-9a-f]{6}$/.test(c)||!/^[0-9a-f]{6}$/.test(c2))return false;
+    Y.takim[k]={ad:t.shortDisplayName||t.displayName,renk:c+' '+(c2===c?'ffffff':c2)};Y.cl[k]=s;D.set(sade(t.displayName),k);eslesmez.delete(t.displayName);return true};
   // PUAN DURUMU
   let np=0;
   try{const S=satirlar(await al(`https://site.api.espn.com/apis/v2/sports/${yol}/standings`)).map(e=>{const s=Object.fromEntries((e.stats||[]).map(q=>[q.name,q.value])),n=(...a)=>{for(const k of a)if(Number.isFinite(s[k]))return s[k];return null};
-      return{k:bul(e.team),n:n('gamesPlayed'),g:n('wins'),b:lg==='nb'?0:lg==='nh'?n('otLosses','overtimeLosses'):n('ties')??0,m:n('losses'),p:n('points'),r:n('rank'),a:n('pointsFor'),y:n('pointsAgainst'),oa:n('avgPointsFor'),oy:n('avgPointsAgainst')}}).filter(s=>s.k&&s.g!==null&&s.m!==null&&s.b!==null);
+      return{ad:e.team.displayName,k:bul(e.team),n:n('gamesPlayed'),g:n('wins'),b:lg==='nb'?0:lg==='nh'?n('otLosses','overtimeLosses'):n('ties')??0,m:n('losses'),p:n('points'),r:n('rank'),a:n('pointsFor'),y:n('pointsAgainst'),oa:n('avgPointsFor'),oy:n('avgPointsAgainst')}}).filter(s=>{if(lg==='cl'&&!s.k&&s.r!==null&&s.p!==null&&s.g*3+s.b===s.p)bekle[s.ad]=[s.r,s.p,s.g,s.b,s.m];return s.k&&s.g!==null&&s.m!==null&&s.b!==null});
     if(ABD.includes(lg)){const o=s=>{const t=s.g+s.m+s.b;return t?(s.g+(lg==='nf'?s.b/2:0))/t:0};S.sort((a,b)=>o(b)-o(a)||b.g-a.g);
       S.forEach((s,i)=>{Y.puan[s.k]=[i+1,0,s.g,s.b,s.m];const t=s.g+s.m;if(lg==='nb'&&t&&s.oa&&s.oy)Y.gol[s.k]=[t,Math.round(s.oa*t),Math.round(s.oy*t)]})}
     else for(const s of S){if(s.p===null||s.r===null)continue;
@@ -36,7 +47,7 @@ for(const[lg,yol]of Object.entries(LIG))try{
       if(lg==='cl'){if(s.g*3+s.b===s.p)Y.cl[s.k]=[s.r,s.p,s.g,s.b,s.m]}else{Y.puan[s.k]=[s.r,s.p,s.g,s.b,s.m];if(s.n&&s.a!==null&&s.y!==null)Y.gol[s.k]=[s.n,s.a,s.y]}}
     np=S.length}catch(e){uyar(`${lg}: puan durumu alınamadı (${e.message})`)}
   // MAÇLAR
-  const E=(await al(`https://site.api.espn.com/apis/site/v2/sports/${yol}/scoreboard?dates=${gor(now-10*GUN)}-${gor(now+14*GUN)}&limit=1000`)).events||[];let ns=0,nm=0;
+  const E=await maclar(yol);let ns=0,nm=0;
   for(const e of E){const c=e.competitions?.[0],q=c?.status?.type||e.status?.type;if(!c||!q||e.season?.type===1)continue;
     const H=c.competitors?.find(x=>x.homeAway==='home'),A=c.competitors?.find(x=>x.homeAway==='away');if(!H?.team||!A?.team||/\bTBD\b/i.test(H.team.displayName+' '+A.team.displayName))continue;
     const h=bul(H.team),a=bul(A.team),t=+new Date(c.date||e.date);if(!h||!a||!t)continue;
@@ -53,6 +64,7 @@ for(const[lg,yol]of Object.entries(LIG))try{
     if(!p&&!hesap)continue;
     if(!p&&!ABD.includes(lg))Y.not[lg]=lg==='cl'?'Yeni eklenen maçların ihtimalleri puanlardan hesaplanan kaba tahmindir.':'Yeni eklenen maçların ihtimalleri takımların gollerinden hesaplandı.';
     Y.mac.push({lg,h,a,t:new Date(t).toISOString().slice(0,16)+'Z',...(p?{p}:{})});nm++}
+  if(eslesmez.size)uyar(`${lg}: eşleşmeyen takım: ${[...eslesmez].join(', ')}`);
   calisan++;console.log(`::notice::${lg}: ${E.length} kayıt, ${ns} sonuç, ${nm} yaklaşan maç, ${np} takımın puanı`)
 }catch(e){uyar(`${lg}: alınamadı (${e.message})`)}
 for(const m of V.M)if(LIG[m[1]]&&+new Date(m[4])<now-6*36e5&&!V.R[m[0]]&&!Y.sonuc[m[0]])uyar('sonucu bulunamadı: '+m[0]);
