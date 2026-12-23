@@ -1,7 +1,7 @@
 name: Günlük maç verisi
 on:
   schedule:
-    - cron: '25 6,18 * * *' # her gün 09.25 ve 21.25 (Türkiye), kanal paylaşımlarından önce
+    - cron: '25 */3 * * *' # 3 saatte bir; 09.25 ve 21.25 (Türkiye) kanal paylaşımlarından önceye denk gelir
   workflow_dispatch:
     inputs:
       deneme:
