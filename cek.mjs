@@ -1,0 +1,61 @@
+// NBA, NFL, NHL, Şampiyonlar Ligi ve beş büyük ligin skor, fikstür ve puan durumunu ESPN'in açık adresinden alır.
+// Anahtar gerekmez. node cek.mjs yeni.json, ardından node guncelle.mjs yeni.json
+// Takımlar ADIYLA eşleşir; eşleşmeyen takım atlanır ve uyarı olarak yazılır.
+import {writeFileSync} from 'node:fs';
+import {oku} from './hesap.mjs';
+const V=oku(),now=Date.now(),GUN=864e5,cikti=process.argv[2]||'yeni.json';
+const LIG={nb:'basketball/nba',nf:'football/nfl',nh:'hockey/nhl',cl:'soccer/uefa.champions',en:'soccer/eng.1',es:'soccer/esp.1',it:'soccer/ita.1',de:'soccer/ger.1',fr:'soccer/fra.1'};
+const ABD=['nb','nf','nh'];
+// veri.js'teki adı kaynaktakinden farklı olan takımlar
+const ES={BRI:['Brighton & Hove Albion'],TOT:['Tottenham Hotspur'],NEW:['Newcastle United'],LEE:['Leeds United'],
+  trGS:['Galatasaray'],trFB:['Fenerbahce'],esATH:['Athletic Club'],esALA:['Deportivo Alavés'],esDEP:['Deportivo La Coruña','Deportivo de La Coruña'],esRAC:['Racing de Santander','Real Racing Club'],esESP:['RCD Espanyol'],
+  itINT:['Internazionale','Inter Milan'],itACM:['AC Milan'],itROM:['AS Roma'],itVEN:['Venezia'],
+  deBMU:['Bayern Munich'],deLEV:['Bayer Leverkusen'],deBVB:['Borussia Dortmund'],deSCF:['SC Freiburg'],deSVE:['SV Elversberg','SV 07 Elversberg'],deTSG:['TSG Hoffenheim','1899 Hoffenheim'],deKOE:['FC Cologne','1. FC Köln','Cologne'],deM05:['Mainz 05'],deVFB:['VfB Stuttgart'],deHSV:['Hamburg SV','Hamburger SV'],dePAD:['SC Paderborn 07','SC Paderborn'],deUNI:['1. FC Union Berlin'],deBMG:['Borussia Mönchengladbach','Borussia Monchengladbach'],deFCA:['FC Augsburg'],
+  frPSG:['Paris Saint-Germain'],frOLM:['Marseille','Olympique Marseille'],frOL:['Lyon','Olympique Lyonnais'],frASM:['AS Monaco'],frREN:['Stade Rennais'],frSTB:['Stade Brestois','Stade Brestois 29'],frEST:['ESTAC Troyes'],frHAC:['Le Havre AC'],frAUX:['AJ Auxerre'],
+  ptPOR:['FC Porto'],ptSCP:['Sporting CP','Sporting Lisbon'],nlPSV:['PSV Eindhoven'],nlFEY:['Feyenoord Rotterdam'],beUSG:['Union St.-Gilloise','Royale Union Saint-Gilloise'],
+  clBOG:['Bodo/Glimt'],clAEK:['AEK Athens'],clSLA:['Slavia Prague'],clASK:['LASK Linz']};
+const sade=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ø/gi,'o').replace(/ı/g,'i').toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,' ').trim();
+const lig=k=>/^[A-Z]/.test(k)?'en':k.slice(0,2);
+// aynı ad iki takıma düşerse hiçbiri kullanılmaz
+function dizin(lg){const d=new Map(),ekle=(ad,k)=>{const s=sade(ad);if(s)d.set(s,d.has(s)&&d.get(s)!==k?null:k)};
+  for(const k in V.T){if(lg==='cl'?!['cl','en','es','it','de','fr','nl','pt','be','sc','tr'].includes(lig(k)):lig(k)!==lg)continue;[V.T[k][0],...(ES[k]||[])].forEach(a=>ekle(a,k))}return d}
+const uyari=[],uyar=x=>{if(!uyari.includes(x))uyari.push(x)},gor=t=>new Date(t).toISOString().slice(0,10).replace(/-/g,'');
+async function al(url){for(let i=0;;i++)try{const r=await fetch(url,{signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error('HTTP '+r.status);return await r.json()}catch(e){if(i>1)throw e;await new Promise(z=>setTimeout(z,3000*(i+1)))}}
+const satirlar=x=>[...(x?.standings?.entries||[]),...(x?.children||[]).flatMap(satirlar)];
+const Y={sonuc:{},puan:{},cl:{},gol:{},not:{},mac:[]};let calisan=0;
+for(const[lg,yol]of Object.entries(LIG))try{
+  const D=dizin(lg),bul=t=>{for(const a of[t.displayName,t.shortDisplayName,t.name]){const k=D.get(sade(a));if(k)return k}uyar(`${lg}: takım eşleşmedi: ${t.displayName}`);return null};
+  // PUAN DURUMU
+  let np=0;
+  try{const S=satirlar(await al(`https://site.api.espn.com/apis/v2/sports/${yol}/standings`)).map(e=>{const s=Object.fromEntries((e.stats||[]).map(q=>[q.name,q.value])),n=(...a)=>{for(const k of a)if(Number.isFinite(s[k]))return s[k];return null};
+      return{k:bul(e.team),n:n('gamesPlayed'),g:n('wins'),b:lg==='nb'?0:lg==='nh'?n('otLosses','overtimeLosses'):n('ties')??0,m:n('losses'),p:n('points'),r:n('rank'),a:n('pointsFor'),y:n('pointsAgainst'),oa:n('avgPointsFor'),oy:n('avgPointsAgainst')}}).filter(s=>s.k&&s.g!==null&&s.m!==null&&s.b!==null);
+    if(ABD.includes(lg)){const o=s=>{const t=s.g+s.m+s.b;return t?(s.g+(lg==='nf'?s.b/2:0))/t:0};S.sort((a,b)=>o(b)-o(a)||b.g-a.g);
+      S.forEach((s,i)=>{Y.puan[s.k]=[i+1,0,s.g,s.b,s.m];const t=s.g+s.m;if(lg==='nb'&&t&&s.oa&&s.oy)Y.gol[s.k]=[t,Math.round(s.oa*t),Math.round(s.oy*t)]})}
+    else for(const s of S){if(s.p===null||s.r===null)continue;
+      // puan silme cezası olan ligde puan galibiyetten hesaplanandan az olabilir; Şampiyonlar Ligi'nde olmaz
+      if(lg==='cl'){if(s.g*3+s.b===s.p)Y.cl[s.k]=[s.r,s.p,s.g,s.b,s.m]}else{Y.puan[s.k]=[s.r,s.p,s.g,s.b,s.m];if(s.n&&s.a!==null&&s.y!==null)Y.gol[s.k]=[s.n,s.a,s.y]}}
+    np=S.length}catch(e){uyar(`${lg}: puan durumu alınamadı (${e.message})`)}
+  // MAÇLAR
+  const E=(await al(`https://site.api.espn.com/apis/site/v2/sports/${yol}/scoreboard?dates=${gor(now-10*GUN)}-${gor(now+14*GUN)}&limit=1000`)).events||[];let ns=0,nm=0;
+  for(const e of E){const c=e.competitions?.[0],q=c?.status?.type||e.status?.type;if(!c||!q||e.season?.type===1)continue;
+    const H=c.competitors?.find(x=>x.homeAway==='home'),A=c.competitors?.find(x=>x.homeAway==='away');if(!H?.team||!A?.team||/\bTBD\b/i.test(H.team.displayName+' '+A.team.displayName))continue;
+    const h=bul(H.team),a=bul(A.team),t=+new Date(c.date||e.date);if(!h||!a||!t)continue;
+    const v=V.M.find(m=>m[1]===lg&&m[2]===h&&m[3]===a&&Math.abs(new Date(m[4])-t)<3*GUN);
+    if(q.completed){if(!v||V.R[v[0]]||now<+new Date(v[4])+90*6e4)continue;const s=[H.score,A.score].map(Number);
+      // futbolda yalnızca normal sürede biten maç; uzatmalı eleme maçının 90 dakika skoru burada yoktur
+      if(!s.every(Number.isInteger)||/POSTPONED|CANCEL|ABANDON|FORFEIT/.test(q.name)||(!ABD.includes(lg)&&q.name!=='STATUS_FULL_TIME')){uyar(`${lg}: sonuç yazılmadı ${v[0]} (${q.name})`);continue}
+      if(s[0]===s[1]&&['nb','nh'].includes(lg)){uyar(`${lg}: berabere skor yazılmadı ${v[0]}`);continue}
+      Y.sonuc[v[0]]=s;ns++;continue}
+    if(q.state!=='pre'||t<now||t>now+14*GUN||/POSTPONED|CANCEL/.test(q.name)||c.timeValid===false)continue;
+    // hazır ihtimali olan eski kayıtta ihtimal korunur, yalnızca saat yenilenir
+    const p=v&&v[6]===0&&!v[7]?v[5]:null,hesap=ABD.includes(lg)||(lg==='cl'?[h,a].every(k=>Y.cl[k]||V.CLS[k]):[h,a].every(k=>Y.gol[k]||V.G[k]));
+    if(lg==='cl'&&![h,a].every(k=>Y.cl[k]||V.CLS[k]))continue;
+    if(!p&&!hesap)continue;
+    if(!p&&!ABD.includes(lg))Y.not[lg]=lg==='cl'?'Yeni eklenen maçların ihtimalleri puanlardan hesaplanan kaba tahmindir.':'Yeni eklenen maçların ihtimalleri takımların gollerinden hesaplandı.';
+    Y.mac.push({lg,h,a,t:new Date(t).toISOString().slice(0,16)+'Z',...(p?{p}:{})});nm++}
+  calisan++;console.log(`::notice::${lg}: ${E.length} kayıt, ${ns} sonuç, ${nm} yaklaşan maç, ${np} takımın puanı`)
+}catch(e){uyar(`${lg}: alınamadı (${e.message})`)}
+for(const m of V.M)if(LIG[m[1]]&&+new Date(m[4])<now-6*36e5&&!V.R[m[0]]&&!Y.sonuc[m[0]])uyar('sonucu bulunamadı: '+m[0]);
+if(uyari.length)console.log('::warning::'+uyari.join(' | '));
+if(!calisan){console.error('Hiçbir lig alınamadı');process.exit(1)}
+writeFileSync(cikti,JSON.stringify(Y));

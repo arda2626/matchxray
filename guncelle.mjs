@@ -18,7 +18,9 @@ for(const[k,v]of Object.entries(Y.cl||{})){if(!V.T[k]||v.length!==5||v[2]*3+v[3]
 for(const[k,v]of Object.entries(Y.gol||{})){if(!V.T[k]||v.length!==3||!v.every(int))hata.push('gol '+k);else V.G[k]=v}
 for(const[k,v]of Object.entries(Y.not||{}))v?V.NT[k]=v:delete V.NT[k];
 function tahmin(m){const s=spor[m.lg];
-  if(s==='fut'){const l=m.lg==='cl'?null:m.lg,H=V.G[m.h],A=V.G[m.a];if(!l||!H||!A)return null;const x=Object.entries(V.G).filter(([k])=>lig(k)===l).map(z=>z[1]),av=x.reduce((q,z)=>q+z[1],0)/x.reduce((q,z)=>q+z[0],0),st=(g,n)=>(g+6*av)/(n+6)/av,L=[av*1.13*st(H[1],H[0])*st(A[2],A[0]),av*.87*st(A[1],A[0])*st(H[2],H[0])].map(v=>+v.toFixed(2));return[dist(...L).p.map(v=>+(v*100).toFixed(1)),L]}
+  // Şampiyonlar Ligi: maç başı puanların lig ortalamasına (1.37) çekilmiş oranından kaba gol beklentisi
+  if(m.lg==='cl'){const f=k=>{const[,p,g,b,l]=V.CLS[k];return(p+6*1.37)/(g+b+l+6)},r=Math.sqrt(f(m.h)/f(m.a)),L=[1.6*r,1.25/r].map(v=>+v.toFixed(2));return[dist(...L).p.map(v=>+(v*100).toFixed(1)),L]}
+  if(s==='fut'){const l=m.lg,H=V.G[m.h],A=V.G[m.a];if(!H||!A)return null;const x=Object.entries(V.G).filter(([k])=>lig(k)===l).map(z=>z[1]),av=x.reduce((q,z)=>q+z[1],0)/x.reduce((q,z)=>q+z[0],0),st=(g,n)=>(g+6*av)/(n+6)/av,L=[av*1.13*st(H[1],H[0])*st(A[2],A[0]),av*.87*st(A[1],A[0])*st(H[2],H[0])].map(v=>+v.toFixed(2));return[dist(...L).p.map(v=>+(v*100).toFixed(1)),L]}
   if(s==='bas'&&V.G[m.h]&&V.G[m.a]){const f=k=>(V.G[k][1]-V.G[k][2])/(V.G[k][0]+5),v=+(100*Fi((f(m.h)-f(m.a)+(m.lg==='nb'?2.2:3.5))/12.5)).toFixed(1);return[[v,0,+(100-v).toFixed(1)],0]}
   const[k,ev]={nb:[8,1.3],el:[5,1.6],nf:[4,1.2],nh:[18,1.17]}[m.lg],w=t=>{const[, , ,g,b,l]=V.T[t],y=m.lg==='nh'?l+b:l;return(g+k)/(g+y+2*k)},o=w(m.h)/(1-w(m.h))*(1-w(m.a))/w(m.a)*ev,v=+(100*o/(1+o)).toFixed(1);return[[v,0,+(100-v).toFixed(1)],0]}
 let ek=0,gun=0;

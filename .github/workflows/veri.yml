@@ -1,0 +1,34 @@
+name: Günlük maç verisi
+on:
+  schedule:
+    - cron: '40 7 * * *' # her gün 10.40 (Türkiye), kanal paylaşımından önce
+  workflow_dispatch:
+    inputs:
+      deneme:
+        description: Yalnızca dene, veri.js'i kaydetme
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency: kanal
+jobs:
+  guncelle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node cek.mjs "$RUNNER_TEMP/yeni.json"
+      - run: |
+          set -o pipefail
+          node guncelle.mjs "$RUNNER_TEMP/yeni.json" 2>&1 | tee "$RUNNER_TEMP/ozet.txt" || { echo "::error::$(tr '\n' '|' < "$RUNNER_TEMP/ozet.txt" | cut -c1-3000)"; exit 1; }
+          echo "::notice::$(cat "$RUNNER_TEMP/ozet.txt")"
+          node paylas.mjs --dene > /dev/null
+      - if: ${{ !inputs.deneme }}
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add veri.js
+          git diff --cached --quiet || { git commit -m "Günlük maç verisi"; git pull --rebase; git push; }
