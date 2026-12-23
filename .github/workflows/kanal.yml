@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: '23 9 * * *' # her gün 12.23 (Türkiye)
   workflow_dispatch:
+    inputs:
+      kontrol:
+        description: Yalnızca izinleri kontrol et, mesaj gönderme
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency: kanal
@@ -17,6 +22,7 @@ jobs:
       - run: node paylas.mjs
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          KONTROL: ${{ inputs.kontrol }}
       - if: always()
         run: |
           [ -f gonderilen.json ] || exit 0
