@@ -27,6 +27,10 @@ jobs:
           echo "::notice::$(cat "$RUNNER_TEMP/ozet.txt")"
           node ist.mjs "$RUNNER_TEMP/yeni.json"
           node paylas.mjs --dene > /dev/null
+      # tenis ayrı kaynaktan gelir; hata olursa öbür sporları durdurmaz
+      - run: |
+          node tenis.mjs && mkdir -p "$RUNNER_TEMP/tenis" && cp tenis.js tenis-guc.json "$RUNNER_TEMP/tenis/"
+        continue-on-error: true
       - if: ${{ !inputs.deneme }}
         run: |
           git config user.name github-actions
@@ -36,8 +40,9 @@ jobs:
             git fetch -q origin main && git reset -q --hard origin/main
             node guncelle.mjs "$RUNNER_TEMP/yeni.json"
             node ist.mjs "$RUNNER_TEMP/yeni.json"
+            [ -d "$RUNNER_TEMP/tenis" ] && cp "$RUNNER_TEMP"/tenis/* .
             node site.mjs
-            git add veri.js ist.js ist-ham.json m sitemap.xml && git commit -qm "Günlük maç verisi"
+            git add veri.js tenis.js tenis-guc.json ist.js ist-ham.json m sitemap.xml && git commit -qm "Günlük maç verisi"
             git push && exit 0
             sleep 5
           done
