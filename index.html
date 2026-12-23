@@ -146,7 +146,7 @@ if(window.VERI){
 const $=i=>document.getElementById(i);
 // bütün maçlar, takımlar ve renkler veri.js dosyasından gelir
 const V=window.VERI,T=V.T,LG=V.LG,CLS=V.CLS,NT=V.NT,RS=V.R,SP=V.SP,SL=Object.fromEntries(Object.entries(SP).flatMap(([k,v])=>v[1].map(l=>[l,k])));
-const M=V.M.map(([id,lg,h,a,t,p,l,est])=>({id,lg,h,a,t:new Date(t),p,l:l||null,est,s:SL[lg],w2:SL[lg]!=='fut'})),FIRST=M[0];
+const M=V.M.map(([id,lg,h,a,t,p,l,est])=>({id,lg,h,a,t:new Date(t),p,l:l||null,est:est||(l&&!NT[lg]?1:0),s:SL[lg],w2:SL[lg]!=='fut'})),FIRST=M[0];
 const KIT=Object.fromEntries(Object.entries(V.KIT).map(([k,v])=>[k,v.split(' ')]));
 // iki sonuçlu sporlar: süre, fark dağılımının genişliği, fark sınırları, birim, maç kaç dakikada biter, en büyük skor
 const S2={bas:{sig:12.5,c:[5,10,15],near:5,far:15,u:'sayı',end:170,max:220,lead:30},ame:{sig:13,c:[3,7,14],near:7,far:14,u:'sayı',end:225,max:90,lead:28},hok:{sig:2.6,c:[1,2],near:1,far:3,u:'gol',end:190,max:20,lead:5}},LEN=m=>m.w2?m.lg==='nb'?48:m.lg==='el'?40:60:90;
@@ -204,7 +204,7 @@ function draw(){
   const p3=r3(p);$('pct').classList.toggle('w2',cur.w2);$('z0').hidden=cur.w2;$('pct').innerHTML=idx(cur).map(i=>`<div><b>%${p3[i]}</b>${i===1?'Beraberlik':'kazanır'}</div>`).join('');
   $('mv').textContent=min;$('step').querySelectorAll('b').forEach((e,i)=>e.textContent=sc[i]);$('min').value=min;
   $('min').max=LEN(cur);$('step').hidden=cur.w2;$('lead').hidden=!cur.w2;if(cur.w2){const o=S2[cur.s];$('ld').min=-o.lead;$('ld').max=o.lead;$('ld').value=-lead;$('lv').textContent=lead?`${T[lead>0?cur.h:cur.a][0]} ${Math.abs(lead)} ${o.u} önde`:'Skor eşit'}
-  $('note').textContent=(cur.est||cur.lg!=='nh'&&cur.lg!=='el'?NT[cur.lg]||'':NT[cur.lg])||(cur.est?'Bu maç için hazır ihtimal yoktu, galibiyet sayılarından kaba hesap yapıldı.':'');
+  $('note').textContent=(cur.est||cur.lg!=='nh'&&cur.lg!=='el'?NT[cur.lg]||'':NT[cur.lg])||(cur.est?`Bu maç için hazır ihtimal yoktu, ${cur.s==='fut'?'takımların gollerinden':cur.s==='bas'?'sayı averajından':'galibiyet sayılarından'} kaba hesap yapıldı.`:'');
   if(cur.w2)draw2(p,live);else{
   const k=(90-min)/90,f=n=>n.toLocaleString('tr-TR',{minimumFractionDigits:1,maximumFractionDigits:1}),H=rec(cur,cur.h),A=rec(cur,cur.a);
   const top=d.s[0],mx=Math.max(cur.p[0],cur.p[2]),fav=T[cur.p[0]>cur.p[2]?cur.h:cur.a][0];
