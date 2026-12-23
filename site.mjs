@@ -2,7 +2,7 @@
 // Veri güncellendikten sonra çalışır. Çıktıda saat damgası yoktur, böylece yalnızca değişen maçların sayfası değişir.
 import {mkdirSync,writeFileSync,rmSync,readFileSync,existsSync} from 'node:fs';
 import {oku,maclar,fit,dist,Fi} from './hesap.mjs';
-const V=oku(),M=maclar(V),T=V.T,KOK='https://matchxray.pages.dev/',GUN=864e5,now=Date.now();
+const V=oku(),M=maclar(V),T=V.T,KOK='https://matchxray.app/',GUN=864e5,now=Date.now();
 const YAY=JSON.parse(readFileSync('yayin.js','utf8').replace(/^[\s\S]*?window\.YAY=/,'').replace(/;\s*$/,''));
 const IST=JSON.parse(readFileSync('ist.js','utf8').replace(/^window\.IST=/,'').replace(/;\s*$/,''));
 const e=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
