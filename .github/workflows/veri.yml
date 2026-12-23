@@ -34,7 +34,8 @@ jobs:
           for i in 1 2 3; do
             git fetch -q origin main && git reset -q --hard origin/main
             node guncelle.mjs "$RUNNER_TEMP/yeni.json"
-            git add veri.js && git commit -qm "Günlük maç verisi"
+            node site.mjs
+            git add veri.js m sitemap.xml && git commit -qm "Günlük maç verisi"
             git push && exit 0
             sleep 5
           done
