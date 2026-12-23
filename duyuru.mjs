@@ -5,7 +5,7 @@ const text=`🚀 <b>MATCHXRAY YAYINDA</b> 🚀
 
 🔎 Maçların röntgenini çekiyoruz!
 ⚽ Futbol  🏀 Basketbol  🏈 Amerikan futbolu  🏒 Hokey
-🏆 15 lig, tek uygulama
+🏆 20'den çok lig ve kupa, tek uygulama
 
 📊 Kim kazanır, kaç gol olur, alt mı üst mü: hepsi yüzdeyle
 🧩 Lig lig kuponlar ve kendi karışımın

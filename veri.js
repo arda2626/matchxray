@@ -1,9 +1,9 @@
 window.VERI={
 "at":"2026-12-23T16:59Z",
 "R":{},
-"NT":{"pt":"İhtimaller averajlardan hesaplandı. Bazı takımların gol sayısı yaklaşıktır.","nl":"İhtimaller takımların gollerinden hesaplandı.","be":"İhtimaller takımların gollerinden hesaplandı.","sc":"İhtimaller takımların gollerinden hesaplandı.","tr":"İhtimaller takımların gollerinden hesaplandı.","el":"İhtimaller takımların sayı averajından hesaplanan kaba tahmindir.","en":"Yeni eklenen maçların ihtimalleri takımların gollerinden hesaplandı.","it":"Yeni eklenen maçların ihtimalleri takımların gollerinden hesaplandı."},
-"LG":{"tr":"Süper Lig","cl":"Şampiyonlar Ligi","en":"Premier Lig","es":"La Liga","it":"Serie A","de":"Bundesliga","fr":"Ligue 1","nl":"Hollanda Ligi","pt":"Portekiz Ligi","be":"Belçika Ligi","sc":"İskoçya Ligi","nb":"NBA","el":"EuroLeague","nf":"NFL","nh":"NHL"},
-"SP":{"fut":["Futbol",["tr","cl","en","es","it","de","fr","nl","pt","be","sc"]],"bas":["Basketbol",["el","nb"]],"ame":["Amerikan futbolu",["nf"]],"hok":["Buz hokeyi",["nh"]]},
+"NT":{"pt":"İhtimaller averajlardan hesaplandı. Bazı takımların gol sayısı yaklaşıktır.","nl":"İhtimaller takımların gollerinden hesaplandı.","be":"İhtimaller takımların gollerinden hesaplandı.","sc":"İhtimaller takımların gollerinden hesaplandı.","tr":"İhtimaller takımların gollerinden hesaplandı.","el":"İhtimaller takımların sayı averajından hesaplanan kaba tahmindir.","en":"Yeni eklenen maçların ihtimalleri takımların gollerinden hesaplandı.","it":"Yeni eklenen maçların ihtimalleri takımların gollerinden hesaplandı.","ck":"Kupa ihtimalleri takımların lig karnesinden hesaplanan kaba tahmindir. Alt lig takımlarında daha da kabadır.","fk":"Kupa ihtimalleri takımların lig karnesinden hesaplanan kaba tahmindir. Alt lig takımlarında daha da kabadır.","lk":"Kupa ihtimalleri takımların lig karnesinden hesaplanan kaba tahmindir. Alt lig takımlarında daha da kabadır.","ik":"Kupa ihtimalleri takımların lig karnesinden hesaplanan kaba tahmindir. Alt lig takımlarında daha da kabadır.","ue":"İhtimaller gruptaki puanlardan hesaplanan kaba tahmindir."},
+"LG":{"tr":"Süper Lig","cl":"Şampiyonlar Ligi","ue":"Avrupa Ligi","en":"Premier Lig","es":"La Liga","it":"Serie A","de":"Bundesliga","fr":"Ligue 1","ck":"İspanya Kupası","fk":"FA Cup","lk":"İngiltere Lig Kupası","ik":"İtalya Kupası","ch":"Championship","nl":"Hollanda Ligi","pt":"Portekiz Ligi","be":"Belçika Ligi","sc":"İskoçya Ligi","gr":"Yunanistan Ligi","sa":"Suudi Ligi","nb":"NBA","el":"EuroLeague","nf":"NFL","nh":"NHL"},
+"SP":{"fut":["Futbol",["tr","cl","ue","en","es","it","de","fr","ck","fk","lk","ik","ch","nl","pt","be","sc","gr","sa"]],"bas":["Basketbol",["el","nb"]],"ame":["Amerikan futbolu",["nf"]],"hok":["Buz hokeyi",["nh"]]},
 "CLS":{
 "esRMA":[1,18,6,0,0],
 "deBVB":[6,13,4,1,1],
@@ -944,5 +944,7 @@ window.VERI={
 ["cl-RMAASK","cl","esRMA","clASK","2027-01-19T20:00Z",[87.3,7.9,4.8],0],
 ["cl-VFBBRU","cl","deVFB","beBRU","2027-01-19T20:00Z",[48.9,23,28.1],0],
 ["cl-FENVIL","cl","trFB","esVIL","2027-01-20T17:45Z",[40.8,26.2,33],0]
-]
+],
+"KUP":["ck","fk","lk","ik"],
+"UES":{}
 };

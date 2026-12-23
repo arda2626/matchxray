@@ -13,7 +13,8 @@ const ALT='18 yaş üstü içindir. Model tahminidir, kesin değildir. Bahis tav
 // en az 20 dakika sonra başlayan maçlar; yeterli liste çıkmazsa pencere bir gün uzar
 const AD=+tr(now,{hour:'2-digit',hour12:false})>=18?'Gecenin':'Günün';
 function listeler(saat){
-  const w=M.filter(m=>m.t>now+20*6e4&&m.t<now+saat*36e5&&!V.R[m.id]),used=new Set(K.flatMap(x=>x.l.map(o=>o.id)));
+  // kupaların ihtimali fazla kaba olduğu için kanala girmez
+  const w=M.filter(m=>!(V.KUP||[]).includes(m.lg)&&m.t>now+20*6e4&&m.t<now+saat*36e5&&!V.R[m.id]),used=new Set(K.flatMap(x=>x.l.map(o=>o.id)));
   const en=(ks,lo,hi,n,s)=>w.filter(m=>!used.has(m.id)&&(!s||m.s===s)).map(m=>(typeof ks==='function'?ks(m):ks).filter(k=>m.d||m.n&&/^[UA]/.test(k)||k.length===1).map(k=>({id:m.id,k,p:ihtimal(m,k)})).filter(o=>o.p>=lo&&o.p<=hi).sort((a,b)=>b.p-a.p)[0]).filter(Boolean).sort((a,b)=>b.p-a.p).slice(0,n);
   const o=[],al=(ad,l,min)=>{if(l.length>=min){o.push({ad,l});l.forEach(x=>used.add(x.id))}};
   al(AD+' üçlüsü',en(['0','2','ust','kg'],.55,.9,3),2);
@@ -23,7 +24,7 @@ function listeler(saat){
   if(o.length<3)al(AD+' ikilisi',en(['0','2','ust','kg'],.5,.9,2),2);
   return o.slice(0,3)}
 let L=[];for(const s of[24,36,48,72]){L=listeler(s);if(L.length>1)break}
-const TOP={fut:'⚽',bas:'🏀',ame:'🏈',hok:'🏒'},BAY={tr:'🇹🇷',cl:'⭐',en:'🏴󠁧󠁢󠁥󠁮󠁧󠁿',es:'🇪🇸',it:'🇮🇹',de:'🇩🇪',fr:'🇫🇷',nl:'🇳🇱',pt:'🇵🇹',be:'🇧🇪',sc:'🏴󠁧󠁢󠁳󠁣󠁴󠁿',nb:'🇺🇸',el:'🇪🇺',nf:'🇺🇸',nh:'🇺🇸'},IK=a=>/üçlü/.test(a)?'🔥':/gol/.test(a)?'🥅':/sayı/.test(a)?'📊':/Sürpriz/.test(a)?'💥':'⚡',cubuk=v=>{const n=Math.max(1,Math.round(v*10));return'🟩'.repeat(n)+'⬜'.repeat(10-n)},buyuk=a=>e(a.toLocaleUpperCase('tr'));
+const TOP={fut:'⚽',bas:'🏀',ame:'🏈',hok:'🏒'},BAY={tr:'🇹🇷',cl:'⭐',en:'🏴󠁧󠁢󠁥󠁮󠁧󠁿',es:'🇪🇸',it:'🇮🇹',de:'🇩🇪',fr:'🇫🇷',nl:'🇳🇱',pt:'🇵🇹',be:'🇧🇪',sc:'🏴󠁧󠁢󠁳󠁣󠁴󠁿',ue:'🟠',ck:'🇪🇸',fk:'🏴󠁧󠁢󠁥󠁮󠁧󠁿',lk:'🏴󠁧󠁢󠁥󠁮󠁧󠁿',ik:'🇮🇹',ch:'🏴󠁧󠁢󠁥󠁮󠁧󠁿',gr:'🇬🇷',sa:'🇸🇦',nb:'🇺🇸',el:'🇪🇺',nf:'🇺🇸',nh:'🇺🇸'},IK=a=>/üçlü/.test(a)?'🔥':/gol/.test(a)?'🥅':/sayı/.test(a)?'📊':/Sürpriz/.test(a)?'💥':'⚡',cubuk=v=>{const n=Math.max(1,Math.round(v*10));return'🟩'.repeat(n)+'⬜'.repeat(10-n)},buyuk=a=>e(a.toLocaleUpperCase('tr'));
 const metin=x=>[`${IK(x.ad)} <b>${buyuk(x.ad)}</b> ${IK(x.ad)}`,'',`🎯 Hepsinin tutma ihtimali: <b>${yuz(carp(x.l))}</b>`,cubuk(carp(x.l)),'',...x.l.flatMap(o=>{const m=by[o.id];return[`${TOP[m.s]} <b>${e(ne(m,o.k))}</b> (%${Math.round(o.p*100)})`,`🆚 ${e(T[m.h][0])} - ${e(T[m.a][0])}`,`${BAY[m.lg]} ${e(V.LG[m.lg])}  ⏰ ${tr(m.t,{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}`,'']}),`🔞 <i>${ALT}</i>`].join('\n');
 // bütün maçları biten ama sonucu yazılmamış listeler
 const biten=K.filter(x=>!x.b&&x.l.every(o=>V.R[o.id]&&by[o.id])),son=()=>{const t=K.filter(x=>x.b),k=t.filter(x=>x.b==='t').length,bek=t.reduce((s,x)=>s+carp(x.l),0);return['🏁 <b>BİTEN TAHMİNLER</b> 🏁','',...biten.flatMap(x=>[`${x.b==='t'?'🎉':'😔'} <b>${x.ad}</b> (${tr(x.at,{day:'numeric',month:'long'})}): <b>${x.b==='t'?'TUTTU':'tutmadı'}</b>`,...x.l.map(o=>`${tuttu(V.R[o.id],o.k)?'✅':'❌'} ${TOP[by[o.id].s]} ${e(ne(by[o.id],o.k))}, skor ${V.R[o.id].join('-')}`),'']),`📈 Bugüne kadar ${t.length} listeden ${k} tanesi tuttu. Model ${bek.toLocaleString('tr-TR',{maximumFractionDigits:1})} tane bekliyordu.`].join('\n')};
