@@ -1,7 +1,7 @@
-name: Kanala günlük tahminler
+name: Kanala tahminler
 on:
   schedule:
-    - cron: '23 9 * * *' # her gün 12.23 (Türkiye)
+    - cron: '23 7,19 * * *' # her gün 10.23 ve 22.23 (Türkiye)
   workflow_dispatch:
     inputs:
       kontrol:

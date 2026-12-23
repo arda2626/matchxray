@@ -1,5 +1,10 @@
 name: Uygulama duyurusu
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      mesaj:
+        description: Düzeltilecek mesaj numarası, boşsa yeni duyuru
+        required: false
 permissions:
   contents: read
 jobs:
@@ -10,3 +15,4 @@ jobs:
       - run: node duyuru.mjs
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          MESAJ: ${{ inputs.mesaj }}

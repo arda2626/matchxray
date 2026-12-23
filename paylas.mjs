@@ -1,4 +1,4 @@
-// Her gün 2-3 tahmin listesini kanala gönderir, biten listelerin sonucunu yazar.
+// Günde iki kez en çok 3 tahmin listesini kanala gönderir, biten listelerin sonucunu yazar.
 // Gizli anahtar GitHub Secrets'tan okunur, dosyaya yazılmaz. Deneme: node paylas.mjs --dene [tarih]
 import {writeFileSync,readFileSync,existsSync} from 'node:fs';
 import {oku,maclar,ihtimal,tuttu} from './hesap.mjs';
@@ -11,15 +11,16 @@ const carp=l=>l.reduce((x,o)=>x*o.p,1),yuz=v=>'%'+(v<.1?(v*100).toLocaleString('
 const ne=(m,k)=>/^[UA]\d/.test(k)?`${k.slice(1).replace('.',',')} sayı ${k[0]==='U'?'üstü':'altı'}`:k==='ust'?'3 ya da daha çok gol':k==='kg'?'iki takım da gol atar':T[k==='0'?m.h:m.a][0]+' kazanır';
 const ALT='18 yaş üstü içindir. Model tahminidir, kesin değildir. Bahis tavsiyesi değildir.';
 // en az 20 dakika sonra başlayan maçlar; yeterli liste çıkmazsa pencere bir gün uzar
+const AD=+tr(now,{hour:'2-digit',hour12:false})>=18?'Gecenin':'Günün';
 function listeler(saat){
   const w=M.filter(m=>m.t>now+20*6e4&&m.t<now+saat*36e5&&!V.R[m.id]),used=new Set(K.flatMap(x=>x.l.map(o=>o.id)));
   const en=(ks,lo,hi,n,s)=>w.filter(m=>!used.has(m.id)&&(!s||m.s===s)).map(m=>(typeof ks==='function'?ks(m):ks).filter(k=>m.d||m.n&&/^[UA]/.test(k)||k.length===1).map(k=>({id:m.id,k,p:ihtimal(m,k)})).filter(o=>o.p>=lo&&o.p<=hi).sort((a,b)=>b.p-a.p)[0]).filter(Boolean).sort((a,b)=>b.p-a.p).slice(0,n);
   const o=[],al=(ad,l,min)=>{if(l.length>=min){o.push({ad,l});l.forEach(x=>used.add(x.id))}};
-  al('Günün üçlüsü',en(['0','2','ust','kg'],.55,.9,3),2);
+  al(AD+' üçlüsü',en(['0','2','ust','kg'],.55,.9,3),2);
   al('Bol gol beklenenler',en(['ust'],.58,1,3,'fut'),2);
   al('Basketbolda toplam sayı',en(m=>m.n?['U'+m.n.c,'A'+m.n.c]:[],.58,1,3,'bas'),2);
   al('Sürpriz ikili',en(['0','2'],.25,.4,2),2);
-  if(o.length<3)al('Günün ikilisi',en(['0','2','ust','kg'],.5,.9,2),2);
+  if(o.length<3)al(AD+' ikilisi',en(['0','2','ust','kg'],.5,.9,2),2);
   return o.slice(0,3)}
 let L=[];for(const s of[24,36,48,72]){L=listeler(s);if(L.length>1)break}
 const metin=x=>[`<b>${x.ad}</b>`,`Hepsinin tutma ihtimali: <b>${yuz(carp(x.l))}</b>`,'',...x.l.flatMap(o=>{const m=by[o.id];return[`<b>${e(ne(m,o.k))}</b> (%${Math.round(o.p*100)})`,`${e(T[m.h][0])} - ${e(T[m.a][0])}`,`${e(V.LG[m.lg])}, ${tr(m.t,{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}`,'']}),`<i>${ALT}</i>`].join('\n');
@@ -29,9 +30,9 @@ async function api(m,b={}){const r=await(await fetch(`https://api.telegram.org/b
 const yolla=async(text,l)=>{const b={chat_id:kanal,text,parse_mode:'HTML',link_preview_options:{is_disabled:true},...(bot?{reply_markup:{inline_keyboard:[[{text:'Uygulamada aç',url:`https://t.me/${bot}?startapp=${l?'m_'+l[0].id:'kup'}`}]]}}:{})};if(DENE)console.log(text+'\n----');else await api('sendMessage',b)},yaz=()=>DENE||writeFileSync(D,JSON.stringify(K,null,1)+'\n');
 if(!DENE){if(!process.env.BOT_TOKEN)throw Error('BOT_TOKEN gizli bilgisi girilmemiş');const me=await api('getMe'),u=await api('getChatMember',{chat_id:kanal,user_id:me.id});if(!u.can_post_messages)throw Error('Bot kanalda mesaj gönderme izinli yönetici değil');console.log('Bot:',me.username,'| kanalda yazabilir');if(me.username.toLowerCase()!==bot.toLowerCase())throw Error('Anahtar başka bir bota ait: '+me.username);if(process.env.KONTROL==='true'){console.log('Yalnızca kontrol, mesaj gönderilmedi');process.exit()}}
 if(biten.length){for(const x of biten)x.b=x.l.every(o=>tuttu(V.R[o.id],o.k))?'t':'y';await yolla(son());yaz()}
-const bugun=gun(now),var_=K.filter(x=>x.gun===bugun).length;
-// günde bir kez; daha önce paylaşılmış aynı liste tekrar gitmez
+const bugun=gun(now),var_=K.filter(x=>now-x.at<8*36e5).length;
+// son 8 saatte paylaşım yapıldıysa gönderme (günde iki kez, 12 saat arayla); daha önce paylaşılmış aynı liste tekrar gitmez
 const anahtar=l=>l.map(o=>o.id+o.k).sort().join();const eski=new Set(K.map(x=>anahtar(x.l)));
 if(!var_)for(const x of L.filter(x=>!eski.has(anahtar(x.l)))){await yolla(metin(x),x.l);K.push({gun:bugun,at:now,ad:x.ad,l:x.l.map(o=>({...o,p:+o.p.toFixed(3)}))});yaz()}
-console.log(var_?'Bugünün listeleri zaten gönderilmiş':`${L.length} liste hazırlandı`,'|',biten.length,'sonuç');
+console.log(var_?'Son 8 saatte zaten paylaşıldı':`${L.length} liste hazırlandı`,'|',biten.length,'sonuç');
 if(M.filter(m=>m.t>now).length<12)console.log('::warning::Yaklaşan maç azaldı, veri.js güncellenmeli');

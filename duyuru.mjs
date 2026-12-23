@@ -9,11 +9,11 @@ Maçların röntgenini çekiyoruz: futbol, basketbol, Amerikan futbolu ve hokeyd
 • Lig lig kuponlar ve kendi karışımın
 • Takımını takip et, tahminini modelle yarıştır
 
-Burada her gün en çok 3 tahmin listesi paylaşılır. Tuttu da tutmadı da yazılır.
+Burada günde iki kez, sabah ve akşam, en çok 3 tahmin listesi paylaşılır. Tuttu da tutmadı da yazılır.
 
 <i>18 yaş üstü içindir. Model tahminidir, kesin değildir. Bahis tavsiyesi değildir.</i>`;
 if(DENE){console.log(text);process.exit()}
 const api=async(m,b)=>{const r=await(await fetch(`https://api.telegram.org/bot${process.env.BOT_TOKEN.trim()}/${m}`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)})).json();if(!r.ok)throw Error(`Telegram reddetti, ${m}: ${r.description}`);return r.result};
-const chat_id='@'+ayar('kanal'),m=await api('sendMessage',{chat_id,text,parse_mode:'HTML',link_preview_options:{is_disabled:true},reply_markup:{inline_keyboard:[[{text:'Uygulamayı aç',url:`https://t.me/${ayar('bot')}?startapp`}]]}});
-console.log('Duyuru gönderildi, mesaj',m.message_id);
+const chat_id='@'+ayar('kanal'),eski=+process.env.MESAJ||0,m=await api(eski?'editMessageText':'sendMessage',{chat_id,...(eski?{message_id:eski}:{}),text,parse_mode:'HTML',link_preview_options:{is_disabled:true},reply_markup:{inline_keyboard:[[{text:'Uygulamayı aç',url:`https://t.me/${ayar('bot')}?startapp`}]]}});
+console.log(eski?'Duyuru düzeltildi, mesaj':'Duyuru gönderildi, mesaj',m.message_id);if(eski)process.exit();
 try{await api('pinChatMessage',{chat_id,message_id:m.message_id,disable_notification:true});console.log('Sabitlendi')}catch(e){console.log('Sabitlenemedi:',e.message)}
