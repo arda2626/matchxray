@@ -21,11 +21,11 @@ for(const[k,v]of Object.entries(Y.ue||{})){if(!V.T[k]||v.length!==5||v[2]*3+v[3]
 for(const[k,v]of Object.entries(Y.gol||{})){if(!V.T[k]||v.length!==3||!v.every(int))hata.push('gol '+k);else V.G[k]=v}
 for(const[k,v]of Object.entries(Y.not||{}))v?V.NT[k]=v:delete V.NT[k];
 function tahmin(m){const s=spor[m.lg];
-  // Şampiyonlar Ligi: maç başı puanların lig ortalamasına (1.37) çekilmiş oranından kaba gol beklentisi
-  if(V.KUP.includes(m.lg)){
-    // kupa: takımın lig karnesi, liginin gücüyle çarpılır; ligi bilinmeyen takım alt lig sayılır
-    const GU={en:1,es:.97,it:.97,de:.97,fr:.92,ch:.72},g=k=>{const G=V.G[k],l=lig(k),s=(G&&GU[l]||.5)**.75;if(!G)return[s,1/s];const x=Object.entries(V.G).filter(([z])=>lig(z)===l).map(z=>z[1]),av=x.reduce((q,z)=>q+z[1],0)/x.reduce((q,z)=>q+z[0],0);return[(G[1]+6*av)/(G[0]+6)/av*s,(G[2]+6*av)/(G[0]+6)/av/s]},H=g(m.h),A=g(m.a),L=[1.5*H[0]*A[1],1.18*A[0]*H[1]].map(v=>+Math.min(4.5,Math.max(.25,v)).toFixed(2));return[dist(...L).p.map(v=>+(v*100).toFixed(1)),L]}
-  if(GRUP[m.lg]){const f=k=>{const[,p,g,b,l]=GRUP[m.lg][k];return(p+6*1.37)/(g+b+l+6)},r=Math.sqrt(f(m.h)/f(m.a)),L=[1.6*r,1.25/r].map(v=>+v.toFixed(2));return[dist(...L).p.map(v=>+(v*100).toFixed(1)),L]}
+  // Avrupa kupaları ve ulusal kupalar: takımın lig karnesi, liginin gücü ve varsa gruptaki puanı.
+  // Katsayılar hazır ihtimali olan 10 Şampiyonlar Ligi maçına göre ayarlandı; az veri olduğu için kabadır.
+  const kupa=V.KUP.includes(m.lg);if(kupa||GRUP[m.lg]){
+    const GU={en:1,es:.95,it:.93,de:.95,fr:.85,pt:.78,nl:.76,be:.7,tr:.72,ch:.68,sc:.62,gr:.66,sa:.62},f=k=>{const G=V.G[k],l=lig(k),s=(G&&GU[l]||(kupa?.4:.65))**.6;let z=[s,1/s];if(G&&GU[l]){const x=Object.entries(V.G).filter(([q])=>lig(q)===l).map(q=>q[1]),A=x.reduce((q,y)=>q+y[1],0)/x.reduce((q,y)=>q+y[0],0);z=[(G[1]+6*A)/(G[0]+6)/A*s,(G[2]+6*A)/(G[0]+6)/A/s]}
+      const q=GRUP[m.lg]?.[k];if(q){const r=((q[1]+6*1.37)/(q[2]+q[3]+q[4]+6)/1.37)**.3;z=[z[0]*r,z[1]/r]}return z},H=f(m.h),A=f(m.a),L=[1.52*H[0]*A[1],1.18*A[0]*H[1]].map(v=>+Math.min(4.5,Math.max(.25,v)).toFixed(2));return[dist(...L).p.map(v=>+(v*100).toFixed(1)),L]}
   if(s==='fut'){const l=m.lg,H=V.G[m.h],A=V.G[m.a];if(!H||!A)return null;const x=Object.entries(V.G).filter(([k])=>lig(k)===l).map(z=>z[1]),av=x.reduce((q,z)=>q+z[1],0)/x.reduce((q,z)=>q+z[0],0),st=(g,n)=>(g+6*av)/(n+6)/av,L=[av*1.13*st(H[1],H[0])*st(A[2],A[0]),av*.87*st(A[1],A[0])*st(H[2],H[0])].map(v=>+v.toFixed(2));return[dist(...L).p.map(v=>+(v*100).toFixed(1)),L]}
   if(s==='bas'&&V.G[m.h]&&V.G[m.a]){const f=k=>(V.G[k][1]-V.G[k][2])/(V.G[k][0]+5),v=+(100*Fi((f(m.h)-f(m.a)+(m.lg==='nb'?2.2:3.5))/12.5)).toFixed(1);return[[v,0,+(100-v).toFixed(1)],0]}
   const[k,ev]={nb:[8,1.3],el:[5,1.6],nf:[4,1.2],nh:[18,1.17]}[m.lg],w=t=>{const[, , ,g,b,l]=V.T[t],y=m.lg==='nh'?l+b:l;return(g+k)/(g+y+2*k)},o=w(m.h)/(1-w(m.h))*(1-w(m.a))/w(m.a)*ev,v=+(100*o/(1+o)).toFixed(1);return[[v,0,+(100-v).toFixed(1)],0]}
