@@ -68,7 +68,7 @@ for(const[lg,yol]of Object.entries(LIG))try{
       Y.sonuc[v[0]]=s;ns++;continue}
     if(q.state!=='pre'||t<now||t>now+ileri*GUN||/POSTPONED|CANCEL/.test(q.name)||c.timeValid===false)continue;
     // hazır ihtimali olan eski kayıtta ihtimal korunur, yalnızca saat yenilenir
-    const p=v&&v[6]===0&&!v[7]?v[5]:null,hesap=ABD.includes(lg)||V.KUP.includes(lg)||(lg==='cl'||lg==='ue'?[h,a].every(k=>Y[lg][k]||(lg==='cl'?V.CLS:V.UES)[k]):[h,a].every(k=>Y.gol[k]||V.G[k]));
+    const p=v&&v[6]===0&&!v[7]?v[5]:null,hesap=ABD.includes(lg)||V.KUP.includes(lg)&&[h,a].some(k=>V.G[k]||Y.gol[k])||!V.KUP.includes(lg)&&(lg==='cl'||lg==='ue'?[h,a].every(k=>Y[lg][k]||(lg==='cl'?V.CLS:V.UES)[k]):[h,a].every(k=>Y.gol[k]||V.G[k]));
     if(lg==='cl'&&![h,a].every(k=>Y.cl[k]||V.CLS[k]))continue;
     if(!p&&!hesap)continue;
     if(!p&&!ABD.includes(lg)&&!V.NT[lg])Y.not[lg]=lg==='cl'?'Yeni eklenen maçların ihtimalleri puanlardan hesaplanan kaba tahmindir.':'Yeni eklenen maçların ihtimalleri takımların gollerinden hesaplandı.';
