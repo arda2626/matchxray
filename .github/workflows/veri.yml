@@ -14,7 +14,7 @@ concurrency: kanal
 jobs:
   guncelle:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -31,6 +31,10 @@ jobs:
       - run: |
           node tenis.mjs && mkdir -p "$RUNNER_TEMP/tenis" && cp tenis.js tenis-guc.json "$RUNNER_TEMP/tenis/"
         continue-on-error: true
+      # form, eksikler, hava ve zemin
+      - run: |
+          node saha.mjs "$RUNNER_TEMP/yeni.json" && mkdir -p "$RUNNER_TEMP/saha" && cp saha.js yer.json "$RUNNER_TEMP/saha/"
+        continue-on-error: true
       - if: ${{ !inputs.deneme }}
         run: |
           git config user.name github-actions
@@ -40,9 +44,10 @@ jobs:
             git fetch -q origin main && git reset -q --hard origin/main
             node guncelle.mjs "$RUNNER_TEMP/yeni.json"
             node ist.mjs "$RUNNER_TEMP/yeni.json"
-            [ -d "$RUNNER_TEMP/tenis" ] && cp "$RUNNER_TEMP"/tenis/* .
+            [ -d "$RUNNER_TEMP/tenis" ] && cp "$RUNNER_TEMP"/tenis/* . || true
+            [ -d "$RUNNER_TEMP/saha" ] && cp "$RUNNER_TEMP"/saha/* . || true
             node site.mjs
-            git add veri.js tenis.js tenis-guc.json ist.js ist-ham.json m sitemap.xml && git commit -qm "Günlük maç verisi"
+            git add veri.js saha.js yer.json m.css tenis.js tenis-guc.json ist.js ist-ham.json m sitemap.xml && git commit -qm "Günlük maç verisi"
             git push && exit 0
             sleep 5
           done

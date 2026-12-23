@@ -73,7 +73,7 @@ for(const[lg,yol]of Object.entries(LIG))try{
     if(lg==='cl'&&![h,a].every(k=>Y.cl[k]||V.CLS[k]))continue;
     if(!p&&!hesap)continue;
     if(!p&&!ABD.includes(lg)&&!V.NT[lg])Y.not[lg]=lg==='cl'?'Yeni eklenen maçların ihtimalleri puanlardan hesaplanan kaba tahmindir.':'Yeni eklenen maçların ihtimalleri takımların gollerinden hesaplandı.';
-    Y.mac.push({lg,h,a,t:new Date(t).toISOString().slice(0,16)+'Z',...(p?{p}:{})});nm++}
+    const st=c.venue;Y.mac.push({lg,h,a,t:new Date(t).toISOString().slice(0,16)+'Z',...(p?{p}:{}),e:e.id,yol,v:st?[st.fullName||'',st.address?.city||'',st.address?.country||(ABD.includes(lg)?'USA':''),st.indoor?1:0]:null});nm++}
   // KORNER VE KART: biten her futbol maçından [gün, ev, dep, korner, sarı, kırmızı, faul (ev,dep), skor]; kupalar dışında
   if(yol.startsWith('soccer/')&&!V.KUP.includes(lg)){const I=Y.ist[lg]={};for(const e of E){const c=e.competitions?.[0];if(!c?.status?.type?.completed||!/FULL_TIME|FINAL/.test(c.status.type.name))continue;
     const C=['home','away'].map(y=>c.competitors?.find(x=>x.homeAway===y)),K=C.map(x=>x?.team&&[x.team.displayName,x.team.shortDisplayName,x.team.name].map(a=>D.get(sade(a))).find(Boolean)||null);if(C.some(x=>!x?.team)||!K[0]&&!K[1])continue;
