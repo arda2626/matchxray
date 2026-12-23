@@ -1,5 +1,5 @@
 window.VERI={
-"at":"2026-12-23T16:58Z",
+"at":"2026-12-23T16:59Z",
 "R":{},
 "NT":{"pt":"İhtimaller averajlardan hesaplandı. Bazı takımların gol sayısı yaklaşıktır.","nl":"İhtimaller takımların gollerinden hesaplandı.","be":"İhtimaller takımların gollerinden hesaplandı.","sc":"İhtimaller takımların gollerinden hesaplandı.","tr":"İhtimaller takımların gollerinden hesaplandı.","el":"İhtimaller takımların sayı averajından hesaplanan kaba tahmindir.","en":"Yeni eklenen maçların ihtimalleri takımların gollerinden hesaplandı.","it":"Yeni eklenen maçların ihtimalleri takımların gollerinden hesaplandı."},
 "LG":{"tr":"Süper Lig","cl":"Şampiyonlar Ligi","en":"Premier Lig","es":"La Liga","it":"Serie A","de":"Bundesliga","fr":"Ligue 1","nl":"Hollanda Ligi","pt":"Portekiz Ligi","be":"Belçika Ligi","sc":"İskoçya Ligi","nb":"NBA","el":"EuroLeague","nf":"NFL","nh":"NHL"},
