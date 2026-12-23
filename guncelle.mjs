@@ -10,11 +10,13 @@ import {oku,dist,Fi} from './hesap.mjs';
 const V=oku(),Y=JSON.parse(readFileSync(process.argv[2],'utf8')),hata=[],int=v=>Number.isInteger(v)&&v>=0,by=()=>Object.fromEntries(V.M.map(m=>[m[0],m]));
 const spor=Object.fromEntries(Object.entries(V.SP).flatMap(([k,v])=>v[1].map(l=>[l,k]))),lig=k=>/^[A-Z]/.test(k)?'en':k.slice(0,2);
 for(const[k,v]of Object.entries(Y.takim||{})){if(!/^([a-z]{2})?[A-Z0-9]{2,5}$/.test(k)||!v.ad||!/^[0-9a-f]{3,6} [0-9a-f]{3,6}$/.test(v.renk||''))hata.push('takım '+k);else{V.T[k]??=[v.ad,0,0,0,0,0];V.KIT[k]??=v.renk}}
+// yeni sonuç takımların karnesine de işlenir; aşağıdaki puan, cl ve gol kayıtları verildiyse onların yerine geçer
+const isle=(m,[x,y])=>{const f=spor[m[1]]==='fut';[[m[2],x,y],[m[3],y,x]].forEach(([k,a,b])=>{const t=m[1]==='cl'?V.CLS[k]:V.T[k],o=m[1]==='cl'?1:2;t[o+(a>b?1:a===b?2:3)]++;if(f)t[o]+=a>b?3:a===b?1:0;if(m[1]!=='cl'&&V.G[k])V.G[k]=[V.G[k][0]+1,V.G[k][1]+a,V.G[k][2]+b]})};
+for(const[k,v]of Object.entries(Y.sonuc||{})){const m=by()[k];if(!m||v.length!==2||!v.every(int)||Date.now()<+new Date(m[4])+90*6e4||(spor[m[1]]!=='fut'&&spor[m[1]]!=='ame'&&v[0]===v[1]))hata.push('sonuç '+k);else if(!V.R[k]){V.R[k]=v;isle(m,v)}else V.R[k]=v}
 for(const[k,v]of Object.entries(Y.puan||{})){if(!V.T[k]||v.length!==5||!v.every(int))hata.push('puan '+k);else V.T[k]=[V.T[k][0],...v]}
 for(const[k,v]of Object.entries(Y.cl||{})){if(!V.T[k]||v.length!==5||v[2]*3+v[3]!==v[1])hata.push('cl '+k);else V.CLS[k]=v}
 for(const[k,v]of Object.entries(Y.gol||{})){if(!V.T[k]||v.length!==3||!v.every(int))hata.push('gol '+k);else V.G[k]=v}
 for(const[k,v]of Object.entries(Y.not||{}))v?V.NT[k]=v:delete V.NT[k];
-for(const[k,v]of Object.entries(Y.sonuc||{})){const m=by()[k];if(!m||v.length!==2||!v.every(int)||Date.now()<+new Date(m[4])+90*6e4||(spor[m[1]]!=='fut'&&spor[m[1]]!=='ame'&&v[0]===v[1]))hata.push('sonuç '+k);else V.R[k]=v}
 function tahmin(m){const s=spor[m.lg];
   if(s==='fut'){const l=m.lg==='cl'?null:m.lg,H=V.G[m.h],A=V.G[m.a];if(!l||!H||!A)return null;const x=Object.entries(V.G).filter(([k])=>lig(k)===l).map(z=>z[1]),av=x.reduce((q,z)=>q+z[1],0)/x.reduce((q,z)=>q+z[0],0),st=(g,n)=>(g+6*av)/(n+6)/av,L=[av*1.13*st(H[1],H[0])*st(A[2],A[0]),av*.87*st(A[1],A[0])*st(H[2],H[0])].map(v=>+v.toFixed(2));return[dist(...L).p.map(v=>+(v*100).toFixed(1)),L]}
   if(s==='bas'&&V.G[m.h]&&V.G[m.a]){const f=k=>(V.G[k][1]-V.G[k][2])/(V.G[k][0]+5),v=+(100*Fi((f(m.h)-f(m.a)+(m.lg==='nb'?2.2:3.5))/12.5)).toFixed(1);return[[v,0,+(100-v).toFixed(1)],0]}
