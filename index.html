@@ -1,9 +1,15 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
+<script>
+// eski adres yenisine geçer; kayıtlı tahminler de taşınır
+(()=>{const E='arda2626.github.io',K='macrontgeni',L=location,q=new URLSearchParams(L.search);
+if(L.hostname===E){try{const v=localStorage.getItem(K);if(v)q.set('eski',v)}catch(e){}L.replace('https://matchxray.pages.dev/'+(q+''?'?'+q:'')+L.hash)}
+else if(q.has('eski')){try{if(new URL(document.referrer).hostname===E&&!localStorage.getItem(K))localStorage.setItem(K,JSON.stringify(JSON.parse(q.get('eski'))))}catch(e){}q.delete('eski');history.replaceState(null,'',L.pathname+(q+''?'?'+q:'')+L.hash)}})()
+</script>
 <title>MatchXray: maç tahminleri yüzdeyle</title>
 <meta name="description" content="Süper Lig, Şampiyonlar Ligi, Premier Lig, La Liga, NBA ve EuroLeague maçlarında kim kazanır, kaç gol olur, hangi kanalda: hepsi yüzdeyle. Ücretsiz.">
-<link rel="canonical" href="https://arda2626.github.io/matchxray/"><link rel="icon" href="logo.png"><link rel="apple-touch-icon" href="logo.png">
-<meta property="og:type" content="website"><meta property="og:site_name" content="MatchXray"><meta property="og:title" content="MatchXray: maçların röntgeni"><meta property="og:description" content="20'den çok lig ve kupada kim kazanır, alt mı üst mü, hangi kanalda. Hepsi yüzdeyle."><meta property="og:url" content="https://arda2626.github.io/matchxray/"><meta property="og:image" content="https://arda2626.github.io/matchxray/kart.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@matchxray">
+<link rel="canonical" href="https://matchxray.pages.dev/"><link rel="icon" href="logo.png"><link rel="apple-touch-icon" href="logo.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="MatchXray"><meta property="og:title" content="MatchXray: maçların röntgeni"><meta property="og:description" content="20'den çok lig ve kupada kim kazanır, alt mı üst mü, hangi kanalda. Hepsi yüzdeyle."><meta property="og:url" content="https://matchxray.pages.dev/"><meta property="og:image" content="https://matchxray.pages.dev/kart.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@matchxray">
 <meta name="claude:search" content="MatchXray (Maç Röntgeni), futbol, basketbol, Amerikan futbolu ve buz hokeyi maçlarını olasılıkla açıklayan Türkçe bir telefon uygulamasının ön sürümü. Kişi yirmiden çok lig ve kupanın maçlarına bakar, yapay zekâya taratır, dakikayı ve skoru değiştirip kazanma olasılığının nasıl kaydığını görür, tahmin yapar ve modelin karnesini izler. Takım renklerinde yüzen koyu zemin, sıvı cam yüzeyler, kaydırmalı maç vitrini, tutma ihtimali yazan kupon biletleri, lig ve kategori kartları, takım takibi, desenli büyük formalar ve sekmeli maç sayfası. Win probability, sports prediction.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
