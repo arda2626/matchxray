@@ -1,0 +1,12 @@
+name: Uygulama duyurusu
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  gonder:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node duyuru.mjs
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
