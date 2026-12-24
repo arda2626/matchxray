@@ -25,7 +25,9 @@ for(const x of Y.mac||[]){const t=+new Date(x.t);if(!x.ki||t<=now)continue;const
   else{const z={t,lg:x.lg,h,a,Lh:Lg(h,t,x.lg),La:Lg(a,t,x.lg),n:nt};F.isle(z);const l=F.tah(z).map(v=>Math.min(4.8,Math.max(.2,v))),d=dc(...l,FP.rho);let p=har(d.p,d.p,0,TS),o=d.over;p=x.o?har(p,x.o,W):hz?har(p,hz,.5):p;if(x.o&&x.ou?.[0]===2.5)o=har([o,0,1-o],[x.ou[1],0,1-x.ou[1]],W)[0];
     m[5]=p.map(v=>+(v*100).toFixed(1));m[6]=uydur(p,o);if(m.length>7)m[7]=0}
   if(x.o){V.PZ[m[0]]=1;pz++}const f=Math.abs(m[5][0]-e0);oy+=f;if(f>en[0])en=[f,m[0],e0,m[5][0]];n++}
-const ID=new Set(V.M.map(m=>m[0]));for(const k of['HZ','PZ','TO'])for(const i in V[k])if(!ID.has(i))delete V[k][i];
+// aralarındaki maçlar: [gün, bugünkü ev sahibi evinde miydi, ev, dep]
+const AR={};for(const x of Y.mac||[]){if(!x.ki)continue;const m=V.M.find(m=>m[1]===x.lg&&m[2]===x.h&&m[3]===x.a&&Math.abs(new Date(m[4])-new Date(x.t))<3*864e5);if(!m)continue;const[h,a]=x.ki,L=['nb','nf','nh','el'].includes(x.lg)?[x.lg]:Object.keys(G).filter(k=>!['nb','nf','nh','el'].includes(k)),l=L.flatMap(k=>G[k].filter(q=>q[2]===h&&q[3]===a||q[2]===a&&q[3]===h)).sort((p,q)=>p[1]<q[1]?1:-1).slice(0,8).map(q=>[q[1].slice(0,10),q[2]===h?1:0,q[4],q[5]]);if(l.length)AR[m[0]]=l}
+const ID=new Set(V.M.map(m=>m[0]));let eskiAR={};try{eskiAR=JSON.parse(readFileSync('ara.json','utf8'))}catch(e){}for(const i in eskiAR)if(ID.has(i))AR[i]??=eskiAR[i];writeFileSync('ara.json',J(AR));for(const k of['HZ','PZ','TO'])for(const i in V[k])if(!ID.has(i))delete V[k][i];
 V.NT={};for(const k of V.KUP)V.NT[k]='Alt lig takımlarında tahmin daha kabadır.';
 for(const m of V.M)if(!(m[5].length===3&&m[5].every(v=>v>=0&&v<=100)&&Math.abs(m[5][0]+m[5][1]+m[5][2]-100)<.4)){console.error('bozuk ihtimal',J(m));process.exit(1)}
 const sat=v=>Object.keys(v).length?'{\n'+Object.entries(v).map(([k,x])=>J(k)+':'+J(x)).join(',\n')+'\n}':'{}';

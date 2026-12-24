@@ -55,7 +55,7 @@ jobs:
             [ -d "$RUNNER_TEMP/saha" ] && cp "$RUNNER_TEMP"/saha/* . || true
             node karne.mjs
             node site.mjs
-            git add veri.js gecmis.json bildir.json saha.js yer.json m.css tenis.js tenis-guc.json ist.js ist-ham.json m sitemap.xml && git commit -qm "Günlük maç verisi"
+            git add veri.js gecmis.json bildir.json ara.json saha.js yer.json m.css tenis.js tenis-guc.json ist.js ist-ham.json m sitemap.xml && git commit -qm "Günlük maç verisi"
             git push && exit 0
             sleep 5
           done
