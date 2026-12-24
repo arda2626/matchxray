@@ -1,2 +1,2 @@
-import urllib.request as U,time
-s=U.urlopen("https://matchxray.app/?z=%d"%time.time()).read().decode();print("MAC v47" if "duzen.css?v=47" in s else "MAC eski", "xRay ne biliyor?" in s)
+import urllib.request as U
+print('MAC',U.urlopen(U.Request('https://matchxray-api.ardarn26.workers.dev/sayi',headers={'user-agent':'Mozilla/5.0'})).read().decode())
