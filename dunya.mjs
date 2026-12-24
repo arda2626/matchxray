@@ -1,13 +1,14 @@
 // Dünyanın öbür ligleri: API-Football'un ücretsiz planı (günde 100 sorgu; dün, bugün ve yarın). node dunya.mjs yeni.json (voleybol.mjs'ten sonra, guncelle.mjs'ten önce)
 // Anahtar yalnızca GitHub Secrets'tadır (FUTBOL_KEY). Lig kodları dunya-lig.json'da, kota ve sıradaki işler dunya.json'da tutulur.
-// Yalnızca dayanağı olan maç eklenir: piyasa beklentisi, yeterli geçmiş ya da takımların bu sezonki gol ortalaması. Piyasa beklentisi hesaba katılır, sayfada gösterilmez.
+// Dayanağı (piyasa beklentisi, bu sezonun gol ortalaması ya da yeterli geçmişi) olmayan maç da listeye girer ama tahmin almaz: ihtimal.mjs onu V.AZ'ye ayırır. Piyasa beklentisi sayfada gösterilmez.
+// Canlı skor bu kaynaktan gelmez (günlük sorgu yetmez): her maçın SportScore numarası bulunur (Y.ss), canlı skoru telefon oradan sorar.
 import {readFileSync,writeFileSync,existsSync} from 'node:fs';
 import {oku} from './hesap.mjs';
 import {dc} from './guc.mjs';
 import {EK,VOL} from './ligler.mjs';
 const KEY=process.env.FUTBOL_KEY,f=process.argv[2],now=Date.now(),GUN=864e5,J=JSON.stringify,yd=x=>new Date(x).toISOString().slice(0,10);
 if(!KEY){console.log('::warning::dünya ligleri: anahtar yok');process.exit(0)}
-const V=oku(),Y=JSON.parse(readFileSync(f,'utf8')),dos=(p,d)=>existsSync(p)?JSON.parse(readFileSync(p,'utf8')):d,L=dos('dunya-lig.json',{}),D=dos('dunya.json',{gec:{},oran:{},ist:{}}),G=JSON.parse(readFileSync('gecmis.json','utf8')),TK=dos('takim.json',{I:{}}).I;
+const V=oku(),Y=JSON.parse(readFileSync(f,'utf8')),dos=(p,d)=>existsSync(p)?JSON.parse(readFileSync(p,'utf8')):d,L=dos('dunya-lig.json',{}),D=dos('dunya.json',{gec:{},oran:{},ist:{}}),G=JSON.parse(readFileSync('gecmis.json','utf8')),TK=dos('takim.json',{I:{}}).I;V.M.push(...V.AZ||[]);
 // başka kaynaktan zaten gelen ligler
 const VAR=new Set([1,2,3,4,5,6,7,8,9,10,11,12,13,15,17,18,20,36,525,531,533,536,666,667,848,1028,1168,1191,242,250,39,40,41,42,43,44,45,46,48,697,698,140,141,142,143,1248,88,89,90,91,344,94,96,197,98,71,72,73,475,624,477,629,135,136,137,288,262,263,673,188,190,268,307,504,144,119,203,179,180,181,182,185,128,129,130,131,323,324,113,61,62,64,66,281,253,254,255,489,257,1130,1182,103,239,241,299,265,267,169,235,78,79,81,162,339,218,234,370]);
 // geçmişi önce doldurulacak ligler
@@ -45,15 +46,25 @@ const say={};for(const k in G)if(Object.values(L).some(x=>x[0]===k)||k==='tr')fo
 for(const i in D.ist)if(now-D.ist[i][0]>12*GUN)delete D.ist[i];
 const eksik=x=>{const[,h]=takim('',x.teams.home,L[x.league.id][5]),[,a]=takim('',x.teams.away,L[x.league.id][5]);return!D.oran[x.fixture.id]&&!(D.ist[h]&&D.ist[a])};
 let b_=8;for(const x of yak.filter(eksik).sort((a,b)=>(L[b.league.id][5]==='TR')-(L[a.league.id][5]==='TR')||ONCE.includes(b.league.id)-ONCE.includes(a.league.id)||a.fixture.timestamp-b.fixture.timestamp)){if(kal<26)break;if(b_-->0){const o=(await al('odds?fixture='+x.fixture.id+'&bookmaker=8'))?.response?.[0];if(o&&oranYaz(o))continue}const p=(await al('predictions?fixture='+x.fixture.id))?.response?.[0];if(!p)continue;for(const s of['home','away']){const t=p.teams[s].league,n=t?.fixtures?.played?.total||0,[,id]=takim('',x.teams[s],L[x.league.id][5]);D.ist[id]=[now,n,+t?.goals?.for?.total?.total||0,+t?.goals?.against?.total?.total||0]}}
-// 5) YAZ
+// 5) CANLI SKOR NUMARASI: aynı saatte başlayan ve adları benzeyen maç
+const SS={};Y.ss=[];{const UA={'user-agent':'matchxray.app'},sor=async y=>{for(let i=0;i<2;i++)try{const r=await fetch('https://sportscore.com'+y,{headers:UA,signal:AbortSignal.timeout(30000)});if(r.ok)return await r.json()}catch(e){}return null},no=u=>String(u||'').split('/').filter(Boolean).at(-1),
+  sad=s=>sade(s).replace(/\b(fc|sc|fk|cf|ac|afc|sk|jk|bk|if|al|el|as|cd|club|spor|kulubu|futbol|belediyespor|team|w|women|kadinlar)\b/g,' ').replace(/ +/g,'').trim()||sade(s).replace(/ /g,''),iki=s=>{const o=[];for(let i=0;i<s.length-1;i++)o.push(s.slice(i,i+2));return o},
+  ben=(a,b)=>{a=sad(a);b=sad(b);if(a===b)return 1;const k=a.length<b.length?a:b,u=k===a?b:a;if(k.length>3&&u.includes(k))return .9;const x=iki(a),y=iki(b),n=y.length;let c=0;for(const g of x){const i=y.indexOf(g);if(i>=0){c++;y.splice(i,1)}}return 2*c/(x.length+n||1)},
+  es=(x,l)=>{const t=x.fixture.timestamp*1e3;let en=null,ep=.95;for(const s of l||[]){if(Math.abs(new Date(s.time)-t)>20*6e4)continue;const kd=z=>/women|\(w\)|\bw$|fem/i.test(z);if(kd(s.home+' '+s.competition)!==kd(x.teams.home.name+' '+x.league.name))continue;const a=ben(x.teams.home.name,s.home),b=ben(x.teams.away.name,s.away),p=a+b;if(Math.min(a,b)<.3&&!(Math.max(a,b)>.85&&s.country===x.league.country))continue;if(p>ep){ep=p;en=s}}return en};
+  D.sl??={};const L_=(await Promise.all(gunler.map(g=>sor(`/api/v1/fixtures/?sport=football&date=${g}&limit=500`)))).flatMap(j=>j?.matches||[]);let ek=40;
+  const yaz=(x,s)=>{SS[x.fixture.id]=no(s.url);for(const[k,z]of[['home',s.home_slug],['away',s.away_slug]])if(z)D.sl[x.teams[k].id]=z};
+  for(const x of F){const s=es(x,L_);if(s){yaz(x,s);continue}
+    // gün listesi kalabalıkta 200 maçta kesilir; takımın kendi sayfasından bakılır
+    const sl=D.sl[x.teams.home.id]||D.sl[x.teams.away.id];if(sl&&ek-->0&&L_.length){const j=await sor(`/api/widget/team/?sport=football&slug=${encodeURIComponent(sl)}&limit=8`),s=es(x,j?.matches);if(s)yaz(x,s)}}
+  if(!L_.length)console.log('::warning::canlı skor listesi alınamadı')}
+// 6) YAZ
 let nm=0,ns=0,yok=0;const tamK=new Set(ligler.map(l=>L[l.id][0]));Y.tam=[...(Y.tam||[]),...tamK];
 for(const x of F){const l=L[x.league.id],k=l[0],t=+new Date(x.fixture.date),bit=['FT','AET','PEN'].includes(x.fixture.status.short);
+  if(!yak.includes(x)&&SS[x.fixture.id]){const[h]=takim(k,x.teams.home,l[5]),[a]=takim(k,x.teams.away,l[5]);if(h&&a)Y.ss.push([k,h,a,x.fixture.date.slice(0,16)+'Z',SS[x.fixture.id]])}
   if(bit){const[h]=takim(k,x.teams.home,l[5]),[a]=takim(k,x.teams.away,l[5]),v=h&&a&&V.M.find(m=>m[1]===k&&m[2]===h&&m[3]===a&&Math.abs(new Date(m[4])-t)<2*GUN);if(v&&!V.R[v[0]]&&now>t+90*6e4&&Number.isInteger(x.score.fulltime.home)){Y.sonuc[v[0]]=[x.score.fulltime.home,x.score.fulltime.away];ns++}continue}
-  if(!yak.includes(x))continue;const o=D.oran[x.fixture.id],[,hi]=takim(k,x.teams.home,l[5]),[,ai]=takim(k,x.teams.away,l[5]),H=D.ist[hi],A=D.ist[ai],is=H&&A&&H[1]>3&&A[1]>3,ge=(say[hi]||0)>7&&(say[ai]||0)>7,sl=[hi,ai].map(i=>i<N0),tk=x.league.id===206&&sl[0]!==sl[1];if(!o&&!is&&!ge&&!tk){yok++;continue}
+  if(!yak.includes(x))continue;const o=D.oran[x.fixture.id],[,hi]=takim(k,x.teams.home,l[5]),[,ai]=takim(k,x.teams.away,l[5]),H=D.ist[hi],A=D.ist[ai],is=H&&A&&H[1]>5&&A[1]>5,ge=(say[hi]||0)>7&&(say[ai]||0)>7;if(!o&&!is)yok++;
   const[h]=takim(k,x.teams.home,l[5],1),[a]=takim(k,x.teams.away,l[5],1);if(!h||!a||h===a)continue;let q=null;if(is){const c=1.28,s=(g,n)=>(g+5*c)/(n+5)/c;q=dc(c*1.13*s(H[2],H[1])*s(A[3],A[1]),c*.87*s(A[2],A[1])*s(H[3],H[1]),-.05).p.map(v=>+v.toFixed(4))}
-  // Türkiye Kupası'nda Süper Lig takımının geçmişi bilinmeyen alt lig rakibi: kaba ön tahmin
-  if(tk&&!o&&!ge)q=dc(...(sl[0]?[2.35,.6]:[.75,1.95]),-.05).p.map(v=>+v.toFixed(4));
   const p0=(o?.[1]||q||[.44,.27,.29]).map(v=>+(v*100).toFixed(1));p0[2]=+(100-p0[0]-p0[1]).toFixed(1);const v=x.fixture.venue;
-  Y.mac.push({lg:k,h,a,t:new Date(t).toISOString().slice(0,16)+'Z',p:p0,ki:[hi,ai,0],...(o?{o:o[1],...(o[2]?{ou:[2.5,o[2]]}:{})}:{}),...(q?{q,qy:ge?.5:1}:{}),v:v?.name?[temiz(v.name),temiz(v.city),'',0]:null});nm++}
+  Y.mac.push({lg:k,h,a,t:new Date(t).toISOString().slice(0,16)+'Z',p:p0,ki:[hi,ai,0],...(o?{o:o[1],...(o[2]?{ou:[2.5,o[2]]}:{})}:{}),...(q?{q,qy:ge?.5:1}:{}),v:v?.name?[temiz(v.name),temiz(v.city),'',0]:null});nm++;if(SS[x.fixture.id])Y.ss.push([k,h,a,new Date(t).toISOString().slice(0,16)+'Z',SS[x.fixture.id]])}
 writeFileSync(f,J(Y));writeFileSync('dunya-lig.json','{\n'+Object.entries(L).map(([i,x])=>J(i)+':'+J(x)).join(',\n')+'\n}\n');writeFileSync('dunya.json',J(D)+'\n');
-console.log(`::notice::Dünya ligleri: ${F.length} maç, ${ligler.length} lig, ${nm} yaklaşan eklendi, ${yok} dayanaksız atlandı, ${ns} sonuç, ${Object.keys(D.oran).length} beklenti, ${Object.values(D.gec).filter(n=>n>0).length} ligin geçmişi; ${cagri} sorgu, kalan ${kal}`);
+console.log(`::notice::Dünya ligleri: ${F.length} maç, ${ligler.length} lig, ${nm} yaklaşan eklendi, ${yok} maçta veri az, ${Object.keys(SS).length} maçın canlı skoru var, ${ns} sonuç, ${Object.keys(D.oran).length} beklenti, ${Object.values(D.gec).filter(n=>n>0).length} ligin geçmişi; ${cagri} sorgu, kalan ${kal}`);

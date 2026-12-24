@@ -4,6 +4,7 @@
 import {readFileSync,writeFileSync,existsSync} from 'node:fs';
 import {oku} from './hesap.mjs';
 const V=oku(),Y=JSON.parse(readFileSync(process.argv[2],'utf8')),GUN=864e5,now=Date.now(),UA={'user-agent':'MatchXray/1.0 github.com/arda2626/matchxray'};
+V.M.push(...V.AZ||[]);
 const al=async(u,h)=>{for(let i=0;i<3;i++)try{const r=await fetch(u,{headers:h||{},signal:AbortSignal.timeout(25000)});if(r.ok)return await r.json();if(r.status<500&&r.status!==429)return null}catch(e){}finally{if(i)await new Promise(z=>setTimeout(z,2000*i))}return null};
 const oku2=(f,d)=>existsSync(f)?JSON.parse(readFileSync(f,'utf8')):d,YER=oku2('yer.json',{}),eski=existsSync('saha.js')?JSON.parse(readFileSync('saha.js','utf8').replace(/^window\.SAHA=/,'').replace(/;\s*$/,'')):{};
 const L=(Y.mac||[]).filter(m=>m.e&&+new Date(m.t)<now+31*GUN).sort((a,b)=>a.t<b.t?-1:1).map(m=>({...m,id:V.M.find(x=>x[1]===m.lg&&x[2]===m.h&&x[3]===m.a&&Math.abs(new Date(x[4])-new Date(m.t))<3*GUN)?.[0]})).filter(m=>m.id);
