@@ -17,7 +17,7 @@ SEC='''([id,yp])=>{const X=window.MX,n=Date.now(),L={tr:9,cl:9,ue:7,en:7,es:6.5,
   const l=X.MZ.filter(m=>m.s==='fut'&&!m.az&&!m.x?.s&&!X.fin(m)&&(id?m.id===id:m.t-n>5*36e5&&m.t-n<80*36e5&&!yp.includes(m.id))),pn=m=>(L[m.lg]??1)+[m.h,m.a].filter(k=>BUY.test(X.T[k][0])).length*4-Math.abs(m.p[0]-m.p[2])/25-(m.t-n)/864e5;
   const m=l.sort((a,b)=>pn(b)-pn(a))[0];if(!m||!id&&pn(m)<2.5)return null;const q=m.p.map(Math.floor),o=[0,1,2].sort((a,b)=>m.p[b]-q[b]-(m.p[a]-q[a]));let k=100-q[0]-q[1]-q[2];for(const i of o)if(k-->0)q[i]++;
   const f=(t,o)=>new Date(t).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul',...o}),g={day:'numeric',month:'long'},sa=f(m.t,{hour:'2-digit',minute:'2-digit'}).replace(':','.');
-  return{id:m.id,h:m.h,a:m.a,hn:X.T[m.h][0],an:X.T[m.a][0],p:q,o:Math.round(X.h.ovr(m)*100),kg:Math.round(X.h.bth(m)*100),st:f(m.t,{weekday:'long'})+' '+sa,lig:X.LG[m.lg],gn:X.LG[m.lg]+', '+f(m.t,g),tar:f(n,g),puan:pn(m)}}'''
+  return{id:m.id,h:m.h,a:m.a,hn:X.T[m.h][0],an:X.T[m.a][0],p:q,o:Math.min(99,Math.round(X.h.ovr(m)*100)),kg:Math.min(99,Math.round(X.h.bth(m)*100)),st:f(m.t,{weekday:'long'})+' '+sa,lig:X.LG[m.lg],gn:X.LG[m.lg]+', '+f(m.t,g),tar:f(n,g),puan:pn(m)}}'''
 with P() as p:
     b=p.chromium.launch();g=b.new_page(viewport={'width':1080,'height':1920},timezone_id='Europe/Istanbul',locale='tr-TR');hata=[];g.route('**/*',lambda r:r.continue_() if r.request.url.startswith(U) else r.abort());g.on('pageerror',lambda e:hata.append(str(e)))
     g.goto(U);g.wait_for_function('!!(window.MX&&MX.shirt)');M=g.evaluate(SEC,[ID,YP])
