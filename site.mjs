@@ -27,7 +27,7 @@ kartM=(m,y)=>{const p=r3(m.p);return`<a class="mc" href="${y}">${[[m.H,p[0]],[m.
 // TAKIM SAYFALARI: takim/<takım>. "X maçı ne zaman, saat kaçta, hangi kanalda?" sorusunun kalıcı adresi. Yalnızca verisi dolu büyük ligler
 const oj=f=>existsSync(f)?JSON.parse(readFileSync(f,'utf8')):{},TD=oj('takim.json'),ARA=oj('ara.json'),TKL=['tr','en','es','it','de','fr','el','nb'],
   tkmL=l=>Object.keys(T).filter(x=>(l==='en'?/^[A-Z]/.test(x):/^[a-z]{2}[A-Z0-9]/.test(x)&&x.startsWith(l))&&T[x][1]>0).sort((a,b)=>T[a][1]-T[b][1]),
-  TM=[...M,...(V.AZ||[]).filter(m=>T[m[2]]&&T[m[3]]).map(m=>({id:m[0],lg:m[1],h:m[2],a:m[3],t:+new Date(m[4]),p:m[5],s:'fut',az:1}))],
+  TM=[...M,...(V.AZ||[]).filter(m=>T[m[2]]&&T[m[3]]).map(m=>({id:m[0],lg:m[1],h:m[2],a:m[3],t:+new Date(m[4]),p:m[5],s:Object.keys(V.SP).find(k=>V.SP[k][1].includes(m[1]))||'fut',az:1}))],
   kan=m=>V.TV?.[m.id]||(YAY[m.lg]&&m.lg!=='nh'?YAY[m.lg][0]:null),TS={};
 for(const l of TKL)for(const k of tkmL(l)){let s=slug(T[k][0]);if(Object.values(TS).includes(s))s+=l==='el'?'-basketbol':'-'+slug(V.LG[l]);TS[k]=s}
 const takA=k=>TS[k]?`<a href="/takim/${TS[k]}/">${e(T[k][0])}</a>`:e(T[k][0]),rad=k=>(T[k]?.[0]||TD.N?.[k]||'Rakip').replace('Muş Sport Klübü','Muş SK');

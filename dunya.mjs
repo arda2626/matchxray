@@ -5,7 +5,7 @@
 import {readFileSync,writeFileSync,existsSync} from 'node:fs';
 import {oku} from './hesap.mjs';
 import {dc} from './guc.mjs';
-import {EK,VOL} from './ligler.mjs';
+import {EK,VOL,SPD} from './ligler.mjs';
 const KEY=process.env.FUTBOL_KEY,f=process.argv[2],now=Date.now(),GUN=864e5,J=JSON.stringify,yd=x=>new Date(x).toISOString().slice(0,10);
 if(!KEY){console.log('::warning::dünya ligleri: anahtar yok');process.exit(0)}
 const V=oku(),Y=JSON.parse(readFileSync(f,'utf8')),dos=(p,d)=>existsSync(p)?JSON.parse(readFileSync(p,'utf8')):d,L=dos('dunya-lig.json',{}),D=dos('dunya.json',{gec:{},oran:{},ist:{}}),G=JSON.parse(readFileSync('gecmis.json','utf8')),TK=dos('takim.json',{I:{}}).I;V.M.push(...V.AZ||[]);
@@ -17,7 +17,7 @@ let kal=100,cagri=0;const al=async y=>{if(kal<2)return null;for(let i=0;i<2;i++)
 const sade=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ø/gi,'o').replace(/ə/gi,'a').replace(/ı/g,'i').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(),temiz=s=>String(s||'').replace(/[<>&"]/g,'').trim().replace(/^Team$/,'Team FC');
 const UK={'GB-ENG':['İngiltere','🏴󠁧󠁢󠁥󠁮󠁧󠁿'],'GB-SCT':['İskoçya','🏴󠁧󠁢󠁳󠁣󠁴󠁿'],'GB-WLS':['Galler','🏴󠁧󠁢󠁷󠁬󠁳󠁿'],'GB-NIR':['Kuzey İrlanda','🇬🇧']},ulke=(iso,ad)=>{if(UK[iso])return UK[iso];if(!/^[A-Z]{2}$/.test(iso||''))return['','🌍'];let t=ad;try{t=new Intl.DisplayNames(['tr'],{type:'region'}).of(iso)}catch(e){}return[t.replace(/^Çin Halk.*/,'Çin').replace('Kongo - Kinşasa','Kongo DC').replace('Kongo - Brazavil','Kongo'),String.fromCodePoint(...[...iso].map(c=>127397+c.charCodeAt(0)))]};
 const ligAd=(u,ad)=>{let a=temiz(ad);for(const[x,y]of[[/^Thai League/i,'Lig'],[/^Iraqi League$|^League$/i,'Ligi'],[/^State Cup$/i,'Kupası'],[/^Ligi kuu Bara$/i,'Premier Lig'],[/^Persian Gulf Pro League$/i,'Pro Lig'],[/^Pro League$/i,'Pro Lig'],[/^Birinci Dasta$/i,'1. Lig'],[/^Premyer Liqa$/i,'Premier Lig'],[/^National Soccer League$/i,'Premier Lig'],[/^Sudani Premier League$/i,'Premier Lig'],[/^Superliga$|^Super Liga$/i,'Süper Lig'],[/^Cup$/i,'Kupası'],[/Super Cup/i,'Süper Kupa'],[/FA Cup/i,'FA Kupası'],[/Cup$/i,'Kupası'],[/Premier League/i,'Premier Lig'],[/Super League/i,'Süper Lig'],[/First League|1st Division|Division 1$|First Division/i,'1. Lig'],[/Second League|2nd Division|Division 2$|Second Division/i,'2. Lig'],[/ - Group /,' Grup '],[/Women|Feminin[eo]?|Ladies/i,'Kadınlar'],[/^Kupası$/,'Kupası']])a=a.replace(x,y);a=a.trim();return(u&&!sade(a).includes(sade(u))?u+' ':'')+a};
-const kull=new Set(['tr','cl','ue','en','es','it','de','fr','ck','fk','lk','ik','ch','nl','pt','be','sc','gr','sa','nb','el','nf','nh','ta','tw',...Object.keys(EK),...Object.keys(VOL),...Object.values(L).map(x=>x[0])]);
+const kull=new Set(['tr','cl','ue','en','es','it','de','fr','ck','fk','lk','ik','ch','nl','pt','be','sc','gr','sa','nb','el','nf','nh','ta','tw',...Object.keys(EK),...Object.keys(VOL),...SPD,...Object.values(L).map(x=>x[0])]);
 const kod=x=>{if(L[x.id])return L[x.id][0];const h=[...sade(x.country+x.name).replace(/[^a-z]/g,'')],ab='abcdefghijklmnopqrstuvwxyz';let k='';for(const a of[...h.map(c=>h[0]+c),...[...ab].flatMap(a=>[...ab].map(b=>a+b))])if(!kull.has(a)){k=a;break}kull.add(k);
   const iso=x.flag?.match(/flags\/([\w-]+)\.svg/)?.[1]?.toUpperCase(),[u,b]=ulke(iso,x.country);L[x.id]=[k,ligAd(u,x.name),b,sade(u+' '+x.name).split(' ').map(w=>w[0]?.toUpperCase()+w.slice(1)).join('').slice(0,24),x.standings?'lig':'kupa',iso||''];return k};
 // takım: önce numarayla, Türk takımları adıyla; bulunmazsa yeni eklenir. Numaralar öbür kaynakla karışmasın diye 10 milyon eklenir

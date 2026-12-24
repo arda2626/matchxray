@@ -3,13 +3,13 @@
 import {readFileSync,writeFileSync,mkdirSync,rmSync,existsSync,readdirSync} from 'node:fs';
 import {createServer} from 'node:http';
 import {oku,maclar} from './hesap.mjs';
-import {EK,DK} from './ligler.mjs';
+import {EK,DK,SPO} from './ligler.mjs';
 const V=oku(),now=Date.now(),GUN=864e5,E=process.env,F='kart/liste.json';mkdirSync('kart',{recursive:true});const SUR=2,K=existsSync(F)?JSON.parse(readFileSync(F,'utf8')):{}; // SUR: tasarım değişince artar, bütün resimler yeniden çizilir
 export const slug=s=>s.toLocaleLowerCase('tr').replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ø/g,'o').replace(/&/g,'ve').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const r3=p=>{const q=p.map(Math.floor),o=[0,1,2].sort((a,b)=>p[b]-q[b]-(p[a]-q[a]));let k=100-q[0]-q[1]-q[2];for(const i of o)if(k-->0)q[i]++;return q},tr=(t,o)=>new Date(t).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul',...o});
 const Y=m=>`${slug(V.T[m.h][0])}-${slug(V.T[m.a][0])}-${new Date(m.t).toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'})}`,H=maclar(V),L=[];
 const kal=new Set(H.filter(m=>m.t>now-3*GUN).map(Y));for(const y in K)if(!kal.has(y))delete K[y];for(const f of readdirSync('kart'))if(f.endsWith('.jpg')&&!K[f.slice(0,-4)])rmSync('kart/'+f);
-for(const m of H.filter(m=>m.t>now&&m.t<now+2*GUN&&(!DK.has(m.lg)||EK[m.lg]?.[2]==='🇹🇷')).sort((a,b)=>a.t-b.t)){const y=Y(m),p=r3(m.p),e=K[y];if(e&&e[2]===SUR&&e[1]===m.t&&e[0].every((v,i)=>Math.abs(v-p[i])<3)&&existsSync(`kart/${y}.jpg`))continue;
+for(const m of H.filter(m=>m.t>now&&m.t<now+2*GUN&&(!DK.has(m.lg)&&!SPO[m.lg]||EK[m.lg]?.[2]==='🇹🇷')).sort((a,b)=>a.t-b.t)){const y=Y(m),p=r3(m.p),e=K[y];if(e&&e[2]===SUR&&e[1]===m.t&&e[0].every((v,i)=>Math.abs(v-p[i])<3)&&existsSync(`kart/${y}.jpg`))continue;
   L.push({y,t:m.t,p,id:m.id,h:m.h,a:m.a,lg:V.LG[m.lg],z:`${tr(m.t,{day:'numeric',month:'long',weekday:'long'})}, ${tr(m.t,{hour:'2-digit',minute:'2-digit'})}`,w2:m.s!=='fut'})}
 L.splice(150);if(L.length){
 const TUR={html:'text/html',js:'text/javascript',json:'application/json',css:'text/css',webp:'image/webp',png:'image/png',jpg:'image/jpeg',woff2:'font/woff2'};

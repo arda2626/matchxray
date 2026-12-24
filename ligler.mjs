@@ -77,3 +77,5 @@ for(const[k,,,,,u]of DUNYA)HAVUZ[k]??='x-'+(u||'av').toLowerCase();
 // voleybol (voleybol.mjs): kod → [ad, bayrak, X etiketi, kupa mı]
 export const VOL={va:['Sultanlar Ligi','🇹🇷','SultanlarLigi'],vb:['Efeler Ligi','🇹🇷','EfelerLigi'],vc:['İtalya Voleybol Ligi','🇮🇹','SuperLega'],vl:['İtalya Kadınlar Voleybol Ligi','🇮🇹','SerieA1'],vd:['Polonya Voleybol Ligi','🇵🇱','PlusLiga'],vf:['Polonya Kadınlar Voleybol Ligi','🇵🇱','TauronLiga'],vm:['Brezilya Voleybol Ligi','🇧🇷','Superliga'],vn:['Brezilya Kadınlar Voleybol Ligi','🇧🇷','SuperligaFeminina'],vg:['Japonya Voleybol Ligi','🇯🇵','SVLeague'],vh:['Japonya Kadınlar Voleybol Ligi','🇯🇵','SVLeagueWomen'],vi:['Erkek milli voleybol','🌍','Voleybol',1],vj:['Kadın milli voleybol','🌍','FileninSultanları',1]};
 export const VOLL=Object.keys(VOL);
+// sporlar.mjs'in bulduğu basketbol, hokey ve voleybol ligleri: kod → [ad, bayrak, etiket, spor]. Kupona ve kanala girmezler
+export const SPDL=existsSync('spor-lig.json')?JSON.parse(readFileSync('spor-lig.json','utf8')):{},SPO=Object.fromEntries(Object.values(SPDL).map(([k,...x])=>[k,x])),SPD=Object.keys(SPO);KABA.push(...SPD);

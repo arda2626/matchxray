@@ -1,6 +1,6 @@
 // Günde iki kez en çok 3 tahmin listesini kanala gönderir, biten listelerin sonucunu yazar.
 // Gizli anahtar GitHub Secrets'tan okunur, dosyaya yazılmaz. Deneme: node paylas.mjs --dene [tarih]
-import {EK,VOL} from './ligler.mjs';
+import {EK,VOL,SPO} from './ligler.mjs';
 import {writeFileSync,readFileSync,existsSync} from 'node:fs';
 import {oku,maclar,ihtimal,tuttu} from './hesap.mjs';
 const DENE=process.argv.includes('--dene'),tar=process.argv.find(x=>/^20\d\d-/.test(x)),now=tar?+new Date(tar):Date.now();
@@ -19,7 +19,7 @@ const ALT='18 yaş üstü içindir. xRay tahminidir, kesin değildir. Bahis tavs
 const AD=+tr(now,{hour:'2-digit',hour12:false})>=18?'Gecenin':'Günün';
 function listeler(saat){
   // kupaların ihtimali fazla kaba olduğu için kanala girmez
-  const w=M.filter(m=>!(V.KUP||[]).includes(m.lg)&&(!EK[m.lg]||V.PZ?.[m.id])&&m.t>now+20*6e4&&m.t<now+saat*36e5&&!V.R[m.id]),used=new Set(K.flatMap(x=>x.l.map(o=>o.id)));
+  const w=M.filter(m=>!SPO[m.lg]&&!(V.KUP||[]).includes(m.lg)&&(!EK[m.lg]||V.PZ?.[m.id])&&m.t>now+20*6e4&&m.t<now+saat*36e5&&!V.R[m.id]),used=new Set(K.flatMap(x=>x.l.map(o=>o.id)));
   const en=(ks,lo,hi,n,s)=>w.filter(m=>!used.has(m.id)&&(!s||m.s===s)).map(m=>(typeof ks==='function'?ks(m):ks).filter(k=>m.d||m.n&&/^[UA]/.test(k)||k.length===1).map(k=>({id:m.id,k,p:ihtimal(m,k)})).filter(o=>o.p>=lo&&o.p<=hi).sort((a,b)=>b.p-a.p)[0]).filter(Boolean).sort((a,b)=>b.p-a.p).slice(0,n);
   const o=[],al=(ad,l,min)=>{if(l.length>=min){o.push({ad,l});l.forEach(x=>used.add(x.id))}};
   al(AD+' üçlüsü',en(['0','2','ust','kg'],.55,.9,3),2);
