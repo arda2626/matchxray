@@ -18,6 +18,7 @@ export default{
     const g=r.method==='POST'?await r.text():'';if(g.length>8192)return yaz({hata:'çok büyük'},413,o);let d=null;if(g)try{d=JSON.parse(g)}catch(e){return yaz({hata:'biçim'},400,o)}
     const K=env.KAYIT.get(env.KAYIT.idFromName('ana'));let y;
     if(u.pathname==='/tg'){if(!env.BOT_TOKEN||!esit(r.headers.get('x-telegram-bot-api-secret-token')||'',await gizli(env.BOT_TOKEN)))return new Response('',{status:403});await K.fetch('https://k/tg',{method:'POST',body:g});return new Response('ok')}
+    if(u.pathname==='/say'||u.pathname==='/sayi'){y=await K.fetch('https://k'+u.pathname,{method:'POST',body:JSON.stringify({y:u.searchParams.get('y'),n:u.searchParams.get('n')==='1'})});return yaz(await y.json(),200,o)}
     const w=await kim(r.headers.get('x-kim'),env.BOT_TOKEN);if(!w)return yaz({hata:'Kimlik okunamadı. Uygulamayı kapatıp yeniden aç.'},401,o);
     y=await K.fetch('https://k'+u.pathname,{method:'POST',body:JSON.stringify({w,d:d||{}})});return yaz(await y.json(),y.status,o)},
   async scheduled(e,env,c){c.waitUntil(env.KAYIT.get(env.KAYIT.idFromName('ana')).fetch('https://k/saat',{method:'POST',body:'{}'}))}};
@@ -26,9 +27,12 @@ const haf=t=>{const d=new Date(+t+108e5),g=(d.getUTCDay()+6)%7;return new Date(+
 const e=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'),temiz=(s,n)=>String(s??'').replace(/[\u0000-\u001f\u007f<>\u200b-\u200f\u202a-\u202e]/g,'').replace(/\s+/g,' ').trim().slice(0,n),saat=t=>new Date(t).toLocaleTimeString('tr-TR',{timeZone:'Europe/Istanbul',hour:'2-digit',minute:'2-digit'});
 export class Kayit{
   constructor(c,env){this.env=env;this.q=(s,...a)=>c.storage.sql.exec(s,...a).toArray();this.v=null;
-    for(const s of['takip(u TEXT,k TEXT,PRIMARY KEY(u,k))','lig(kod TEXT PRIMARY KEY,ad TEXT,kuran TEXT,at INTEGER)','uye(kod TEXT,u TEXT,isim TEXT,at INTEGER,PRIMARY KEY(kod,u))','tahmin(u TEXT,h TEXT,m TEXT,v INTEGER,PRIMARY KEY(u,m))','mac(m TEXT PRIMARY KEY,h TEXT,t INTEGER,p INTEGER,r0 INTEGER,r1 INTEGER)','giden(m TEXT,tur TEXT,PRIMARY KEY(m,tur))','kuyruk(i INTEGER PRIMARY KEY AUTOINCREMENT,u TEXT,x TEXT)','ayar(k TEXT PRIMARY KEY,v TEXT)'])this.q('CREATE TABLE IF NOT EXISTS '+s)}
+    for(const s of['takip(u TEXT,k TEXT,PRIMARY KEY(u,k))','lig(kod TEXT PRIMARY KEY,ad TEXT,kuran TEXT,at INTEGER)','uye(kod TEXT,u TEXT,isim TEXT,at INTEGER,PRIMARY KEY(kod,u))','tahmin(u TEXT,h TEXT,m TEXT,v INTEGER,PRIMARY KEY(u,m))','mac(m TEXT PRIMARY KEY,h TEXT,t INTEGER,p INTEGER,r0 INTEGER,r1 INTEGER)','giden(m TEXT,tur TEXT,PRIMARY KEY(m,tur))','kuyruk(i INTEGER PRIMARY KEY AUTOINCREMENT,u TEXT,x TEXT)','ayar(k TEXT PRIMARY KEY,v TEXT)','gun(g TEXT,k TEXT,n INTEGER,PRIMARY KEY(g,k))'])this.q('CREATE TABLE IF NOT EXISTS '+s)}
   async fetch(r){const y=new URL(r.url).pathname,x=JSON.parse(await r.text()||'{}'),C=(o,s=200)=>new Response(JSON.stringify(o),{status:s});
-    try{if(y==='/tg'){await this.tg(x);return C({})}if(y==='/saat'){await this.saat();return C({})}return C(await this.istek(y,x.w,x.d))}catch(h){return C({hata:h.soyle||'Şu an olmadı, biraz sonra yeniden dene.'},h.soyle?400:500)}}
+    try{if(y==='/tg'){await this.tg(x);return C({})}if(y==='/saat'){await this.saat();return C({})}
+      // sayaç: yalnızca günlük toplamlar; kim olduğu tutulmaz
+      if(y==='/say'){const g=new Date(Date.now()+108e5).toISOString().slice(0,10),a=k=>this.q('INSERT INTO gun VALUES(?,?,1) ON CONFLICT(g,k) DO UPDATE SET n=n+1',g,k);if(['t','s','a'].includes(x.y)){a(x.y);if(x.n)a('n')}return C({})}
+      if(y==='/sayi'){const n=q=>this.q(q)[0].n;return C({gun:this.q('SELECT g,k,n FROM gun ORDER BY g DESC LIMIT 240'),bildirim:n('SELECT COUNT(DISTINCT u) n FROM takip'),lig:n('SELECT COUNT(*) n FROM lig'),uye:n('SELECT COUNT(DISTINCT u) n FROM uye'),tahmin:n('SELECT COUNT(*) n FROM tahmin')})}return C(await this.istek(y,x.w,x.d))}catch(h){return C({hata:h.soyle||'Şu an olmadı, biraz sonra yeniden dene.'},h.soyle?400:500)}}
   ayar(k,v){if(v===undefined)return this.q('SELECT v FROM ayar WHERE k=?',k)[0]?.v;this.q('INSERT OR REPLACE INTO ayar VALUES(?,?)',k,String(v))}
   // maç listesi siteden gelir, 2 dakika bellekte tutulur
   async veri(){if(this.v&&Date.now()-this.vt<12e4)return this.v;const r=await fetch(SITE+'/bildir.json?z='+Math.floor(Date.now()/12e4));if(!r.ok){if(this.v)return this.v;throw Error('veri')}this.v=await r.json();this.vt=Date.now();
