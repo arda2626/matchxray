@@ -123,3 +123,7 @@ header.on{position:relative!important}
 
 /* canlı saha açıkken aynı bilgi iki kez görünmesin diye baskı grafiği gizlenir */
 #sah:not(:empty)+#grf{display:none}
+
+/* kupondaki canlı maçlar */
+.lx .kcs{display:inline!important;font-size:12.5px!important;font-weight:700;color:#ff8f7d}.lp .smd{font-style:normal;color:var(--soft)}.lp i{text-align:right;display:block;line-height:1.25}
+.kst .kcl{margin-top:4px;color:#dfe4ec;line-height:1.35}.kst .kcl b{display:inline;font-size:inherit;font-weight:700;color:#ff8f7d}.kst .kcl s{text-decoration:none;color:#ff8f7d}.kst .kcl u{display:inline-block;width:6px;height:6px;margin-right:6px;border-radius:50%;background:#ff8f7d;vertical-align:1px}
