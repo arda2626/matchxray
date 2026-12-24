@@ -1,0 +1,19 @@
+// Oran arşivi: arsiv.json. Kaynak football-data.co.uk (ücretsiz indirilen CSV'ler; dosyaların kendisi yeniden yayımlanmaz, yalnızca toplamlar tutulur).
+// Her maçın oranı, içindeki pay düşülerek ihtimale çevrilir ve [ev %, dep %] karesine sayılır: [maç, ev, beraberlik, dep, 3+ gol, ikisi de attı, 12 sık skorun sayısı]. Ayda bir çalışır.
+import {writeFileSync} from 'node:fs';
+const UA={'user-agent':'Mozilla/5.0 (compatible; matchxray.app)'},al=async u=>{for(let i=0;i<3;i++)try{const r=await fetch(u,{headers:UA,signal:AbortSignal.timeout(60000)});if(r.status===404||r.status===300)return'';if(r.ok)return Buffer.from(await r.arrayBuffer()).toString('latin1')}catch(e){await new Promise(z=>setTimeout(z,2000))}return''};
+const SK=['1-0','0-0','1-1','0-1','2-0','2-1','0-2','1-2','2-2','3-0','3-1','0-3'],G={hep:{},tr:{}},ilk={y:9999};let n=0,atla=0;
+export const pay=o=>{const p=o.map(x=>1/x),t=p[0]+p[1]+p[2];if(!(t>.97&&t<1.6))return null;let a=.7,b=3,k=1;for(let i=0;i<40;i++){k=(a+b)/2;p.reduce((s,v)=>s+v**k,0)>1?a=k:b=k}const q=p.map(v=>v**k),z=q[0]+q[1]+q[2];return q.map(v=>v/z)};
+const KOL=[['AvgCH','AvgCD','AvgCA'],['AvgH','AvgD','AvgA'],['BbAvH','BbAvD','BbAvA'],['PSCH','PSCD','PSCA'],['PSH','PSD','PSA'],['B365H','B365D','B365A'],['WHH','WHD','WHA'],['IWH','IWD','IWA'],['LBH','LBD','LBA'],['GBH','GBD','GBA']];
+function oku(t,tr){const S=t.replace(/^\ufeff|^ï»¿/,'').split(/\r?\n/),b=S[0].split(',').map(x=>x.trim()),ix=k=>b.indexOf(k),h=ix('FTHG')>=0?ix('FTHG'):ix('HG'),a=ix('FTAG')>=0?ix('FTAG'):ix('AG'),d=ix('Date'),K=KOL.map(k=>k.map(ix)).filter(k=>k.every(i=>i>=0));if(h<0||a<0||!K.length)return 0;let c=0;
+  for(const s of S.slice(1)){const v=s.split(','),x=+v[h],y=+v[a];if(v[h]===''||v[a]===''||!Number.isInteger(x)||!Number.isInteger(y)||x>15||y>15)continue;let p=null;for(const k of K){const o=k.map(i=>+v[i]);if(o.every(q=>q>1&&q<200)&&(p=pay(o)))break;p=null}if(!p){atla++;continue}
+    const g=/(\d\d)\/(\d\d)\/(\d{2,4})/.exec(v[d]);if(g){const yy=+g[3]<100?(+g[3]>80?1900:2000)+ +g[3]:+g[3];ilk.y=Math.min(ilk.y,yy)}
+    const z=Math.round(p[0]*100)+','+Math.round(p[2]*100),r=SK.indexOf(x+'-'+y);for(const H of tr?[G.hep,G.tr]:[G.hep]){const e=H[z]??=Array(6+SK.length).fill(0);e[0]++;e[x>y?1:x===y?2:3]++;if(x+y>2)e[4]++;if(x&&y)e[5]++;if(r>=0)e[6+r]++}c++}return c}
+const L=['E0','E1','E2','E3','EC','SC0','SC1','SC2','SC3','D1','D2','I1','I2','SP1','SP2','F1','F2','N1','B1','P1','T1','G1'],YENI=['ARG','AUT','BRA','CHN','DNK','FIN','IRL','JPN','MEX','NOR','POL','ROU','RUS','SWE','SWZ','USA'],bu=new Date().getUTCFullYear()%100,lig=new Set;
+for(let y=0;y<=bu;y++)for(const l of L){const s=String(y).padStart(2,'0')+String(y+1).padStart(2,'0'),t=await al(`https://www.football-data.co.uk/mmz4281/${s}/${l}.csv`);if(!t||t[0]==='<')continue;const c=oku(t,l==='T1');if(c){n+=c;lig.add(l)}await new Promise(z=>setTimeout(z,250))}
+for(const l of YENI){const t=await al(`https://www.football-data.co.uk/new/${l}.csv`);if(!t||t[0]==='<')continue;const c=oku(t,false);if(c){n+=c;lig.add(l)}await new Promise(z=>setTimeout(z,400))}
+if(n<100000){console.log('::error::arşiv eksik geldi: '+n);process.exit(1)}
+writeFileSync('arsiv.json',JSON.stringify({at:new Date().toISOString().slice(0,10),n,ilk:ilk.y,lig:lig.size,sk:SK,...G}));
+const T=Object.values(G.tr).reduce((s,e)=>s+e[0],0);console.log(`::notice::Oran arşivi: ${n} maç, ${lig.size} lig, ${ilk.y} yılından beri; Süper Lig ${T}; ${atla} maçın oranı yok; ${Object.keys(G.hep).length} kare`);
+// sınama: ihtimal kareleri gerçekte ne kadar tuttu
+const B={};for(const[k,e]of Object.entries(G.hep)){const q=Math.min(9,Math.floor(+k.split(',')[0]/10)),b=B[q]??=[0,0,0];b[0]+=e[0];b[1]+=e[1];b[2]+=e[0]*+k.split(',')[0]/100}console.log(Object.entries(B).map(([q,b])=>`ev %${q}0-${q}9: ${b[0]} maç, beklenen ${(100*b[2]/b[0]).toFixed(1)}, gelen ${(100*b[1]/b[0]).toFixed(1)}`).join('\n'));
