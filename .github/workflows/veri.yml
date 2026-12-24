@@ -30,6 +30,7 @@ jobs:
           node guncelle.mjs "$RUNNER_TEMP/yeni.json" 2>&1 | tee "$RUNNER_TEMP/ozet.txt" || { echo "::error::$(tr '\n' '|' < "$RUNNER_TEMP/ozet.txt" | cut -c1-3000)"; exit 1; }
           echo "::notice::$(cat "$RUNNER_TEMP/ozet.txt")"
           node ihtimal.mjs "$RUNNER_TEMP/yeni.json"
+          node karne.mjs
           node ist.mjs "$RUNNER_TEMP/yeni.json"
           node paylas.mjs --dene > /dev/null
       # tenis ayrı kaynaktan gelir; hata olursa öbür sporları durdurmaz
@@ -52,8 +53,9 @@ jobs:
             node ist.mjs "$RUNNER_TEMP/yeni.json"
             [ -d "$RUNNER_TEMP/tenis" ] && cp "$RUNNER_TEMP"/tenis/* . || true
             [ -d "$RUNNER_TEMP/saha" ] && cp "$RUNNER_TEMP"/saha/* . || true
+            node karne.mjs
             node site.mjs
-            git add veri.js gecmis.json saha.js yer.json m.css tenis.js tenis-guc.json ist.js ist-ham.json m sitemap.xml && git commit -qm "Günlük maç verisi"
+            git add veri.js gecmis.json bildir.json saha.js yer.json m.css tenis.js tenis-guc.json ist.js ist-ham.json m sitemap.xml && git commit -qm "Günlük maç verisi"
             git push && exit 0
             sleep 5
           done

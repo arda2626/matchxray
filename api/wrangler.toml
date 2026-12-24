@@ -1,0 +1,19 @@
+# MatchXray servisi: Telegram bildirimleri ve arkadaş ligi. Cloudflare'de bu klasör (api) yayınlanır.
+name = "matchxray-api"
+main = "servis.js"
+compatibility_date = "2026-06-01"
+workers_dev = true
+
+# api.matchxray.app adresini kendisi açar
+routes = [{ pattern = "api.matchxray.app", custom_domain = true }]
+
+[triggers]
+crons = ["* * * * *"]
+
+[[durable_objects.bindings]]
+name = "KAYIT"
+class_name = "Kayit"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Kayit"]

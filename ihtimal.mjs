@@ -1,10 +1,11 @@
 // İhtimaller: node ihtimal.mjs yeni.json (guncelle.mjs'ten sonra). gecmis.json'daki bütün maçları oynatıp takım güçlerini çıkarır (guc.mjs),
 // piyasa beklentisi varsa birleştirir. Başlamış maçın ihtimali değişmez.
 // 2026 sınavı (futbol, 3718 lig maçı): eski yöntem %51,0; güç modeli %52,7. Piyasa beklentisi olan 5751 maçta güç modeli %53,4; birleşik %54,5.
+// W: piyasanın ağırlığı, TS: güç modelinin keskinliği. İkisi de 2025'te seçildi, 2026'da da daha iyi çıktı.
 import {readFileSync,writeFileSync} from 'node:fs';
 import {oku,dist} from './hesap.mjs';
 import {futbol,fark,dc,Fi,FP,SP} from './guc.mjs';
-const V=oku(),Y=JSON.parse(readFileSync(process.argv[2],'utf8')),G=JSON.parse(readFileSync('gecmis.json','utf8')),now=Date.now(),J=JSON.stringify,W=.75;
+const V=oku(),Y=JSON.parse(readFileSync(process.argv[2],'utf8')),G=JSON.parse(readFileSync('gecmis.json','utf8')),now=Date.now(),J=JSON.stringify,W=.9,TS=1.1;
 let ek=0;for(const[k,l]of Object.entries(Y.gm||{})){const B=new Map((G[k]??=[]).map((m,i)=>[m[0],i]));for(const m of l){if(!m.slice(4,6).every(Number.isInteger))continue;const i=B.get(m[0]);if(i==null){G[k].push(m);ek++}else G[k][i]=m}G[k]=G[k].filter(m=>now-new Date(m[1]+'Z')<1000*864e5).sort((a,b)=>a[1]<b[1]?-1:a[1]>b[1]?1:0)}
 if(Object.values(G).reduce((s,l)=>s+l.length,0)<15000){console.error('gecmis.json eksik');process.exit(1)}
 writeFileSync('gecmis.json','{\n'+Object.entries(G).map(([k,v])=>J(k)+':[\n'+v.map(x=>J(x)).join(',\n')+'\n]').join(',\n')+'\n}\n');
@@ -15,13 +16,13 @@ const sez=t=>new Date(t-181*864e5).getUTCFullYear(),tl={};for(const l of LIG)for
 const Lg=(t,z,l)=>tl[t+'|'+sez(z)]||tl[t]||KUPL[l]||'x-av',fm=l=>m=>{const t=+new Date(m[1]+'Z');return{t,lg:l,h:m[2],a:m[3],Lh:Lg(m[2],t,l),La:Lg(m[3],t,l),s:[m[4],m[5]],sut:[m[8],m[9]],is:[m[10],m[11]],n:m[7]}};
 const F=futbol([],FP);for(const m of[...LIG,...AVR,...Object.keys(KUPL)].flatMap(l=>(G[l]||[]).map(fm(l))).sort((a,b)=>a.t-b.t))F.isle(m);
 const U={};for(const l of['nb','nf','nh','el']){U[l]=fark(SP[l]);for(const m of G[l]||[])U[l].isle({t:+new Date(m[1]+'Z'),h:m[2],a:m[3],s:[m[4],m[5]],n:m[7]})}
-const har=(a,b,w)=>{const q=a.map((v,i)=>v?v**(1-w)*b[i]**w:0),s=q[0]+q[1]+q[2];return q.map(v=>v/s)};
+const har=(a,b,w,T=1)=>{const q=a.map((v,i)=>v?(v**(1-w)*b[i]**w)**T:0),s=q[0]+q[1]+q[2];return q.map(v=>v/s)};
 // sayfadaki gol hesabı (dist) hem maç sonucuna hem 2,5 üst ihtimaline uysun
 function uydur(p,o){let b=[1.4,1.1],st=.4;const er=(l,m)=>{const d=dist(l,m);return d.p.reduce((s,v,i)=>s+(v-p[i])**2,0)+(d.over-o)**2};let e=er(...b);while(st>.002){let y=false;for(const[i,j]of[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1]]){const c=[Math.max(.1,b[0]+i*st),Math.max(.1,b[1]+j*st)],f=er(...c);if(f<e){e=f;b=c;y=true}}if(!y)st/=2}return b.map(v=>+v.toFixed(2))}
 let n=0,pz=0,oy=0,en=[0];
 for(const x of Y.mac||[]){const t=+new Date(x.t);if(!x.ki||t<=now)continue;const m=V.M.find(m=>m[1]===x.lg&&m[2]===x.h&&m[3]===x.a&&Math.abs(new Date(m[4])-t)<3*864e5);if(!m||+new Date(m[4])<=now||V.R[m[0]])continue;const[h,a,nt]=x.ki,hz=V.HZ[m[0]]?.map(v=>v/100),e0=m[5][0];
   if(U[x.lg]){const z={t,h,a,n:nt};U[x.lg].isle(z);const q=U[x.lg].tah(z),v=Math.min(.97,Math.max(.03,Fi(q.mu/SP[x.lg].sig)));let p=[v,0,1-v];p=x.o?har(p,x.o,W):hz?har(p,hz,.5):p;m[5]=[+(p[0]*100).toFixed(1),0,0];m[5][2]=+(100-m[5][0]).toFixed(1);if(x.lg==='nb')V.TO[m[0]]=+(x.ou?q.t*(1-W)+x.ou[0]*W:q.t).toFixed(1)}
-  else{const z={t,lg:x.lg,h,a,Lh:Lg(h,t,x.lg),La:Lg(a,t,x.lg),n:nt};F.isle(z);const l=F.tah(z).map(v=>Math.min(4.8,Math.max(.2,v))),d=dc(...l,FP.rho);let p=d.p,o=d.over;p=x.o?har(p,x.o,W):hz?har(p,hz,.5):p;if(x.o&&x.ou?.[0]===2.5)o=har([o,0,1-o],[x.ou[1],0,1-x.ou[1]],W)[0];
+  else{const z={t,lg:x.lg,h,a,Lh:Lg(h,t,x.lg),La:Lg(a,t,x.lg),n:nt};F.isle(z);const l=F.tah(z).map(v=>Math.min(4.8,Math.max(.2,v))),d=dc(...l,FP.rho);let p=har(d.p,d.p,0,TS),o=d.over;p=x.o?har(p,x.o,W):hz?har(p,hz,.5):p;if(x.o&&x.ou?.[0]===2.5)o=har([o,0,1-o],[x.ou[1],0,1-x.ou[1]],W)[0];
     m[5]=p.map(v=>+(v*100).toFixed(1));m[6]=uydur(p,o);if(m.length>7)m[7]=0}
   if(x.o){V.PZ[m[0]]=1;pz++}const f=Math.abs(m[5][0]-e0);oy+=f;if(f>en[0])en=[f,m[0],e0,m[5][0]];n++}
 const ID=new Set(V.M.map(m=>m[0]));for(const k of['HZ','PZ','TO'])for(const i in V[k])if(!ID.has(i))delete V[k][i];
