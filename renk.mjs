@@ -15,16 +15,20 @@ const uz=(a,b)=>Math.hypot((a[0]-b[0])*.8,a[1]-b[1],(a[2]-b[2])*.7),hx=c=>c.map(
 export function renkler(P){const K=new Map;let n=0;for(const[r,g,b,a]of P){if(a<200)continue;n++;const k=(r>>5)<<6|(g>>5)<<3|b>>5,o=K.get(k)||[0,0,0,0];o[0]++;o[1]+=r;o[2]+=g;o[3]+=b;K.set(k,o)}if(n<200)return null;
   // yakın tonlar birleşir
   const G=[];for(const[c,r,g,b]of[...K.values()].sort((a,b)=>b[0]-a[0])){const q=[r/c,g/c,b/c],z=G.find(x=>uz(x.c,q)<62);if(z)z.n+=c;else G.push({c:q,n:c})}
-  const D=(x)=>{const mx=Math.max(...x.c),mn=Math.min(...x.c);return mx<62?'s':mx-mn<34?(mx>205?'b':'g'):'r'},L=G.map(x=>({...x,p:x.n/n,t:D(x)})).filter(x=>x.t!=='g'),R=L.filter(x=>x.t==='r').sort((a,b)=>b.n-a.n),S=L.filter(x=>x.t==='s').reduce((s,x)=>s+x.p,0),B=L.filter(x=>x.t==='b').reduce((s,x)=>s+x.p,0);
-  const A=[...R.filter(x=>x.p>.07).map(x=>[hx(x.c),x.p]),...(S>.2?[['222222',S*.8]]:[])].sort((a,b)=>b[1]-a[1]);if(!A.length)return S>.05||B>.5?'222222 ffffff':null;
+  const ton=([r,g,b])=>{const M=Math.max(r,g,b),d=M-Math.min(r,g,b)||1;return(M===r?((g-b)/d+6)%6:M===g?(b-r)/d+2:(r-g)/d+4)*60},doy=c=>(Math.max(...c)-Math.min(...c))/(Math.max(...c)||1);
+  const D=(x)=>{const mx=Math.max(...x.c),mn=Math.min(...x.c);return mx<62?'s':mx-mn<34?(mx>205?'b':'g'):'r'},L=G.map(x=>({...x,p:x.n/n,t:D(x)})).filter(x=>x.t!=='g'),R=[];for(const x of L.filter(x=>x.t==='r').sort((a,b)=>b.n-a.n)){const z=R.find(y=>Math.min(Math.abs(ton(y.c)-ton(x.c)),360-Math.abs(ton(y.c)-ton(x.c)))<20);if(z){z.p+=x.p;z.l.push(x)}else R.push({p:x.p,l:[x]})&&(R.at(-1).c=x.c)}
+  // aynı rengin açığı koyusu tek renktir; en doygun ve en geniş tonu alınır
+  for(const z of R)z.c=z.l.reduce((a,b)=>b.n*doy(b.c)**2>a.n*doy(a.c)**2?b:a).c;const S=L.filter(x=>x.t==='s').reduce((s,x)=>s+x.p,0),B=L.filter(x=>x.t==='b').reduce((s,x)=>s+x.p,0);
+  const A=[...R.filter(x=>x.p>.07).map(x=>[hx(x.c),x.p]),...(S>.2?[['222222',S*.8]]:[])].sort((a,b)=>b[1]-a[1]);if(!A.length)return S>.05?'222222 ffffff':null;
   const iki=A.slice(1).find(x=>x[1]>Math.max(.1,A[0][1]*.28)&&(x[1]>B*.45));return A[0][0]+' '+(iki?iki[0]:'ffffff')}
-const SPU={bas:'basketball',hok:'hockey',vol:'volleyball',hen:'handball',bey:'baseball',rug:'rugby',afl:'afl'};
+// arması da olmayan takım: uydurma renk yerine gri
+const GRI='77808f ffffff',SPU={bas:'basketball',hok:'hockey',vol:'volleyball',hen:'handball',bey:'baseball',rug:'rugby',afl:'afl'};
 if(process.argv[1]?.endsWith('renk.mjs')){const f=process.argv[2],Y=JSON.parse(readFileSync(f,'utf8')),V=oku(),R=existsSync('renk.json')?JSON.parse(readFileSync('renk.json','utf8')):{},I=existsSync('takim.json')?JSON.parse(readFileSync('takim.json','utf8')).I:{},no={};
   for(const[q,k]of[...Object.entries(I),...Object.entries(Y.no||{})])if(/^f\d+$/.test(q))no[k]??=q;
   const T={...Object.fromEntries(Object.entries(V.T).map(([k,t])=>[k,[t[0],V.KIT[k]]])),...Object.fromEntries(Object.entries(Y.takim||{}).map(([k,t])=>[k,[t.ad,t.renk]]))},is=[],O={},bg=Math.floor(Date.now()/864e5);
   for(const[k,[ad,r]]of Object.entries(T)){const l=k.slice(0,2),s=SPO[l]?.[3];if(l==='xu')continue;const e=EL[sade(ad)]||EL[sade(ad).replace(/ (sk|fk|as|jk|a s)$/,'')];if(e&&(TESAD.has(r)||R['e'+k])){O[k]=e;continue}
     let q,u;if(s&&SPU[s]&&/^[a-z]/.test(k)){const id=parseInt(k.slice(2),36);q=s+id;u=`https://media.api-sports.io/${SPU[s]}/teams/${id}.png`}
     else if(no[k]){const id=+no[k].slice(1);q=no[k];if(id>1e7)u=`https://media.api-sports.io/football/teams/${id-1e7}.png`;else if(TESAD.has(r))u=`https://a.espncdn.com/i/teamlogos/soccer/500/${id}.png`;else if(!R[q])continue}else continue;
-    if(R[q]&&R[q][0]!=='-')O[k]=R[q];else if(u&&(!R[q]||bg-+R[q].slice(1)>20))is.push([k,q,u,ad])}
+    if(R[q]&&R[q][0]!=='-')O[k]=R[q];else if(u&&(!R[q]||bg-+R[q].slice(1)>20))is.push([k,q,u,ad]);if(!O[k]&&(!r||TESAD.has(r))&&+q.replace(/\D/g,'')&&(s||+no[k]?.slice(1)>1e7))O[k]=GRI}
   let ok=0,yok=0;const W=is.slice(0,900);await Promise.all(Array.from({length:8},async()=>{for(let x;x=W.shift();){const[k,q,u]=x;try{const r=await fetch(u,{signal:AbortSignal.timeout(15000)});if(r.status>=500||r.status===429)continue;const c=r.ok&&(p=>p&&renkler(p))(png(Buffer.from(await r.arrayBuffer())));if(c){R[q]=O[k]=c;ok++}else{R[q]='-'+bg;yok++}}catch(e){}}}));
   Y.renk=O;writeFileSync(f,JSON.stringify(Y));writeFileSync('renk.json','{\n'+Object.entries(R).map(([k,v])=>JSON.stringify(k)+':'+JSON.stringify(v)).join(',\n')+'\n}\n');console.log(`::notice::Forma renkleri: ${ok} yeni arma okundu, ${yok} armadan renk çıkmadı, ${is.length-ok-yok} kaldı, ${Object.keys(O).length} takımın rengi hazır`)}
