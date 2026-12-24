@@ -114,3 +114,4 @@ header.on{position:relative!important}
 .tm .rv{display:flex!important;align-items:center;gap:7px}.tm .rv em{min-width:0;overflow:hidden;text-overflow:ellipsis;font-style:normal}.rk{flex:none;display:grid;place-items:center;width:11px;height:15px;border-radius:2.5px;background:#ff3b3b;color:#fff;font-style:normal;font-size:10px;font-weight:800;line-height:1}
 
 .btb{display:flex;justify-content:space-between;align-items:baseline;margin:18px 2px 8px;font-size:15px;font-weight:600;color:var(--soft,#9aa1ad)}.btb small{font-size:13px;font-weight:400}
+.hr em.bs{display:block;font-style:normal;font-weight:400;font-size:13px;line-height:1.3;color:var(--soft);margin-top:2px}
