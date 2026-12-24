@@ -1,7 +1,10 @@
 name: Kanala tahminler
 on:
   schedule:
-    - cron: '23 7,19 * * *' # her gün 10.23 ve 22.23 (Türkiye)
+    # 10.23 ve 22.23 (Türkiye). GitHub bazen atladığı için arkasından yarım saatte bir yeniden denenir;
+    # paylas.mjs son 8 saatte paylaşım yapıldıysa ikinci kez göndermez
+    - cron: '23,53 7-11 * * *'
+    - cron: '23,53 19,20 * * *'
   workflow_dispatch:
     inputs:
       kontrol:
@@ -24,6 +27,7 @@ jobs:
           node-version: 22
       - run: node paylas.mjs
         env:
+          ZAMANLI: ${{ github.event_name == 'schedule' }}
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           KONTROL: ${{ inputs.kontrol }}
           DUZELT: ${{ inputs.duzelt }}
