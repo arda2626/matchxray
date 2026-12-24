@@ -14,7 +14,7 @@ const V=oku();V.M.push(...V.AZ||[]);const AZ0=new Set((V.AZ||[]).map(m=>m[0]));V
 const dv=new Set([...V.M.map(m=>m[1]),...(Y.mac||[]).map(m=>m.lg)]);for(const k of DK)if(!dv.has(k)){delete V.LG[k];delete V.NT[k];V.SP.fut[1]=V.SP.fut[1].filter(x=>x!==k);V.KUP=V.KUP.filter(x=>x!==k)}
 for(const k in EK){if(DK.has(k)&&!dv.has(k))continue;V.LG[k]=EK[k][1];const s=EK[k][4]==='bas'?'bas':'fut';if(!V.SP[s][1].includes(k))V.SP[s][1].push(k);if(EK[k][4]==='kupa'&&!V.KUP.includes(k))V.KUP.push(k)}
 V.SP.vol??=['Voleybol',[]];for(const k in VOL){V.LG[k]=VOL[k][0];if(!V.SP.vol[1].includes(k))V.SP.vol[1].push(k);if(VOL[k][3]&&!V.KUP.includes(k))V.KUP.push(k)}
-V.SP.hok??=['Buz hokeyi',[]];for(const k in SPO){const s=V.SP[SPO[k][3]][1];if(!dv.has(k)){delete V.LG[k];delete V.NT[k];const i=s.indexOf(k);if(i>=0)s.splice(i,1);continue}V.LG[k]=SPO[k][0];if(!s.includes(k))s.push(k)}
+for(const[k,a]of[['hok','Buz hokeyi'],['hen','Hentbol'],['bey','Beyzbol'],['rug','Rugby'],['afl','Avustralya futbolu'],['mma','UFC']])V.SP[k]??=[a,[]];for(const k in SPO){const s=V.SP[SPO[k][3]][1];if(!dv.has(k)){delete V.LG[k];delete V.NT[k];const i=s.indexOf(k);if(i>=0)s.splice(i,1);continue}V.LG[k]=SPO[k][0];if(!s.includes(k))s.push(k)}
 // Türkiye'nin öbür ligleri ve kupası en üstte dursun
 {const on=[...DK].filter(k=>V.LG[k]&&EK[k][2]==='🇹🇷'),s=['tr',...on,...Object.keys(V.LG).filter(k=>k!=='tr'&&!on.includes(k))];V.LG=Object.fromEntries(s.map(k=>[k,V.LG[k]]));V.SP.fut[1].sort((a,b)=>s.indexOf(a)-s.indexOf(b))}
 V.YB=Object.fromEntries(Object.entries(EK).filter(([k])=>!DK.has(k)||dv.has(k)).map(([k,v])=>[k,[v[0],v[3],v[2]]]).concat(Object.entries(VOL).map(([k,v])=>[k,['',v[2],v[1]]]),Object.entries(SPO).filter(([k])=>dv.has(k)).map(([k,v])=>[k,['',v[2],v[1]]])));
@@ -23,7 +23,7 @@ for(const[k,v]of Object.entries(Y.takim||{})){if(!/^([a-z]{2})?[A-Z0-9]{2,5}$/.t
 // yeni sonuç takımların karnesine de işlenir; aşağıdaki puan, cl ve gol kayıtları verildiyse onların yerine geçer
 V.UES??={};V.KUP??=[];const GRUP={cl:V.CLS,ue:V.UES};
 const isle=(m,[x,y])=>{if(V.KUP.includes(m[1]))return;const f=spor[m[1]]==='fut',gr=GRUP[m[1]];[[m[2],x,y],[m[3],y,x]].forEach(([k,a,b])=>{const t=gr?gr[k]:V.T[k],o=gr?1:2;if(!t)return;t[o+(a>b?1:a===b?2:3)]++;if(f)t[o]+=a>b?3:a===b?1:0;if(!gr&&V.G[k])V.G[k]=[V.G[k][0]+1,V.G[k][1]+a,V.G[k][2]+b]})};
-for(const[k,v]of Object.entries(Y.sonuc||{})){const m=by()[k];if(!m||v.length!==2||!v.every(int)||Date.now()<+new Date(m[4])+90*6e4||(spor[m[1]]!=='fut'&&spor[m[1]]!=='ame'&&v[0]===v[1]))hata.push('sonuç '+k);else if(!V.R[k]){V.R[k]=v;isle(m,v)}else V.R[k]=v}
+for(const[k,v]of Object.entries(Y.sonuc||{})){const m=by()[k];if(!m||v.length!==2||!v.every(int)||Date.now()<+new Date(m[4])+90*6e4||(!['fut','ame','hen','rug'].includes(spor[m[1]])&&v[0]===v[1]))hata.push('sonuç '+k);else if(!V.R[k]){V.R[k]=v;isle(m,v)}else V.R[k]=v}
 for(const[k,v]of Object.entries(Y.puan||{})){if(!V.T[k]||v.length!==5||!v.every(int))hata.push('puan '+k);else V.T[k]=[V.T[k][0],...v]}
 for(const[k,v]of Object.entries(Y.cl||{})){if(!V.T[k]||v.length!==5||v[2]*3+v[3]!==v[1])hata.push('cl '+k);else V.CLS[k]=v}
 for(const[k,v]of Object.entries(Y.ue||{})){if(!V.T[k]||v.length!==5||v[2]*3+v[3]!==v[1])hata.push('ue '+k);else V.UES[k]=v}
