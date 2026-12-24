@@ -36,7 +36,7 @@ async function maclar(yol,ileri){const u=`https://site.api.espn.com/apis/site/v2
   for(let i=0;i<g.length;i+=9)for(const x of await Promise.allSettled(g.slice(i,i+9).map(d=>al(u+d))))if(x.status==='fulfilled')for(const e of x.value.events||[])o.set(e.id??o.size,e);else{hatali++;son=x.reason}
   if(hatali===g.length)throw son;if(hatali)uyar(`${yol}: ${hatali} günün maçları alınamadı`);return[...o.values()]}
 const satirlar=x=>[...(x?.standings?.entries||[]),...(x?.children||[]).flatMap(satirlar)];
-const Y={takim:{},sonuc:{},puan:{},cl:{},ue:{},gol:{},not:{},mac:[],ist:{},kod:{}};let calisan=0;
+const Y={takim:{},sonuc:{},puan:{},cl:{},ue:{},gol:{},not:{},mac:[],ist:{},kod:{},gm:{}};let calisan=0;
 for(const[lg,yol]of Object.entries(LIG))try{
   const D=dizin(lg),ileri=ABD.includes(lg)?14:30,bul=t=>{for(const a of[t.displayName,t.shortDisplayName,t.name]){const k=D.get(sade(a));if(k)return k}if(lg==='cl'&&yeniCl(t)||YENI.includes(lg)&&ekleT(t))return D.get(sade(t.displayName));eslesmez.add(t.displayName);return null},eslesmez=new Set(),bekle={},
   ekleT=t=>{const k=lg+String(t.abbreviation||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(!/^..[A-Z0-9]{2,5}$/.test(k)||V.T[k]||Y.takim[k]||/TBD|Winner|Loser/i.test(t.displayName))return false;
@@ -58,6 +58,9 @@ for(const[lg,yol]of Object.entries(LIG))try{
     np=S.length}catch(e){uyar(`${lg}: puan durumu alınamadı (${e.message})`)}
   // MAÇLAR
   const E=await maclar(yol,ileri);let ns=0,nm=0;
+  // güç modelinin geçmişi (gecmis.json) için biten bütün maçlar
+  Y.gm[lg]=E.flatMap(e=>{const c=e.competitions?.[0],q=c?.status?.type,C=['home','away'].map(h=>c?.competitors?.find(x=>x.homeAway===h));if(!q?.completed||C.some(x=>!x?.team)||e.season?.type===1&&ABD.includes(lg)||/POSTP|CANCEL|ABAND|FORF/.test(q.name))return[];
+    const st=n=>C.map(x=>{const v=x.statistics?.find(z=>z.name===n)?.displayValue;return v==null||v===''?null:+v});return[[+e.id,new Date(c.date||e.date).toISOString().slice(0,16),+C[0].team.id,+C[1].team.id,+C[0].score,+C[1].score,q.name.replace('STATUS_',''),c.neutralSite?1:0,...(ABD.includes(lg)?[]:[...st('totalShots'),...st('shotsOnTarget')])]]});
   for(const e of E){const c=e.competitions?.[0],q=c?.status?.type||e.status?.type;if(!c||!q||e.season?.type===1)continue;
     const H=c.competitors?.find(x=>x.homeAway==='home'),A=c.competitors?.find(x=>x.homeAway==='away');if(!H?.team||!A?.team||/\bTBD\b/i.test(H.team.displayName+' '+A.team.displayName))continue;
     const h=bul(H.team),a=bul(A.team),t=+new Date(c.date||e.date);if(!h||!a||!t)continue;
@@ -74,7 +77,7 @@ for(const[lg,yol]of Object.entries(LIG))try{
     if(lg==='cl'&&![h,a].every(k=>Y.cl[k]||V.CLS[k]))continue;
     if(!p&&!hesap)continue;
     if(!p&&!ABD.includes(lg)&&!V.NT[lg])Y.not[lg]=lg==='cl'?'Yeni eklenen maçların ihtimalleri puanlardan hesaplanan kaba tahmindir.':'Yeni eklenen maçların ihtimalleri takımların gollerinden hesaplandı.';
-    const st=c.venue;Y.mac.push({lg,h,a,t:new Date(t).toISOString().slice(0,16)+'Z',...(p?{p}:{}),e:e.id,yol,v:st?[st.fullName||'',st.address?.city||'',st.address?.country||(ABD.includes(lg)?'USA':''),st.indoor?1:0]:null});nm++}
+    const st=c.venue;Y.mac.push({lg,h,a,t:new Date(t).toISOString().slice(0,16)+'Z',...(p?{p}:{}),e:e.id,yol,ki:[+H.team.id,+A.team.id,c.neutralSite?1:0],v:st?[st.fullName||'',st.address?.city||'',st.address?.country||(ABD.includes(lg)?'USA':''),st.indoor?1:0]:null});nm++}
   // KORNER VE KART: biten her futbol maçından [gün, ev, dep, korner, sarı, kırmızı, faul (ev,dep), skor]; kupalar dışında
   if(yol.startsWith('soccer/')&&!V.KUP.includes(lg)){const I=Y.ist[lg]={};for(const e of E){const c=e.competitions?.[0];if(!c?.status?.type?.completed||!/FULL_TIME|FINAL/.test(c.status.type.name))continue;
     const C=['home','away'].map(y=>c.competitors?.find(x=>x.homeAway===y)),K=C.map(x=>x?.team&&[x.team.displayName,x.team.shortDisplayName,x.team.name].map(a=>D.get(sade(a))).find(Boolean)||null);if(C.some(x=>!x?.team)||!K[0]&&!K[1])continue;

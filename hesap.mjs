@@ -12,6 +12,6 @@ export const SS={nb:18,el:15.5};
 export const Fi=x=>{const t=1/(1+.2316419*Math.abs(x)),d=.3989423*Math.exp(-x*x/2)*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return x>0?1-d:d};
 export function toplam(G,lg,h,a){const z=Object.entries(G).filter(([k])=>k.startsWith(lg)).map(x=>x[1]),o=z.reduce((s,x)=>s+x[1],0)/z.reduce((s,x)=>s+x[0],0),f=k=>{const[n,p,q]=G[k];return(p+q-2*o*n)/(n+6)};return{t:2*o+f(h)+f(a),c:Math.floor(2*o)+.5}}
 export const maclar=V=>{const S=Object.fromEntries(Object.entries(V.SP).flatMap(([k,v])=>v[1].map(l=>[l,k])));
-  return V.M.map(([id,lg,h,a,t,p,l,est])=>({id,lg,h,a,t:+new Date(t),p,s:S[lg],est,d:S[lg]==='fut'?dist(...(l||fit(p))):null,n:SS[lg]&&V.G[h]&&V.G[a]?toplam(V.G,lg,h,a):null}))};
+  return V.M.map(([id,lg,h,a,t,p,l,est])=>({id,lg,h,a,t:+new Date(t),p,s:S[lg],est,d:S[lg]==='fut'?dist(...(l||fit(p))):null,n:SS[lg]&&V.G[h]&&V.G[a]?{...toplam(V.G,lg,h,a),...(V.TO?.[id]?{t:V.TO[id]}:{})}:null}))};
 export const ihtimal=(m,k)=>/^[UA]\d/.test(k)?(v=>k[0]==='U'?v:1-v)(Fi((m.n.t-+k.slice(1))/SS[m.lg])):k==='ust'?m.d.over:k==='kg'?m.d.both:m.p[+k]/100;
 export const tuttu=(r,k)=>/^[UA]\d/.test(k)?(r[0]+r[1]>+k.slice(1))===(k[0]==='U'):k==='ust'?r[0]+r[1]>2:k==='kg'?r[0]>0&&r[1]>0:+k===(r[0]>r[1]?0:r[0]===r[1]?1:2);

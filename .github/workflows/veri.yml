@@ -23,10 +23,13 @@ jobs:
       - run: node cek.mjs "$RUNNER_TEMP/yeni.json"
       - run: node euro.mjs "$RUNNER_TEMP/yeni.json"
         continue-on-error: true
+      - run: node oran.mjs "$RUNNER_TEMP/yeni.json"
+        continue-on-error: true
       - run: |
           set -o pipefail
           node guncelle.mjs "$RUNNER_TEMP/yeni.json" 2>&1 | tee "$RUNNER_TEMP/ozet.txt" || { echo "::error::$(tr '\n' '|' < "$RUNNER_TEMP/ozet.txt" | cut -c1-3000)"; exit 1; }
           echo "::notice::$(cat "$RUNNER_TEMP/ozet.txt")"
+          node ihtimal.mjs "$RUNNER_TEMP/yeni.json"
           node ist.mjs "$RUNNER_TEMP/yeni.json"
           node paylas.mjs --dene > /dev/null
       # tenis ayrı kaynaktan gelir; hata olursa öbür sporları durdurmaz
@@ -45,11 +48,12 @@ jobs:
           for i in 1 2 3; do
             git fetch -q origin main && git reset -q --hard origin/main
             node guncelle.mjs "$RUNNER_TEMP/yeni.json"
+            node ihtimal.mjs "$RUNNER_TEMP/yeni.json"
             node ist.mjs "$RUNNER_TEMP/yeni.json"
             [ -d "$RUNNER_TEMP/tenis" ] && cp "$RUNNER_TEMP"/tenis/* . || true
             [ -d "$RUNNER_TEMP/saha" ] && cp "$RUNNER_TEMP"/saha/* . || true
             node site.mjs
-            git add veri.js saha.js yer.json m.css tenis.js tenis-guc.json ist.js ist-ham.json m sitemap.xml && git commit -qm "Günlük maç verisi"
+            git add veri.js gecmis.json saha.js yer.json m.css tenis.js tenis-guc.json ist.js ist-ham.json m sitemap.xml && git commit -qm "Günlük maç verisi"
             git push && exit 0
             sleep 5
           done
