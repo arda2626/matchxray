@@ -16,17 +16,18 @@ const xUz=s=>[...new Intl.Segmenter().segment(s.replace(/t\.me\/\S+/g,'x'.repeat
   return'https://x.com/intent/post?text='+encodeURIComponent([...l,'',...son,...(e?['',e]:[])].join('\n'))};
 const ALT='18 yaş üstü içindir. xRay tahminidir, kesin değildir. Bahis tavsiyesi değildir.';
 // en az 20 dakika sonra başlayan maçlar; yeterli liste çıkmazsa pencere bir gün uzar
-const AD=+tr(now,{hour:'2-digit',hour12:false})>=18?'Gecenin':'Günün';
+// ad, mesajın değil maçların gününden gelir (gün sabah 06.00'da başlar): "Cuma üçlüsü". Maçlar farklı günlerdeyse "xRay üçlüsü"
+const AD=l=>{const g=new Set(l.map(o=>gun(by[o.id].t-6*36e5)));if(g.size!==1)return'xRay';const a=tr(by[l[0].id].t-6*36e5,{weekday:'long'});return a}
 function listeler(saat){
   // kupaların ihtimali fazla kaba olduğu için kanala girmez
   const w=M.filter(m=>!SPO[m.lg]&&!(V.KUP||[]).includes(m.lg)&&(!EK[m.lg]||V.PZ?.[m.id])&&m.t>now+20*6e4&&m.t<now+saat*36e5&&!V.R[m.id]),used=new Set(K.flatMap(x=>x.l.map(o=>o.id)));
   const en=(ks,lo,hi,n,s)=>w.filter(m=>!used.has(m.id)&&(!s||m.s===s)).map(m=>(typeof ks==='function'?ks(m):ks).filter(k=>m.d||m.n&&/^[UA]/.test(k)||k.length===1).map(k=>({id:m.id,k,p:ihtimal(m,k)})).filter(o=>o.p>=lo&&o.p<=hi).sort((a,b)=>b.p-a.p)[0]).filter(Boolean).sort((a,b)=>b.p-a.p).slice(0,n);
-  const o=[],al=(ad,l,min)=>{if(l.length>=min){o.push({ad,l});l.forEach(x=>used.add(x.id))}};
-  al(AD+' üçlüsü',en(['0','2','ust','kg'],.55,.9,3),2);
+  const o=[],al=(ad,l,min)=>{if(l.length>=min){o.push({ad:typeof ad==='function'?ad(l):ad,l});l.forEach(x=>used.add(x.id))}};
+  al(l=>AD(l)+(l.length>2?' üçlüsü':' ikilisi'),en(['0','2','ust','kg'],.55,.9,3),2);
   al('Bol gol beklenenler',en(['ust'],.58,1,3,'fut'),2);
   al('Basketbolda toplam sayı',en(m=>m.n?['U'+m.n.c,'A'+m.n.c]:[],.58,1,3,'bas'),2);
   al('Sürpriz ikili',en(['0','2'],.25,.4,2),2);
-  if(o.length<3)al(AD+' ikilisi',en(['0','2','ust','kg'],.5,.9,2),2);
+  if(o.length<3)al(l=>AD(l)+' ikilisi',en(['0','2','ust','kg'],.5,.9,2),2);
   return o.slice(0,3)}
 let L=[];for(const s of[24,36,48,72]){L=listeler(s);if(L.length>1)break}
 const TOP={fut:'⚽',bas:'🏀',ame:'🏈',hok:'🏒',vol:'🏐'},BAY={tr:'🇹🇷',cl:'⭐',en:'🏴󠁧󠁢󠁥󠁮󠁧󠁿',es:'🇪🇸',it:'🇮🇹',de:'🇩🇪',fr:'🇫🇷',nl:'🇳🇱',pt:'🇵🇹',be:'🇧🇪',sc:'🏴󠁧󠁢󠁳󠁣󠁴󠁿',ue:'🟠',ck:'🇪🇸',fk:'🏴󠁧󠁢󠁥󠁮󠁧󠁿',lk:'🏴󠁧󠁢󠁥󠁮󠁧󠁿',ik:'🇮🇹',ch:'🏴󠁧󠁢󠁥󠁮󠁧󠁿',gr:'🇬🇷',sa:'🇸🇦',nb:'🇺🇸',el:'🇪🇺',nf:'🇺🇸',nh:'🇺🇸',...Object.fromEntries(Object.entries(EK).map(([k,v])=>[k,v[2]])),...Object.fromEntries(Object.entries(VOL).map(([k,v])=>[k,v[1]]))},IK=a=>/üçlü/.test(a)?'🔥':/gol/.test(a)?'🥅':/sayı/.test(a)?'📊':/Sürpriz/.test(a)?'💥':'⚡',cubuk=v=>{const n=Math.max(1,Math.round(v*10));return'🟩'.repeat(n)+'⬜'.repeat(10-n)},buyuk=a=>e(a.toLocaleUpperCase('tr'));

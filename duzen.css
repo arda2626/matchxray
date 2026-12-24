@@ -171,3 +171,5 @@ header.on{position:relative!important}
 button,a,summary,[role=button],label,select{touch-action:manipulation}:is(#nav,#sps,.gs,.spb,.btb,.tabs,.chips,.day) :is(button,.m):active,.m:active,.yk:active{opacity:.62}
 
 #yni{position:fixed;z-index:8;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));min-height:44px;padding:0 18px;border-radius:22px;border:1px solid #41d8ee55;background:#17212c;color:#d8f7fc;font:600 14.5px/1 inherit;font-family:inherit;white-space:nowrap;box-shadow:0 8px 24px #0009}
+.krn{margin:12px 0 0!important}.krn button{background:none;border:0;padding:8px 2px;margin:-8px 0;color:var(--vu);font:inherit;text-decoration:underline;box-shadow:none;min-height:0}.kgc_{margin-top:14px}.kgc_ em{color:var(--vu)!important}
+.kgs~.main{margin-bottom:14px}
