@@ -1,6 +1,7 @@
-import urllib.request as U,time
-def g(u,d=None):
-    try:r=U.urlopen(U.Request(u,data=d,headers={'user-agent':'Mozilla/5.0'}));return r.status,r.read()
-    except Exception as e:return 0,str(e).encode()
-S='https://matchxray.app/';print('MAC yaris',g(S+'yaris/')[0],b'meydan' in g(S+'yaris/')[1],'json',g(S+'yarisma.json')[1][:90],'resim',g(S+'yaris/kart.jpg')[0],len(g(S+'yaris/kart.jpg')[1]),'ana',b'YRS' in g(S+'?z=1%d'%time.time())[1])
-print('MAC sayac',g('https://matchxray-api.ardarn26.workers.dev/sayi')[1].decode()[:500])
+import urllib.request as U,json
+S='https://matchxray.app/'
+print('MAC',U.urlopen(U.Request(S+'maclar/hafta-sonu/',headers={'user-agent':'M'})).status)
+b=json.dumps({'host':'matchxray.app','key':'7c1f0a9e5b3d4286a1c4e87d90b2f365','keyLocation':S+'7c1f0a9e5b3d4286a1c4e87d90b2f365.txt','urlList':[S,S+'yaris/',S+'maclar/hafta-sonu/',S+'maclar/bugun/',S+'maclar/yarin/']}).encode()
+for a in('https://www.bing.com/indexnow','https://yandex.com/indexnow'):
+    try:print('MAC',a,U.urlopen(U.Request(a,data=b,headers={'content-type':'application/json; charset=utf-8'})).status)
+    except Exception as e:print('MAC',a,e)
