@@ -1,5 +1,7 @@
 import subprocess as S,os,json,base64,io,urllib.request as U,re
-S.run('git clone -q --depth 1 https://github.com/arda2626/matchxray /tmp/m && cp renk.mjs /tmp/m/ && pip install -q --break-system-packages pillow',shell=True)
+S.run('git clone -q --depth 1 https://github.com/arda2626/matchxray /tmp/m && cp renk.mjs /tmp/m/',shell=True)
+import sys;p=S.run([sys.executable,'-m','pip','install','-q','--break-system-packages','pillow'],capture_output=True,text=True)
+if p.returncode:print('MAC HATA pip',p.stderr[-300:].replace('\n',' '));S.run('sudo apt-get install -y -q python3-pil >/dev/null 2>&1',shell=True)
 os.chdir('/tmp/m');open('/tmp/y.json','w').write('{}')
 r=S.run('node renk.mjs /tmp/y.json',shell=True,capture_output=True,text=True);print('MAC',r.stdout[-300:],r.stderr[-600:])
 R=open('renk.json').read();Y=json.load(open('/tmp/y.json'))['renk']
