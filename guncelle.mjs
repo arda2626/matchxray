@@ -23,7 +23,7 @@ for(const[k,v]of Object.entries(Y.takim||{})){if(!/^([a-z]{2})?[A-Z0-9]{2,5}$/.t
 // yeni sonuç takımların karnesine de işlenir; aşağıdaki puan, cl ve gol kayıtları verildiyse onların yerine geçer
 V.UES??={};V.KUP??=[];const GRUP={cl:V.CLS,ue:V.UES};
 const isle=(m,[x,y])=>{if(V.KUP.includes(m[1]))return;const f=spor[m[1]]==='fut',gr=GRUP[m[1]];[[m[2],x,y],[m[3],y,x]].forEach(([k,a,b])=>{const t=gr?gr[k]:V.T[k],o=gr?1:2;if(!t)return;t[o+(a>b?1:a===b?2:3)]++;if(f)t[o]+=a>b?3:a===b?1:0;if(!gr&&V.G[k])V.G[k]=[V.G[k][0]+1,V.G[k][1]+a,V.G[k][2]+b]})};
-for(const[k,v]of Object.entries(Y.sonuc||{})){const m=by()[k];if(!m||v.length!==2||!v.every(int)||Date.now()<+new Date(m[4])+90*6e4||(!['fut','ame','hen','rug'].includes(spor[m[1]])&&v[0]===v[1]))hata.push('sonuç '+k);else if(!V.R[k]){V.R[k]=v;isle(m,v)}else V.R[k]=v}
+for(const[k,v]of Object.entries(Y.sonuc||{})){const m=by()[k];if(!m||v.length!==2||!v.every(int)||Date.now()<+new Date(m[4])+90*6e4||(!['fut','ame','hen','rug'].includes(spor[m[1]])&&v[0]===v[1]))SPO[m?.[1]||k.slice(0,2)]?console.log('atlandı: sonuç '+k):hata.push('sonuç '+k);else if(!V.R[k]){V.R[k]=v;isle(m,v)}else V.R[k]=v}
 for(const[k,v]of Object.entries(Y.puan||{})){if(!V.T[k]||v.length!==5||!v.every(int))hata.push('puan '+k);else V.T[k]=[V.T[k][0],...v]}
 for(const[k,v]of Object.entries(Y.cl||{})){if(!V.T[k]||v.length!==5||v[2]*3+v[3]!==v[1])hata.push('cl '+k);else V.CLS[k]=v}
 for(const[k,v]of Object.entries(Y.ue||{})){if(!V.T[k]||v.length!==5||v[2]*3+v[3]!==v[1])hata.push('ue '+k);else V.UES[k]=v}
@@ -41,11 +41,13 @@ function tahmin(m){const s=spor[m.lg];
 // ek liglerde kaynaktan çıkan (ertelenen ya da takımı değişen) gelecek maçlar silinir
 {const tam=new Set(Y.tam||[]);V.M=V.M.filter(m=>!tam.has(m[1])||V.R[m[0]]||+new Date(m[4])<Date.now()+36e5||(Y.mac||[]).some(x=>x.lg===m[1]&&x.h===m[2]&&x.a===m[3]&&Math.abs(new Date(x.t)-new Date(m[4]))<3*864e5))}
 if(Y.iptal?.length){const s=new Set(Y.iptal);V.M=V.M.filter(m=>!s.has(m[0]))}
+// aynı iki takım art arda iki gün oynayabilir: kayıtlı maç, kaynaktaki en yakın saatli maçla eşlenir
+const SA_={};for(const m of Y.mac||[])(SA_[m.lg+m.h+m.a]??=[]).push(+new Date(m.t));const enY=(x,t)=>SA_[x[1]+x[2]+x[3]].every(q=>Math.abs(new Date(x[4])-q)>=Math.abs(new Date(x[4])-t));
 let ek=0,gun=0;
 for(const m of Y.mac||[]){const t=+new Date(m.t),iki=spor[m.lg]!=='fut';
   if(!spor[m.lg]||!V.T[m.h]||!V.T[m.a]||m.h===m.a||!t||!/Z$/.test(m.t)||(GRUP[m.lg]&&(!GRUP[m.lg][m.h]||!GRUP[m.lg][m.a]))||(m.p&&(m.p.length!==3||Math.abs(m.p.reduce((a,b)=>a+b)-100)>1||(iki&&m.p[1]!==0)))){hata.push('maç '+JSON.stringify(m));continue}
   const q=m.p?[m.p,0]:tahmin(m);if(!q){hata.push('ihtimal yok '+m.h+' '+m.a);continue}
-  const z=[m.lg,m.h,m.a,m.t,...q,...(!m.p&&iki?[1]:[])],e=V.M.find(x=>x[1]===m.lg&&x[2]===m.h&&x[3]===m.a&&(d=>d<3*864e5&&!(d>20*36e5&&+new Date(x[4])<Date.now()))(Math.abs(new Date(x[4])-t)));
+  const z=[m.lg,m.h,m.a,m.t,...q,...(!m.p&&iki?[1]:[])],e=V.M.find(x=>x[1]===m.lg&&x[2]===m.h&&x[3]===m.a&&enY(x,t)&&(!SPO[m.lg]||m.lg==='xu'||Math.abs(new Date(x[4])-t)<8*36e5)&&(d=>d<3*864e5&&!(d>20*36e5&&+new Date(x[4])<Date.now()))(Math.abs(new Date(x[4])-t)));
   // başlamış maçın ihtimali değiştirilmez
   if(e){if(+new Date(e[4])>Date.now()&&!V.R[e[0]]){V.M[V.M.indexOf(e)]=[e[0],...z];gun++}continue}
   let id=(m.lg==='en'?'':m.lg+'-')+m.h.replace(/^[a-z]{2}/,'')+m.a.replace(/^[a-z]{2}/,'');if(by()[id])id+='-'+m.t.slice(5,10).replace('-','');V.M.push([id,...z]);ek++}

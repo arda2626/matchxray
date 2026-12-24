@@ -33,7 +33,7 @@ async function spor(s){let kal=100,cagri=0,n={mac:0,son:0,oran:0,ip:0};const al=
   // üç gündür sonucu gelmeyenler tek tek sorulur
   const gor=new Set(F.map(x=>x.id));for(const[i,t]of Object.entries(D.b).filter(([,b])=>b[0]===s).map(([i,b])=>[+i,b[1]])){if(now-t>3*GUN){delete D.b[i];continue}if(gor.has(i)||now-t<20*36e5||cagri>8)continue;for(const x of await al('games?id='+i)||[])F.push(duz(s,x))}
   const yak=[];
-  for(const x of F){const k=kod(s,x);if(!k)continue;const t=+new Date(x.date),tur=x.country.code==='TR',h=tk(k,x.teams.home,tur),a=tk(k,x.teams.away,tur),st=x.status.short,v=V.M.find(m=>m[1]===k&&m[2]===h&&m[3]===a&&Math.abs(new Date(m[4])-t)<2*GUN);if(h===a||!t)continue;
+  for(const x of F){const k=kod(s,x);if(!k)continue;const t=+new Date(x.date),tur=x.country.code==='TR',h=tk(k,x.teams.home,tur),a=tk(k,x.teams.away,tur),st=x.status.short,v=V.M.find(m=>m[1]===k&&m[2]===h&&m[3]===a&&Math.abs(new Date(m[4])-t)<8*36e5)/* aynı iki takım art arda iki gün oynayabilir */;if(h===a||!t)continue;
     const p=[x.scores?.home,x.scores?.away].map(q=>q&&typeof q==='object'?q.total:q);
     if(['FT','AOT','AP','AET'].includes(st)){delete D.b[x.id];if(!p.every(q=>Number.isInteger(q)&&q>=0)||p[0]===p[1]&&s!=='hen'&&s!=='rug'||s==='vol'&&Math.max(...p)!==3||s==='bas'&&Math.min(...p)<10||now<t+95*6e4)continue;
       const say=[0,0];if(s==='vol')for(const q of Object.values(x.periods||{})){say[0]+=q?.home||0;say[1]+=q?.away||0}(Y.gm[k]??=[]).push([x.id,new Date(t).toISOString().slice(0,16),x.teams.home.id,x.teams.away.id,...p,'FINAL',0,...(s==='vol'?say:[])]);if(v&&!V.R[v[0]]){Y.sonuc[v[0]]=p;n.son++}continue}
