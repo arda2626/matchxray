@@ -23,6 +23,8 @@ jobs:
       - run: node cek.mjs "$RUNNER_TEMP/yeni.json"
       - run: node euro.mjs "$RUNNER_TEMP/yeni.json"
         continue-on-error: true
+      - run: node voleybol.mjs "$RUNNER_TEMP/yeni.json"
+        continue-on-error: true
       - run: node oran.mjs "$RUNNER_TEMP/yeni.json"
         continue-on-error: true
       - run: |
@@ -32,6 +34,7 @@ jobs:
           node ihtimal.mjs "$RUNNER_TEMP/yeni.json"
           node takim.mjs "$RUNNER_TEMP/yeni.json"
           node sinav.mjs
+          node kupon.mjs
           node karne.mjs
           node ist.mjs "$RUNNER_TEMP/yeni.json"
           node paylas.mjs --dene > /dev/null
@@ -62,9 +65,10 @@ jobs:
             [ -d "$RUNNER_TEMP/tenis" ] && cp "$RUNNER_TEMP"/tenis/* . || true
             [ -d "$RUNNER_TEMP/saha" ] && cp "$RUNNER_TEMP"/saha/* . || true
             [ -d "$RUNNER_TEMP/kral" ] && cp "$RUNNER_TEMP"/kral/* . || true
+            node kupon.mjs
             node karne.mjs
             node site.mjs
-            git add sinav.json takim.json kral.json veri.js gecmis.json bildir.json ara.json saha.js yer.json m.css tenis.js tenis-guc.json ist.js ist-ham.json m sitemap.xml && git commit -qm "Günlük maç verisi"
+            git add kupon.json sinav.json takim.json kral.json veri.js gecmis.json bildir.json ara.json saha.js yer.json m.css tenis.js tenis-guc.json ist.js ist-ham.json m sitemap.xml && git commit -qm "Günlük maç verisi"
             git push && exit 0
             sleep 5
           done

@@ -8,11 +8,12 @@
 // p yoksa ihtimal takım karnelerinden hesaplanır (kaba); iki sonuçlu sporlarda beraberlik 0 yazılır.
 import {readFileSync,writeFileSync} from 'node:fs';
 import {oku,dist,Fi} from './hesap.mjs';
-import {EK,KUPEK} from './ligler.mjs';
+import {EK,KUPEK,VOL} from './ligler.mjs';
 const V=oku(),Y=JSON.parse(readFileSync(process.argv[2],'utf8')),hata=[],int=v=>Number.isInteger(v)&&v>=0,by=()=>Object.fromEntries(V.M.map(m=>[m[0],m]));
 // ek ligler sayfanın listelerine işlenir; YB: canlı skor yolu ve X etiketi
 for(const k in EK){V.LG[k]=EK[k][1];const s=EK[k][4]==='bas'?'bas':'fut';if(!V.SP[s][1].includes(k))V.SP[s][1].push(k);if(EK[k][4]==='kupa'&&!V.KUP.includes(k))V.KUP.push(k)}
-V.YB=Object.fromEntries(Object.entries(EK).map(([k,v])=>[k,[v[0],v[3]]]));
+V.SP.vol??=['Voleybol',[]];for(const k in VOL){V.LG[k]=VOL[k][0];if(!V.SP.vol[1].includes(k))V.SP.vol[1].push(k);if(VOL[k][3]&&!V.KUP.includes(k))V.KUP.push(k)}
+V.YB=Object.fromEntries(Object.entries(EK).map(([k,v])=>[k,[v[0],v[3]]]).concat(Object.entries(VOL).map(([k,v])=>[k,['',v[2]]])));
 const spor=Object.fromEntries(Object.entries(V.SP).flatMap(([k,v])=>v[1].map(l=>[l,k]))),lig=k=>/^[A-Z]/.test(k)?'en':k.slice(0,2);
 for(const[k,v]of Object.entries(Y.takim||{})){if(!/^([a-z]{2})?[A-Z0-9]{2,5}$/.test(k)||!v.ad||!/^[0-9a-f]{3,6} [0-9a-f]{3,6}$/.test(v.renk||''))hata.push('takım '+k);else{V.T[k]??=[v.ad,0,0,0,0,0];V.KIT[k]??=v.renk}}
 // yeni sonuç takımların karnesine de işlenir; aşağıdaki puan, cl ve gol kayıtları verildiyse onların yerine geçer
@@ -32,7 +33,7 @@ function tahmin(m){const s=spor[m.lg];
       const q=GRUP[m.lg]?.[k];if(q){const r=((q[1]+6*1.37)/(q[2]+q[3]+q[4]+6)/1.37)**.3;z=[z[0]*r,z[1]/r]}return z},H=f(m.h),A=f(m.a),L=[1.52*H[0]*A[1],1.18*A[0]*H[1]].map(v=>+Math.min(4.5,Math.max(.25,v)).toFixed(2));return[dist(...L).p.map(v=>+(v*100).toFixed(1)),L]}
   if(s==='fut'){const l=m.lg,H=V.G[m.h],A=V.G[m.a];if(!H||!A)return null;const x=Object.entries(V.G).filter(([k])=>lig(k)===l).map(z=>z[1]),av=x.reduce((q,z)=>q+z[1],0)/x.reduce((q,z)=>q+z[0],0),st=(g,n)=>(g+6*av)/(n+6)/av,L=[av*1.13*st(H[1],H[0])*st(A[2],A[0]),av*.87*st(A[1],A[0])*st(H[2],H[0])].map(v=>+v.toFixed(2));return[dist(...L).p.map(v=>+(v*100).toFixed(1)),L]}
   if(s==='bas'&&V.G[m.h]&&V.G[m.a]){const f=k=>(V.G[k][1]-V.G[k][2])/(V.G[k][0]+5),v=+(100*Fi((f(m.h)-f(m.a)+(m.lg==='el'?3.5:2.2))/12.5)).toFixed(1);return[[v,0,+(100-v).toFixed(1)],0]}
-  const[k,ev]={nb:[8,1.3],el:[5,1.6],gl:[8,1.2],bl:[5,1.2],nf:[4,1.2],nh:[18,1.17]}[m.lg],w=t=>{const[, , ,g,b,l]=V.T[t],y=m.lg==='nh'?l+b:l;return(g+k)/(g+y+2*k)},o=w(m.h)/(1-w(m.h))*(1-w(m.a))/w(m.a)*ev,v=+(100*o/(1+o)).toFixed(1);return[[v,0,+(100-v).toFixed(1)],0]}
+  const[k,ev]={nb:[8,1.3],el:[5,1.6],gl:[8,1.2],bl:[5,1.2],nf:[4,1.2],nh:[18,1.17]}[m.lg]||[6,1.2],w=t=>{const[, , ,g,b,l]=V.T[t],y=m.lg==='nh'?l+b:l;return(g+k)/(g+y+2*k)},o=w(m.h)/(1-w(m.h))*(1-w(m.a))/w(m.a)*ev,v=+(100*o/(1+o)).toFixed(1);return[[v,0,+(100-v).toFixed(1)],0]}
 // ek liglerde kaynaktan çıkan (ertelenen ya da takımı değişen) gelecek maçlar silinir
 {const tam=new Set(Y.tam||[]);V.M=V.M.filter(m=>!tam.has(m[1])||V.R[m[0]]||+new Date(m[4])<Date.now()+36e5||(Y.mac||[]).some(x=>x.lg===m[1]&&x.h===m[2]&&x.a===m[3]&&Math.abs(new Date(x.t)-new Date(m[4]))<3*864e5))}
 let ek=0,gun=0;
@@ -43,9 +44,11 @@ for(const m of Y.mac||[]){const t=+new Date(m.t),iki=spor[m.lg]!=='fut';
   // başlamış maçın ihtimali değiştirilmez
   if(e){if(+new Date(e[4])>Date.now()&&!V.R[e[0]]){V.M[V.M.indexOf(e)]=[e[0],...z];gun++}continue}
   let id=(m.lg==='en'?'':m.lg+'-')+m.h.replace(/^[a-z]{2}/,'')+m.a.replace(/^[a-z]{2}/,'');if(by()[id])id+='-'+m.t.slice(5,10).replace('-','');V.M.push([id,...z]);ek++}
+// maça özel yayıncı (voleybol)
+V.TV??={};for(const m of Y.mac||[])if(m.tv){const x=V.M.find(x=>x[1]===m.lg&&x[2]===m.h&&x[3]===m.a&&Math.abs(new Date(x[4])-new Date(m.t))<3*864e5);if(x)V.TV[x[0]]=m.tv}
 if(hata.length){console.error('Dosya değişmedi. Düzelt:\n'+hata.join('\n'));process.exit(1)}
 // 45 günden eski maçlar sonuçlarıyla birlikte kalkar
-V.M=V.M.filter(m=>+new Date(m[4])>Date.now()-45*864e5).sort((a,b)=>new Date(a[4])-new Date(b[4]));for(const k in V.R)if(!by()[k])delete V.R[k];
+V.M=V.M.filter(m=>+new Date(m[4])>Date.now()-45*864e5).sort((a,b)=>new Date(a[4])-new Date(b[4]));for(const k in V.R)if(!by()[k])delete V.R[k];for(const k in V.TV)if(!by()[k])delete V.TV[k];
 // maçı kalmayan kupa takımı listeden çıkar
 {const v=new Set(V.M.flatMap(m=>[m[2],m[3]]));for(const k in V.T)if(V.KUP.includes(lig(k))&&!v.has(k)){delete V.T[k];delete V.KIT[k];delete V.G[k]}}
 V.at=new Date().toISOString().slice(0,16)+'Z';const J=JSON.stringify,sat=v=>Object.keys(v).length?'{\n'+Object.entries(v).map(([k,x])=>J(k)+':'+J(x)).join(',\n')+'\n}':'{}';

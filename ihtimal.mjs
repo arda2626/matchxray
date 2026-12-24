@@ -4,8 +4,8 @@
 // W: piyasanın ağırlığı, TS: güç modelinin keskinliği. İkisi de 2025'te seçildi, 2026'da da daha iyi çıktı.
 import {readFileSync,writeFileSync} from 'node:fs';
 import {oku,dist} from './hesap.mjs';
-import {EK,LIGEK,KUPEK,BASEK,KABA,HAVUZ} from './ligler.mjs';
-import {futbol,fark,dc,Fi,FP,SP} from './guc.mjs';
+import {EK,LIGEK,KUPEK,BASEK,KABA,HAVUZ,VOLL} from './ligler.mjs';
+import {marj,futbol,fark,dc,Fi,FP,SP} from './guc.mjs';
 const V=oku(),Y=JSON.parse(readFileSync(process.argv[2],'utf8')),G=JSON.parse(readFileSync('gecmis.json','utf8')),now=Date.now(),J=JSON.stringify,W=.9,TS=1.1;
 let ek=0;for(const[k,l]of Object.entries(Y.gm||{})){const B=new Map((G[k]??=[]).map((m,i)=>[m[0],i]));for(const m of l){if(!m.slice(4,6).every(Number.isInteger))continue;const i=B.get(m[0]);if(i==null){G[k].push(m);ek++}else G[k][i]=m}G[k]=G[k].filter(m=>now-new Date(m[1]+'Z')<1000*864e5).sort((a,b)=>a[1]<b[1]?-1:a[1]>b[1]?1:0)}
 if(Object.values(G).reduce((s,l)=>s+l.length,0)<15000){console.error('gecmis.json eksik');process.exit(1)}
@@ -18,7 +18,7 @@ const sez=t=>new Date(t-181*864e5).getUTCFullYear(),kur=(LIG,KUPL,AVR)=>{const t
 const Lg=(t,z,l)=>tl[t+'|'+sez(z)]||tl[t]||KUPL[l]||'x-av',fm=l=>m=>{const t=+new Date(m[1]+'Z');return{t,lg:l,h:m[2],a:m[3],Lh:Lg(m[2],t,l),La:Lg(m[3],t,l),s:[m[4],m[5]],sut:[m[8],m[9]],is:[m[10],m[11]],n:m[7]}};
 const F=futbol([],FP);for(const m of[...LIG,...AVR,...Object.keys(KUPL)].flatMap(l=>(G[l]||[]).map(fm(l))).sort((a,b)=>a.t-b.t))F.isle(m);return{F,Lg}};
 const ANA=kur(LIG,KUPL,AVR),TUM=kur([...LIG,...LIGEK],{...KUPL,...HAVUZ},AVR);
-const U={};for(const l of['nb','nf','nh','el',...BASEK]){U[l]=fark(SP[l]);for(const m of G[l]||[])U[l].isle({t:+new Date(m[1]+'Z'),h:m[2],a:m[3],s:[m[4],m[5]],n:m[7]})}
+const U={};for(const l of['nb','nf','nh','el',...BASEK,...VOLL]){U[l]=fark(SP[l]);for(const m of G[l]||[])U[l].isle({t:+new Date(m[1]+'Z'),h:m[2],a:m[3],s:marj(l,m),n:m[7]})}
 const har=(a,b,w,T=1)=>{const q=a.map((v,i)=>v?(v**(1-w)*b[i]**w)**T:0),s=q[0]+q[1]+q[2];return q.map(v=>v/s)};
 // sayfadaki gol hesabı (dist) hem maç sonucuna hem 2,5 üst ihtimaline uysun
 function uydur(p,o){let b=[1.4,1.1],st=.4;const er=(l,m)=>{const d=dist(l,m);return d.p.reduce((s,v,i)=>s+(v-p[i])**2,0)+(d.over-o)**2};let e=er(...b);while(st>.002){let y=false;for(const[i,j]of[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1]]){const c=[Math.max(.1,b[0]+i*st),Math.max(.1,b[1]+j*st)],f=er(...c);if(f<e){e=f;b=c;y=true}}if(!y)st/=2}return b.map(v=>+v.toFixed(2))}
@@ -29,8 +29,8 @@ for(const x of Y.mac||[]){const t=+new Date(x.t);if(!x.ki||t<=now)continue;const
     m[5]=p.map(v=>+(v*100).toFixed(1));m[6]=uydur(p,o);if(m.length>7)m[7]=0}
   if(x.o){V.PZ[m[0]]=1;pz++}else delete V.PZ[m[0]];const f=Math.abs(m[5][0]-e0);oy+=f;if(f>en[0])en=[f,m[0],e0,m[5][0]];n++}
 // aralarındaki maçlar: [gün, bugünkü ev sahibi evinde miydi, ev, dep]
-const TK={};for(const k in G){const f=['nb','nf','nh','el',...BASEK].includes(k)?k:'f';for(const q of G[k])(TK[f+q[2]]??=[]).push(q)}
-const AR={};for(const x of Y.mac||[]){if(!x.ki)continue;const m=V.M.find(m=>m[1]===x.lg&&m[2]===x.h&&m[3]===x.a&&Math.abs(new Date(m[4])-new Date(x.t))<3*864e5);if(!m)continue;const[h,a]=x.ki,f=['nb','nf','nh','el',...BASEK].includes(x.lg)?x.lg:'f',l=[...(TK[f+h]||[]).filter(q=>q[3]===a),...(TK[f+a]||[]).filter(q=>q[3]===h)].sort((p,q)=>p[1]<q[1]?1:-1).slice(0,8).map(q=>[q[1].slice(0,10),q[2]===h?1:0,q[4],q[5]]);if(l.length)AR[m[0]]=l}
+const TK={};for(const k in G){const f=['nb','nf','nh','el',...BASEK,...VOLL].includes(k)?k:'f';for(const q of G[k])(TK[f+q[2]]??=[]).push(q)}
+const AR={};for(const x of Y.mac||[]){if(!x.ki)continue;const m=V.M.find(m=>m[1]===x.lg&&m[2]===x.h&&m[3]===x.a&&Math.abs(new Date(m[4])-new Date(x.t))<3*864e5);if(!m)continue;const[h,a]=x.ki,f=['nb','nf','nh','el',...BASEK,...VOLL].includes(x.lg)?x.lg:'f',l=[...(TK[f+h]||[]).filter(q=>q[3]===a),...(TK[f+a]||[]).filter(q=>q[3]===h)].sort((p,q)=>p[1]<q[1]?1:-1).slice(0,8).map(q=>[q[1].slice(0,10),q[2]===h?1:0,q[4],q[5]]);if(l.length)AR[m[0]]=l}
 const ID=new Set(V.M.map(m=>m[0]));let eskiAR={};try{eskiAR=JSON.parse(readFileSync('ara.json','utf8'))}catch(e){}for(const i in eskiAR)if(ID.has(i))AR[i]??=eskiAR[i];writeFileSync('ara.json',J(AR));for(const k of['HZ','PZ','TO','TG'])for(const i in V[k])if(!ID.has(i))delete V[k][i];
 V.NT={};for(const k of V.KUP)V.NT[k]='Alt lig takımlarında tahmin daha kabadır.';V.NT.hz='Hazırlık maçında kadrolar karışır, tahmin çok kabadır.';for(const k of KABA)if(!V.KUP.includes(k))V.NT[k]='Bu ligin geçmiş verisi az, tahmin daha kabadır.';
 for(const m of V.M)if(!(m[5].length===3&&m[5].every(v=>v>=0&&v<=100)&&Math.abs(m[5][0]+m[5][1]+m[5][2]-100)<.4)){console.error('bozuk ihtimal',J(m));process.exit(1)}
