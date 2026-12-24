@@ -141,3 +141,10 @@ header.on{position:relative!important}
 .yi{display:flex;align-items:center;justify-content:center;gap:3px;width:max-content;margin:5px auto 0;padding:3px 6px;border-radius:7px;background:#4ade80;color:#06120b;font-size:11px;font-weight:800;line-height:1}.yi svg{width:8px;height:8px;fill:currentColor}
 /* karnesi bilinmeyen takımlarda boş karşılaştırma gizli */
 #mac.kz #nums,#mac.kz h3:has(+#nums){display:none}
+/* FRO: canlı skoru olmayan maç */
+.fro{display:inline-block;margin-top:3px;padding:2px 6px;border-radius:6px;background:#e2b45c26;color:#e2b45c;font-size:10.5px;font-weight:800;font-style:normal;letter-spacing:.04em;line-height:1.2}
+#fro{margin:12px 0 0;padding:9px 13px;border-radius:12px;background:#e2b45c1f;color:#f0d49c;font-size:13.5px;line-height:1.35;text-align:center}#fro[hidden]{display:none}#fro b{margin-right:5px;color:#e2b45c}
+/* Formula 1 */
+.f1k small{color:var(--soft);font-size:13px}.f1k h3{margin:4px 0 8px!important;font-size:19px}.f1k p{display:flex;justify-content:space-between;margin:0;padding:8px 0;border-top:1px solid var(--cz);font-size:14.5px;color:var(--soft)}.f1k p b{color:#fff;font-weight:600}.f1k .gc{opacity:.45}.f1k .yr span,.f1k .yr b{color:var(--vu);font-weight:700}
+.f1t p{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;margin:0;padding:11px 14px;border-top:1px solid var(--cz);font-size:15px}.f1t p:first-child{border-top:0}.f1t b{color:var(--soft);font-weight:600}.f1t em{font-style:normal;color:var(--soft);font-size:13.5px}
+.f1d{margin-top:8px!important}.f1d summary{text-decoration:none!important;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;padding:11px 14px;font-size:15px;list-style:none;cursor:pointer}.f1d summary::-webkit-details-marker{display:none}.f1d small{display:block;color:var(--soft);font-size:12.5px}.f1d em{font-style:normal;font-size:13.5px}.f1d ol{margin:0;padding:4px 14px 12px 42px;color:var(--soft);font-size:14.5px;line-height:1.7}

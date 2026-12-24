@@ -23,7 +23,9 @@ export function futbol(M,P=FP){
 export const SP={nb:{k:.0413,cay:.45,H:1.84,sig:14.3,b2b:3,cap:83,yeni:4,kt:.075},el:{k:.0188,cay:.75,H:3.04,sig:8.15,b2b:0,cap:44,yeni:1,kt:.05},nf:{k:.1138,cay:.7,H:1.36,sig:13.54,b2b:0,cap:21,yeni:.5,kt:.0625},nh:{k:.015,cay:.2,H:.3,sig:2.35,b2b:.5,cap:7,yeni:0,kt:.02},gl:{k:.035,cay:.5,H:2.5,sig:18,b2b:2,cap:83,yeni:3,kt:.075},bl:{k:.035,cay:.2,H:1.5,sig:15,b2b:2,cap:60,yeni:1,kt:.075}};
 // voleybol: güç, set farkı ile sayı farkının karışımından; 2.402 maçın sınavında kazananı %74 bildi
 for(const l of['va','vb','vc','vl','vd','vf','vm','vn','vg','vh','vi','vj'])SP[l]={k:.1,cay:.75,H:.2,sig:2,b2b:0,cap:4,yeni:3,kt:0};
-for(const l in SPO)SP[l]=SPO[l][3]==='vol'?SP.va:SPO[l][3]==='hok'?{...SP.nh,k:.03,cay:.4}:{k:.035,cay:.5,H:2.8,sig:13,b2b:1,cap:50,yeni:3,kt:.075};
+// ber: berabere bitebilen sporlar
+const SPG={hen:{k:.04,cay:.6,H:1.8,sig:5.6,b2b:0,cap:18,yeni:3,kt:.05,ber:1},rug:{k:.045,cay:.6,H:4,sig:14,b2b:0,cap:45,yeni:3,kt:.05,ber:1},bey:{k:.012,cay:.5,H:.2,sig:4.3,b2b:0,cap:12,yeni:2,kt:.02},afl:{k:.05,cay:.6,H:7,sig:36,b2b:0,cap:100,yeni:3,kt:.05},mma:{k:0,cay:1,H:0,sig:1,b2b:0,cap:1,yeni:0,kt:0}};
+for(const l in SPO)SP[l]=SPO[l][3]==='vol'?SP.va:SPO[l][3]==='hok'?{...SP.nh,k:.03,cay:.4}:SPG[SPO[l][3]]||{k:.035,cay:.5,H:2.8,sig:13,b2b:1,cap:50,yeni:3,kt:.075};
 export const marj=(l,m)=>(/^v[abcdfghijlmn]$/.test(l)&&!SPO[l]||SPO[l]?.[3]==='vol')&&m.length===10?[.3*(m[4]-m[5])+(m[8]+m[9]?14*(m[8]-m[9])/(m[8]+m[9]):0),0]:[m[4],m[5]];
 export function fark(P){const R={},O={},N={},sez={},son={};let ort=null;
   const tah=m=>{const f=t=>son[t]&&m.t-son[t]<30*36e5?1:0;return{mu:(R[m.h]||0)-(R[m.a]||0)+(m.n?0:P.H)-P.b2b*(f(m.h)-f(m.a)),t:(ort??0)*2+(O[m.h]||0)+(O[m.a]||0)}};
