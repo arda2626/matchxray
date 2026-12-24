@@ -11,5 +11,5 @@ let son=null;
 const yukle=f=>{if(K)return;bek.push(f);yuk??=fetch('kral.json').then(r=>r.json()).then(j=>{K=j;for(const b of bek.splice(0))b()}).catch(()=>{bek.length=0}).finally(()=>{yuk=null})};
 const ciz=(k,l,V=[])=>{if(!k)return;son=[k,l,V];k.innerHTML=tablo(l,V)+kral(l,V);yukle(()=>{if(son[0].isConnected)ciz(...son)})};
 document.addEventListener('click',v=>{const s=v.target.closest('[data-sk]'),r=v.target.closest('[data-pt]');if(s&&son){sk=+s.dataset.sk;ciz(...son)}else if(r&&!r.closest('#takim'))X.takim(r.dataset.pt)});
-window.PUAN={var:vr,ciz,yukle,mini:(l,k)=>tablo(l,[k],1),sira:(l,k)=>X.tl(l)?.includes(k)?satir(l).find(x=>x.k===k):null,
+window.PUAN={var:vr,ciz,yukle,gc:k=>{if(!K){yukle(()=>X.yenile());return[]}return K.GC?.[k]||[]},mini:(l,k)=>tablo(l,[k],1),sira:(l,k)=>X.tl(l)?.includes(k)?satir(l).find(x=>x.k===k):null,
   oyuncu:k=>{const o=[];for(const[l,L]of Object.entries(K?.L||{}))for(const[t,x]of L)x.forEach(([a,q,v],i)=>{if(q===k)o.push([a,(['cl','ue'].includes(l)?X.LG[l]+' ':'')+t.toLocaleLowerCase('tr'),String(v).replace('.',','),i+1])});return o.slice(0,8)}};X.yenile()})();
