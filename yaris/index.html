@@ -18,7 +18,7 @@ const s=J.S[q.get('s')]?q.get('s'):yeni,T=J.S[s],M=T.m,rp=s===q.get('s')&&/^[012
 let RK=oku('mxy_r_'+s)||[];RK=Array.isArray(RK)?RK.filter(r=>/^[012]{5}$/.test(r?.[1])).map(r=>[tmz(r[0])||'Arkadaşın',r[1]]):[];const benim=()=>rp&&ben&&rp.join('')===ben.join('')&&ra===ad;
 if(rp&&!benim()){RK=[[ra,rp.join('')],...RK.filter(r=>r[0]!==ra)].slice(0,4);yaz('mxy_r_'+s,RK)}
 const secim=()=>Object.fromEntries(hepsi.map(k=>[k,oku('mxy_'+k)]).filter(x=>x[1]?.length===5).map(([k,p])=>[k,p.join('')])),katil=()=>{yaz('mxy_g',G);return grup({ad,p:secim()})};
-say(rp||gl?'y2':'y1');if(G)try{GL=await Promise.race([ad&&(ben||oku('mxy_g')===G)?katil():grup({}),new Promise((_,x)=>setTimeout(x,4500))])}catch(x){}
+say(rp||gl?'y2':'y1');if(G)try{GL=await Promise.race([ad&&oku('mxy_g')===G?katil():grup({}),new Promise((_,x)=>setTimeout(x,4500))])}catch(x){}
 const uye=()=>GL?.some(x=>x[2]),kisi=()=>GL?.filter(x=>!x[2])||[];if(gl&&ra==='Arkadaşın'&&GL?.length)ra=GL[0][0];
 const f=t=>new Date(t).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul',weekday:'long',hour:'2-digit',minute:'2-digit'}),xr=m=>m[7].indexOf(Math.max(...m[7])),sn=r=>r[0]>r[1]?0:r[0]===r[1]?1:2,lb=(m,k)=>k===1?'Beraberlik':m[k?2:1],
  fr=k=>{const[a,b]=(k||'888 fff').split(' ').map(c=>'#'+c);return`<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M44 12 24 20 8 44l16 11 8-8v61h56V47l8 8 16-11-16-24-20-8c-4 9-28 9-32 0z" fill="${a}" stroke="#ffffff30" stroke-width="1.5" stroke-linejoin="round"/><path d="M24 20 8 44l16 11 8-8V24zM96 20l16 24-16 11-8-8V24z" fill="${b}"/><path d="M44 12c4 9 28 9 32 0l-4-1.500c-3 6-21 6-24 0z" fill="${b}"/></svg>`};
