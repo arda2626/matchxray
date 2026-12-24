@@ -1,0 +1,18 @@
+// Puan durumu, krallıklar ve takım özeti. Tablo veri.js'ten, krallık kral.json'dan gelir
+(()=>{const X=window.MX;if(!X)return;const e=X.esc,T=X.T;let K=null,yuk=null,ac='',sk=0;
+const tur=l=>X.SL[l],vr=l=>!X.KUP.includes(l)&&tur(l)!=='ten'&&X.tl(l).filter(k=>X.rec({lg:l},k)?.[1]>0).length>5;
+const satir=l=>{const t=tur(l),q=X.tl(l).map(k=>{const r=X.rec({lg:l},k),g=X.G[k],n=r[3]+r[4]+r[5];return{k,r,n,av:g&&!['cl','ue'].includes(l)?g[1]-g[2]:null,p:t==='hok'?r[3]*2+r[4]:r[2],y:n?r[3]/n:0}}).filter(x=>x.r[1]>0);if(t==='hok')q.sort((a,b)=>b.p-a.p||a.n-b.n);return q.map((x,i)=>({...x,s:t==='fut'?x.r[1]:i+1}))};
+const SU={fut:['O','G','B','M','AV','P'],hok:['O','G','M','UZ','P'],bas:['O','G','M','%'],ame:['G','B','M','%']};
+const ek=k=>{const q=X.M.filter(m=>m.h===k||m.a===k),s=q.filter(m=>!X.fin(m)).sort((a,b)=>a.t-b.t).slice(0,3),o=q.find(m=>X.frm(m,k).length),f=o?X.frm(o,k):[],z=X.favs().includes(k);
+  return`<div class="ff">${f.length?`<span class="pp">${[...f].reverse().map(x=>`<i class="f${x[0]}">${x[0]}</i>`).join('')}</span>`:'<span></span>'}<button data-pf="${k}">${z?'Takipten çık':'Takip et'}</button></div>${s.length?`<div class="day">${s.map(m=>X.card(m,1)).join('')}</div>`:''}`};
+const tablo=(l,V)=>{const t=tur(l),S=SU[t],R=satir(l),av=R.some(x=>x.av!=null),su=S.filter(x=>x!=='AV'||av),d=x=>({O:x.n,G:x.r[3],B:x.r[4],M:x.r[5],UZ:x.r[4],AV:x.av==null?'':(x.av>0?'+':'')+x.av,P:x.p,'%':Math.round(x.y*100)});
+  return`<div class="cv kdt pt"><table><tr><th>Takım</th>${su.map(x=>`<td>${x}</td>`).join('')}</tr>${R.map(x=>{const q=d(x);return`<tr data-pt="${x.k}" class="${V.includes(x.k)?'is':''}"><th><span><i>${x.s}</i>${X.shirt(x.k)}<b>${e(T[x.k][0].replace('Manchester','Man.'))}</b></span></th>${su.map((c,i)=>`<td>${i===su.length-1?`<b>${q[c]}</b>`:q[c]}</td>`).join('')}</tr>${ac===x.k?`<tr class="pta"><td colspan="${su.length+1}">${ek(x.k)}</td></tr>`:''}`}).join('')}</table></div>
+  <p class="soft" style="margin-top:12px">${t==='fut'?`O oynadığı, G galibiyet, B beraberlik, M yenilgi${av?', AV averaj':''}, P puan.`:t==='hok'?'G galibiyet, M yenilgi, UZ uzatmada yenilgi, P puan.':'G galibiyet, M yenilgi, % kazanma yüzdesi.'} Takıma dokun, formunu ve maçlarını gör. 3 saatte bir yenilenir.</p>`};
+const kral=(l,V)=>{const L=K?.L?.[l];if(!L)return'';const i=Math.min(sk,L.length-1);return`<div class="cvh" style="margin-top:28px"><h3>${tur(l)==='fut'?'Gol ve asist krallığı':'En iyiler'}</h3></div><div class="chips">${L.map(([a],j)=>`<button data-sk="${j}" aria-pressed="${i===j}">${a}</button>`).join('')}</div><div class="cv kdt pt"><table>${L[i][1].map(([a,t,v,m],j)=>`<tr class="kn ${V.includes(t)?'is':''}"><th><span><i>${j+1}</i>${T[t]?X.shirt(t):''}<span style="display:block;overflow:hidden"><b>${e(a)}</b><small>${e(T[t]?T[t][0]:t)}${m?`, ${m} maç`:''}</small></span></span></th><td><b>${e(String(v).replace('.',','))}</b></td></tr>`).join('')}</table></div>`};
+let son=null;
+const ciz=(k,l,V=[])=>{if(!k)return;son=[k,l,V];k.innerHTML=tablo(l,V)+kral(l,V);if(!K&&!yuk)yuk=fetch('kral.json').then(r=>r.json()).then(j=>{K=j;if(son[0].isConnected)ciz(...son)}).catch(()=>{}).finally(()=>{yuk=null})};
+document.addEventListener('click',v=>{const s=v.target.closest('[data-sk]'),f=v.target.closest('[data-pf]'),r=v.target.closest('[data-pt]');if(!son||!s&&!f&&!r)return;
+  if(s)sk=+s.dataset.sk;else if(f){const t=X.favs(),k=f.dataset.pf;X.put('fav',{t:t.includes(k)?t.filter(x=>x!==k):[...t,k]}).then(()=>ciz(...son))}else ac=ac===r.dataset.pt?'':r.dataset.pt;ciz(...son)});
+// maç sayfasındaki tabloda açılan maça geçiş
+document.getElementById('puan').addEventListener('click',v=>{const b=v.target.closest('[data-m]');if(b)X.ac(b.dataset.m)});
+window.PUAN={var:vr,ciz};X.yenile()})();
