@@ -111,8 +111,9 @@ jobs:
             node iy.mjs || true
             node karne.mjs
             CHROME=$(command -v google-chrome || command -v chromium) timeout 180 node kart.mjs || echo "::warning::paylaşım resimleri çizilemedi"
+            node yarisma.mjs || true
             node site.mjs
-            git add $(ls renk.json 2>/dev/null) tahmin takim maclar puan-durumu istatistik karne nasil-calisir robots.txt dunya.json dunya-lig.json $(ls spor.json spor-lig.json f1.js 2>/dev/null) kupon.json sinav.json takim.json kral.json veri.js gecmis.json bildir.json ara.json saha.js yer.json m.css tenis.js tenis-guc.json ist.js ist-ham.json m kart sitemap.xml && git commit -qm "Günlük maç verisi"
+            git add $(ls renk.json yarisma.json 2>/dev/null) tahmin takim maclar puan-durumu istatistik karne nasil-calisir robots.txt dunya.json dunya-lig.json $(ls spor.json spor-lig.json f1.js 2>/dev/null) kupon.json sinav.json takim.json kral.json veri.js gecmis.json bildir.json ara.json saha.js yer.json m.css tenis.js tenis-guc.json ist.js ist-ham.json m kart sitemap.xml && git commit -qm "Günlük maç verisi"
             git push && { sleep 60; node indexnow.mjs || true; exit 0; }
             sleep 5
           done

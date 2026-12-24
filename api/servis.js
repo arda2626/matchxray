@@ -18,7 +18,7 @@ export default{
     const g=r.method==='POST'?await r.text():'';if(g.length>8192)return yaz({hata:'çok büyük'},413,o);let d=null;if(g)try{d=JSON.parse(g)}catch(e){return yaz({hata:'biçim'},400,o)}
     const K=env.KAYIT.get(env.KAYIT.idFromName('ana'));let y;
     if(u.pathname==='/tg'){if(!env.BOT_TOKEN||!esit(r.headers.get('x-telegram-bot-api-secret-token')||'',await gizli(env.BOT_TOKEN)))return new Response('',{status:403});await K.fetch('https://k/tg',{method:'POST',body:g});return new Response('ok')}
-    if(u.pathname==='/say'||u.pathname==='/sayi'){y=await K.fetch('https://k'+u.pathname,{method:'POST',body:JSON.stringify({y:u.searchParams.get('y'),n:u.searchParams.get('n')==='1'})});return yaz(await y.json(),200,o)}
+    if(u.pathname==='/say'||u.pathname==='/sayi'){y=await K.fetch('https://k'+u.pathname,{method:'POST',body:JSON.stringify({y:u.searchParams.get('y'),n:u.searchParams.get('n')==='1',r:u.searchParams.get('r')})});return yaz(await y.json(),200,o)}
     // atak grafiği: herkese açık, kişisel bilgi yok
     if(u.pathname==='/grafik'){const i=u.searchParams.get('m')||'';if(!/^[a-z0-9]{8,24}$/.test(i))return yaz({hata:'maç'},400,o);y=await env.KAYIT.get(env.KAYIT.idFromName('grafik')).fetch('https://k/gver',{method:'POST',body:JSON.stringify({i})});return yaz(await y.json(),200,o)}
     // biten küçük lig maçlarının sonucu: herkese açık
@@ -39,7 +39,7 @@ export class Kayit{
       if(y==='/sonuc')return C({l:this.biten()})
       if(y==='/gver')return C({l:this.q('SELECT d,a,b,c,e FROM grf WHERE m=? ORDER BY d',String(x.i)).map(r=>[r.d,r.a,r.b,r.c,r.e])})
       // sayaç: yalnızca günlük toplamlar; kim olduğu tutulmaz
-      if(y==='/say'){const g=new Date(Date.now()+108e5).toISOString().slice(0,10),a=k=>this.q('INSERT INTO gun VALUES(?,?,1) ON CONFLICT(g,k) DO UPDATE SET n=n+1',g,k);if(['t','s','a'].includes(x.y)){a(x.y);if(x.n)a('n')}return C({})}
+      if(y==='/say'){const g=new Date(Date.now()+108e5).toISOString().slice(0,10),a=k=>this.q('INSERT INTO gun VALUES(?,?,1) ON CONFLICT(g,k) DO UPDATE SET n=n+1',g,k);if(['t','s','a','y1','y2','y3','y4','y5'].includes(x.y)){a(x.y);if(x.n){a('n');if(['x','yt','tg','wa','g','yr','d'].includes(x.r))a('r_'+x.r)}}return C({})}
       if(y==='/sayi'){const n=q=>this.q(q)[0].n;return C({gun:this.q('SELECT g,k,n FROM gun ORDER BY g DESC LIMIT 240'),bildirim:n('SELECT COUNT(DISTINCT u) n FROM takip'),lig:n('SELECT COUNT(*) n FROM lig'),uye:n('SELECT COUNT(DISTINCT u) n FROM uye'),tahmin:n('SELECT COUNT(*) n FROM tahmin')})}return C(await this.istek(y,x.w,x.d))}catch(h){return C({hata:h.soyle||'Şu an olmadı, biraz sonra yeniden dene.'},h.soyle?400:500)}}
   // küçük liglerin atak grafiği: süren maçların toplam atak sayıları sırayla sorulup dakikasıyla saklanır, 3 gün sonra silinir. Kaynak: SportScore
   // dakikada en çok 7 istek; istatistiği olmayan maç 15 dakikada bir, biten maç bir daha sorulmaz
