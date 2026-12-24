@@ -11,7 +11,7 @@ if(Object.values(G).reduce((s,l)=>s+l.length,0)<15000){console.error('gecmis.jso
 writeFileSync('gecmis.json','{\n'+Object.entries(G).map(([k,v])=>J(k)+':[\n'+v.map(x=>J(x)).join(',\n')+'\n]').join(',\n')+'\n}\n');
 // kaynaktan hazır gelen ilk ihtimaller bir kez saklanır
 if(!V.HZ){V.HZ={};for(const m of V.M)if(+new Date(m[4])>now&&m[6]===0&&!m[7])V.HZ[m[0]]=m[5]}
-V.PZ??={};V.TO??={};const KUPL={fk:'x-en',lk:'x-en',ck:'x-es',ik:'x-it'},LIG=['en','ch','es','it','de','fr','tr','nl','pt','be','sc','gr','sa'],AVR=['cl','ue','uc'];
+V.PZ??={};V.TO??={};V.TG??={};const KUPL={fk:'x-en',lk:'x-en',ck:'x-es',ik:'x-it'},LIG=['en','ch','es','it','de','fr','tr','nl','pt','be','sc','gr','sa'],AVR=['cl','ue','uc'];
 const sez=t=>new Date(t-181*864e5).getUTCFullYear(),tl={};for(const l of LIG)for(const m of G[l]||[])for(const t of[m[2],m[3]])tl[t+'|'+sez(+new Date(m[1]+'Z'))]=tl[t]=l;
 const Lg=(t,z,l)=>tl[t+'|'+sez(z)]||tl[t]||KUPL[l]||'x-av',fm=l=>m=>{const t=+new Date(m[1]+'Z');return{t,lg:l,h:m[2],a:m[3],Lh:Lg(m[2],t,l),La:Lg(m[3],t,l),s:[m[4],m[5]],sut:[m[8],m[9]],is:[m[10],m[11]],n:m[7]}};
 const F=futbol([],FP);for(const m of[...LIG,...AVR,...Object.keys(KUPL)].flatMap(l=>(G[l]||[]).map(fm(l))).sort((a,b)=>a.t-b.t))F.isle(m);
@@ -21,13 +21,13 @@ const har=(a,b,w,T=1)=>{const q=a.map((v,i)=>v?(v**(1-w)*b[i]**w)**T:0),s=q[0]+q
 function uydur(p,o){let b=[1.4,1.1],st=.4;const er=(l,m)=>{const d=dist(l,m);return d.p.reduce((s,v,i)=>s+(v-p[i])**2,0)+(d.over-o)**2};let e=er(...b);while(st>.002){let y=false;for(const[i,j]of[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1]]){const c=[Math.max(.1,b[0]+i*st),Math.max(.1,b[1]+j*st)],f=er(...c);if(f<e){e=f;b=c;y=true}}if(!y)st/=2}return b.map(v=>+v.toFixed(2))}
 let n=0,pz=0,oy=0,en=[0];
 for(const x of Y.mac||[]){const t=+new Date(x.t);if(!x.ki||t<=now)continue;const m=V.M.find(m=>m[1]===x.lg&&m[2]===x.h&&m[3]===x.a&&Math.abs(new Date(m[4])-t)<3*864e5);if(!m||+new Date(m[4])<=now||V.R[m[0]])continue;const[h,a,nt]=x.ki,hz=V.HZ[m[0]]?.map(v=>v/100),e0=m[5][0];
-  if(U[x.lg]){const z={t,h,a,n:nt};U[x.lg].isle(z);const q=U[x.lg].tah(z),v=Math.min(.97,Math.max(.03,Fi(q.mu/SP[x.lg].sig)));let p=[v,0,1-v];p=x.o?har(p,x.o,W):hz?har(p,hz,.5):p;m[5]=[+(p[0]*100).toFixed(1),0,0];m[5][2]=+(100-m[5][0]).toFixed(1);if(x.lg==='nb')V.TO[m[0]]=+(x.ou?q.t*(1-W)+x.ou[0]*W:q.t).toFixed(1)}
+  if(U[x.lg]){const z={t,h,a,n:nt};U[x.lg].isle(z);const q=U[x.lg].tah(z),v=Math.min(.97,Math.max(.03,Fi(q.mu/SP[x.lg].sig)));let p=[v,0,1-v];p=x.o?har(p,x.o,W):hz?har(p,hz,.5):p;m[5]=[+(p[0]*100).toFixed(1),0,0];m[5][2]=+(100-m[5][0]).toFixed(1);if(x.ou&&(x.lg==='nf'||x.lg==='nh'))V.TG[m[0]]=+(q.t*(1-W)+x.ou[0]*W).toFixed(2);if(x.lg==='nb')V.TO[m[0]]=+(x.ou?q.t*(1-W)+x.ou[0]*W:q.t).toFixed(1)}
   else{const z={t,lg:x.lg,h,a,Lh:Lg(h,t,x.lg),La:Lg(a,t,x.lg),n:nt};F.isle(z);const l=F.tah(z).map(v=>Math.min(4.8,Math.max(.2,v))),d=dc(...l,FP.rho);let p=har(d.p,d.p,0,TS),o=d.over;p=x.o?har(p,x.o,W):hz?har(p,hz,.5):p;if(x.o&&x.ou?.[0]===2.5)o=har([o,0,1-o],[x.ou[1],0,1-x.ou[1]],W)[0];
     m[5]=p.map(v=>+(v*100).toFixed(1));m[6]=uydur(p,o);if(m.length>7)m[7]=0}
   if(x.o){V.PZ[m[0]]=1;pz++}else delete V.PZ[m[0]];const f=Math.abs(m[5][0]-e0);oy+=f;if(f>en[0])en=[f,m[0],e0,m[5][0]];n++}
 // aralarındaki maçlar: [gün, bugünkü ev sahibi evinde miydi, ev, dep]
 const AR={};for(const x of Y.mac||[]){if(!x.ki)continue;const m=V.M.find(m=>m[1]===x.lg&&m[2]===x.h&&m[3]===x.a&&Math.abs(new Date(m[4])-new Date(x.t))<3*864e5);if(!m)continue;const[h,a]=x.ki,L=['nb','nf','nh','el'].includes(x.lg)?[x.lg]:Object.keys(G).filter(k=>!['nb','nf','nh','el'].includes(k)),l=L.flatMap(k=>G[k].filter(q=>q[2]===h&&q[3]===a||q[2]===a&&q[3]===h)).sort((p,q)=>p[1]<q[1]?1:-1).slice(0,8).map(q=>[q[1].slice(0,10),q[2]===h?1:0,q[4],q[5]]);if(l.length)AR[m[0]]=l}
-const ID=new Set(V.M.map(m=>m[0]));let eskiAR={};try{eskiAR=JSON.parse(readFileSync('ara.json','utf8'))}catch(e){}for(const i in eskiAR)if(ID.has(i))AR[i]??=eskiAR[i];writeFileSync('ara.json',J(AR));for(const k of['HZ','PZ','TO'])for(const i in V[k])if(!ID.has(i))delete V[k][i];
+const ID=new Set(V.M.map(m=>m[0]));let eskiAR={};try{eskiAR=JSON.parse(readFileSync('ara.json','utf8'))}catch(e){}for(const i in eskiAR)if(ID.has(i))AR[i]??=eskiAR[i];writeFileSync('ara.json',J(AR));for(const k of['HZ','PZ','TO','TG'])for(const i in V[k])if(!ID.has(i))delete V[k][i];
 V.NT={};for(const k of V.KUP)V.NT[k]='Alt lig takımlarında tahmin daha kabadır.';
 for(const m of V.M)if(!(m[5].length===3&&m[5].every(v=>v>=0&&v<=100)&&Math.abs(m[5][0]+m[5][1]+m[5][2]-100)<.4)){console.error('bozuk ihtimal',J(m));process.exit(1)}
 const sat=v=>Object.keys(v).length?'{\n'+Object.entries(v).map(([k,x])=>J(k)+':'+J(x)).join(',\n')+'\n}':'{}';

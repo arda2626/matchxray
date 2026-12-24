@@ -31,6 +31,7 @@ jobs:
           echo "::notice::$(cat "$RUNNER_TEMP/ozet.txt")"
           node ihtimal.mjs "$RUNNER_TEMP/yeni.json"
           node takim.mjs "$RUNNER_TEMP/yeni.json"
+          node sinav.mjs
           node karne.mjs
           node ist.mjs "$RUNNER_TEMP/yeni.json"
           node paylas.mjs --dene > /dev/null
@@ -57,12 +58,13 @@ jobs:
             node ihtimal.mjs "$RUNNER_TEMP/yeni.json"
             node ist.mjs "$RUNNER_TEMP/yeni.json"
             node takim.mjs "$RUNNER_TEMP/yeni.json"
+            node sinav.mjs
             [ -d "$RUNNER_TEMP/tenis" ] && cp "$RUNNER_TEMP"/tenis/* . || true
             [ -d "$RUNNER_TEMP/saha" ] && cp "$RUNNER_TEMP"/saha/* . || true
             [ -d "$RUNNER_TEMP/kral" ] && cp "$RUNNER_TEMP"/kral/* . || true
             node karne.mjs
             node site.mjs
-            git add takim.json kral.json veri.js gecmis.json bildir.json ara.json saha.js yer.json m.css tenis.js tenis-guc.json ist.js ist-ham.json m sitemap.xml && git commit -qm "Günlük maç verisi"
+            git add sinav.json takim.json kral.json veri.js gecmis.json bildir.json ara.json saha.js yer.json m.css tenis.js tenis-guc.json ist.js ist-ham.json m sitemap.xml && git commit -qm "Günlük maç verisi"
             git push && exit 0
             sleep 5
           done
