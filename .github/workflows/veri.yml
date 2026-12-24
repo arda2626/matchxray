@@ -1,80 +1,14 @@
-name: Günlük maç verisi
-on:
-  schedule:
-    - cron: '25 */3 * * *' # 3 saatte bir; 09.25 ve 21.25 (Türkiye) kanal paylaşımlarından önceye denk gelir
-  workflow_dispatch:
-    inputs:
-      deneme:
-        description: Yalnızca dene, veri.js'i kaydetme
-        type: boolean
-        default: false
-permissions:
-  contents: write
-concurrency: kanal
+name: ist deneme
+on: {push: {branches: [ist-deneme]}}
+permissions: {contents: write}
 jobs:
-  guncelle:
+  a:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - run: node cek.mjs "$RUNNER_TEMP/yeni.json"
-      - run: node euro.mjs "$RUNNER_TEMP/yeni.json"
-        continue-on-error: true
-      - run: node voleybol.mjs "$RUNNER_TEMP/yeni.json"
-        continue-on-error: true
-      - run: node dunya.mjs "$RUNNER_TEMP/yeni.json" && mkdir -p "$RUNNER_TEMP/dunya" && cp dunya.json dunya-lig.json "$RUNNER_TEMP/dunya/"
-        continue-on-error: true
-        env:
-          FUTBOL_KEY: ${{ secrets.FUTBOL_KEY }}
-      - run: node oran.mjs "$RUNNER_TEMP/yeni.json"
-        continue-on-error: true
-      - run: |
-          set -o pipefail
-          node guncelle.mjs "$RUNNER_TEMP/yeni.json" 2>&1 | tee "$RUNNER_TEMP/ozet.txt" || { echo "::error::$(tr '\n' '|' < "$RUNNER_TEMP/ozet.txt" | cut -c1-3000)"; exit 1; }
-          echo "::notice::$(cat "$RUNNER_TEMP/ozet.txt")"
-          node ihtimal.mjs "$RUNNER_TEMP/yeni.json"
-          node takim.mjs "$RUNNER_TEMP/yeni.json"
-          node sinav.mjs
-          node kupon.mjs
-          node karne.mjs
-          node ist.mjs "$RUNNER_TEMP/yeni.json"
-          node paylas.mjs --dene > /dev/null
-      # tenis ayrı kaynaktan gelir; hata olursa öbür sporları durdurmaz
-      - run: |
-          node tenis.mjs && mkdir -p "$RUNNER_TEMP/tenis" && cp tenis.js tenis-guc.json "$RUNNER_TEMP/tenis/"
-        continue-on-error: true
-      # form, eksikler, hava ve zemin
-      - run: |
-          node saha.mjs "$RUNNER_TEMP/yeni.json" && mkdir -p "$RUNNER_TEMP/saha" && cp saha.js yer.json "$RUNNER_TEMP/saha/"
-        continue-on-error: true
-      # gol ve asist krallığı
-      - run: |
-          node kral.mjs && mkdir -p "$RUNNER_TEMP/kral" && cp kral.json "$RUNNER_TEMP/kral/"
-        continue-on-error: true
-      - if: ${{ !inputs.deneme }}
-        run: |
-          git config user.name github-actions
-          git config user.email github-actions@users.noreply.github.com
-          # araya başka bir güncelleme girdiyse en yeni dosyanın üzerine yeniden işlenir
-          for i in 1 2 3; do
-            git fetch -q origin main && git reset -q --hard origin/main
-            [ -d "$RUNNER_TEMP/dunya" ] && cp "$RUNNER_TEMP"/dunya/* . || true
-            node guncelle.mjs "$RUNNER_TEMP/yeni.json"
-            node ihtimal.mjs "$RUNNER_TEMP/yeni.json"
-            node ist.mjs "$RUNNER_TEMP/yeni.json"
-            node takim.mjs "$RUNNER_TEMP/yeni.json"
-            node sinav.mjs
-            [ -d "$RUNNER_TEMP/tenis" ] && cp "$RUNNER_TEMP"/tenis/* . || true
-            [ -d "$RUNNER_TEMP/saha" ] && cp "$RUNNER_TEMP"/saha/* . || true
-            [ -d "$RUNNER_TEMP/kral" ] && cp "$RUNNER_TEMP"/kral/* . || true
-            node kupon.mjs
-            node karne.mjs
-            node site.mjs
-            git add dunya.json dunya-lig.json kupon.json sinav.json takim.json kral.json veri.js gecmis.json bildir.json ara.json saha.js yer.json m.css tenis.js tenis-guc.json ist.js ist-ham.json m sitemap.xml && git commit -qm "Günlük maç verisi"
-            git push && exit 0
-            sleep 5
-          done
-          echo "::error::Güncelleme gönderilemedi"; exit 1
+        with: {node-version: 22}
+      - run: curl -s -D- -o /dev/null -H 'Origin: https://matchxray.app' 'https://sportscore.com/api/v1/fixtures/?sport=football&date=2026-12-24&limit=500' | grep -i 'http/\|access\|cache\|encod'; curl -s -H 'accept-encoding:gzip' -w '%{size_download}\n' -o /dev/null 'https://sportscore.com/api/v1/fixtures/?sport=football&date=2026-12-24&limit=500'
+      - run: node cek.mjs y.json; node euro.mjs y.json; node voleybol.mjs y.json; node dunya.mjs y.json; node oran.mjs y.json; node guncelle.mjs y.json && node ihtimal.mjs y.json && node takim.mjs y.json && node sinav.mjs && node kupon.mjs && node karne.mjs && node ist.mjs y.json; node saha.mjs y.json; node site.mjs; ls -la veri.js
+        env: {FUTBOL_KEY: "${{ secrets.FUTBOL_KEY }}"}
+      - run: git config user.name Claude; git config user.email noreply@anthropic.com; git add -f y.json veri.js saha.js bildir.json kupon.json dunya.json dunya-lig.json gecmis.json; git commit -qm v; git push -qf origin HEAD:yazi-dosya

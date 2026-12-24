@@ -2,11 +2,11 @@
 // piyasa beklentisi varsa birleştirir. Başlamış maçın ihtimali değişmez.
 // 2026 sınavı (futbol, 3718 lig maçı): eski yöntem %51,0; güç modeli %52,7. Piyasa beklentisi olan 5751 maçta güç modeli %53,4; birleşik %54,5.
 // W: piyasanın ağırlığı, TS: güç modelinin keskinliği. İkisi de 2025'te seçildi, 2026'da da daha iyi çıktı.
-import {readFileSync,writeFileSync} from 'node:fs';
+import {readFileSync,writeFileSync,existsSync} from 'node:fs';
 import {oku,dist} from './hesap.mjs';
 import {EK,LIGEK,KUPEK,BASEK,KABA,HAVUZ,VOLL} from './ligler.mjs';
 import {marj,futbol,fark,dc,Fi,FP,SP} from './guc.mjs';
-const V=oku(),Y=JSON.parse(readFileSync(process.argv[2],'utf8')),G=JSON.parse(readFileSync('gecmis.json','utf8')),now=Date.now(),J=JSON.stringify,W=.9,TS=1.1;
+const V=oku();V.M.push(...V.AZ||[]);const AZ=new Set((V.AZ||[]).map(m=>m[0]));V.AZ=[];const Y=JSON.parse(readFileSync(process.argv[2],'utf8')),G=JSON.parse(readFileSync('gecmis.json','utf8')),now=Date.now(),J=JSON.stringify,W=.9,TS=1.1;
 let ek=0;for(const[k,l]of Object.entries(Y.gm||{})){const B=new Map((G[k]??=[]).map((m,i)=>[m[0],i]));for(const m of l){if(!m.slice(4,6).every(Number.isInteger))continue;const i=B.get(m[0]);if(i==null){G[k].push(m);ek++}else G[k][i]=m}G[k]=G[k].filter(m=>now-new Date(m[1]+'Z')<1000*864e5).sort((a,b)=>a[1]<b[1]?-1:a[1]>b[1]?1:0)}
 if(Object.values(G).reduce((s,l)=>s+l.length,0)<15000){console.error('gecmis.json eksik');process.exit(1)}
 writeFileSync('gecmis.json','{\n'+Object.entries(G).map(([k,v])=>J(k)+':[\n'+v.map(x=>J(x)).join(',\n')+'\n]').join(',\n')+'\n}\n');
@@ -22,10 +22,12 @@ const U={};for(const l of['nb','nf','nh','el',...BASEK,...VOLL]){U[l]=fark(SP[l]
 const har=(a,b,w,T=1)=>{const q=a.map((v,i)=>v?(v**(1-w)*b[i]**w)**T:0),s=q[0]+q[1]+q[2];return q.map(v=>v/s)};
 // sayfadaki gol hesabı (dist) hem maç sonucuna hem 2,5 üst ihtimaline uysun
 function uydur(p,o){let b=[1.4,1.1],st=.4;const er=(l,m)=>{const d=dist(l,m);return d.p.reduce((s,v,i)=>s+(v-p[i])**2,0)+(d.over-o)**2};let e=er(...b);while(st>.002){let y=false;for(const[i,j]of[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1]]){const c=[Math.max(.1,b[0]+i*st),Math.max(.1,b[1]+j*st)],f=er(...c);if(f<e){e=f;b=c;y=true}}if(!y)st/=2}return b.map(v=>+v.toFixed(2))}
+// VERİ AZ: piyasa beklentisi ve bu sezonun ortalaması yoksa, iki takımdan birinin bu sezonki maçı da azsa tahmin verilmez. Kuponu yayınlanmış maç geri çekilmez
+const KU=existsSync('kupon.json')?Object.entries(JSON.parse(readFileSync('kupon.json','utf8')).G).filter(([g])=>g<=new Date(now-3*36e5).toISOString().slice(0,10)).flatMap(([,l])=>l.flatMap(k=>k.l.map(o=>o.id))):[],PAY=new Set([...KU,...(existsSync('gonderilen.json')?JSON.parse(readFileSync('gonderilen.json','utf8')):[]).flatMap(x=>(x.l||[]).map(o=>o.id))]),azK=(m,az)=>az&&!PAY.has(m[0])?AZ.add(m[0]):AZ.delete(m[0]);
 let n=0,pz=0,oy=0,en=[0];
 for(const x of Y.mac||[]){const t=+new Date(x.t);if(!x.ki||t<=now)continue;const m=V.M.find(m=>m[1]===x.lg&&m[2]===x.h&&m[3]===x.a&&Math.abs(new Date(m[4])-t)<3*864e5);if(!m||+new Date(m[4])<=now||V.R[m[0]])continue;const[h,a,nt]=x.ki,hz=V.HZ[m[0]]?.map(v=>v/100),e0=m[5][0];
-  if(U[x.lg]){const z={t,h,a,n:nt};U[x.lg].isle(z);const q=U[x.lg].tah(z),v=Math.min(.97,Math.max(.03,Fi(q.mu/SP[x.lg].sig)));let p=[v,0,1-v];p=x.o?har(p,x.o,W):hz?har(p,hz,.5):p;m[5]=[+(p[0]*100).toFixed(1),0,0];m[5][2]=+(100-m[5][0]).toFixed(1);if(x.ou&&(x.lg==='nf'||x.lg==='nh'))V.TG[m[0]]=+(q.t*(1-W)+x.ou[0]*W).toFixed(2);if(x.lg==='nb'||BASEK.includes(x.lg))V.TO[m[0]]=+(x.ou?q.t*(1-W)+x.ou[0]*W:q.t).toFixed(1)}
-  else{const yn=EK[x.lg]&&x.lg!=='uc',{F,Lg}=yn?TUM:ANA,z={t,lg:x.lg,h,a,Lh:Lg(h,t,x.lg),La:Lg(a,t,x.lg),n:nt};F.isle(z);const l=F.tah(z).map(v=>Math.min(4.8,Math.max(.2,v))),d=dc(...l,FP.rho);let p=har(d.p,d.p,0,yn?1:TS),o=d.over;p=x.o?har(p,x.o,W):x.q?har(p,x.q,x.qy):hz?har(p,hz,.5):p;if(x.o&&x.ou?.[0]===2.5)o=har([o,0,1-o],[x.ou[1],0,1-x.ou[1]],W)[0];
+  if(U[x.lg]){const z={t,h,a,n:nt};U[x.lg].isle(z);azK(m,!x.o&&!hz&&Math.min(U[x.lg].N[h]||0,U[x.lg].N[a]||0)<4);const q=U[x.lg].tah(z),v=Math.min(.97,Math.max(.03,Fi(q.mu/SP[x.lg].sig)));let p=[v,0,1-v];p=x.o?har(p,x.o,W):hz?har(p,hz,.5):p;m[5]=[+(p[0]*100).toFixed(1),0,0];m[5][2]=+(100-m[5][0]).toFixed(1);if(x.ou&&(x.lg==='nf'||x.lg==='nh'))V.TG[m[0]]=+(q.t*(1-W)+x.ou[0]*W).toFixed(2);if(x.lg==='nb'||BASEK.includes(x.lg))V.TO[m[0]]=+(x.ou?q.t*(1-W)+x.ou[0]*W:q.t).toFixed(1)}
+  else{const say=q=>{const z={t,lg:x.lg,h,a,Lh:q.Lg(h,t,x.lg),La:q.Lg(a,t,x.lg),n:nt};q.F.isle(z);return Math.min(q.F.N[h]||0,q.F.N[a]||0)},na=say(ANA),nt_=say(TUM),yn=EK[x.lg]&&x.lg!=='uc'||na<5&&nt_>na,{F,Lg}=yn?TUM:ANA,z={t,lg:x.lg,h,a,Lh:Lg(h,t,x.lg),La:Lg(a,t,x.lg),n:nt};azK(m,!x.o&&!x.q&&!hz&&Math.max(na,nt_)<5);const l=F.tah(z).map(v=>Math.min(4.8,Math.max(.2,v))),d=dc(...l,FP.rho);let p=har(d.p,d.p,0,yn?1:TS),o=d.over;p=x.o?har(p,x.o,W):x.q?har(p,x.q,x.qy):hz?har(p,hz,.5):p;if(x.o&&x.ou?.[0]===2.5)o=har([o,0,1-o],[x.ou[1],0,1-x.ou[1]],W)[0];
     m[5]=p.map(v=>+(v*100).toFixed(1));m[6]=uydur(p,o);if(m.length>7)m[7]=0}
   if(x.o){V.PZ[m[0]]=1;pz++}else delete V.PZ[m[0]];const f=Math.abs(m[5][0]-e0);oy+=f;if(f>en[0])en=[f,m[0],e0,m[5][0]];n++}
 // aralarındaki maçlar: [gün, bugünkü ev sahibi evinde miydi, ev, dep]
@@ -34,6 +36,7 @@ const AR={};for(const x of Y.mac||[]){if(!x.ki)continue;const m=V.M.find(m=>m[1]
 const ID=new Set(V.M.map(m=>m[0]));let eskiAR={};try{eskiAR=JSON.parse(readFileSync('ara.json','utf8'))}catch(e){}for(const i in eskiAR)if(ID.has(i))AR[i]??=eskiAR[i];writeFileSync('ara.json',J(AR));for(const k of['HZ','PZ','TO','TG'])for(const i in V[k])if(!ID.has(i))delete V[k][i];
 V.NT={};for(const k of V.KUP)V.NT[k]='Alt lig takımlarında tahmin daha kabadır.';V.NT.hz='Hazırlık maçında kadrolar karışır, tahmin çok kabadır.';for(const k of KABA)if(!V.KUP.includes(k))V.NT[k]='Bu ligin geçmiş verisi az, tahmin daha kabadır.';
 for(const m of V.M)if(!(m[5].length===3&&m[5].every(v=>v>=0&&v<=100)&&Math.abs(m[5][0]+m[5][1]+m[5][2]-100)<.4)){console.error('bozuk ihtimal',J(m));process.exit(1)}
+V.AZ=V.M.filter(m=>AZ.has(m[0]));V.M=V.M.filter(m=>!AZ.has(m[0]));for(const m of V.AZ)if(!V.R[m[0]])m[5]=[34,33,33];console.log('::notice::Veri az: '+V.AZ.length+' maç, '+V.AZ.map(m=>m[0]).join(' ').slice(0,1500));
 const sat=v=>Object.keys(v).length?'{\n'+Object.entries(v).map(([k,x])=>J(k)+':'+J(x)).join(',\n')+'\n}':'{}';
-writeFileSync('veri.js','window.VERI={\n'+Object.entries(V).map(([k,v])=>J(k)+':'+(['T','G','R','CLS','UES','KIT'].includes(k)?sat(v):k==='M'?'[\n'+v.map(x=>J(x)).join(',\n')+'\n]':J(v))).join(',\n')+'\n};\n');
+writeFileSync('veri.js','window.VERI={\n'+Object.entries(V).map(([k,v])=>J(k)+':'+(['T','G','R','CLS','UES','KIT'].includes(k)?sat(v):k==='M'||k==='AZ'?'[\n'+v.map(x=>J(x)).join(',\n')+'\n]':J(v))).join(',\n')+'\n};\n');
 console.log(`::notice::İhtimal: ${n} maç hesaplandı, ${pz} tanesi piyasa beklentisiyle; geçmişe ${ek} maç eklendi; ortalama değişim ${(oy/(n||1)).toFixed(1)} puan, en büyük ${en.join(' ')}`);
