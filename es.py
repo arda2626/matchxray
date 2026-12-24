@@ -1,12 +1,14 @@
-import json,urllib.request as U
+import json,urllib.request as U,collections
 def g(u):
     try:return json.load(U.urlopen(U.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=30))
-    except Exception as e:return {}
-B='https://site.api.espn.com/apis/site/v2/sports/soccer/'
-for y in 'tur.1 uefa.champions uefa.europa eng.1 esp.1 ita.1 ger.1 fra.1 esp.copa_del_rey eng.league_cup ita.coppa_italia eng.2 ned.1 por.1 bel.1 sco.1 gre.1 ksa.1 ger.2 esp.2 ita.2 usa.1 bra.1 arg.1 mex.1'.split():
-    ev=[]
-    for d in ['202612%02d'%k for k in range(23,0,-1)]:
-        ev+=[e for e in g(B+y+'/scoreboard?dates='+d).get('events',[]) if e['status']['type'].get('state')=='post']
-        if len(ev)>=4:break
-    r=[sum('of added time' in x.get('text','') for x in g(B+y+'/summary?event='+e['id']).get('commentary') or []) for e in ev[:4]]
-    print('LIG',y,r)
+    except Exception as e:return {'err':str(e)}
+B='https://site.api.espn.com/apis/site/v2/sports/'
+j=g(B+'soccer/eng.1/scoreboard?dates=20261220')
+for e in j['events'][:4]:
+    c=e['competitions'][0];print('MAC',e['name'],[(x['homeAway'],x['score'],x['team']['id'],x.get('linescores')) for x in c['competitors']]);print('MAC',[(d['type']['text'],d['clock'],d['team']['id'],d.get('ownGoal')) for d in c.get('details',[]) if d.get('scoringPlay')])
+s=g(B+'soccer/eng.1/summary?event='+e['id']);C=s['commentary'];print('MAC',json.dumps(C[5])[:900])
+print('MAC',collections.Counter((x.get('play') or {}).get('type',{}).get('type') or (x.get('play') or {}).get('type',{}).get('text') for x in C))
+for t in('Corner','Attempt','Goal'):
+    x=next((x for x in C if x['text'].startswith(t)),None);print('MAC',json.dumps(x)[:700])
+print('MAC tur',[(x.get('play') or {}).get('type',{}).get('text') for x in g(B+'soccer/tur.1/summary?event='+g(B+'soccer/tur.1/scoreboard?dates=20261220')['events'][0]['id']).get('commentary',[])][:25])
+j=g(B+'basketball/nba/scoreboard?dates=20261223');print('MAC',[(x['homeAway'],x['score'],x.get('linescores')) for x in j['events'][0]['competitions'][0]['competitors']])
