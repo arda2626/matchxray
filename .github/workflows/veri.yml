@@ -54,6 +54,9 @@ jobs:
       - run: |
           node kral.mjs && mkdir -p "$RUNNER_TEMP/kral" && cp kral.json "$RUNNER_TEMP/kral/"
         continue-on-error: true
+      # paylaşım resimlerini çizen tarayıcı sürücüsü; Chrome makinede hazır
+      - run: npm i --no-save --silent --no-package-lock playwright-core@1
+        continue-on-error: true
       - if: ${{ !inputs.deneme }}
         run: |
           git config user.name github-actions
@@ -72,8 +75,9 @@ jobs:
             [ -d "$RUNNER_TEMP/kral" ] && cp "$RUNNER_TEMP"/kral/* . || true
             node kupon.mjs
             node karne.mjs
+            CHROME=$(command -v google-chrome || command -v chromium) timeout 180 node kart.mjs || echo "::warning::paylaşım resimleri çizilemedi"
             node site.mjs
-            git add dunya.json dunya-lig.json kupon.json sinav.json takim.json kral.json veri.js gecmis.json bildir.json ara.json saha.js yer.json m.css tenis.js tenis-guc.json ist.js ist-ham.json m sitemap.xml && git commit -qm "Günlük maç verisi"
+            git add dunya.json dunya-lig.json kupon.json sinav.json takim.json kral.json veri.js gecmis.json bildir.json ara.json saha.js yer.json m.css tenis.js tenis-guc.json ist.js ist-ham.json m kart sitemap.xml && git commit -qm "Günlük maç verisi"
             git push && exit 0
             sleep 5
           done
