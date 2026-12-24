@@ -1,0 +1,37 @@
+// Forma renkleri: kaynağı renk vermeyen takımların rengi kulübün armasından çıkarılır (armalar sorgu hakkı harcamaz, saklanmaz).
+// node renk.mjs yeni.json (guncelle.mjs'ten önce). renk.json: kaynak numarası → "ana ikinci"; bulunamayan "-" ve denendiği gün. Elle bilinenler EL'de
+import {readFileSync,writeFileSync,existsSync} from 'node:fs';import {inflateSync} from 'node:zlib';import {execFileSync} from 'node:child_process';
+import {oku} from './hesap.mjs';import {SPO} from './ligler.mjs';
+export const TESAD=new Set(['1a4fb4 fff','c8102e fff','0a7a3c fff','f58220 222','14306b f7d117','7a1f3d fff','222 fff','6a2fb0 fff','1a9fd0 fff','f7d117 222','222222 ffffff']);
+const EL={'eskisehirspor':'222 c8102e','bursaspor':'0a7a3c fff','sakaryaspor':'0a7a3c 222','ankaragucu':'14306b f7d117','adana demirspor':'1a4fb4 14306b','adanaspor':'f58220 fff','altay':'222 fff','altinordu':'c8102e 14306b','bandirmaspor':'7a1f3d fff','besiktas':'222 fff','bodrum':'0a7a3c fff','boluspor':'c8102e fff','denizlispor':'0a7a3c 222','elazigspor':'7a1f3d fff','giresunspor':'0a7a3c fff','hatayspor':'7a1f3d fff','istanbulspor':'f7d117 222','karsiyaka':'0a7a3c c8102e','keciorengucu':'6a2fb0 fff','manisa fk':'222 fff','pendikspor':'c8102e fff','sivasspor':'c8102e fff','umraniyespor':'c8102e fff','balikesirspor':'c8102e fff','fenerbahce':'14306b f7d117','galatasaray':'c8102e f5b400','trabzonspor':'7a1f3d 6cb4e4','goztepe':'f7d117 c8102e','turk hava yollari':'c8102e fff'};
+const sade=s=>s.toLocaleLowerCase('tr').replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+// yalnızca PNG; dış paket gerekmez
+export function png(b){
+  // JPEG arma Pillow ile çevrilir; Pillow yoksa atlanır
+  if(b[0]===255&&b[1]===216)try{b=execFileSync('python3',['-c','import sys,io;from PIL import Image;m=Image.open(io.BytesIO(sys.stdin.buffer.read())).convert("RGB");m.thumbnail((150,150));m.save(sys.stdout.buffer,"PNG")'],{input:b,maxBuffer:4e6,stdio:['pipe','pipe','ignore']})}catch(e){return null}
+  if(b.readUInt32BE(0)!==0x89504e47)return null;let i=8,w,h,bit,tip,ara,pal,say;const D=[];while(i<b.length){const n=b.readUInt32BE(i),t=b.toString('latin1',i+4,i+8),d=b.subarray(i+8,i+8+n);if(t==='IHDR'){w=d.readUInt32BE(0);h=d.readUInt32BE(4);bit=d[8];tip=d[9];ara=d[12]}else if(t==='PLTE')pal=d;else if(t==='tRNS')say=d;else if(t==='IDAT')D.push(d);else if(t==='IEND')break;i+=12+n}
+  if(ara||bit>8&&bit!==16||w*h>4e6)return null;const kn={0:1,2:3,3:1,4:2,6:4}[tip],bp=Math.max(1,kn*bit>>3),sb=Math.ceil(w*kn*bit/8),r=inflateSync(Buffer.concat(D)),o=Buffer.alloc(sb*h),P=[];
+  for(let y=0;y<h;y++){const f=r[y*(sb+1)];for(let x=0;x<sb;x++){const v=r[y*(sb+1)+1+x],A=x>=bp?o[y*sb+x-bp]:0,B=y?o[(y-1)*sb+x]:0,C=x>=bp&&y?o[(y-1)*sb+x-bp]:0;let p=0;if(f===1)p=A;else if(f===2)p=B;else if(f===3)p=A+B>>1;else if(f===4){const q=A+B-C,a=Math.abs(q-A),c=Math.abs(q-B),e=Math.abs(q-C);p=a<=c&&a<=e?A:c<=e?B:C}o[y*sb+x]=v+p&255}}
+  const ad=bit===16?2:1,oku_=(y,x,k)=>bit<8?(o[y*sb+(x*bit>>3)]>>(8-bit-(x*bit&7)))&((1<<bit)-1):o[y*sb+(x*kn+k)*ad];
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){let R,G,B,A=255;if(tip===3){const q=oku_(y,x,0);R=pal[q*3];G=pal[q*3+1];B=pal[q*3+2];if(say&&q<say.length)A=say[q]}else if(tip===0||tip===4){R=G=B=bit<8?oku_(y,x,0)*255/((1<<bit)-1):oku_(y,x,0);if(tip===4)A=oku_(y,x,1)}else{R=oku_(y,x,0);G=oku_(y,x,1);B=oku_(y,x,2);if(tip===6)A=oku_(y,x,3)}P.push([R,G,B,A])}return P}
+const uz=(a,b)=>Math.hypot((a[0]-b[0])*.8,a[1]-b[1],(a[2]-b[2])*.7),hx=c=>c.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');
+export function renkler(P){const K=new Map;let n=0;for(const[r,g,b,a]of P){if(a<200)continue;n++;const k=(r>>5)<<6|(g>>5)<<3|b>>5,o=K.get(k)||[0,0,0,0];o[0]++;o[1]+=r;o[2]+=g;o[3]+=b;K.set(k,o)}if(n<200)return null;
+  // yakın tonlar birleşir
+  const G=[];for(const[c,r,g,b]of[...K.values()].sort((a,b)=>b[0]-a[0])){const q=[r/c,g/c,b/c],z=G.find(x=>uz(x.c,q)<62);if(z)z.n+=c;else G.push({c:q,n:c})}
+  const ton=([r,g,b])=>{const M=Math.max(r,g,b),d=M-Math.min(r,g,b)||1;return(M===r?((g-b)/d+6)%6:M===g?(b-r)/d+2:(r-g)/d+4)*60},doy=c=>(Math.max(...c)-Math.min(...c))/(Math.max(...c)||1);
+  const D=(x)=>{const mx=Math.max(...x.c),mn=Math.min(...x.c);return mx<62?'s':mx-mn<34?(mx>205?'b':'g'):'r'},L=G.map(x=>({...x,p:x.n/n,t:D(x)})).filter(x=>x.t!=='g'),R=[];for(const x of L.filter(x=>x.t==='r').sort((a,b)=>b.n-a.n)){const z=R.find(y=>Math.min(Math.abs(ton(y.c)-ton(x.c)),360-Math.abs(ton(y.c)-ton(x.c)))<20);if(z){z.p+=x.p;z.l.push(x)}else R.push({p:x.p,l:[x]})&&(R.at(-1).c=x.c)}
+  // aynı rengin açığı koyusu tek renktir; en doygun ve en geniş tonu alınır
+  for(const z of R)z.c=z.l.reduce((a,b)=>b.n*doy(b.c)**2>a.n*doy(a.c)**2?b:a).c;const S=L.filter(x=>x.t==='s').reduce((s,x)=>s+x.p,0),B=Math.max(0,L.filter(x=>x.t==='b').reduce((s,x)=>s+x.p,0)-(P.every(x=>x[3]>200)?.35:0));
+  const A=[...R.filter(x=>x.p>.07).map(x=>[hx(x.c),x.p]),...(S>.2?[['222222',S*.8]]:[])].sort((a,b)=>b[1]-a[1]);if(!A.length)return S>.05?'222222 ffffff':null;
+  const iki=A.slice(1).find(x=>x[1]>Math.max(.1,A[0][1]*.28)&&(x[1]>B*.45));return A[0][0]+' '+(iki?iki[0]:'ffffff')}
+// arması da olmayan takım: uydurma renk yerine gri
+const GRI='77808f ffffff',SPU={bas:'basketball',hok:'hockey',vol:'volley',hen:'handball',bey:'baseball',rug:'rugby',afl:'afl'};
+if(process.argv[1]?.endsWith('renk.mjs')){const f=process.argv[2],Y=JSON.parse(readFileSync(f,'utf8')),V=oku(),R=existsSync('renk.json')?JSON.parse(readFileSync('renk.json','utf8')):{},I=existsSync('takim.json')?JSON.parse(readFileSync('takim.json','utf8')).I:{},no={};
+  for(const[q,k]of[...Object.entries(I),...Object.entries(Y.no||{})])if(/^f\d+$/.test(q))no[k]??=q;
+  const T={...Object.fromEntries(Object.entries(V.T).map(([k,t])=>[k,[t[0],V.KIT[k]]])),...Object.fromEntries(Object.entries(Y.takim||{}).map(([k,t])=>[k,[t.ad,t.renk]]))},is=[],O={},bg=Math.floor(Date.now()/864e5);
+  for(const[k,[ad,r]]of Object.entries(T)){const l=k.slice(0,2),s=SPO[l]?.[3];if(l==='xu')continue;const e=EL[sade(ad)]||EL[sade(ad).replace(/ (sk|fk|as|jk|a s)$/,'')];if(e&&(TESAD.has(r)||R['e'+k])){O[k]=e;continue}if(R['t'+k]){O[k]=R['t'+k];continue}
+    let q,u;if(s&&SPU[s]&&/^[a-z]/.test(k)){const id=parseInt(k.slice(2),36);q=s+id;u=`https://media.api-sports.io/${SPU[s]}/teams/${id}.png`}
+    else if(no[k]){const id=+no[k].slice(1);q=no[k];if(id>1e7)u=`https://media.api-sports.io/football/teams/${id-1e7}.png`;else if(r==='222222 ffffff')u=`https://a.espncdn.com/i/teamlogos/soccer/500/${id}.png`;else if(!R[q])continue}else{if(/^v[a-hk-z]/.test(l)&&TESAD.has(r))O[k]=GRI;continue}
+    if(R[q]&&R[q][0]!=='-')O[k]=R[q];else if(u&&(!R[q]||bg-+R[q].slice(1)>20))is.push([k,q,u,ad]);if(!O[k]&&(!r||TESAD.has(r))&&+q.replace(/\D/g,'')&&(s||+no[k]?.slice(1)>1e7))O[k]=GRI}
+  let ok=0,yok=0;const W=is.slice(0,900);await Promise.all(Array.from({length:8},async()=>{for(let x;x=W.shift();){const[k,q,u]=x;try{const r=await fetch(u,{signal:AbortSignal.timeout(15000)});if(r.status>=500||r.status===429)continue;const c=r.ok&&(p=>p&&renkler(p))(png(Buffer.from(await r.arrayBuffer())));if(c){R[q]=O[k]=c;ok++}else{R[q]='-'+bg;yok++}}catch(e){}}}));
+  Y.renk=O;writeFileSync(f,JSON.stringify(Y));writeFileSync('renk.json','{\n'+Object.entries(R).map(([k,v])=>JSON.stringify(k)+':'+JSON.stringify(v)).join(',\n')+'\n}\n');console.log(`::notice::Forma renkleri: ${ok} yeni arma okundu, ${yok} armadan renk çıkmadı, ${is.length-ok-yok} kaldı, ${Object.keys(O).length} takımın rengi hazır`)}

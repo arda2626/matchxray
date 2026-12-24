@@ -20,6 +20,8 @@ for(const[k,a]of[['hok','Buz hokeyi'],['hen','Hentbol'],['bey','Beyzbol'],['rug'
 V.YB=Object.fromEntries(Object.entries(EK).filter(([k])=>!DK.has(k)||dv.has(k)).map(([k,v])=>[k,[v[0],v[3],v[2]]]).concat(Object.entries(VOL).map(([k,v])=>[k,['',v[2],v[1]]]),Object.entries(SPO).filter(([k])=>dv.has(k)).map(([k,v])=>[k,['',v[2],v[1]]])));
 const spor=Object.fromEntries(Object.entries(V.SP).flatMap(([k,v])=>v[1].map(l=>[l,k]))),lig=k=>/^[A-Z]/.test(k)?'en':k.slice(0,2);
 for(const[k,v]of Object.entries(Y.takim||{})){if(!/^([a-z]{2})?[A-Z0-9]{2,5}$/.test(k)||!v.ad||!/^[0-9a-f]{3,6} [0-9a-f]{3,6}$/.test(v.renk||''))hata.push('takım '+k);else{V.T[k]??=[v.ad,0,0,0,0,0];V.KIT[k]??=v.renk}}
+// kaynağın renk vermediği takımların forması (renk.mjs)
+for(const[k,v]of Object.entries(Y.renk||{}))if(V.T[k]&&/^[0-9a-f]{3,6} [0-9a-f]{3,6}$/.test(v))V.KIT[k]=v;
 // yeni sonuç takımların karnesine de işlenir; aşağıdaki puan, cl ve gol kayıtları verildiyse onların yerine geçer
 V.UES??={};V.KUP??=[];const GRUP={cl:V.CLS,ue:V.UES};
 const isle=(m,[x,y])=>{if(V.KUP.includes(m[1]))return;const f=spor[m[1]]==='fut',gr=GRUP[m[1]];[[m[2],x,y],[m[3],y,x]].forEach(([k,a,b])=>{const t=gr?gr[k]:V.T[k],o=gr?1:2;if(!t)return;t[o+(a>b?1:a===b?2:3)]++;if(f)t[o]+=a>b?3:a===b?1:0;if(!gr&&V.G[k])V.G[k]=[V.G[k][0]+1,V.G[k][1]+a,V.G[k][2]+b]})};

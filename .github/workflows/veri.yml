@@ -56,6 +56,11 @@ jobs:
       # UFC ve Formula 1
       - run: node yaris.mjs "$RUNNER_TEMP/yeni.json" && mkdir -p "$RUNNER_TEMP/spor" && cp f1.js "$RUNNER_TEMP/spor/"
         continue-on-error: true
+      # forma renkleri: kulüp armalarından
+      - run: |
+          pip install -q --break-system-packages pillow || true
+          node renk.mjs "$RUNNER_TEMP/yeni.json" && mkdir -p "$RUNNER_TEMP/renk" && cp renk.json "$RUNNER_TEMP/renk/"
+        continue-on-error: true
       - run: node oran.mjs "$RUNNER_TEMP/yeni.json"
         continue-on-error: true
       - run: |
@@ -93,6 +98,7 @@ jobs:
             git fetch -q origin main && git reset -q --hard origin/main
             [ -d "$RUNNER_TEMP/dunya" ] && cp "$RUNNER_TEMP"/dunya/* . || true
             [ -d "$RUNNER_TEMP/spor" ] && cp "$RUNNER_TEMP"/spor/* . || true
+            [ -d "$RUNNER_TEMP/renk" ] && cp "$RUNNER_TEMP"/renk/* . || true
             node guncelle.mjs "$RUNNER_TEMP/yeni.json"
             node ihtimal.mjs "$RUNNER_TEMP/yeni.json"
             node ist.mjs "$RUNNER_TEMP/yeni.json"
@@ -106,7 +112,7 @@ jobs:
             node karne.mjs
             CHROME=$(command -v google-chrome || command -v chromium) timeout 180 node kart.mjs || echo "::warning::paylaşım resimleri çizilemedi"
             node site.mjs
-            git add tahmin takim maclar puan-durumu istatistik karne nasil-calisir robots.txt dunya.json dunya-lig.json $(ls spor.json spor-lig.json f1.js 2>/dev/null) kupon.json sinav.json takim.json kral.json veri.js gecmis.json bildir.json ara.json saha.js yer.json m.css tenis.js tenis-guc.json ist.js ist-ham.json m kart sitemap.xml && git commit -qm "Günlük maç verisi"
+            git add $(ls renk.json 2>/dev/null) tahmin takim maclar puan-durumu istatistik karne nasil-calisir robots.txt dunya.json dunya-lig.json $(ls spor.json spor-lig.json f1.js 2>/dev/null) kupon.json sinav.json takim.json kral.json veri.js gecmis.json bildir.json ara.json saha.js yer.json m.css tenis.js tenis-guc.json ist.js ist-ham.json m kart sitemap.xml && git commit -qm "Günlük maç verisi"
             git push && { sleep 60; node indexnow.mjs || true; exit 0; }
             sleep 5
           done
