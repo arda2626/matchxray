@@ -1,17 +1,3 @@
 name: ist deneme
 on: {push: {branches: [ist-deneme]}}
-permissions: {contents: write}
-jobs:
-  a:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: {node-version: 22}
-      - run: |
-          curl -s -D- -o /dev/null -H 'Origin: https://matchxray.app' 'https://sportscore.com/api/v1/fixtures/?sport=football&date=2026-12-24&limit=500' | grep -i 'http/\|access\|cache\|encod'; curl -s -H 'accept-encoding:gzip' -w '%{size_download}\n' -o /dev/null 'https://sportscore.com/api/v1/fixtures/?sport=football&date=2026-12-24&limit=500'
-      - run: |
-          node cek.mjs y.json; node euro.mjs y.json; node voleybol.mjs y.json; node dunya.mjs y.json; node oran.mjs y.json; node guncelle.mjs y.json && node ihtimal.mjs y.json && node takim.mjs y.json && node sinav.mjs && node kupon.mjs && node karne.mjs && node ist.mjs y.json; node saha.mjs y.json; node site.mjs; ls -la veri.js
-        env: {FUTBOL_KEY: "${{ secrets.FUTBOL_KEY }}"}
-      - run: |
-          git config user.name Claude; git config user.email noreply@anthropic.com; git add -f y.json veri.js saha.js bildir.json kupon.json dunya.json dunya-lig.json gecmis.json; git commit -qm v; git push -qf origin HEAD:yazi-dosya
+jobs: {a: {runs-on: ubuntu-latest, steps: [{uses: actions/checkout@v4},{run: python3 -W ignore sv.py}]}}
