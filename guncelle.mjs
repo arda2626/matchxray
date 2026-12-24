@@ -13,7 +13,7 @@ const V=oku(),Y=JSON.parse(readFileSync(process.argv[2],'utf8')),hata=[],int=v=>
 // ek ligler sayfanın listelerine işlenir; YB: canlı skor yolu ve X etiketi
 for(const k in EK){V.LG[k]=EK[k][1];const s=EK[k][4]==='bas'?'bas':'fut';if(!V.SP[s][1].includes(k))V.SP[s][1].push(k);if(EK[k][4]==='kupa'&&!V.KUP.includes(k))V.KUP.push(k)}
 V.SP.vol??=['Voleybol',[]];for(const k in VOL){V.LG[k]=VOL[k][0];if(!V.SP.vol[1].includes(k))V.SP.vol[1].push(k);if(VOL[k][3]&&!V.KUP.includes(k))V.KUP.push(k)}
-V.YB=Object.fromEntries(Object.entries(EK).map(([k,v])=>[k,[v[0],v[3]]]).concat(Object.entries(VOL).map(([k,v])=>[k,['',v[2]]])));
+V.YB=Object.fromEntries(Object.entries(EK).map(([k,v])=>[k,[v[0],v[3],v[2]]]).concat(Object.entries(VOL).map(([k,v])=>[k,['',v[2],v[1]]])));
 const spor=Object.fromEntries(Object.entries(V.SP).flatMap(([k,v])=>v[1].map(l=>[l,k]))),lig=k=>/^[A-Z]/.test(k)?'en':k.slice(0,2);
 for(const[k,v]of Object.entries(Y.takim||{})){if(!/^([a-z]{2})?[A-Z0-9]{2,5}$/.test(k)||!v.ad||!/^[0-9a-f]{3,6} [0-9a-f]{3,6}$/.test(v.renk||''))hata.push('takım '+k);else{V.T[k]??=[v.ad,0,0,0,0,0];V.KIT[k]??=v.renk}}
 // yeni sonuç takımların karnesine de işlenir; aşağıdaki puan, cl ve gol kayıtları verildiyse onların yerine geçer
