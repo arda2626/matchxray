@@ -4,11 +4,11 @@
 // Takımlar ADIYLA eşleşir; eşleşmeyen takım atlanır ve uyarı olarak yazılır.
 import {readFileSync,writeFileSync,existsSync} from 'node:fs';
 import {oku} from './hesap.mjs';
-import {EK,KUPL as EKUP,KUPEK,NO} from './ligler.mjs';
+import {EK,KUPL as EKUP,KUPEK,NO,DK} from './ligler.mjs';
 const V=oku(),now=Date.now(),GUN=864e5,GERI=Math.max(6,+process.env.GERI||6),cikti=process.argv[2]||'yeni.json';
 const LIG={nb:'basketball/nba',nf:'football/nfl',nh:'hockey/nhl',cl:'soccer/uefa.champions',en:'soccer/eng.1',es:'soccer/esp.1',it:'soccer/ita.1',de:'soccer/ger.1',fr:'soccer/fra.1',tr:'soccer/tur.1',nl:'soccer/ned.1',pt:'soccer/por.1',be:'soccer/bel.1',sc:'soccer/sco.1',ch:'soccer/eng.2',gr:'soccer/gre.1',sa:'soccer/ksa.1',ue:'soccer/uefa.europa',ck:'soccer/esp.copa_del_rey',fk:'soccer/eng.fa',lk:'soccer/eng.league_cup',ik:'soccer/ita.coppa_italia'};
 // ligler.mjs'teki ek ligler: önce ligler, sonra kupalar; yakında maçı olmayan ligin takımları indirilmez
-const EKS=Object.keys(EK).sort((a,b)=>(EK[a][4]==='kupa')-(EK[b][4]==='kupa'));for(const k of EKS)LIG[k]=EK[k][0];
+const EKS=Object.keys(EK).filter(k=>!DK.has(k)).sort((a,b)=>(EK[a][4]==='kupa')-(EK[b][4]==='kupa'));for(const k of EKS)LIG[k]=EK[k][0];
 // listede olmayan takımın kendiliğinden eklendiği ligler; kupalarda ve Avrupa Ligi'nde takımlar şu liglerde aranır
 const YENI=['ch','gr','sa','ue','ck','fk','lk','ik',...EKS],KUP={...Object.fromEntries(KUPEK.map(k=>[k,[k]])),...EKUP,ck:['es','eb','ck'],fk:['en','ch','lo','lt','ln','fk'],lk:['en','ch','lo','lt','lk'],ik:['it','ib','ik'],ue:['en','es','it','de','fr','nl','pt','be','sc','tr','gr','ue']};
 const ABD=['nb','nf','nh','gl','bl'];

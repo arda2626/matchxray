@@ -25,7 +25,7 @@ function uydur(p,o){let b=[1.4,1.1],st=.4;const er=(l,m)=>{const d=dist(l,m);ret
 let n=0,pz=0,oy=0,en=[0];
 for(const x of Y.mac||[]){const t=+new Date(x.t);if(!x.ki||t<=now)continue;const m=V.M.find(m=>m[1]===x.lg&&m[2]===x.h&&m[3]===x.a&&Math.abs(new Date(m[4])-t)<3*864e5);if(!m||+new Date(m[4])<=now||V.R[m[0]])continue;const[h,a,nt]=x.ki,hz=V.HZ[m[0]]?.map(v=>v/100),e0=m[5][0];
   if(U[x.lg]){const z={t,h,a,n:nt};U[x.lg].isle(z);const q=U[x.lg].tah(z),v=Math.min(.97,Math.max(.03,Fi(q.mu/SP[x.lg].sig)));let p=[v,0,1-v];p=x.o?har(p,x.o,W):hz?har(p,hz,.5):p;m[5]=[+(p[0]*100).toFixed(1),0,0];m[5][2]=+(100-m[5][0]).toFixed(1);if(x.ou&&(x.lg==='nf'||x.lg==='nh'))V.TG[m[0]]=+(q.t*(1-W)+x.ou[0]*W).toFixed(2);if(x.lg==='nb'||BASEK.includes(x.lg))V.TO[m[0]]=+(x.ou?q.t*(1-W)+x.ou[0]*W:q.t).toFixed(1)}
-  else{const yn=EK[x.lg]&&x.lg!=='uc',{F,Lg}=yn?TUM:ANA,z={t,lg:x.lg,h,a,Lh:Lg(h,t,x.lg),La:Lg(a,t,x.lg),n:nt};F.isle(z);const l=F.tah(z).map(v=>Math.min(4.8,Math.max(.2,v))),d=dc(...l,FP.rho);let p=har(d.p,d.p,0,yn?1:TS),o=d.over;p=x.o?har(p,x.o,W):hz?har(p,hz,.5):p;if(x.o&&x.ou?.[0]===2.5)o=har([o,0,1-o],[x.ou[1],0,1-x.ou[1]],W)[0];
+  else{const yn=EK[x.lg]&&x.lg!=='uc',{F,Lg}=yn?TUM:ANA,z={t,lg:x.lg,h,a,Lh:Lg(h,t,x.lg),La:Lg(a,t,x.lg),n:nt};F.isle(z);const l=F.tah(z).map(v=>Math.min(4.8,Math.max(.2,v))),d=dc(...l,FP.rho);let p=har(d.p,d.p,0,yn?1:TS),o=d.over;p=x.o?har(p,x.o,W):x.q?har(p,x.q,x.qy):hz?har(p,hz,.5):p;if(x.o&&x.ou?.[0]===2.5)o=har([o,0,1-o],[x.ou[1],0,1-x.ou[1]],W)[0];
     m[5]=p.map(v=>+(v*100).toFixed(1));m[6]=uydur(p,o);if(m.length>7)m[7]=0}
   if(x.o){V.PZ[m[0]]=1;pz++}else delete V.PZ[m[0]];const f=Math.abs(m[5][0]-e0);oy+=f;if(f>en[0])en=[f,m[0],e0,m[5][0]];n++}
 // aralarındaki maçlar: [gün, bugünkü ev sahibi evinde miydi, ev, dep]

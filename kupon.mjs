@@ -2,8 +2,8 @@
 // Gün, sabah 06.00'dan ertesi sabah 06.00'ya kadardır; gece oynanan Amerika maçları aynı güne girer. node kupon.mjs
 import {readFileSync,writeFileSync,existsSync} from 'node:fs';
 import {oku,maclar,ihtimal} from './hesap.mjs';
-import {EK,VOL,KABA} from './ligler.mjs';
-const V=oku(),F='kupon.json',E=existsSync(F)?JSON.parse(readFileSync(F,'utf8')):{G:{}},now=Date.now(),GUN=864e5,gun=t=>new Date(+t-3*36e5).toISOString().slice(0,10),bu=gun(now),M=maclar(V).filter(m=>!(V.KUP||[]).includes(m.lg)&&!KABA.includes(m.lg)&&!V.R[m.id]&&m.t>now+10*6e4);
+import {EK,VOL,KABA,DK} from './ligler.mjs';
+const V=oku(),F='kupon.json',E=existsSync(F)?JSON.parse(readFileSync(F,'utf8')):{G:{}},now=Date.now(),GUN=864e5,gun=t=>new Date(+t-3*36e5).toISOString().slice(0,10),bu=gun(now),M=maclar(V).filter(m=>(!(V.KUP||[]).includes(m.lg)||DK.has(m.lg)&&V.PZ?.[m.id])&&(!KABA.includes(m.lg)||V.PZ?.[m.id])&&!V.R[m.id]&&m.t>now+10*6e4);
 // ligin tanınırlığı ve piyasa bilgisi seçimde az da olsa önde tutar
 const LS=Object.keys(V.LG),on=m=>(V.PZ?.[m.id]?.03:0)+(EK[m.lg]?0:.03)+(['tr','en','es','it','de','fr','cl','ue','nb','el','va','vb'].includes(m.lg)?.03:0);
 function kur(L){

@@ -84,3 +84,8 @@ main>details,main>.kan{display:none!important}body[data-v=karne] main>details{di
 .cmp{font-size:14px}.bar{font-size:14.5px}
 .lgx{margin:0 0 3px;font-size:11.5px;line-height:1.3;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lgr small{display:block;font-size:12px;font-weight:400;color:var(--soft)}
 header.on{position:relative!important}
+.tk1{display:flex;align-items:center;gap:7px;margin:5px 0 1px!important;font-size:13px;line-height:1.3;color:var(--soft)}.tk1 b{min-width:0;font-weight:600;color:var(--vu);font-size:13px!important}.tk1 span{color:#fff;font-weight:700}.tk1 em{margin-left:auto;font-style:normal;padding:1px 7px;border-radius:7px;background:var(--up);color:#d9dee7;font-weight:600;font-variant-numeric:tabular-nums}
+#tk1:not(:empty){margin:2px 0 16px;padding:14px 16px;border-radius:14px;background:var(--card)}#tk1 small{display:block;font-size:12.5px;line-height:1.4;color:var(--soft)}#tk1>b{display:block;margin:2px 0 8px;font-size:21px;font-weight:700;line-height:1.25;color:var(--vu)}#tk1 p{display:flex;gap:28px;margin:0 0 8px}#tk1 p span{font-size:12.5px;color:var(--soft)}#tk1 p b{display:block;font-size:19px;color:#fff;font-variant-numeric:tabular-nums}
+#kdo .no{font-size:inherit}
+#tl .hd{margin:14px 0 8px}#tl .hd h3{margin:0;font-size:15px}
+#tl .ys .yk{flex-basis:212px;padding:10px 12px;border-radius:14px;background:var(--card)}.yt{margin-bottom:5px}.yt b{font-size:12.5px;color:var(--vu)}.yt small{font-size:11.5px;color:var(--soft)}.yr{min-height:25px;gap:8px}.yr .sh{width:20px;height:20px}.yr>span{font-size:14px;font-weight:500}.yr>b{font-size:14px;font-stretch:100%}.yk .tri{display:none}
