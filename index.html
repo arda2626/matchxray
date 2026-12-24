@@ -422,7 +422,7 @@ const lv=m=>CN[m.id]?.st==='in',lps=m=>lv(m)&&CN[m.id].p||m.p,
   // kırmızı kart: eksik takım kalan sürede yaklaşık üçte bir az, rakibi beşte bir çok gol atar (kaba, genel ortalama)
   kirK=(m,k)=>!m.w2&&k?[.67**Math.min(3,k[0])*1.22**Math.min(3,k[1]),.67**Math.min(3,k[1])*1.22**Math.min(3,k[0])]:[1,1],
   // kalan süre ve skora göre kazanma ihtimali
-  lpr=(m,L)=>{if(m.az||m.s==='ten'||L.min==null)return null;const n=LEN(m),k=Math.max(.008,(n-L.min)/n);if(!m.w2){const c=kirK(m,L.k);return dist(m.l[0]*k*c[0],m.l[1]*k*c[1],...L.s).p.map(v=>v*100)}const v=Math.min(99,Math.max(1,100*Fi((mu(m)*k+L.s[0]-L.s[1])/(S2[m.s].sig*Math.sqrt(k)*(m.s==='bas'?1+.24*Math.min(1,(1-k)*4):1)))));return[v,0,100-v]};
+  lpr=(m,L)=>{if(m.az||m.s==='ten'||L.min==null)return null;const n=LEN(m),k=Math.max(.008,(n-L.min)/n);if(!m.w2){const c=kirK(m,L.k);return dist(m.l[0]*k*c[0],m.l[1]*k*c[1],...L.s).p.map(v=>v*98.5+.5)}const v=Math.min(99,Math.max(1,100*Fi((mu(m)*k+L.s[0]-L.s[1])/(S2[m.s].sig*Math.sqrt(k)*(m.s==='bas'?1+.24*Math.min(1,(1-k)*4):1)))));return[v,0,100-v]};
 // ilk yarı skoru: futbolda gollerin dakikasından (goller skoru tutmuyorsa yazılmaz), basketbolda ilk iki çeyrekten
 const iyE=(m,c)=>{const t=['home','away'].map(h=>c.competitors.find(x=>x.homeAway===h));if(t.some(x=>!x))return null;if(m.s==='bas'){const l=t.map(x=>(x.linescores||[]).slice(0,2).map(v=>+v.value));return l.every(x=>x.length===2)?l.map(x=>x[0]+x[1]):null}if(m.s!=='fut')return null;
   const g=t.map(x=>(c.details||[]).filter(d=>d.scoringPlay&&!d.shootout&&String(d.team?.id)===String(x.team?.id)));return g.every((l,i)=>l.length===+t[i].score)?g.map(l=>l.filter(d=>parseInt(d.clock?.displayValue)<=45).length):null};
