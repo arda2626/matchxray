@@ -129,3 +129,5 @@ header.on{position:relative!important}
 .kst .kcl{margin-top:4px;color:#dfe4ec;line-height:1.35}.kst .kcl b{display:inline;font-size:inherit;font-weight:700;color:#ff8f7d}.kst .kcl s{text-decoration:none;color:#ff8f7d}.kst .kcl u{display:inline-block;width:6px;height:6px;margin-right:6px;border-radius:50%;background:#ff8f7d;vertical-align:1px}
 
 .alt_{display:flex;flex-wrap:wrap;gap:4px 18px;margin:22px 0 6px}.alt_ a{display:inline-flex;align-items:center;min-height:36px;font-size:14px;color:var(--soft);text-decoration:underline;text-underline-offset:4px}
+
+.tvk{display:flex;align-items:center;gap:12px;min-height:56px;margin:12px 0 4px;padding:8px 14px;border-radius:14px;background:var(--card);color:#fff;text-decoration:none}.tvk svg{width:24px;height:24px;flex:none;fill:none;stroke:#41d8ee;stroke-width:1.8;stroke-linecap:round}.tvk span{flex:1;min-width:0}.tvk b{display:block;font-size:15px;font-weight:600}.tvk small{display:block;font-size:13px;color:var(--soft)}.tvk i{font-style:normal;font-size:22px;color:var(--soft)}
