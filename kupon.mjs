@@ -12,10 +12,12 @@ function kur(L){
     al=(c,l,min=2)=>{if(l.length<min)return;const i=l.map(o=>o.m.id+o.k).join();if(O.some(x=>x.i===i))return;for(const o of l)kul[o.m.id]=(kul[o.m.id]||0)+1;const s=new Set(l.map(o=>o.m.s));O.push({i,c,s:s.size>1?'mix':[...s][0],l:l.map(o=>({id:o.m.id,k:o.k,p:+o.p.toFixed(3)}))})},
     fut=m=>m.s==='fut',w2=['0','2'];
   al('gun',sec(m=>fut(m)?['0','2','ust','kg','d0','d2']:w2,.55,.82,3));
+  // NBA oynanan her gün en az bir NBA kuponu olur: o gecenin en güçlü üç tarafı. En az iki maç gerekir
+  al('nba',L.filter(m=>m.lg==='nb').map(m=>w2.map(k=>({m,k,p:ihtimal(m,k)})).sort((a,b)=>b.p-a.p)[0]).sort((a,b)=>b.p-a.p).slice(0,3).sort((a,b)=>a.m.t-b.m.t));
   al('fvr',sec(w2,.55,.93,4,fut),3);
-  al('cs',sec(['d0','d2'],.68,.93,4,fut),3);
   al('g15',sec(['o1'],.7,.95,4,fut),3);
   al('ust',sec(['ust'],.55,.9,4,fut),3);
+  al('u35',sec(['o3'],.3,.9,2,fut));
   al('kgv',sec(['kg'],.53,.9,3,fut));
   al('alt',sec(['a2'],.55,.9,3,fut));
   al('bas',sec(w2,.6,.95,3,m=>m.s==='bas'));
