@@ -19,7 +19,7 @@ export function futbol(M,P=FP){
     else{av(m.Lh)[0]+=P.ck*(m.s[0]+m.s[1]-l[0]-l[1])/2;if(!m.n)H[m.Lh]=ev(m.Lh)+P.hk*(e[0]-e[1])}};
   return{isle,tah,A,D,N,S,C,H}}
 // ayarlar 2025 maçlarında seçildi, 2026 maçlarında sınandı
-export const SP={nb:{k:.0413,cay:.45,H:1.84,sig:14.3,b2b:3,cap:83,yeni:4,kt:.075},el:{k:.0188,cay:.75,H:3.04,sig:8.15,b2b:0,cap:44,yeni:1,kt:.05},nf:{k:.1138,cay:.7,H:1.36,sig:13.54,b2b:0,cap:21,yeni:.5,kt:.0625},nh:{k:.015,cay:.2,H:.3,sig:2.35,b2b:.5,cap:7,yeni:0,kt:.02}};
+export const SP={nb:{k:.0413,cay:.45,H:1.84,sig:14.3,b2b:3,cap:83,yeni:4,kt:.075},el:{k:.0188,cay:.75,H:3.04,sig:8.15,b2b:0,cap:44,yeni:1,kt:.05},nf:{k:.1138,cay:.7,H:1.36,sig:13.54,b2b:0,cap:21,yeni:.5,kt:.0625},nh:{k:.015,cay:.2,H:.3,sig:2.35,b2b:.5,cap:7,yeni:0,kt:.02},gl:{k:.035,cay:.5,H:2.5,sig:18,b2b:2,cap:83,yeni:3,kt:.075},bl:{k:.035,cay:.2,H:1.5,sig:15,b2b:2,cap:60,yeni:1,kt:.075}};
 export function fark(P){const R={},O={},N={},sez={},son={};let ort=null;
   const tah=m=>{const f=t=>son[t]&&m.t-son[t]<30*36e5?1:0;return{mu:(R[m.h]||0)-(R[m.a]||0)+(m.n?0:P.H)-P.b2b*(f(m.h)-f(m.a)),t:(ort??0)*2+(O[m.h]||0)+(O[m.a]||0)}};
   const isle=(m,yaz)=>{const y=new Date(m.t-200*864e5).getUTCFullYear();for(const t of[m.h,m.a])if(sez[t]!==y){R[t]=(R[t]||0)*P.cay;O[t]=(O[t]||0)*P.cay;N[t]=0;sez[t]=y}

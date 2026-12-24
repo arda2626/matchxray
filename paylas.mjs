@@ -1,5 +1,6 @@
 // Günde iki kez en çok 3 tahmin listesini kanala gönderir, biten listelerin sonucunu yazar.
 // Gizli anahtar GitHub Secrets'tan okunur, dosyaya yazılmaz. Deneme: node paylas.mjs --dene [tarih]
+import {EK} from './ligler.mjs';
 import {writeFileSync,readFileSync,existsSync} from 'node:fs';
 import {oku,maclar,ihtimal,tuttu} from './hesap.mjs';
 const DENE=process.argv.includes('--dene'),tar=process.argv.find(x=>/^20\d\d-/.test(x)),now=tar?+new Date(tar):Date.now();
@@ -10,7 +11,7 @@ const tr=(t,o)=>new Date(t).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul',.
 const carp=l=>l.reduce((x,o)=>x*o.p,1),yuz=v=>'%'+(v<.1?(v*100).toLocaleString('tr-TR',{maximumFractionDigits:1}):Math.round(v*100));
 const ne=(m,k)=>/^[UA]\d/.test(k)?`${k.slice(1).replace('.',',')} sayı ${k[0]==='U'?'üstü':'altı'}`:k==='ust'?'3 ya da daha çok gol':k==='kg'?'iki takım da gol atar':T[k==='0'?m.h:m.a][0]+' kazanır';
 // X'te hazır metinle açılan gönderi; 280 karakteri aşarsa son satırlar kısalır (simge ve bağlantı X sayımına göre)
-const xUz=s=>[...new Intl.Segmenter().segment(s.replace(/t\.me\/\S+/g,'x'.repeat(23)))].reduce((n,g)=>n+(/\p{Extended_Pictographic}|\p{RI}/u.test(g.segment)?2:g.segment.length),0),ETI={tr:'SüperLig',cl:'ŞampiyonlarLigi',ue:'AvrupaLigi',en:'PremierLeague',es:'LaLiga',it:'SerieA',de:'Bundesliga',fr:'Ligue1',ck:'CopaDelRey',fk:'FACup',lk:'CarabaoCup',ik:'CoppaItalia',ch:'EFLChampionship',nl:'Eredivisie',pt:'LigaPortugal',be:'JupilerProLeague',sc:'SPFL',gr:'SuperLeagueGreece',sa:'SaudiProLeague',nb:'NBA',el:'EuroLeague',nf:'NFL',nh:'NHL'},xBag=(satir,lg=[])=>{const son=[`📲 t.me/${ayar('kanal')}`,'🔞 Tahmindir, bahis tavsiyesi değildir.'],l=[...satir];let n=0;while(l.length>3&&xUz([...l,'',...son].join('\n'))>280){if(n)l.pop();l.pop();n++;l.push(`➕ ${n} tahmin daha kanalda`)}// listedeki liglerin etiketleri, 280 karaktere sığdığı kadar (en çok üç lig)
+const xUz=s=>[...new Intl.Segmenter().segment(s.replace(/t\.me\/\S+/g,'x'.repeat(23)))].reduce((n,g)=>n+(/\p{Extended_Pictographic}|\p{RI}/u.test(g.segment)?2:g.segment.length),0),ETI={tr:'SüperLig',cl:'ŞampiyonlarLigi',ue:'AvrupaLigi',en:'PremierLeague',es:'LaLiga',it:'SerieA',de:'Bundesliga',fr:'Ligue1',ck:'CopaDelRey',fk:'FACup',lk:'CarabaoCup',ik:'CoppaItalia',ch:'EFLChampionship',nl:'Eredivisie',pt:'LigaPortugal',be:'JupilerProLeague',sc:'SPFL',gr:'SuperLeagueGreece',sa:'SaudiProLeague',nb:'NBA',el:'EuroLeague',nf:'NFL',nh:'NHL',...Object.fromEntries(Object.entries(EK).map(([k,v])=>[k,v[3]]))},xBag=(satir,lg=[])=>{const son=[`📲 t.me/${ayar('kanal')}`,'🔞 Tahmindir, bahis tavsiyesi değildir.'],l=[...satir];let n=0;while(l.length>3&&xUz([...l,'',...son].join('\n'))>280){if(n)l.pop();l.pop();n++;l.push(`➕ ${n} tahmin daha kanalda`)}// listedeki liglerin etiketleri, 280 karaktere sığdığı kadar (en çok üç lig)
   let e='';for(const h of['MatchXray',...[...new Set(lg)].slice(0,3).map(k=>ETI[k]).filter(Boolean)]){const y=(e?e+' ':'')+'#'+h;if(xUz([...l,'',...son,'',y].join('\n'))<=280)e=y}
   return'https://x.com/intent/post?text='+encodeURIComponent([...l,'',...son,...(e?['',e]:[])].join('\n'))};
 const ALT='18 yaş üstü içindir. xRay tahminidir, kesin değildir. Bahis tavsiyesi değildir.';
@@ -18,7 +19,7 @@ const ALT='18 yaş üstü içindir. xRay tahminidir, kesin değildir. Bahis tavs
 const AD=+tr(now,{hour:'2-digit',hour12:false})>=18?'Gecenin':'Günün';
 function listeler(saat){
   // kupaların ihtimali fazla kaba olduğu için kanala girmez
-  const w=M.filter(m=>!(V.KUP||[]).includes(m.lg)&&m.t>now+20*6e4&&m.t<now+saat*36e5&&!V.R[m.id]),used=new Set(K.flatMap(x=>x.l.map(o=>o.id)));
+  const w=M.filter(m=>!(V.KUP||[]).includes(m.lg)&&(!EK[m.lg]||V.PZ?.[m.id])&&m.t>now+20*6e4&&m.t<now+saat*36e5&&!V.R[m.id]),used=new Set(K.flatMap(x=>x.l.map(o=>o.id)));
   const en=(ks,lo,hi,n,s)=>w.filter(m=>!used.has(m.id)&&(!s||m.s===s)).map(m=>(typeof ks==='function'?ks(m):ks).filter(k=>m.d||m.n&&/^[UA]/.test(k)||k.length===1).map(k=>({id:m.id,k,p:ihtimal(m,k)})).filter(o=>o.p>=lo&&o.p<=hi).sort((a,b)=>b.p-a.p)[0]).filter(Boolean).sort((a,b)=>b.p-a.p).slice(0,n);
   const o=[],al=(ad,l,min)=>{if(l.length>=min){o.push({ad,l});l.forEach(x=>used.add(x.id))}};
   al(AD+' üçlüsü',en(['0','2','ust','kg'],.55,.9,3),2);
@@ -28,7 +29,7 @@ function listeler(saat){
   if(o.length<3)al(AD+' ikilisi',en(['0','2','ust','kg'],.5,.9,2),2);
   return o.slice(0,3)}
 let L=[];for(const s of[24,36,48,72]){L=listeler(s);if(L.length>1)break}
-const TOP={fut:'⚽',bas:'🏀',ame:'🏈',hok:'🏒'},BAY={tr:'🇹🇷',cl:'⭐',en:'🏴󠁧󠁢󠁥󠁮󠁧󠁿',es:'🇪🇸',it:'🇮🇹',de:'🇩🇪',fr:'🇫🇷',nl:'🇳🇱',pt:'🇵🇹',be:'🇧🇪',sc:'🏴󠁧󠁢󠁳󠁣󠁴󠁿',ue:'🟠',ck:'🇪🇸',fk:'🏴󠁧󠁢󠁥󠁮󠁧󠁿',lk:'🏴󠁧󠁢󠁥󠁮󠁧󠁿',ik:'🇮🇹',ch:'🏴󠁧󠁢󠁥󠁮󠁧󠁿',gr:'🇬🇷',sa:'🇸🇦',nb:'🇺🇸',el:'🇪🇺',nf:'🇺🇸',nh:'🇺🇸'},IK=a=>/üçlü/.test(a)?'🔥':/gol/.test(a)?'🥅':/sayı/.test(a)?'📊':/Sürpriz/.test(a)?'💥':'⚡',cubuk=v=>{const n=Math.max(1,Math.round(v*10));return'🟩'.repeat(n)+'⬜'.repeat(10-n)},buyuk=a=>e(a.toLocaleUpperCase('tr'));
+const TOP={fut:'⚽',bas:'🏀',ame:'🏈',hok:'🏒'},BAY={tr:'🇹🇷',cl:'⭐',en:'🏴󠁧󠁢󠁥󠁮󠁧󠁿',es:'🇪🇸',it:'🇮🇹',de:'🇩🇪',fr:'🇫🇷',nl:'🇳🇱',pt:'🇵🇹',be:'🇧🇪',sc:'🏴󠁧󠁢󠁳󠁣󠁴󠁿',ue:'🟠',ck:'🇪🇸',fk:'🏴󠁧󠁢󠁥󠁮󠁧󠁿',lk:'🏴󠁧󠁢󠁥󠁮󠁧󠁿',ik:'🇮🇹',ch:'🏴󠁧󠁢󠁥󠁮󠁧󠁿',gr:'🇬🇷',sa:'🇸🇦',nb:'🇺🇸',el:'🇪🇺',nf:'🇺🇸',nh:'🇺🇸',...Object.fromEntries(Object.entries(EK).map(([k,v])=>[k,v[2]]))},IK=a=>/üçlü/.test(a)?'🔥':/gol/.test(a)?'🥅':/sayı/.test(a)?'📊':/Sürpriz/.test(a)?'💥':'⚡',cubuk=v=>{const n=Math.max(1,Math.round(v*10));return'🟩'.repeat(n)+'⬜'.repeat(10-n)},buyuk=a=>e(a.toLocaleUpperCase('tr'));
 const metin=x=>[`${IK(x.ad)} <b>${buyuk(x.ad)}</b> ${IK(x.ad)}`,'',`🎯 Hepsinin tutma ihtimali: <b>${yuz(carp(x.l))}</b>`,cubuk(carp(x.l)),'',...x.l.flatMap(o=>{const m=by[o.id];return[`${TOP[m.s]} <b>${e(ne(m,o.k))}</b> (%${Math.round(o.p*100)})`,`🆚 ${e(T[m.h][0])} - ${e(T[m.a][0])}`,`${BAY[m.lg]} ${e(V.LG[m.lg])}  ⏰ ${tr(m.t,{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}`,...(YAY[m.lg]&&m.lg!=='nh'?[`📺 ${e(YAY[m.lg][0])}`]:[]),'']}),`🔞 <i>${ALT}</i>`].join('\n');
 const xMetin=x=>xBag([`${IK(x.ad)} ${x.ad} | tutma ihtimali ${yuz(carp(x.l))}`,'',...x.l.map(o=>{const m=by[o.id],v=` %${Math.round(o.p*100)}`;return`${TOP[m.s]} `+(/^[02]$/.test(o.k)?ne(m,o.k):`${T[m.h][0]} - ${T[m.a][0]} ${o.k==='ust'?'3+ gol':o.k==='kg'?'karşılıklı gol':ne(m,o.k).replace(' sayı','')}`)+v})],x.l.map(o=>by[o.id].lg)),dugme=(id,x)=>({inline_keyboard:[[{text:'📲 Uygulamada aç',url:`https://t.me/${bot}?startapp=${id}`}],[{text:'𝕏 X\'te paylaş',url:x}]]});
 // bütün maçları biten ama sonucu yazılmamış listeler

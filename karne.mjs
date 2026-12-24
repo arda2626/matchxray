@@ -21,5 +21,5 @@ import {existsSync,readFileSync} from 'node:fs';
 const SH=existsSync('saha.js')?JSON.parse(readFileSync('saha.js','utf8').replace(/^window\.SAHA=/,'').replace(/;\s*$/,'')).M:{},ids=new Set(Object.values(V.HF).flat()),tk={},YAY=JSON.parse(readFileSync('yayin.js','utf8').replace(/^[\s\S]*?window\.YAY=/,'').replace(/;\s*$/,''));
 const M=V.M.filter(m=>{const t=+new Date(m[4]);return ids.has(m[0])||t>now-3*GUN&&t<now+4*GUN}).map(([id,lg,h,a,t,p])=>[id,lg,h,a,t,p.map(Math.round),SH[id]?.e??0]);
 for(const k in V.T)tk[k]=V.T[k][0];
-writeFileSync('bildir.json',J({at:V.at,LG:V.LG,Y:Object.fromEntries(Object.entries(YAY).map(([k,v])=>[k,v[0]])),HF:V.HF,R:Object.fromEntries(M.filter(m=>V.R[m[0]]).map(m=>[m[0],V.R[m[0]]])),T:tk,M}));
+writeFileSync('bildir.json',J({at:V.at,LG:V.LG,YB:Object.fromEntries(Object.entries(V.YB||{}).filter(([k])=>M.some(m=>m[1]===k)).map(([k,v])=>[k,v[0]])),Y:Object.fromEntries(Object.entries(YAY).map(([k,v])=>[k,v[0]])),HF:V.HF,R:Object.fromEntries(M.filter(m=>V.R[m[0]]).map(m=>[m[0],V.R[m[0]]])),T:tk,M}));
 console.log('::notice::Karne: '+J(V.HK)+' | haftanın maçları '+J(Object.fromEntries(Object.entries(V.HF).map(([k,v])=>[k,v.length]))));

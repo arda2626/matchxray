@@ -1,10 +1,11 @@
 // kral.json: liglerin en iyileri (futbolda gol ve asist; NBA, NFL ve NHL'de başlıca sıralamalar). Günde bir kez yenilenir.
 import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+import {EK as EKL,LIGEK} from './ligler.mjs';
 const W={};new Function('window',readFileSync('veri.js','utf8'))(W);const V=W.VERI;
 // GC: takım → [ad, gol, maç] listesi; gol atma ihtimali bundan hesaplanır
 const GC={};const eski=existsSync('kral.json')?JSON.parse(readFileSync('kral.json')):{at:0,L:{}};
 if(!process.argv.includes('--zorla')&&Date.now()-new Date(eski.at)<20*36e5){console.log('kral.json güncel');process.exit()}
-const LIG={tr:'soccer/tur.1',cl:'soccer/uefa.champions',ue:'soccer/uefa.europa',en:'soccer/eng.1',es:'soccer/esp.1',it:'soccer/ita.1',de:'soccer/ger.1',fr:'soccer/fra.1',ch:'soccer/eng.2',nl:'soccer/ned.1',pt:'soccer/por.1',be:'soccer/bel.1',sc:'soccer/sco.1',gr:'soccer/gre.1',sa:'soccer/ksa.1',nb:'basketball/nba',nf:'football/nfl',nh:'hockey/nhl'};
+const LIG={tr:'soccer/tur.1',cl:'soccer/uefa.champions',ue:'soccer/uefa.europa',en:'soccer/eng.1',es:'soccer/esp.1',it:'soccer/ita.1',de:'soccer/ger.1',fr:'soccer/fra.1',ch:'soccer/eng.2',nl:'soccer/ned.1',pt:'soccer/por.1',be:'soccer/bel.1',sc:'soccer/sco.1',gr:'soccer/gre.1',sa:'soccer/ksa.1',nb:'basketball/nba',nf:'football/nfl',nh:'hockey/nhl'};for(const k of LIGEK)if(V.M.some(m=>m[1]===k&&new Date(m[4])>Date.now()))LIG[k]=EKL[k][0];
 const AD={goalsLeaders:'Gol',assistsLeaders:'Asist',goals:'Gol',assists:'Asist',pointsPerGame:'Sayı',reboundsPerGame:'Ribaund',assistsPerGame:'Asist',passingYards:'Pas yardı',rushingYards:'Koşu yardı',receivingYards:'Yakalama yardı'},SIRA=['nb','nf','nh'];
 // takım adı uygulamadaki takıma bağlanır; tanınmazsa kaynaktaki ad yazılır
 const ES=new Function('return '+readFileSync('cek.mjs','utf8').match(/\bES=(\{[\s\S]*?\n?\});/)[1])();
