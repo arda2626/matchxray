@@ -4,8 +4,8 @@ main = "servis.js"
 compatibility_date = "2026-06-01"
 workers_dev = true
 
-# api.matchxray.app adresini kendisi açar
-routes = [{ pattern = "api.matchxray.app", custom_domain = true }]
+# matchxray.app'in DNS'i bu Cloudflare hesabında değil (Sav yönetiyor), bu yüzden api.matchxray.app buraya bağlanamıyor.
+# Alan adı bu hesaba taşınırsa: routes = [{ pattern = "api.matchxray.app", custom_domain = true }]
 
 [triggers]
 crons = ["* * * * *"]
