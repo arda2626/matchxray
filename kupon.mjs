@@ -34,6 +34,6 @@ function kur(L){
   return O.map(({i,...x})=>x)}
 const gunler=[...new Set(M.map(m=>gun(m.t)))].sort().filter(g=>+new Date(g)<+new Date(bu)+8*GUN);let n=0;
 for(const g of gunler){if(E.G[g]?.length&&g<=bu)continue;const k=kur(M.filter(m=>gun(m.t)===g));if(k.length){E.G[g]=k;n+=k.length}else delete E.G[g]}
-// maçı listeden çıkan ya da 20 günden eski kupon silinir
-const ID=new Set(V.M.map(m=>m[0]));for(const g in E.G){if(+new Date(g)<now-20*GUN){delete E.G[g];continue}if(g>bu){E.G[g]=E.G[g].filter(x=>x.l.every(o=>ID.has(o.id)));if(!E.G[g].length)delete E.G[g]}}
+// maçı listeden çıkan ya da 42 günden eski kupon silinir
+const ID=new Set(V.M.map(m=>m[0]));for(const g in E.G){if(+new Date(g)<now-42*GUN){delete E.G[g];continue}if(g>bu){E.G[g]=E.G[g].filter(x=>x.l.every(o=>ID.has(o.id)));if(!E.G[g].length)delete E.G[g]}}
 kupYaz(E);console.log(`Kupon: ${Object.keys(E.G).length} gün, ${n} kupon yazıldı`);
