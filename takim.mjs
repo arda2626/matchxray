@@ -3,8 +3,8 @@
 // I: kaynaktaki takım numarası → takım, N: uygulamada olmayan rakiplerin adı
 import {readFileSync,writeFileSync,existsSync} from 'node:fs';
 import {oku} from './hesap.mjs';
-import {BASEK,VOLL} from './ligler.mjs';
-const V=oku(),G=JSON.parse(readFileSync('gecmis.json','utf8')),Y=process.argv[2]?JSON.parse(readFileSync(process.argv[2],'utf8')):{},E=existsSync('takim.json')?JSON.parse(readFileSync('takim.json','utf8')):{I:{},N:{}},AY=['nb','nf','nh','el',...BASEK,...VOLL];
+import {BASEK,VOLL as VOLA,SPD} from './ligler.mjs';
+const VOLL=[...VOLA,...SPD];const V=oku(),G=JSON.parse(readFileSync('gecmis.json','utf8')),Y=process.argv[2]?JSON.parse(readFileSync(process.argv[2],'utf8')):{},E=existsSync('takim.json')?JSON.parse(readFileSync('takim.json','utf8')):{I:{},N:{}},AY=['nb','nf','nh','el',...BASEK,...VOLL];
 const I=E.I,N=E.N,kn=(l,i)=>(AY.includes(l)?l:'f')+i;
 for(const[i,k]of Object.entries(Y.no||{}))I[i]=k;
 for(const x of Y.mac||[])if(x.ki){I[kn(x.lg,x.ki[0])]=x.h;I[kn(x.lg,x.ki[1])]=x.a}

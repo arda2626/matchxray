@@ -1,4 +1,5 @@
 // Güç modeli: bütün geçmiş maçları tarih sırasıyla oynatır, her maçtan sonra takımların güçlerini günceller.
+import {SPO} from './ligler.mjs';
 const poi=(l,n=10)=>{const r=[Math.exp(-l)];for(let k=1;k<=n;k++)r.push(r[k-1]*l/k);return r};
 export function dc(lh,la,rho=0){const x=poi(lh),y=poi(la),p=[0,0,0];let s=0,o=0,b=0;for(let i=0;i<=10;i++)for(let j=0;j<=10;j++){let v=x[i]*y[j];if(i<2&&j<2)v*=i&&j?1-rho:i?1+la*rho:j?1+lh*rho:1-lh*la*rho;s+=v;p[i>j?0:i===j?1:2]+=v;if(i+j>2)o+=v;if(i&&j)b+=v}return{p:p.map(v=>v/s),over:o/s,both:b/s}}
 export const Fi=x=>{const t=1/(1+.2316419*Math.abs(x)),d=.3989423*Math.exp(-x*x/2)*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return x>0?1-d:d};
@@ -22,7 +23,8 @@ export function futbol(M,P=FP){
 export const SP={nb:{k:.0413,cay:.45,H:1.84,sig:14.3,b2b:3,cap:83,yeni:4,kt:.075},el:{k:.0188,cay:.75,H:3.04,sig:8.15,b2b:0,cap:44,yeni:1,kt:.05},nf:{k:.1138,cay:.7,H:1.36,sig:13.54,b2b:0,cap:21,yeni:.5,kt:.0625},nh:{k:.015,cay:.2,H:.3,sig:2.35,b2b:.5,cap:7,yeni:0,kt:.02},gl:{k:.035,cay:.5,H:2.5,sig:18,b2b:2,cap:83,yeni:3,kt:.075},bl:{k:.035,cay:.2,H:1.5,sig:15,b2b:2,cap:60,yeni:1,kt:.075}};
 // voleybol: güç, set farkı ile sayı farkının karışımından; 2.402 maçın sınavında kazananı %74 bildi
 for(const l of['va','vb','vc','vl','vd','vf','vm','vn','vg','vh','vi','vj'])SP[l]={k:.1,cay:.75,H:.2,sig:2,b2b:0,cap:4,yeni:3,kt:0};
-export const marj=(l,m)=>/^v[abcdfghijlmn]$/.test(l)&&m.length===10?[.3*(m[4]-m[5])+(m[8]+m[9]?14*(m[8]-m[9])/(m[8]+m[9]):0),0]:[m[4],m[5]];
+for(const l in SPO)SP[l]=SPO[l][3]==='vol'?SP.va:SPO[l][3]==='hok'?{...SP.nh,k:.03,cay:.4}:{k:.035,cay:.5,H:2.8,sig:13,b2b:1,cap:50,yeni:3,kt:.075};
+export const marj=(l,m)=>(/^v[abcdfghijlmn]$/.test(l)&&!SPO[l]||SPO[l]?.[3]==='vol')&&m.length===10?[.3*(m[4]-m[5])+(m[8]+m[9]?14*(m[8]-m[9])/(m[8]+m[9]):0),0]:[m[4],m[5]];
 export function fark(P){const R={},O={},N={},sez={},son={};let ort=null;
   const tah=m=>{const f=t=>son[t]&&m.t-son[t]<30*36e5?1:0;return{mu:(R[m.h]||0)-(R[m.a]||0)+(m.n?0:P.H)-P.b2b*(f(m.h)-f(m.a)),t:(ort??0)*2+(O[m.h]||0)+(O[m.a]||0)}};
   const isle=(m,yaz)=>{const y=new Date(m.t-200*864e5).getUTCFullYear();for(const t of[m.h,m.a])if(sez[t]!==y){R[t]=(R[t]||0)*P.cay;O[t]=(O[t]||0)*P.cay;N[t]=0;sez[t]=y}

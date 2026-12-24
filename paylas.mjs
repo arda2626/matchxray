@@ -1,6 +1,6 @@
 // Günde iki kez en çok 3 tahmin listesini kanala gönderir, biten listelerin sonucunu yazar.
 // Gizli anahtar GitHub Secrets'tan okunur, dosyaya yazılmaz. Deneme: node paylas.mjs --dene [tarih]
-import {EK,VOL} from './ligler.mjs';
+import {EK,VOL,SPO} from './ligler.mjs';
 import {writeFileSync,readFileSync,existsSync} from 'node:fs';
 import {oku,maclar,ihtimal,tuttu} from './hesap.mjs';
 const DENE=process.argv.includes('--dene'),tar=process.argv.find(x=>/^20\d\d-/.test(x)),now=tar?+new Date(tar):Date.now();
@@ -19,7 +19,7 @@ const ALT='18 yaş üstü içindir. xRay tahminidir, kesin değildir. Bahis tavs
 const AD=+tr(now,{hour:'2-digit',hour12:false})>=18?'Gecenin':'Günün';
 function listeler(saat){
   // kupaların ihtimali fazla kaba olduğu için kanala girmez
-  const w=M.filter(m=>!(V.KUP||[]).includes(m.lg)&&(!EK[m.lg]||V.PZ?.[m.id])&&m.t>now+20*6e4&&m.t<now+saat*36e5&&!V.R[m.id]),used=new Set(K.flatMap(x=>x.l.map(o=>o.id)));
+  const w=M.filter(m=>!SPO[m.lg]&&!(V.KUP||[]).includes(m.lg)&&(!EK[m.lg]||V.PZ?.[m.id])&&m.t>now+20*6e4&&m.t<now+saat*36e5&&!V.R[m.id]),used=new Set(K.flatMap(x=>x.l.map(o=>o.id)));
   const en=(ks,lo,hi,n,s)=>w.filter(m=>!used.has(m.id)&&(!s||m.s===s)).map(m=>(typeof ks==='function'?ks(m):ks).filter(k=>m.d||m.n&&/^[UA]/.test(k)||k.length===1).map(k=>({id:m.id,k,p:ihtimal(m,k)})).filter(o=>o.p>=lo&&o.p<=hi).sort((a,b)=>b.p-a.p)[0]).filter(Boolean).sort((a,b)=>b.p-a.p).slice(0,n);
   const o=[],al=(ad,l,min)=>{if(l.length>=min){o.push({ad,l});l.forEach(x=>used.add(x.id))}};
   al(AD+' üçlüsü',en(['0','2','ust','kg'],.55,.9,3),2);
@@ -36,7 +36,9 @@ const xMetin=x=>xBag([`${IK(x.ad)} ${x.ad} | tutma ihtimali ${yuz(carp(x.l))}`,'
 const biten=K.filter(x=>!x.b&&x.l.every(o=>V.R[o.id]&&by[o.id])),son=()=>{const t=K.filter(x=>x.b&&!x.hafta),k=t.filter(x=>x.b==='t').length,bek=t.reduce((s,x)=>s+carp(x.l),0);return['🎟️ <b>KUPON SONUÇLARI</b> 🎟️','',...biten.flatMap(x=>[`${x.b==='t'?'🎉':'😔'} <b>${x.ad}</b> (${tr(x.at,{day:'numeric',month:'long'})}): <b>${x.b==='t'?'TUTTU':'yattı'}</b>`,...x.l.map(o=>`${tuttu(V.R[o.id],o.k)?'✅':'❌'} ${TOP[by[o.id].s]} ${e(ne(by[o.id],o.k))}, skor ${V.R[o.id].join('-')}`),'']),`📈 Bugüne kadar ${t.length} kuponun ${k} tanesi tuttu. xRay ${bek.toLocaleString('tr-TR',{maximumFractionDigits:1})} tane bekliyordu.`].join('\n')};
 // bağlantı hiç kurulamazsa yeniden dener; istek gönderildikten sonra denemez, aynı mesaj iki kez gitmesin
 const dene=async(u,o)=>{for(let i=0;;i++)try{return await fetch(u,o)}catch(e){const c=[e.cause?.code,...(e.cause?.errors||[]).map(x=>x.code)];if(i>4||!c.some(x=>['ETIMEDOUT','ECONNREFUSED','ENETUNREACH','EHOSTUNREACH','ENOTFOUND','EAI_AGAIN','UND_ERR_CONNECT_TIMEOUT'].includes(x)))throw e;console.log('Telegram bağlantısı kurulamadı, yeniden deneniyor');await new Promise(z=>setTimeout(z,5000*(i+1)))}};
-async function api(m,b={}){const r=await(await dene(`https://api.telegram.org/bot${process.env.BOT_TOKEN.trim()}/${m}`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)})).json();if(!r.ok)throw Error(`Telegram reddetti, ${m}: ${r.description}`);return r.result}
+// yalnızca bilgi soran istekler her hatada yeniden denenebilir
+const okur=async(u,o)=>{for(let i=0;;i++)try{return await dene(u,o)}catch(e){if(i>3)throw e;await new Promise(z=>setTimeout(z,4000*(i+1)))}};
+async function api(m,b={}){const r=await(await(/^get/.test(m)?okur:dene)(`https://api.telegram.org/bot${process.env.BOT_TOKEN.trim()}/${m}`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)})).json();if(!r.ok)throw Error(`Telegram reddetti, ${m}: ${r.description}`);return r.result}
 const yolla=async(text,l,xb)=>{const b={chat_id:kanal,text,parse_mode:'HTML',link_preview_options:{is_disabled:true},...(bot?{reply_markup:dugme(l?'m_'+l[0].id:'kup',xb)}:{})};if(DENE)console.log(text+(process.argv.includes('--x')?'\n[X] '+decodeURIComponent(xb.split('text=')[1])+'\n'+xUz(decodeURIComponent(xb.split('text=')[1])):'')+'\n----');else return(await api('sendMessage',b)).message_id},yaz=()=>DENE||writeFileSync(D,JSON.stringify(K,null,1)+'\n');
 if(process.argv.includes('--biten')&&!biten.length){console.log('Biten kupon yok');process.exit()}
 if(!DENE){if(!process.env.BOT_TOKEN)throw Error('BOT_TOKEN gizli bilgisi girilmemiş');const me=await api('getMe'),u=await api('getChatMember',{chat_id:kanal,user_id:me.id});if(!u.can_post_messages)throw Error('Bot kanalda mesaj gönderme izinli yönetici değil');console.log('Bot:',me.username,'| kanalda yazabilir');if(me.username.toLowerCase()!==bot.toLowerCase())throw Error('Anahtar başka bir bota ait: '+me.username);if(process.env.KONTROL==='true'){console.log('Yalnızca kontrol, mesaj gönderilmedi');process.exit()}}
@@ -50,6 +52,8 @@ const hafta=new Date(now+3*36e5-((new Date(now+3*36e5).getUTCDay()+6)%7+7)*864e5
 // haftalık karne yalnızca paylaşılan kuponlardan
 if(pzt&&!K.some(x=>x.hafta===hafta)){const gn=t=>tr(t,{day:'numeric',month:'long'}),t0=+new Date(hafta+'T09:00Z'),b0=+new Date(hafta+'T00:00Z')-108e5,W=K.filter(x=>x.b&&!x.hafta&&x.at>=b0&&x.at<b0+7*864e5),n=W.length,b=W.filter(x=>x.b==='t').length;
   if(n>=3){const sr=W.map(x=>`${x.b==='t'?'✅':'❌'} ${x.ad} (${tr(x.at,{day:'numeric',month:'long'})})`);await yolla(['📋 <b>HAFTANIN KUPON KARNESİ</b>',gn(t0)+' - '+gn(t0+6*864e5),'',`🎟️ <b>${n} kuponun ${b} tanesi tuttu</b>`,`xRay ${W.reduce((s,x)=>s+carp(x.l),0).toFixed(1).replace('.',',')} tane bekliyordu.`,'',...sr,'',`🔞 <i>${ALT}</i>`].join('\n'),null,xBag([`📋 Haftanın kupon karnesi: ${n} kuponun ${b} tanesi tuttu`]));K.push({hafta,at:0,l:[],b:'h'});yaz()}}
+// zamanlı iş saatler sonra çalışırsa (gece yarısı, öğleden sonra) paylaşım yapılmaz: yalnızca 10-15 ve 22-24 arası
+const sa_=+tr(now,{hour:'2-digit',hour12:false})%24;if(process.env.ZAMANLI==='true'&&!(sa_>=10&&sa_<15||sa_>=22)){console.log('Paylaşım saati değil');process.exit()}
 const bugun=gun(now),var_=K.filter(x=>now-x.at<8*36e5).length;
 // son 8 saatte paylaşım yapıldıysa gönderme (günde iki kez, 12 saat arayla); daha önce paylaşılmış aynı liste tekrar gitmez
 const anahtar=l=>l.map(o=>o.id+o.k).sort().join();const eski=new Set(K.map(x=>anahtar(x.l)));
