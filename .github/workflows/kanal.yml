@@ -27,6 +27,23 @@ jobs:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           KONTROL: ${{ inputs.kontrol }}
           DUZELT: ${{ inputs.duzelt }}
+      # tutan kupon varsa ve X anahtarları girildiyse kartı X'te paylaşılır
+      - id: x
+        if: ${{ !cancelled() && !inputs.kontrol && !inputs.duzelt }}
+        env:
+          VAR: ${{ secrets.X_TOKEN_SECRET != '' }}
+        run: |
+          [ "$VAR" = true ] && node xat.mjs --var | grep '^var=1$' >> "$GITHUB_OUTPUT" || echo "X atlandı"
+      - if: ${{ steps.x.outputs.var == '1' }}
+        continue-on-error: true
+        run: |
+          npm i --no-save --silent playwright@1 && npx playwright install --with-deps chromium-headless-shell > /dev/null
+          node xat.mjs
+        env:
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_TOKEN: ${{ secrets.X_TOKEN }}
+          X_TOKEN_SECRET: ${{ secrets.X_TOKEN_SECRET }}
       - if: always()
         run: |
           [ -f gonderilen.json ] || exit 0
