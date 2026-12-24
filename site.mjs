@@ -34,7 +34,7 @@ const takA=k=>TS[k]?`<a href="/takim/${TS[k]}/">${e(T[k][0])}</a>`:e(T[k][0]),ra
 rmSync('m',{recursive:true,force:true});mkdirSync('m');
 for(const m of L){const p=r3(m.p),fut=m.s==='fut',en=p.indexOf(Math.max(...p)),kim=en===1?'beraberlik':[m.H,,m.A][en],k=YAY[m.lg],kanal=V.TV?.[m.id]||(k&&m.lg!=='nh'?k[0]:null),lig=V.LG[m.lg];
   const kupa=(V.KUP||[]).includes(m.lg),t=x=>m.lg==='cl'?V.CLS[x]&&[0,...V.CLS[x]]:m.lg==='ue'?V.UES?.[x]&&[0,...V.UES[x]]:kupa?null:T[x],h=t(m.h),a=t(m.a);
-  const bas=m.r?`${m.H} - ${m.A} maç sonucu: ${m.r.join('-')}`:`${m.H} - ${m.A} tahmini: saat kaçta, hangi kanalda?`;
+  const bas=m.r?`${m.H} - ${m.A} maç sonucu: ${m.r.join('-')}`:(b=>b.length>66?`${m.H} - ${m.A} maç tahmini`:b)(`${m.H} - ${m.A} tahmini: saat kaçta, hangi kanalda?`);
   const ac=m.r?`${lig}, ${uzun(m.t)}. ${m.H} - ${m.A} maçı ${m.r.join('-')} bitti. Maç öncesi ihtimaller ve xRay’in tahmini.`:`${m.H} - ${m.A} maçı ${tr(m.t,{day:'numeric',month:'long',weekday:'long'})}, saat ${saat(m.t)}.${kanal?` Yayın: ${kanal}.`:''} Kazanma ihtimali: ${m.H} %${p[0]}${fut?`, beraberlik %${p[1]}`:''}, ${m.A} %${p[2]}.`;
   const ek=[];if(m.d){ek.push(['3 ya da daha çok gol',m.d.over],['İki takım da gol atar',m.d.both])}if(m.n){const s={nb:18,gl:19.5,bl:18.5}[m.lg]||15.5;ek.push([`Toplam ${String(m.n.c).replace('.',',')} sayı üstü`,Fi((m.n.t-m.n.c)/s)])}
   const kp=IST.P[m.id],kh=IST.T[m.h],ka=IST.T[m.a],ks=IST.S[m.id],o1=v=>v.toFixed(1).replace('.',','),sat=(n,f)=>`<tr><td>${n}</td><td>${f(kh)}</td><td>${f(ka)}</td></tr>`,bas2=`<tr><th></th><th>${e(m.H)}</th><th>${e(m.A)}</th></tr>`;
