@@ -1,8 +1,9 @@
 import json,urllib.request as U,re
 def g(u):
     try:return json.load(U.urlopen(U.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=30))
-    except Exception as e:return {'err':str(e)}
+    except Exception as e:return {}
 B='https://site.api.espn.com/apis/site/v2/sports/soccer/'
-for y,d in(('eng.1','20261220'),('eng.1','20261219'),('tur.1','20261220'),('esp.1','20261220')):
-    for e in g(B+y+'/scoreboard?dates='+d).get('events',[])[:2]:
-        s=g(B+y+'/summary?event='+e['id']);c=s.get('commentary') or [];print(y,e['name'],len(c),[ (x.get('time',{}).get('displayValue'),x['text'][:90]) for x in c if re.search('added|injury time|stoppage',x.get('text',''),re.I)][:4],[k for k in s if 'added' in k.lower()], [ (x.get('clock'),x.get('type',{}).get('text')) for x in s.get('keyEvents',[]) if re.search('half|end|start',x.get('type',{}).get('text',''),re.I)][:4])
+for y in 'tur.1 uefa.champions uefa.europa eng.1 esp.1 ita.1 ger.1 fra.1 esp.copa_del_rey eng.fa eng.league_cup ita.coppa_italia eng.2 ned.1 por.1 bel.1 sco.1 gre.1 ksa.1 ger.2 esp.2 ita.2 usa.1 bra.1 arg.1 mex.1 eng.3'.split():
+    ev=[e for e in g(B+y+'/scoreboard?limit=60&dates=20261115-20261223').get('events',[]) if e['status']['type'].get('state')=='post'][-4:];r=[]
+    for e in ev:r.append(sum('of added time' in x.get('text','') for x in g(B+y+'/summary?event='+e['id']).get('commentary') or []))
+    print('LIG',y,r)
