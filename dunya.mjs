@@ -28,7 +28,7 @@ const takim=(k,t,iso,yaz)=>{if(iso==='TR'){const s=sade(t.name),z=TRAD[s]||trT[s
   const h=sade(t.name).replace(/\b(fc|sc|fk|cf|ac|al|el|club|cd|sk|if|bk)\b/g,'').replace(/[^a-z0-9]/g,'').toUpperCase()||'T'+t.id;let z=[3,4,5].map(i=>k+h.slice(0,i)).concat([2,3,4,5,6,7,8,9].map(i=>k+h.slice(0,3)+i)).find(x=>/^..[A-Z0-9]{2,5}$/.test(x)&&!V.T[x]&&!Y.takim[x]);if(!z)return[null,n];const ad=temiz(t.name);Y.takim[z]={ad:ad.length>24?ad.slice(0,23).trim()+'.':ad,renk:RENK[t.id%RENK.length]};yeniK[n]=z;(Y.no??={})['f'+n]=z;return[z,n]};
 const kotu=x=>VAR.has(x.league.id)||/U-?\d\d|Youth|Reserve|Primavera|Junior|Development|Friendlies/i.test(x.league.name+' '+x.teams.home.name)||/\bU\d\d\b/.test(x.teams.away.name);
 // 1) MAÇLAR
-const F=[],gunler=[now-GUN,now,now+GUN].map(yd);let tamam=0;for(const g of gunler){const j=await al('fixtures?date='+g);if(j){tamam++;for(const x of j.response||[])if(!kotu(x))F.push(x)}}
+const F=[],gunler=[now-GUN,now,now+GUN].map(yd);let tamam=0;for(const g of [gunler[1],gunler[2],gunler[0]]){const j=await al('fixtures?date='+g);if(j){tamam++;for(const x of j.response||[])if(!kotu(x))F.push(x)}}
 // kupa olmayan liglerin biten maçı canlı skor kaynağından da işlenir; böylece sonuç günlük sorgu bitse de gelir
 {const bek=V.M.filter(m=>V.SS?.[m[0]]&&!V.R[m[0]]&&EK[m[1]]?.[4]!=='kupa'&&+new Date(m[4])<now-105*6e4&&now-new Date(m[4])<3*GUN);let n=0;
   if(bek.length){const R=new Map;for(const g of new Set(bek.map(m=>m[4].slice(0,10))))try{const j=await(await fetch(`https://sportscore.com/api/v1/fixtures/?sport=football&date=${g}&limit=500`,{headers:{'user-agent':'matchxray.app'},signal:AbortSignal.timeout(30000)})).json();for(const x of j.matches||[])R.set(String(x.url).split('/').filter(Boolean).at(-1),x)}catch(e){}
@@ -72,7 +72,8 @@ for(const i in D.ist)if(now-D.ist[i][0]>12*GUN)delete D.ist[i];
 const eksik=x=>{const[,h]=takim('',x.teams.home,L[x.league.id][5]),[,a]=takim('',x.teams.away,L[x.league.id][5]);return!D.oran[x.fixture.id]&&!(D.ist[h]&&D.ist[a])};
 let b_=8;for(const x of yak.filter(eksik).sort((a,b)=>(L[b.league.id][5]==='TR')-(L[a.league.id][5]==='TR')||ONCE.includes(b.league.id)-ONCE.includes(a.league.id)||a.fixture.timestamp-b.fixture.timestamp)){if(kal<26)break;if(b_-->0){const o=(await al('odds?fixture='+x.fixture.id+'&bookmaker=8'))?.response?.[0];if(o&&oranYaz(o))continue}if(L[x.league.id][4]==='kupa')continue;const p=(await al('predictions?fixture='+x.fixture.id))?.response?.[0];if(!p)continue;for(const s of['home','away']){const t=p.teams[s].league,n=t?.fixtures?.played?.total||0,[,id]=takim('',x.teams[s],L[x.league.id][5]);D.ist[id]=[now,n,+t?.goals?.for?.total?.total||0,+t?.goals?.against?.total?.total||0]}}
 // 5) YAZ
-let nm=0,ns=0,yok=0;const tamK=new Set(ligler.map(l=>L[l.id][0]));Y.tam=[...(Y.tam||[]),...tamK];
+let nm=0,ns=0,yok=0;const tamK=new Set(ligler.map(l=>L[l.id][0]));// gün listelerinden biri bile gelmediyse (günlük sorgu bitti) liste eksiktir: eldeki maçlar silinmez
+if(tamam===gunler.length)Y.tam=[...(Y.tam||[]),...tamK];else console.log(`::warning::dünya ligleri eksik geldi (${tamam}/${gunler.length} gün), eldeki maçlar korunuyor`);
 for(const x of F){const l=L[x.league.id],k=l[0],t=+new Date(x.fixture.date),bit=['FT','AET','PEN'].includes(x.fixture.status.short);
   if(!yak.includes(x)&&SS[x.fixture.id]){const[h]=takim(k,x.teams.home,l[5]),[a]=takim(k,x.teams.away,l[5]);if(h&&a)Y.ss.push([k,h,a,x.fixture.date.slice(0,16)+'Z',SS[x.fixture.id]])}
   if(bit){const[h]=takim(k,x.teams.home,l[5]),[a]=takim(k,x.teams.away,l[5]),v=h&&a&&V.M.find(m=>m[1]===k&&m[2]===h&&m[3]===a&&Math.abs(new Date(m[4])-t)<2*GUN);if(v&&!V.R[v[0]]&&now>t+90*6e4&&Number.isInteger(x.score.fulltime.home)){Y.sonuc[v[0]]=[x.score.fulltime.home,x.score.fulltime.away];ns++}continue}
