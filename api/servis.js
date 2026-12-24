@@ -40,12 +40,12 @@ export class Kayit{
       if(y==='/sayi'){const n=q=>this.q(q)[0].n;return C({gun:this.q('SELECT g,k,n FROM gun ORDER BY g DESC LIMIT 240'),bildirim:n('SELECT COUNT(DISTINCT u) n FROM takip'),lig:n('SELECT COUNT(*) n FROM lig'),uye:n('SELECT COUNT(DISTINCT u) n FROM uye'),tahmin:n('SELECT COUNT(*) n FROM tahmin')})}return C(await this.istek(y,x.w,x.d))}catch(h){return C({hata:h.soyle||'Şu an olmadı, biraz sonra yeniden dene.'},h.soyle?400:500)}}
   // küçük liglerin atak grafiği: süren maçların toplam atak sayıları sırayla sorulup dakikasıyla saklanır, 3 gün sonra silinir. Kaynak: SportScore
   // dakikada en çok 7 istek; istatistiği olmayan maç 15 dakikada bir, biten maç bir daha sorulmaz
-  async gsaat(){const n=Date.now();if(!this.gs||n-this.gt>6e5){const r=await fetch(SITE+'/bildir.json?z='+Math.floor(n/6e5));if(r.ok){this.gs=(await r.json()).SS||[];this.gt=n}}
+  async gsaat(){const n=Date.now();if(this.ayar('gsy')!=='1'){this.q('UPDATE grm SET z=0');this.ayar('gsy','1')}if(!this.gs||n-this.gt>6e5){const r=await fetch(SITE+'/bildir.json?z='+Math.floor(n/6e5));if(r.ok){this.gs=(await r.json()).SS||[];this.gt=n}}
     const D=Object.fromEntries(this.q('SELECT m,t,z,n FROM grm').map(r=>[r.m,r])),L=(this.gs||[]).filter(([m,t])=>n>t+6e4&&n<t+150*6e4&&!D[m]?.z&&n-(D[m]?.t||0)>((D[m]?.n||0)>2?15:.8)*6e4).sort((a,b)=>(D[a[0]]?.t||0)-(D[b[0]]?.t||0)).slice(0,7);
     await Promise.allSettled(L.map(async([m])=>{const r=await fetch(`https://sportscore.com/api/widget/match/?sport=football&id=${m}&src=matchxray.app`,{headers:{accept:'application/json'}});this.gh=r.status;if(!r.ok)return;const x=(await r.json()).match||{},f=x.status==='finished',v=k=>{const s=(x.stats||[]).find(s=>s.label===k);return s?[+s.home||0,+s.away||0]:null},A=v('Attacks'),T=v('Dangerous Attacks');
       let d=parseInt(x.live_minute)||0;const h=/half.?time|^ht$|break/i.test(x.status_text||'');if(h)d=45;else if(f)d=90;else if(/1st/i.test(x.status_text||''))d=Math.min(45,d);d=Math.min(90,d);const var_=A&&T&&A[0]+A[1]>0;
-      this.q('INSERT INTO grm VALUES(?,?,?,?) ON CONFLICT(m) DO UPDATE SET t=excluded.t,z=excluded.z,n=CASE WHEN excluded.n=0 THEN 0 ELSE n+1 END',m,n,f||x.coverage_mlive===true?1:0,var_?0:1); // canlı saha olan maçta grafik gösterilmez, bir daha sorulmaz
-      if(var_&&d>0&&x.coverage_mlive!==true&&(x.status==='live'||f))this.q('INSERT OR REPLACE INTO grf VALUES(?,?,?,?,?,?)',m,d,A[0],A[1],T[0],T[1])}));
+      this.q('INSERT INTO grm VALUES(?,?,?,?) ON CONFLICT(m) DO UPDATE SET t=excluded.t,z=excluded.z,n=CASE WHEN excluded.n=0 THEN 0 ELSE n+1 END',m,n,f?1:0,var_?0:1);
+      if(var_&&d>0&&(x.status==='live'||f))this.q('INSERT OR REPLACE INTO grf VALUES(?,?,?,?,?,?)',m,d,A[0],A[1],T[0],T[1])}));
     if(Math.floor(n/6e4)%360===0){this.q('DELETE FROM grf WHERE m IN (SELECT m FROM grm WHERE t<?)',n-3*864e5);this.q('DELETE FROM grm WHERE t<?',n-3*864e5)}}
   ayar(k,v){if(v===undefined)return this.q('SELECT v FROM ayar WHERE k=?',k)[0]?.v;this.q('INSERT OR REPLACE INTO ayar VALUES(?,?)',k,String(v))}
   // maç listesi siteden gelir, 2 dakika bellekte tutulur
