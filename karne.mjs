@@ -25,5 +25,5 @@ writeFileSync('bildir.json',J({at:V.at,IY:(existsSync('kupon.json')?JSON.parse(r
   // verisi az maçlar (tahminsiz) da bildirim alabilsin; SM: futbol dışı liglerin simgesi
   AZ:(V.AZ||[]).filter(m=>{const t=+new Date(m[4]);return t>now-864e5&&t<now+3*GUN}).map(([id,lg,h,a,t])=>[id,lg,h,a,t,null,SH[id]?.e??0]),AR:Object.fromEntries((V.AZ||[]).filter(m=>V.R[m[0]]&&+new Date(m[4])>now-864e5).map(m=>[m[0],V.R[m[0]]])),SM:Object.fromEntries(Object.entries(V.SP).flatMap(([k,v])=>k==='fut'?[]:v[1].map(l=>[l,{bas:'🏀',vol:'🏐',ame:'🏈',hok:'🏒',hen:'🤾',mma:'🥊',bey:'⚾',rug:'🏉',afl:'🏉'}[k]||'🏅']))),R:Object.fromEntries(M.filter(m=>V.R[m[0]]).map(m=>[m[0],V.R[m[0]]])),T:tk,M,
   // atak grafiği için servisin izleyeceği maçlar: SportScore numarası ve başlama saati
-  SS:Object.entries(V.SS||{}).map(([i,n])=>{const m=[...V.M,...(V.AZ||[])].find(m=>m[0]===i);return m&&[n,+new Date(m[4])]}).filter(x=>x&&x[1]>Date.now()-4*36e5&&x[1]<Date.now()+3*864e5)}));
+  SS:Object.entries(V.SS||{}).map(([i,n])=>{const m=[...V.M,...(V.AZ||[])].find(m=>m[0]===i);return m&&[n,+new Date(m[4]),i,(V.KUP||[]).includes(m[1])?1:0]}).filter(x=>x&&x[1]>Date.now()-4*36e5&&x[1]<Date.now()+3*864e5)}));
 console.log('::notice::Karne: '+J(V.HK)+' | haftanın maçları '+J(Object.fromEntries(Object.entries(V.HF).map(([k,v])=>[k,v.length]))));
