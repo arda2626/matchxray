@@ -1457,7 +1457,7 @@ window.VERI={
 "eyENT":["El Entag EL Harby",0,0,0,0,0],
 "eyMAS":["Masar",0,0,0,0,0],
 "eyISM":["Ismaily SC",0,0,0,0,0],
-"eyTEA":["Team",0,0,0,0,0],
+"eyTEA":["Team FC",0,0,0,0,0],
 "eyHAR":["Haras El Hodood",0,0,0,0,0],
 "eyMAL":["Maleyet Kafr El Zayiat",0,0,0,0,0],
 "eyLAV":["La Viena FC",0,0,0,0,0],
