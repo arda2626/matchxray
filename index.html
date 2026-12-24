@@ -450,7 +450,8 @@ const kirS={};let cnSt=0;async function cnSS(l,al,koy,yn){if(!l.length||Date.now
   // günün listesinde kart ve ilk yarı skoru yok: ekran bekletilmeden arkadan sorulur. Hiç sorulmamış maçların hepsi, sonra her turda sırayla 6 maç
   const D=l.filter(m=>R.get(ssn(m))?.status==='live'&&!R.get(ssn(m)).incidents),yn_=D.filter(m=>!kirS[m.id]),q=[...yn_.slice(0,24),...D.filter(m=>kirS[m.id]).sort((a,b)=>(!CN[b.id]?.iy&&CN[b.id]?.min>45)-(!CN[a.id]?.iy&&CN[a.id]?.min>45)||kirS[a.id]-kirS[b.id]).slice(0,Math.max(0,6-yn_.length))];
   (async()=>{for(let i=0;i<q.length;i+=6){if(i)await new Promise(z=>setTimeout(z,900));const n=yn.length;await Promise.allSettled(q.slice(i,i+6).map(async m=>{kirS[m.id]=Date.now();const x=(await al(K+`widget/match/?sport=football&id=${ssn(m)}&src=matchxray.app`)).match;if(x)koy(m,cnK(m,x))}));if(yn.length>n&&!document.hidden)cnC([...new Set(yn.slice(n))])}})()}
-if(o.n)L.d+=` (+${o.n})`}
+// hakemin gösterdiği uzatma dakikası: ESPN'in maç anlatımında geçer (her ligde yok). Yalnızca devre sonuna gelince, bulunana kadar dakikada bir sorulur
+const UZT={};async function uzE(m,L,q,al){const b=q>1?90:45;if(L.dk<b)return;const o=UZT[m.id+b]??={z:0,n:0};if(!o.n&&Date.now()-o.z>5e4){o.z=Date.now();try{const y=YOL[m.lg],j=await al(`https://site.api.espn.com/apis/site/v2/sports/soccer/${y}/summary?event=${SH.M[m.id].e}`);for(const c of j.commentary||[]){const k=/announced (\d+) minutes? of added time/i.exec(c.text||'');if(k&&parseInt(c.time?.displayValue)===b)o.n=+k[1]}}catch(e){}}if(o.n)L.d+=` (+${o.n})`}
 const cnS={},cnY=m=>Date.now()-m.t<(m.s==='ten'?6:4.5)*36e5,
   // süren maçlar 30 saniyede bir; son 5 günün sonucu gelmemiş maçları açılışta bir kez, sonra 10 dakikada bir
   cnW=()=>MZ.filter(m=>!rz(m.id)&&!['post','x'].includes(CN[m.id]?.st)&&m.t-Date.now()<18e4&&(cnY(m)||Date.now()-m.t<5*864e5&&Date.now()-(cnS[m.id]||0)>6e5)&&(m.s==='ten'||SH.M[m.id]?.e||ssn(m)));
