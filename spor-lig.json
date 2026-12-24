@@ -100,5 +100,19 @@
 "bas:242":["ds","İtalya Basketbol Serie A2","🇮🇹","ItalyaSerieA2","bas"],
 "bas:94":["dt","İspanya Kadınlar Basketbol Liga Femenina","🇪🇸","IspanyaLigaFemeninaW","bas"],
 "bas:409":["la","Lübnan Basketbol 1. Lig","🇱🇧","LubnanDivision1","bas"],
-"bas:260":["pu","Portekiz Kadınlar LFB","🇵🇹","PortekizLfbWomen","bas"]
+"bas:260":["pu","Portekiz Kadınlar LFB","🇵🇹","PortekizLfbWomen","bas"],
+"hen:96":["rw","Rusya Kadınlar Hentbol Kupası","🇷🇺","RusyaRussianCupWomen","hen"],
+"hen:93":["du","Rusya Hentbol Kupası","🇷🇺","RusyaRussianCup","hen"],
+"hen:6":["dv","Belarus Hentbol 1. Lig","🇧🇾","BelarusDivision1","hen"],
+"hen:92":["re","Rusya Kadınlar Hentbol Süper Lig","🇷🇺","RusyaSuperleagueWomen","hen"],
+"hen:39":["gb","Almanya Hentbol Bundesliga","🇩🇪","AlmanyaBundesliga","hen"],
+"hen:43":["gu","Almanya Hentbol 2. Bundesliga","🇩🇪","Almanya2Bundesliga","hen"],
+"hen:103":["dw","İspanya Hentbol Liga ASOBAL","🇪🇸","IspanyaLigaAsobal","hen"],
+"hen:45":["gs","Almanya Kadınlar Hentbol 2. Bundesliga","🇩🇪","Almanya2BundesligaWomen","hen"],
+"hen:34":["fn","Fransa Hentbol Starligue","🇫🇷","FransaStarligue","hen"],
+"hen:36":["fe","Fransa Hentbol Proligue","🇫🇷","FransaProligue","hen"],
+"hen:84":["pb","Portekiz Hentbol Andebol 1","🇵🇹","PortekizAndebol1","hen"],
+"bey:49":["dx","Kolombiya LPB","🇨🇴","KolombiyaLpb","bey"],
+"bey:22":["mi","Meksika LMP","🇲🇽","MeksikaLmp","bey"],
+"bey:25":["pi","Porto Riko LBPRC","🇵🇷","PortoRikoLbprc","bey"]
 }
