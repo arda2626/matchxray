@@ -1,5 +1,5 @@
 import subprocess as S,os,json,base64,io,urllib.request as U,re
-S.run('git clone -q --depth 1 https://github.com/arda2626/matchxray /tmp/m && cp renk.mjs /tmp/m/ && pip install -q pillow',shell=True)
+S.run('git clone -q --depth 1 https://github.com/arda2626/matchxray /tmp/m && cp renk.mjs /tmp/m/ && pip install -q --break-system-packages pillow',shell=True)
 os.chdir('/tmp/m');open('/tmp/y.json','w').write('{}')
 r=S.run('node renk.mjs /tmp/y.json',shell=True,capture_output=True,text=True);print('MAC',r.stdout[-300:],r.stderr[-600:])
 R=open('renk.json').read();Y=json.load(open('/tmp/y.json'))['renk']
