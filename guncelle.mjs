@@ -33,7 +33,7 @@ let ek=0,gun=0;
 for(const m of Y.mac||[]){const t=+new Date(m.t),iki=spor[m.lg]!=='fut';
   if(!spor[m.lg]||!V.T[m.h]||!V.T[m.a]||m.h===m.a||!t||!/Z$/.test(m.t)||(GRUP[m.lg]&&(!GRUP[m.lg][m.h]||!GRUP[m.lg][m.a]))||(m.p&&(m.p.length!==3||Math.abs(m.p.reduce((a,b)=>a+b)-100)>1||(iki&&m.p[1]!==0)))){hata.push('maç '+JSON.stringify(m));continue}
   const q=m.p?[m.p,0]:tahmin(m);if(!q){hata.push('ihtimal yok '+m.h+' '+m.a);continue}
-  const z=[m.lg,m.h,m.a,m.t,...q,...(!m.p&&iki?[1]:[])],e=V.M.find(x=>x[1]===m.lg&&x[2]===m.h&&x[3]===m.a&&Math.abs(new Date(x[4])-t)<3*864e5);
+  const z=[m.lg,m.h,m.a,m.t,...q,...(!m.p&&iki?[1]:[])],e=V.M.find(x=>x[1]===m.lg&&x[2]===m.h&&x[3]===m.a&&(d=>d<3*864e5&&!(d>20*36e5&&+new Date(x[4])<Date.now()))(Math.abs(new Date(x[4])-t)));
   // başlamış maçın ihtimali değiştirilmez
   if(e){if(+new Date(e[4])>Date.now()&&!V.R[e[0]]){V.M[V.M.indexOf(e)]=[e[0],...z];gun++}continue}
   let id=(m.lg==='en'?'':m.lg+'-')+m.h.replace(/^[a-z]{2}/,'')+m.a.replace(/^[a-z]{2}/,'');if(by()[id])id+='-'+m.t.slice(5,10).replace('-','');V.M.push([id,...z]);ek++}
