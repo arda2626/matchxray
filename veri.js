@@ -1,11 +1,12 @@
 window.VERI={
-"at":"2026-12-24T01:53Z",
+"at":"2026-12-24T02:01Z",
 "R":{
 "gr-OLYAEK":[1,1],
 "el-ZALVAL":[89,96],
 "el-CZVBAS":[82,73],
 "el-MTAEFS":[103,94],
-"el-MILPAR":[103,94]
+"el-MILPAR":[103,94],
+"nb-MIACHI":[128,122]
 },
 "NT":{"ck":"Alt lig takımlarında tahmin daha kabadır.","fk":"Alt lig takımlarında tahmin daha kabadır.","lk":"Alt lig takımlarında tahmin daha kabadır.","ik":"Alt lig takımlarında tahmin daha kabadır."},
 "LG":{"tr":"Süper Lig","cl":"Şampiyonlar Ligi","ue":"Avrupa Ligi","en":"Premier Lig","es":"La Liga","it":"Serie A","de":"Bundesliga","fr":"Ligue 1","ck":"İspanya Kupası","fk":"FA Cup","lk":"İngiltere Lig Kupası","ik":"İtalya Kupası","ch":"Championship","nl":"Hollanda Ligi","pt":"Portekiz Ligi","be":"Belçika Ligi","sc":"İskoçya Ligi","gr":"Yunanistan Ligi","sa":"Suudi Ligi","nb":"NBA","el":"EuroLeague","nf":"NFL","nh":"NHL"},
@@ -763,7 +764,7 @@ window.VERI={
 ["nb-MILMIN","nb","nbMIL","nbMIN","2026-12-24T01:00Z",[18,0,82],0],
 ["nb-MEMTOR","nb","nbMEM","nbTOR","2026-12-24T01:00Z",[70,0,30],0,1],
 ["nb-PHXIND","nb","nbPHX","nbIND","2026-12-24T02:00Z",[55,0,45],0,1],
-["nb-LALDEN","nb","nbLAL","nbDEN","2026-12-24T03:00Z",[60.6,0,39.4],0,1],
+["nb-LALDEN","nb","nbLAL","nbDEN","2026-12-24T03:00Z",[58.8,0,41.2],0,1],
 ["nb-SACDAL","nb","nbSAC","nbDAL","2026-12-24T03:00Z",[28.8,0,71.2],0,1],
 ["nb-LACGSW","nb","nbLAC","nbGSW","2026-12-24T03:30Z",[38.8,0,61.2],0,1],
 ["nf-PHIHOU","nf","nfPHI","nfHOU","2026-12-25T01:15Z",[24,0,76],0],
@@ -773,7 +774,7 @@ window.VERI={
 ["nf-DENBUF","nf","nfDEN","nfBUF","2026-12-25T21:30Z",[38,0,62],0],
 ["nb-LALPHI","nb","nbLAL","nbPHI","2026-12-25T22:00Z",[74,0,26],0,1],
 ["nb-MINOKC","nb","nbMIN","nbOKC","2026-12-26T01:00Z",[60.6,0,39.4],0,1],
-["nf-SEALA","nf","nfSEA","nfLA","2026-12-26T01:15Z",[65.6,0,34.4],0],
+["nf-SEALA","nf","nfSEA","nfLA","2026-12-26T01:15Z",[66.3,0,33.7],0],
 ["nb-GSWDEN","nb","nbGSW","nbDEN","2026-12-26T03:30Z",[48.7,0,51.3],0,1],
 ["AVLLEE","en","AVL","LEE","2026-12-26T12:30Z",[43.9,26.9,29.3],[1.5,1.18]],
 ["be-BRUCHA","be","beBRU","beCHA","2026-12-26T12:30Z",[69.5,16.8,13.7],[2.58,1.09]],
@@ -1472,6 +1473,6 @@ window.VERI={
 "HZ":{"nb-MIACHI":[75.3,0,24.7],"nb-BKNSAS":[18.3,0,81.7],"nb-NYKUTA":[69.4,0,30.6],"nb-BOSPOR":[78.9,0,21.1],"nb-PHIHOU":[33.6,0,66.4],"nb-NOPOKC":[51.6,0,48.4],"nb-MILMIN":[21.1,0,78.9],"nf-PHIHOU":[22.5,0,77.5],"nf-CHIGB":[62.4,0,37.6],"nf-DENBUF":[38.8,0,61.2],"nf-SEALA":[64.3,0,35.7],"AVLLEE":[43.2,27.4,29.4],"EVESUN":[52.2,26.8,21],"FULBRI":[24.4,25.8,49.8],"IPSBRE":[20,22.6,57.4],"TOTBOU":[42.5,26.8,30.7],"HULLFC":[17,20.6,62.4],"NEWMCI":[24.1,23.5,52.4],"nf-INDCIN":[26.6,0,73.4],"nh-FLATB":[53.3,0,46.7],"nh-BUFNJ":[44.8,0,55.2],"nh-MTLTOR":[59.9,0,40.1],"nh-CARPIT":[72.5,0,27.5],"nh-MINWPG":[64.2,0,35.8],"nh-BOSNYI":[52.9,0,47.1],"nh-NSHDET":[56.7,0,43.3],"nf-MINWAS":[74.7,0,25.3],"nh-WSHCBJ":[62.3,0,37.7],"nh-CGYVAN":[60.1,0,39.9],"nh-SJVGK":[40,0,60],"COVCFC":[19.8,21.7,58.5],"MUNNFO":[45.6,25.6,28.8],"nf-PITCAR":[40.6,0,59.4],"nf-MIALAC":[33.7,0,66.3],"nf-BALCLE":[57.4,0,42.6],"nf-ATLTB":[41.7,0,58.3],"CRYARS":[13.5,18.5,68],"it-CAGGEN":[34.1,31.5,34.4],"es-RVCATM":[21.1,24.2,54.7],"it-FIOLAZ":[28.6,24.5,46.9],"it-TORVEN":[41.9,28.3,29.8],"es-LEVVCF":[36.8,28.3,34.9],"fr-STBOLM":[36.2,26.8,37],"it-ROMFRO":[70.4,15.3,14.3],"es-RSOOSA":[57.3,23,19.7],"it-MONACM":[19.7,24.7,55.6],"es-ESPBAR":[8.8,12.7,78.5],"fr-FCLAUX":[55,25.3,19.7],"fr-ASMNIC":[48.4,25.5,26.1],"fr-TFCANG":[64.9,19.8,15.3],"fr-ESTREN":[26.6,24.9,48.5],"it-INTSAS":[79.3,12.4,8.3],"es-VILSEV":[48.9,24.8,26.3],"it-COMLEC":[75.4,15,9.6],"it-UDIATA":[28.8,25.8,45.4],"fr-MANOL":[24.2,26.5,49.3],"es-RMAGET":[87.9,8.4,3.7],"fr-LILRCS":[48.6,26.8,24.6],"fr-PARHAC":[71.1,17.2,11.7],"it-PARNAP":[13.1,18.6,68.3],"es-MCFELC":[36.6,26.8,36.6],"es-RACATH":[23.6,23.2,53.2],"it-BFCJUV":[25.9,28.8,45.3],"fr-RCLPSG":[20,20.7,59.3],"es-RCCDEP":[50.5,26.7,22.8],"es-BETALA":[57.2,22.7,20.1],"de-BVBM05":[57.8,21.8,20.4],"de-VFBFCA":[52.2,21.5,26.3],"de-TSGSVE":[57.4,20.6,22],"de-SGESCH":[60.5,20.5,19],"de-KOESCF":[31.6,26.2,42.2],"de-PADRBL":[19.2,19.2,61.6],"de-BMGBMU":[12.3,14.8,72.9],"de-SVWUNI":[60.6,21,18.4],"de-HSVLEV":[16.1,18.1,65.8],"de-RBLVFB":[54.9,20.5,24.6],"fr-OLMLIL":[41,27.9,31.1],"cl-BOGATM":[27.6,25.1,47.3],"cl-GALFEY":[60.2,20.5,19.3],"cl-AEKROM":[23.2,22.3,54.5],"cl-AVLBVB":[47.2,25.2,27.6],"cl-INTLFC":[41.2,24.3,34.5],"cl-FCPSLA":[61.9,20.7,17.4],"cl-LILSLO":[85.6,9.6,4.8],"cl-RMAASK":[87.3,7.9,4.8],"cl-VFBBRU":[48.9,23,28.1],"cl-FENVIL":[40.8,26.2,33]},
 "PZ":{"nb-PHXIND":1,"nb-LALDEN":1,"nb-SACDAL":1,"nb-LACGSW":1,"nb-NYKSAS":1,"nb-BOSMIA":1,"nb-LALPHI":1,"nb-MINOKC":1,"nb-GSWDEN":1,"nf-PHIHOU":1,"nf-CHIGB":1,"nf-DENBUF":1,"nf-SEALA":1,"nf-INDCIN":1,"nf-MINWAS":1,"nf-ATLTB":1,"nf-MIALAC":1,"nf-NOARI":1,"nf-NYJNE":1,"nf-PITCAR":1,"nf-BALCLE":1,"nf-LVTEN":1,"nf-KCSF":1,"nf-DALJAC":1,"nf-DETNYG":1,"nf-CINBAL":1,"nh-FLATB":1,"nh-BOSNYI":1,"nh-BUFNJ":1,"nh-MTLTOR":1,"nh-CARPIT":1,"nh-NSHDET":1,"nh-MINWPG":1,"nh-WSHCBJ":1,"nh-CGYVAN":1,"nh-LAUTA":1,"nh-SJVGK":1,"AVLLEE":1,"EVESUN":1,"FULBRI":1,"IPSBRE":1,"TOTBOU":1,"HULLFC":1,"NEWMCI":1,"COVCFC":1,"MUNNFO":1,"CRYARS":1,"HULLEE":1,"TOTBRI":1,"EVEMCI":1,"COVBRE":1,"CRYBOU":1,"FULARS":1,"MUNSUN":1,"NEWNFO":1,"AVLLFC":1,"IPSCFC":1,"pt-STCEST":1,"pt-MARBRA":1,"pt-GILARO":1,"pt-PORNAC":1,"pt-CASFAM":1,"pt-BENSCP":1,"pt-ESOALV":1,"be-BRUCHA":1,"be-KORCER":1,"be-LEUWES":1,"be-LOUBEV":1,"be-STAUSG":1,"be-ANDSTR":1,"be-GNKLOM":1,"be-GENANT":1,"be-MECZUL":1,"sc-CELMOT":1,"sc-DDESTM":1,"sc-FALDUN":1,"sc-STJABE":1,"sc-KILRAN":1,"sc-HEAHIB":1,"ch-BOLBUR":1,"ch-SHUMID":1,"ch-BLKBIR":1,"ch-CARMIL":1,"ch-CHASOU":1,"ch-LCNWBA":1,"ch-PORWAT":1,"ch-PNEDER":1,"ch-QPRBRC":1,"ch-STKWXM":1,"ch-WHUNOR":1,"ch-WOLSWA":1},
 "TO":{"nb-BOSPOR":216.7,"nb-BKNSAS":216.8,"nb-MIACHI":236.4,"nb-NYKUTA":224.3,"nb-PHIHOU":223.5,"nb-MEMTOR":218.5,"nb-MILMIN":226.8,"nb-NOPOKC":226.8,"nb-PHXIND":224,"nb-LALDEN":232.4,"nb-SACDAL":226.5,"nb-LACGSW":228.1,"nb-NYKSAS":213.8,"nb-BOSMIA":226.5,"nb-LALPHI":226.2,"nb-MINOKC":226.3,"nb-GSWDEN":234.1,"nb-WASPOR":223.6,"nb-ATLCHA":213.5,"nb-UTAIND":230.8,"nb-BKNNOP":228.8,"nb-ORLTOR":215.4,"nb-CHIDET":227.1,"nb-DALPHX":228.1,"nb-LACMEM":218.6,"nb-HOUOKC":225.6,"nb-CLEWAS":231.6,"nb-MIACHA":220.9,"nb-NYKBKN":213.1,"nb-ORLMIL":222.5,"nb-SACUTA":228.3,"nb-DETPOR":218.2,"nb-SASATL":218.3,"nb-DENIND":231.7,"nb-GSWMIN":225.7,"nb-LACPHI":220.8,"nb-LALMEM":221.6,"nb-TORNOP":227.4,"nb-BOSCLE":225.4,"nb-PHXGSW":227.4,"nb-DENMIN":229.3,"nb-ATLCHI":231.9,"nb-CHAORL":206,"nb-INDLAC":225.3,"nb-DALMIA":234.2,"nb-MEMSAS":213.6,"nb-OKCMIL":229.7,"nb-PORBKN":222.2,"nb-SACPHI":222,"nb-LALHOU":227.2,"nb-DETNOP":224.8,"nb-TORWAS":223.6,"nb-CHIBOS":226.4,"nb-PHXPHI":223.8,"nb-UTANYK":217.6,"nb-GSWHOU":227,"nb-CHASAS":206.8,"nb-ATLMIL":230,"nb-CLELAC":229.2,"nb-INDORL":219.5,"nb-MINDEN":229.3,"nb-SACBKN":223.8,"nb-NOPLAL":230.9,"nb-OKCMIA":232.1,"nb-PHXNYK":215.1,"nb-WASSAS":219,"nb-DETORL":212.7,"nb-TORLAC":221.2,"nb-MILPHI":227.5,"nb-HOUDAL":227.6,"nb-UTABOS":223.3,"nb-CHACLE":219.4,"nb-DENNYK":218.5,"nb-INDMIN":226.6,"nb-NOPMIA":237,"nb-ATLDAL":226.8,"nb-CHILAL":233.2,"nb-OKCUTA":228.5,"nb-GSWBKN":225.4,"nb-PHXSAC":225.8,"nb-PORBOS":217.5,"nb-DENDET":224.9,"nb-MILCHA":218.5,"nb-ORLMEM":212.8,"nb-TORLAL":224.2,"nb-WASLAC":224,"nb-HOUCLE":231.7,"nb-MINSAS":217.9,"nb-OKCSAC":224.2,"nb-INDCHI":233.9,"nb-PHIATL":222.5,"nb-NOPDAL":231.3,"nb-PHXBOS":220.9,"nb-UTABKN":228,"nb-PORNYK":211.7,"nb-CHAATL":213.5,"nb-CLETOR":228.7,"nb-ORLLAC":215.8,"nb-WASLAL":227.1,"nb-MIAMEM":227.7,"nb-CHIMIL":236.9,"nb-HOUMIN":225.4,"nb-DENPHX":231,"nb-SACDET":219.7,"nb-BKNUTA":228,"nb-PHIOKC":222.2,"nb-NOPPOR":227.5,"nb-SASIND":220.3},
-"HK":{"2026-12-21":{"bas":[4,3,2.547],"fut":[1,0,0.407]}},
+"HK":{"2026-12-21":{"bas":[5,4,3.276],"fut":[1,0,0.407]}},
 "HF":{"2026-12-21":["nb-LALDEN","nb-BOSMIA","nf-DENBUF","nb-LALPHI","AVLLEE","be-BRUCHA","HULLFC","be-STAUSG","NEWMCI","CRYARS"]}
 };
