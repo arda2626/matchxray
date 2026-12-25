@@ -1,0 +1,6 @@
+// İnternet araştırmasının sonucunu zincir-not.json'a ekler: node not.mjs dosya.json  ·  dosya: {"maçkimliği":{"k":"d0","o":"uygun|riskli","n":"sayfada görünen kısa gerekçe","kaynak":["alan adı"]}}
+import {readFileSync,writeFileSync,existsSync} from 'node:fs';import {oku} from './hesap.mjs';
+const F='zincir-not.json',V=oku(),E=existsSync(F)?JSON.parse(readFileSync(F,'utf8')):{},Y=JSON.parse(readFileSync(process.argv[2],'utf8')),S=new Map(V.M.map(m=>[m[0],+new Date(m[4])])),hata=[];
+for(const[i,x]of Object.entries(Y)){if(!S.has(i))hata.push(i+': maç yok');else if(!['0','2','d0','d2','o1','a3'].includes(x.k))hata.push(i+': tahmin türü');else if(!['uygun','riskli'].includes(x.o))hata.push(i+': karar');else if(!x.n||x.n.length>170||/bahis|kupon|oran|banko|garanti|kesin/i.test(x.n))hata.push(i+': gerekçe');else if(!x.kaynak?.length)hata.push(i+': kaynak');else E[i]={k:x.k,o:x.o,n:x.n,kaynak:x.kaynak,at:Date.now()}}
+if(hata.length){console.log('HATA',hata.join(', '));process.exit(1)}
+for(const i in E)if(!S.has(i)||S.get(i)<Date.now()-3*864e5)delete E[i];writeFileSync(F,'{\n'+Object.entries(E).map(([i,x])=>JSON.stringify(i)+':'+JSON.stringify(x)).join(',\n')+'\n}\n');console.log('not sayısı',Object.keys(E).length);
