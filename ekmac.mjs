@@ -10,7 +10,7 @@ const sade=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').repl
   iki=s=>Array.from({length:Math.max(0,s.length-1)},(_,i)=>s.slice(i,i+2)),ben=(a,b)=>{a=kk(a);b=kk(b);if(a===b)return 1;const k=a.length<b.length?a:b,u=k===a?b:a;if(k.length>3&&u.includes(k))return .9;const x=iki(a),y=iki(b),n=y.length;let c=0;for(const g of x){const i=y.indexOf(g);if(i>=0){c++;y.splice(i,1)}}return 2*c/(x.length+n||1)};
 const temiz=s=>String(s||'').replace(/[<>&"]/g,'').replace(/\s+/g,' ').trim(),no=u=>String(u||'').split('/').filter(Boolean).at(-1);
 // alınmayanlar: gençler, yedekler, sanal ve mahalli turnuvalar
-const KOTU=/youth|\bu-?\d\d\b|under.?\d\d|reserve|junior|primavera|vocational|high school|esoccer|e-?sport|cyber|virtual|simulated|3x3|3 ?on ?3|doubles|\bcity basketball|summer league|city football|football city|\bcounty\b.*football|provincial|regional|legends|beach|futsal|indoor|\bsrl\b/i;
+const KOTU=/youth|\bu-?\d\d\b|under.?\d\d|reserve|junior|primavera|vocational|high school|esoccer|e-?sport|cyber|virtual|simulated|3x3|3 ?on ?3|doubles|\bcity basketball|summer league|city football|football city|\bcounty\b.*football|provincial|regional|legends|beach|futsal|indoor|\bsrl\b|jxcsl/i;
 // başka kaynaktan aynı ligi alıyoruz; takım adları farklı yazıldığı için elle
 const ATLA=new Set(['national-collegiate-athletic-association','china-womens-basketball-association','bahrain-premier-league','kazakhstan-national-league','kazakhstan-national-league-women','ligue-nationale-de-basket-pro-b','costa-rica-primera-division','serbia-womens-zenska-kosarkaska-liga1','bahrain-premier-division']);
 // adı makineyle düzgün çıkmayan ligler
@@ -36,7 +36,7 @@ for(const s in SP){const L=[];let tam=true;for(const g of gunler){const l=await 
   for(const x of X)if(x.e&&!x.dost)D.var[s+':'+x.competition_slug]=now;
   for(const x of X.sort((a,b)=>(b.status!=='upcoming')-(a.status!=='upcoming'))){if(x.e||ATLA.has(x.competition_slug)||KOTU.test(x.competition)||KOTU.test(x.home+' | '+x.away)||!x.dost&&D.var[s+':'+x.competition_slug])continue;if(s==='ten'&&/\b(atp|wta|grand slam|australian open|roland|wimbledon|us open|davis|united cup)\b/i.test(x.competition)&&!/challenger|125/i.test(x.competition))continue;
     if(/postpon|cancel|abandon|walk/i.test(x.status_text||''))continue;const an=[s,x.t,kk(x.home),kk(x.away)].join('|');if(kis.has(an))continue;
-    const k=kod(s,x),w=kad(x),is=n=>{n=temiz(n).replace(/ University\b/i,' Üni.').replace(/ AFC$/,'');if(w)n=n.replace(/\s*(\(w\)|\bwomen|\bW)$/i,'');return n.length>26?n.slice(0,25).trim()+'.':n},id='s-'+(s==='fut'?no(x.url):no(x.url)+'-'+x.time.slice(5,10));kis.set(an,id);
+    const k=kod(s,x),w=kad(x),is=n=>{n=temiz(n).replace(/ University\b/i,' Üni.').replace(/ AFC$/,'');if(w)n=n.replace(/\s*(\(w\)|women('?s)?|\bW)$/i,'')||n;return n.length>26?n.slice(0,25).trim()+'.':n},id='s-'+(s==='fut'?no(x.url):no(x.url)+'-'+x.time.slice(5,10));kis.set(an,id);
     const tk=(n,l)=>{const q=k+sade(l||n).replace(/ /g,'').slice(0,22).toUpperCase();return[q,is(n)]},[h,ha]=tk(x.home,x.home_slug),[a,aa]=tk(x.away,x.away_slug);if(h===a)continue;if(!D.M[id])yeni++;
     const f=x.status==='finished'&&/^(finished|ended|after|aet|ap|ft)/i.test(x.status_text||'finished'),R=f&&/^\d+$/.test(x.home_score)&&/^\d+$/.test(x.away_score)?[+x.home_score,+x.away_score]:D.M[id]?.r||null;if(R&&!D.M[id]?.r)sonuc++;
     if(R&&s!=='fut'&&R[0]===R[1])continue;D.M[id]={s,k,h,a,ha,aa,t:x.t,n:no(x.url),r:R,g:now,lh:s==='ten'?'':x.home_logo||'',la:s==='ten'?'':x.away_logo||''}}
