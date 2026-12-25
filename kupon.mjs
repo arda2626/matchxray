@@ -14,23 +14,26 @@ function kur(L){
       for(const o of l){if(x.length===n)break;if((lig[o.m.lg]||0)>=2&&l.length>n+2)continue;lig[o.m.lg]=(lig[o.m.lg]||0)+1;x.push(o)}return x.sort((a,b)=>a.m.t-b.m.t)},
     al=(c,l,min=2)=>{if(l.length<min)return;const i=l.map(o=>o.m.id+o.k).join();if(O.some(x=>x.i===i))return;for(const o of l)kul[o.m.id]=(kul[o.m.id]||0)+1;const s=new Set(l.map(o=>o.m.s));O.push({i,c,s:s.size>1?'mix':[...s][0],l:l.map(o=>({id:o.m.id,k:o.k,p:+o.p.toFixed(3)}))})},
     fut=m=>m.s==='fut',w2=['0','2'];
-  al('gun',sec(m=>fut(m)?['0','2','ust','kg']:w2,.55,.82,3));
-  // NBA ve EuroLeague oynanan her gün o ligin kuponu mutlaka olur: gecenin en güçlü üç tarafı. En az iki maç gerekir
-  for(const[c,l]of[['nba','nb'],['elk','el']])al(c,L.filter(m=>m.lg===l).map(m=>w2.map(k=>({m,k,p:ihtimal(m,k)})).sort((a,b)=>b.p-a.p)[0]).sort((a,b)=>b.p-a.p).slice(0,3).sort((a,b)=>a.m.t-b.m.t));
-  al('fvr',sec(w2,.6,.93,4,fut));
-  al('kaz',sec(w2,.44,.62,3,fut));
-  al('ust',sec(['ust'],.52,.9,3,fut));
+  al('gun',sec(m=>fut(m)?['0','2','ust','kg']:w2,.55,.85,2));
+  // Maç sayıları bir yıllık sınamayla seçildi (23.644 maç, yalnızca o gün bilinenlerle): üç maçlı günün kuponu %44, iki maçlısı %62 tuttu;
+  // en yüksek ihtimalli ikili %73 tuttu
+  al('yuk',sec(m=>fut(m)?['0','2','d0','d2','o1','a3']:w2,.72,.86,2));
+  // NBA ve EuroLeague oynanan her gün o ligin kuponu mutlaka olur: gecenin en güçlü iki tarafı. En az iki maç gerekir
+  for(const[c,l]of[['nba','nb'],['elk','el']])al(c,L.filter(m=>m.lg===l).map(m=>w2.map(k=>({m,k,p:ihtimal(m,k)})).sort((a,b)=>b.p-a.p)[0]).sort((a,b)=>b.p-a.p).slice(0,2).sort((a,b)=>a.m.t-b.m.t));
+  al('fvr',sec(w2,.6,.93,3,fut));
+  al('kaz',sec(w2,.44,.64,2,fut));
+  al('ust',sec(['ust'],.52,.9,2,fut));
   al('u35',sec(['o3'],.3,.9,2,fut));
   al('iyu',sec(['i1'],.3,.9,2,m=>fut(m)&&IYL(m)));
-  al('kgv',sec(['kg'],.52,.9,3,fut));
-  al('alt',sec(['a2'],.53,.9,3,fut));
+  al('kgv',sec(['kg'],.52,.9,2,fut));
+  al('alt',sec(['a2'],.53,.9,2,fut));
   al('srp',sec(w2,.24,.36,3));
   al('csr',sec(w2,.12,.24,3));
-  al('bas',sec(w2,.6,.95,3,m=>m.s==='bas'));
-  al('say',sec(m=>m.n?['U'+m.n.c,'A'+m.n.c]:[],.56,1,3,m=>m.s==='bas'));
+  al('bas',sec(w2,.6,.95,2,m=>m.s==='bas'));
+  al('say',sec(m=>m.n?['U'+m.n.c,'A'+m.n.c]:[],.56,1,2,m=>m.s==='bas'));
   al('vol',sec(w2,.6,.97,3,m=>m.s==='vol'));
-  al('hok',sec(w2,.54,.95,3,m=>m.s==='hok'));
-  al('ame',sec(w2,.55,.95,3,m=>m.s==='ame'));
+  al('hok',sec(w2,.54,.95,2,m=>m.s==='hok'));
+  al('ame',sec(w2,.55,.95,2,m=>m.s==='ame'));
   return O.map(({i,...x})=>x)}
 const gunler=[...new Set(M.map(m=>gun(m.t)))].sort().filter(g=>+new Date(g)<+new Date(bu)+8*GUN);let n=0;
 for(const g of gunler){if(E.G[g]?.length&&g<=bu)continue;const k=kur(M.filter(m=>gun(m.t)===g));if(k.length){E.G[g]=k;n+=k.length}else delete E.G[g]}

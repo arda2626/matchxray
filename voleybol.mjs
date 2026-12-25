@@ -45,7 +45,7 @@ for(const[l,L]of Object.entries(M)){L.sort((a,b)=>a.t-b.t);const mil=l==='vi'||l
   Y.elform??={};for(const m of L)if(m.s)for(const[k,r,i]of[[m.h,m.a,0],[m.a,m.h,1]]){const f=Y.elform[l+k]??=[[],''],z=l+r;f[0]=[[m.s[i]===3?'G':'M',V.T[z]?.[0]||Y.takim[z]?.ad||KISA[z]||A[z][0],m.s[i]+'-'+m.s[1-i],i?0:1],...f[0]].slice(0,5);f[1]=new Date(m.t).toISOString().slice(0,10)}
   if(!mil){const S={},s0=now-250*GUN;for(const m of L.filter(m=>m.t>s0))for(const[k,i]of[[m.h,0],[m.a,1]]){const s=S[k]??={k,g:0,m:0,p:0,a:0,y:0};if(!m.s)continue;const w=m.s[i]===3,o=m.s[1-i];s[w?'g':'m']++;s.p+=w?o===2?2:3:m.s[i]===2?1:0;s.a+=m.s[i];s.y+=o}
     Object.values(S).sort((a,b)=>b.g-a.g||b.p-a.p||b.a/(b.y||1)-a.a/(a.y||1)).forEach((s,i)=>{Y.puan[K(s.k)]=[i+1,s.p,s.g,0,s.m]})}
-  for(const m of L.sort((a,b)=>a.t-b.t)){const v=V.M.find(x=>x[1]===l&&x[2]===l+m.h&&x[3]===l+m.a&&Math.abs(new Date(x[4])-m.t)<3*GUN);
+  for(const m of L.sort((a,b)=>a.t-b.t)){const v=V.M.find(x=>x[1]===l&&x[2]===l+m.h&&x[3]===l+m.a&&Math.abs(new Date(x[4])-m.t)<3*GUN&&L.every(q=>q.h!==m.h||q.a!==m.a||Math.abs(new Date(x[4])-q.t)>=Math.abs(new Date(x[4])-m.t)));
     if(m.s){if(v&&!V.R[v[0]]&&now>m.t+90*6e4){Y.sonuc[v[0]]=m.s;ns++}continue}
     if(m.t<now||m.t>now+31*GUN)continue;const h=K(m.h),a=K(m.a);Y.mac.push({lg:l,h,a,t:new Date(m.t).toISOString().slice(0,16)+'Z',ki:[no(m.h),no(m.a),m.nt||0],v:m.v,...(m.tv?{tv:m.tv}:{})});nm++}}
 writeFileSync(f,JSON.stringify(Y));console.log(`::notice::Voleybol: ${ns} sonuç, ${nm} yaklaşan maç, ${Object.entries(Y.gm).filter(([k])=>VOL[k]).map(([k,v])=>k+' '+v.length).join(', ')}`);
