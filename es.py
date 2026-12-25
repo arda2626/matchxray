@@ -14,8 +14,12 @@ if not os.environ.get('VENV'):
     os.environ['VENV']='1';os.execv('/tmp/v/bin/python',['/tmp/v/bin/python',__file__])
 from playwright.sync_api import sync_playwright as P
 import time
+import base64
 with P() as p:
-    e=[];b=p.webkit.launch();c=b.new_context(timezone_id='Europe/Istanbul',locale='tr-TR',viewport={'width':414,'height':896},has_touch=True,is_mobile=True);g=c.new_page();g.on('pageerror',lambda x:e.append(str(x)[:200]))
-    g.goto('https://matchxray.app/');g.wait_for_timeout(12000);print('MAC büyük',g.inner_text('.bym').replace(chr(10),' ')[:330])
-    g.locator('#sps button',has_text='Futbol').first.click();g.wait_for_timeout(1200);print('MAC futbol',g.inner_text('.bym').replace(chr(10),' ')[:200] if g.locator('.bym').count() else 'yok')
-    g.locator('.bym button').first.click();g.wait_for_timeout(1200);print('MAC açılan',g.evaluate('MX.view()'),e)
+    e=[];b=p.webkit.launch();c=b.new_context(timezone_id='Europe/Istanbul',locale='tr-TR',viewport={'width':414,'height':2600},has_touch=True,is_mobile=True);g=c.new_page();g.on('pageerror',lambda x:e.append(str(x)[:200]))
+    g.goto('https://matchxray.app/#m_nb-NYKSAS');g.wait_for_timeout(22000);print('MAC skor',g.inner_text('#score').replace(chr(10),' '),g.inner_text('#kick').replace(chr(10),' '),'düğme',g.locator('#shb').is_visible())
+    print('MAC sayılar',g.evaluate("[...document.querySelectorAll('.ck')].map(x=>x.innerText.replace(/\\n/g,' '))"),g.evaluate("[...document.querySelectorAll('#cvs2 .csi')].map(x=>x.innerText.replace(/\\n/g,' '))"))
+    if g.locator('#shb').is_visible():g.click('#shb');g.wait_for_timeout(7000);print('MAC şerit',g.inner_text('#cvq2').replace(chr(10),' '))
+    d=base64.b64encode(g.screenshot(type='jpeg',quality=50)).decode()
+    for q in range(0,len(d),3000):print('MAC RES',0,d[q:q+3000])
+    print('MAC hata',e)
