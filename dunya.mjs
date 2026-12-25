@@ -36,6 +36,11 @@ const F=[],gunler=[now-GUN,now,now+GUN].map(yd);let tamam=0;for(const g of [gunl
     const bt=x=>x?.status==='finished'&&/^finished$/i.test(x.status_text||'')&&/^\d+$/.test(x.home_score)&&/^\d+$/.test(x.away_score),es=x=>{if(!x||bt(x))return x;const q=C.filter(y=>y.home===x.home&&y.away===x.away&&bt(y)&&Math.abs(new Date(y.time)-new Date(x.time))<36e5);return new Set(q.map(y=>y.home_score+'-'+y.away_score)).size===1?q[0]:x};
     for(const m of bek){const x=es(R.get(V.SS[m[0]]));if(bt(x)){Y.sonuc[m[0]]=[+x.home_score,+x.away_score];n++}}}
   console.log('canlı kaynaktan sonuç: '+n+'/'+bek.length)}
+// küçük basketbol liglerinin sonucu da canlı skor kaynağından gelir (adresleri ekmac.js'te)
+try{const w={};new Function('window',readFileSync('ekmac.js','utf8'))(w);const S2=w.EKM?.S2||{},bek=V.M.filter(m=>S2[m[0]]&&V.SP?.bas?.includes(m[1])&&!V.R[m[0]]&&!Y.sonuc[m[0]]&&+new Date(m[4])<now-100*6e4&&now-new Date(m[4])<3*GUN);let n=0;
+  if(bek.length){const R=new Map;for(const g of new Set(bek.map(m=>m[4].slice(0,10)))){const j=await(await fetch(`https://sportscore.com/api/v1/fixtures/?sport=basketball&date=${g}&limit=500`,{headers:{'user-agent':'matchxray.app'},signal:AbortSignal.timeout(30000)})).json();for(const x of j.matches||[])R.set(g+String(x.url).split('/').filter(Boolean).at(-1),x)}
+    for(const m of bek){const x=R.get(m[4].slice(0,10)+S2[m[0]]);if(x?.status==='finished'&&/^(finished|ended|after over ?time)$/i.test(x.status_text||'')&&+x.home_score>0&&+x.away_score>0&&x.home_score!==x.away_score){Y.sonuc[m[0]]=[+x.home_score,+x.away_score];n++}}}
+  console.log(`basketbol, canlı kaynaktan sonuç: ${n}/${bek.length}`)}catch(e){console.log('basketbol sonuçları alınamadı '+e.message)}
 if(!tamam){writeFileSync(f,J(Y));console.log('::warning::dünya ligleri alınamadı');process.exit(0)}
 for(const x of F)kod(x.league);
 Y.ad??={};const satir=x=>{for(const s of['home','away'])Y.ad['f'+(N0+x.teams[s].id)]=temiz(x.teams[s].name);const k=L[x.league.id][0],[,h]=takim(k,x.teams.home,L[x.league.id][5]),[,a]=takim(k,x.teams.away,L[x.league.id][5]),s=x.score.fulltime;return[x.fixture.id,x.fixture.date.slice(0,16),h,a,s.home,s.away,'FULL_TIME',0,null,null,null,null]};

@@ -1,6 +1,7 @@
 window.VERI={
 "at":"2026-12-25T12:34Z",
 "R":{
+"ey-NASRITES":[1,1],
 "gr-OLYAEK":[1,1],
 "el-ZALVAL":[89,96],
 "el-CZVBAS":[82,73],
