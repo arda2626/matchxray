@@ -39,5 +39,13 @@ V.NT={};for(const k of V.KUP)V.NT[k]='Alt lig takımlarında tahmin daha kabadı
 for(const m of V.M)if(!(m[5].length===3&&m[5].every(v=>v>=0&&v<=100)&&Math.abs(m[5][0]+m[5][1]+m[5][2]-100)<.4)){console.error('bozuk ihtimal',J(m));process.exit(1)}
 V.AZ=V.M.filter(m=>AZ.has(m[0]));V.M=V.M.filter(m=>!AZ.has(m[0]));for(const m of V.AZ)if(!V.R[m[0]])m[5]=[34,33,33];console.log('::notice::Veri az: '+V.AZ.length+' maç, '+V.AZ.map(m=>m[0]).join(' ').slice(0,1500));
 const sat=v=>Object.keys(v).length?'{\n'+Object.entries(v).map(([k,x])=>J(k)+':'+J(x)).join(',\n')+'\n}':'{}';
+// PUAN DURUMU (küçük ligler): sezon geçmişi bütünüyle alınmış liglerin tablosu kendi maçlarından hesaplanır. V.GC: bu ligler. Takım adları spor.json'daki ad listesinden
+{const D=existsSync('spor.json')?JSON.parse(readFileSync('spor.json','utf8')):{},SL=existsSync('spor-lig.json')?JSON.parse(readFileSync('spor-lig.json','utf8')):{},sz=t=>new Date(t-181*864e5).getUTCFullYear();V.GC=[];
+  for(const[i,q]of Object.entries(D.hs||{})){if(!q[2]||!SL[i])continue;const[k,,,,s]=SL[i],B={},L=(G[k]||[]).filter(m=>sz(+new Date(m[1]+'Z'))===sz(now));if(L.length<20)continue;
+    for(const m of L){const uz=/OT/.test(m[6]),[a,b]=[m[4],m[5]];for(const[t,x,y]of[[m[2],a,b],[m[3],b,a]]){const z=k+t.toString(36).toUpperCase().padStart(2,'0'),r=B[z]??={n:0,p:0,g:0,b:0,m:0,f:0};r.n++;r.f+=x-y;const w=x>y;
+      if(s==='hok'){if(w){r.g++;r.p+=uz?2:3}else if(uz){r.b++;r.p++}else r.m++}else if(s==='vol'){if(w){r.g++;r.p+=y===2?2:3}else{r.m++;r.p+=x===2?1:0}}else if(s==='hen'||s==='rug'){if(w){r.g++;r.p+=s==='hen'?2:4}else if(x===y){r.b++;r.p+=s==='hen'?1:2}else r.m++}else w?r.g++:r.m++}}
+    const yuz=!['hok','vol','hen'].includes(s),T=Object.entries(B).filter(([z])=>V.T[z]||D.ad?.[z]).sort(([,a],[,b])=>(yuz?b.g/b.n-a.g/a.n:b.p-a.p)||b.f-a.f);if(T.length<4||T.length>40)continue;V.GC.push(k);
+    T.forEach(([z,r],j)=>{const ad=V.T[z]?.[0]||D.ad[z][0];V.T[z]=[ad,j+1,yuz?0:r.p,r.g,r.b,r.m];V.KIT[z]??=D.ad?.[z]?.[1]||'888 555'})}
+  if(V.GC.length)console.log(`Küçük lig tablosu: ${V.GC.length} lig`)}
 writeFileSync('veri.js','window.VERI={\n'+Object.entries(V).map(([k,v])=>J(k)+':'+(['T','G','R','CLS','UES','KIT'].includes(k)?sat(v):k==='M'||k==='AZ'?'[\n'+v.map(x=>J(x)).join(',\n')+'\n]':J(v))).join(',\n')+'\n};\n');
 console.log(`::notice::İhtimal: ${n} maç hesaplandı, ${pz} tanesi piyasa beklentisiyle; geçmişe ${ek} maç eklendi; ortalama değişim ${(oy/(n||1)).toFixed(1)} puan, en büyük ${en.join(' ')}`);

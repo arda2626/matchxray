@@ -8,6 +8,7 @@ const VOLL=[...VOLA,...SPD];const V=oku(),G=JSON.parse(readFileSync('gecmis.json
 const I=E.I,N=E.N,kn=(l,i)=>(AY.includes(l)?l:'f')+i;
 for(const[i,k]of Object.entries(Y.no||{}))I[i]=k;
 for(const x of Y.mac||[])if(x.ki){I[kn(x.lg,x.ki[0])]=x.h;I[kn(x.lg,x.ki[1])]=x.a}
+for(const l of V.GC||[])for(const m of G[l]||[])for(const t of[m[2],m[3]])I[kn(l,t)]??=l+t.toString(36).toUpperCase().padStart(2,'0');
 for(const i in I)if(!V.T[I[i]])delete I[i];
 // kulüp hem kendi liginde hem Avrupa'da aynı anahtarı taşır
 const K={};for(const[i,k]of Object.entries(I))K[k]=i;
