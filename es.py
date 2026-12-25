@@ -23,11 +23,11 @@ with P() as p:
         for q in range(0,len(d),3000):print('MAC RES',n[0],d[q:q+3000])
         n[0]+=1
     g.goto('https://matchxray.app/#m_nb-NYKSAS');g.wait_for_selector('#shb:visible',timeout=60000);g.wait_for_timeout(2000);g.click('#shb');son='';import time;t0=time.time()
-    while time.time()-t0<75:
+    while time.time()-t0<50:
         x=g.evaluate("(document.querySelector('#cvy')?.textContent||'')+' | '+document.querySelector('#cvq2').innerText.replace(/\\n/g,' ')")
         if x!=son:
             son=x;print('MAC an',round(time.time()-t0),x)
-            if n[0]<4 and x[0]!=' ':g.wait_for_timeout(500);res()
+            if n[0]<5 and x[0]!=' ':g.wait_for_timeout(500);res()
         g.wait_for_timeout(300)
-    g.locator('#tb button',has_text='Kadro').click();g.wait_for_timeout(6000);g.evaluate("document.querySelector('.kdt').scrollIntoView({block:'center'})");res();print('MAC sahada',g.evaluate("[...document.querySelectorAll('.kdt tr')].filter(x=>x.querySelector('.tpo')).map(x=>x.querySelector('th').textContent)"))
+    g.reload();g.wait_for_timeout(15000);res();print('MAC yenile',g.evaluate('document.body.dataset.v'),g.locator('#ust').is_visible())
     print('MAC hata',e)
