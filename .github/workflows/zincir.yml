@@ -16,10 +16,14 @@ jobs:
         with:
           node-version: 22
       - run: |
-          node zincir.mjs --hizli
-          git diff --quiet zincir.json && exit 0
           git config user.name github-actions
           git config user.email github-actions@users.noreply.github.com
-          git add zincir.json && git commit -qm "Zincir adımı"
-          git pull --rebase || exit 0
-          git push
+          # maç bitmek üzereyse iş açık kalıp dört dakikada bir sorar; böylece sonuç ve sıradaki adım gecikmez
+          for i in $(seq 1 13); do
+            C=$(node zincir.mjs --hizli); echo "$C"
+            if ! git diff --quiet zincir.json; then
+              git add zincir.json && git commit -qm "Zincir adımı"; git pull -q --rebase && git push -q || true
+            fi
+            echo "$C" | grep -q '^BEKLE' || break
+            sleep 240; git pull -q --rebase || true
+          done
