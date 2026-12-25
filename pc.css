@@ -30,7 +30,7 @@ html.pc{--sol:236px;--sag:min(34vw,500px);--pay:max(0px,calc((100vw - 1640px)/2)
 .pc .yk:hover,.pc .kt_:hover{background-color:#1b2230}
 .pc .kgr{grid-template-columns:repeat(3,1fr)}.pc .kgr>.kac{grid-column:1/-1}
 .pc .kits{grid-template-columns:repeat(auto-fill,minmax(108px,1fr))}
-.pc .alt_{grid-template-columns:repeat(3,1fr)}
+.pc .alt_{grid-template-columns:repeat(3,1fr)}.pc .alt_ a:last-child{grid-column:1/-1}
 .pc :is(button,a):focus-visible{outline:2px solid var(--vu);outline-offset:2px}
 .pc #msg{left:calc(var(--pay) + var(--sol) + 28px);right:calc(var(--pay) + var(--sag) + 28px);bottom:24px}
 .pc #yni{bottom:24px}.pc #ynl{right:calc(var(--pay) + var(--sag) + 90px)}
