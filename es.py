@@ -1,5 +1,6 @@
-import subprocess,base64,gzip
-r=subprocess.run(['node','ekmac.mjs'],capture_output=True,text=True);print('MAC CIK',r.stdout.replace('\n',' ~ ')[:9000],r.stderr[-1500:].replace('\n',' ~ '))
-for f in('ekmac.js','ekmac.json'):
-    b=base64.b64encode(gzip.compress(open(f,'rb').read())).decode()
-    for i in range(0,len(b),3000):print('MACF',f,b[i:i+3000])
+import json,urllib.request as U
+S=['318q66h8onzxqo9','dj2ryoh7v86vq1z','dn1m1gh9eppemoe','x7lm7phxo33xm2w','2y8m4zhv079wql0','l7oqdehjyxd7r51']
+for d in('2026-12-24','2026-12-25','2026-12-26'):
+    for x in json.load(U.urlopen(U.Request('https://sportscore.com/api/v1/fixtures/?sport=football&date=%s&limit=500'%d,headers={'user-agent':'matchxray.app'}),timeout=40))['matches']:
+        s=x['url'].strip('/').split('/')[-1]
+        if s in S:print('MAC',s,x['time'][5:16],x['home'],'-',x['away'],x['competition'])
