@@ -2,6 +2,7 @@
 (()=>{const X=window.MX;if(!X)return;const e=X.esc,n0=v=>Math.round(v).toLocaleString('tr-TR'),yz=p=>'%'+Math.min(99,Math.round(p*100));let D=null,yk=null,E=false;
 const ad=a=>X.legT({h:0,a:0,...X.MZ.find(m=>m.id===a.id)},a.k),yaz=a=>{const m=X.MZ.find(m=>m.id===a.id);if(m)return ad(a);return a.k==='0'?a.h+' kazanır':a.k==='2'?a.a+' kazanır':a.k==='d0'?a.h+' yenilmez':a.k==='d2'?a.a+' yenilmez':a.k==='o1'?'1,5 gol üstü':a.k==='a3'?'3,5 gol altı':a.k};
 const gun=t=>new Date(t).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const gun1=t=>{const f=x=>new Date(x).toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'}),n=Date.now(),d=f(t);return d===f(n)?'Bugün':d===f(n+864e5)?'Yarın':d===f(n-864e5)?'Dün':new Date(t).toLocaleDateString('tr-TR',{timeZone:'Europe/Istanbul',day:'numeric',month:'long'})};
 const satir=(a,i)=>{const s=a.s==='t'?'ok':a.s==='y'?'no':'';return`<li class="${s}"><i>${a.s==='t'?'✓':a.s==='y'?'✗':a.s==='i'?'–':i+1}</i><span><b>${e(yaz(a))}</b><small>${e(a.h)} ${a.r?a.r.join('-'):'-'} ${e(a.a)}, ${gun(a.t)}</small></span><em>${a.s==='t'?n0(a.y)+'<small>Tuttu</small>':a.s==='y'?'1.000<small>Yattı</small>':a.s==='i'?'<small>Vazgeçildi</small>':yz(a.p)}</em></li>`};
 // PAYLAŞIM KARTI: kaçıncı adım, kaç puan ve maç saati görünür; tahminin kendisi yazmaz, merak eden siteye gelir
 const SPA={fut:'Futbol',bas:'Basketbol',vol:'Voleybol',hok:'Hokey',hen:'Hentbol',ten:'Tenis',ame:'NFL',rug:'Rugby'},tg=t=>new Date(t).toLocaleDateString('tr-TR',{timeZone:'Europe/Istanbul',day:'numeric',month:'long'});
@@ -51,7 +52,7 @@ const huni=()=>{const H=D.H;if(!H||!H.t)return'';const S=[['Önümüzdeki 30 saa
 const yol_=(p,b)=>{const q=.88,p0=b?b.p:q,L=[1,3,5,10].map(n=>[n,p/p0/q**(n-1),p0*q**(n-1)]);return`<h3>Üst üste tutarsa</h3><div class="yo">${L.map(([n,v,s])=>`<div><small>${n} adım</small><b>${n0(v)}</b><em>${yz(s)}</em></div>`).join('')}</div><p class="soft yon">Üstte ulaşacağı puan, altta oraya varma ihtimali. Sonraki adımlar %88 sayıldı.</p>`};
 function adimK(a,no,p){const m=X.MZ.find(m=>m.id===a.id),d=hal(a),[im,ad_]=HAD[d.h],for_=k=>m?`<i>${X.shirt(m[k])}</i>`:'';
   return`<div class="za h-${d.h}"${m?` style="${X.duo(m)}"`:''}><div class="zb"><span>${no}. adım</span><em>${im?`<i>${im}</i>`:'<i class="nk"></i>'}${ad_}</em></div>
-  <div class="zm"><div>${for_('h')}<small>${e(a.h)}</small></div><div>${d.r?`<strong>${d.r.join('-')}</strong>`:`<strong>${new Date(a.t).toLocaleTimeString('tr-TR',{timeZone:'Europe/Istanbul',hour:'2-digit',minute:'2-digit'})}</strong>`}<small>${d.h==='c'&&d.d?e(d.d):e(a.lg)}</small></div><div>${for_('a')}<small>${e(a.a)}</small></div></div>
+  <div class="zm"><div>${for_('h')}<small>${e(a.h)}</small></div><div>${d.r?`<strong>${d.r.join('-')}</strong>`:`<strong>${new Date(a.t).toLocaleTimeString('tr-TR',{timeZone:'Europe/Istanbul',hour:'2-digit',minute:'2-digit'})}</strong>`}<small>${d.h==='c'&&d.d?e(d.d):`<b class="zgu">${gun1(a.t)}</b>${e(a.lg)}`}</small></div><div>${for_('a')}<small>${e(a.a)}</small></div></div>
   <div class="zq"><small>xRay’in seçimi</small><b>${e(yaz(a))}</b><span>Tutma ihtimali ${yz(a.p)}</span>${a.n?`<p>${e(a.n)}</p>`:''}</div>
   ${riskK(a,d.h)}
   ${d.h==='b'?`<div class="zg"><small>Maçın başlamasına</small><div data-sy="${a.t}">${sayac(a.t)}</div></div>`:''}
