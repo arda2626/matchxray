@@ -1,11 +1,21 @@
-import subprocess,json,os
-sc=lambda *a:subprocess.run(a,capture_output=True,text=True,env={**os.environ,'FUTBOL_KEY':'yok'})
-# yedek yol denenir: anahtar bilerek geçersiz, kapalı hesaba sorgu gitmez
-json.dump({'mac':[],'sonuc':{},'takim':{},'gm':{}},open('/tmp/y.json','w'))
-src=open('dunya.mjs').read().replace("let kal=100,cagri=0","let kal=0,cagri=0");open('dunya_t.mjs','w').write(src)
-r=sc('node','dunya_t.mjs','/tmp/y.json')
-for l in (r.stdout+r.stderr).split('\n'):
-    if l and not l.startswith('skor yok'):print('MAC',l[:500])
-print('MAC cakisma',sc('node','-e','''const d=JSON.parse(require("fs").readFileSync("dunya.json"));console.log(Object.keys(d.sl).length,Object.keys(d.sl).filter(i=>i>=5e6).length)''').stdout.strip())
-y=json.load(open('/tmp/y.json'));AD={k:v['ad'] for k,v in y['takim'].items()};print('MAC mac',len(y['mac']),'takim',len(y['takim']))
-for m in y['mac'][:130]:print('MAC',m['lg'],AD.get(m['h'],m['h']),'-',AD.get(m['a'],m['a']),m['t'],m['p'],'q' if 'q' in m else '-',m.get('qy'))
+import json,urllib.request as U,time,re
+def g(u,raw=0):
+    time.sleep(1.1)
+    try:
+        r=U.urlopen(U.Request('https://sportscore.com'+u,headers={'user-agent':'matchxray.app'}),timeout=40).read().decode();return r if raw else json.loads(r)
+    except Exception as e:return {'hata':repr(e)[:90]}
+def sh(o,d=0):
+    if isinstance(o,dict):return '{'+', '.join(f'{k}: {sh(v,d+1)}' for k,v in list(o.items())[:40])+'}'
+    if isinstance(o,list):return f'[{len(o)}x '+(sh(o[0],d+1) if o else '')+']'
+    return json.dumps(o,ensure_ascii=False)[:46]
+for sp in('basketball','football','tennis','cricket'):
+    j=g(f'/api/v1/fixtures/?sport={sp}&date=2026-12-25&limit=500');M=j.get('matches',[]);L=[x for x in M if x['status']=='live']
+    print('MAC ==',sp,len(M),'canlı',len(L),{x['status_text'] for x in L},'dakika',[x['live_minute'] for x in L][:12])
+    q=[x for x in L if x.get('coverage_mlive')][:3] or L[:3];q+=[x for x in M if x['status']=='finished'][:1]
+    for x in q:
+        s=x['url'].strip('/').split('/')[-1];k='id' if sp=='football' else 'slug'
+        r=g(f'/api/widget/match/?sport={sp}&{k}={s}');print('MAC',sp,x['competition'],x['status_text'],sh(r)[:3800])
+    if L:
+        x=L[0];print('MAC TAKIM',sp,sh(g(f"/api/widget/team/?sport={sp}&slug={x['home_slug']}&limit=3"))[:900]);print('MAC PUAN',sp,sh(g(f"/api/widget/standings/?sport={sp}&slug={x['competition_slug']}"))[:900])
+for p in('/api/','/api/v1/','/developers/','/api/docs/','/widgets/','/llms.txt','/openapi.json','/api/v1/openapi.json'):
+    r=g(p,1);print('MAC SAYFA',p,r if isinstance(r,dict) else len(r),'' if isinstance(r,dict) else sorted(set(re.findall(r'/api/[a-z0-9_/{}?=&.-]+',r)))[:60])
