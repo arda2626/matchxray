@@ -181,3 +181,9 @@ main>.ab{display:block!important;margin:18px 0 0!important;padding:0!important;t
 body:has(#nav[hidden]) .alt_{display:none!important}
 body[data-v] main>.kan:is(#kan,#xkan){display:none!important}main>.ab a{white-space:nowrap}
 .yrs{display:flex;align-items:center;gap:12px;margin:12px 0 4px;padding:13px 14px;border-radius:14px;background:linear-gradient(100deg,#12303a,#17212c 75%);border:1px solid #41d8ee33;color:#fff;text-decoration:none}.yrs span{flex:1;min-width:0}.yrs b{display:block;font-size:15.5px;line-height:1.25}.yrs small{color:#a9b7c2;font-size:13px}.yrs em{font-style:normal;font-weight:700;font-size:14px;background:#41d8ee;color:#06141a;border-radius:10px;padding:10px 15px}
+
+/* formada kısa ad: yalnızca okunacak kadar büyük formalarda */
+.sh .fy{display:none;font-family:inherit;letter-spacing:-.01em}.teams .sh .fy,.tkh .sh .fy,.gm .sh .fy,#pk .sh .fy,.kt .sh .fy,.tks .sh .fy,.hot .sh .fy,.cvo .sh .fy,.fr .sh .fy{display:block}
+.tm .sh{width:28px!important;height:28px!important}
+.yr .sh{width:26px;height:26px}
+.lgr .sh{width:32px;height:32px}

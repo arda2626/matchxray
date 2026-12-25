@@ -4,7 +4,7 @@ import {readFileSync,writeFileSync,mkdirSync,rmSync,existsSync,readdirSync} from
 import {createServer} from 'node:http';
 import {oku,maclar} from './hesap.mjs';
 import {EK,DK,SPO} from './ligler.mjs';
-const V=oku(),now=Date.now(),GUN=864e5,E=process.env,F='kart/liste.json';mkdirSync('kart',{recursive:true});const SUR=2,K=existsSync(F)?JSON.parse(readFileSync(F,'utf8')):{}; // SUR: tasarım değişince artar, bütün resimler yeniden çizilir
+const V=oku(),now=Date.now(),GUN=864e5,E=process.env,F='kart/liste.json';mkdirSync('kart',{recursive:true});const SUR=3,K=existsSync(F)?JSON.parse(readFileSync(F,'utf8')):{}; // SUR: tasarım değişince artar, bütün resimler yeniden çizilir
 export const slug=s=>s.toLocaleLowerCase('tr').replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ø/g,'o').replace(/&/g,'ve').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const r3=p=>{const q=p.map(Math.floor),o=[0,1,2].sort((a,b)=>p[b]-q[b]-(p[a]-q[a]));let k=100-q[0]-q[1]-q[2];for(const i of o)if(k-->0)q[i]++;{const mx=q.indexOf(Math.max(...q));[0,1,2].forEach(i=>{if(i!==mx&&!q[i]&&p[i]>0){q[i]=1;q[mx]--}});if(q[mx]>99){q[mx]=99;q[mx?0:2]=1}}return q},tr=(t,o)=>new Date(t).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul',...o});
 const Y=m=>`${slug(V.T[m.h][0])}-${slug(V.T[m.a][0])}-${new Date(m.t).toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'})}`,H=maclar(V),L=[];
