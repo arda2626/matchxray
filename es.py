@@ -1,3 +1,9 @@
-import json,urllib.request as U
-j=json.loads(U.urlopen(U.Request('https://matchxray-api.ardarn26.workers.dev/sonuc',headers={'user-agent':'Mozilla/5.0','origin':'https://matchxray.app'}),timeout=30).read());k=j.get('k',{})
-print('MAC izlenen',len(k),'kartlı',{a:b for a,b in k.items() if b[0]+b[1]},'bizertin',k.get('tu-CABPRO'))
+import json,urllib.request as U,time,collections
+def g(u):
+    time.sleep(2.2)
+    try:return json.loads(U.urlopen(U.Request(u,headers={'user-agent':'matchxray.app'}),timeout=40).read() or b'{}')
+    except Exception as e:return {'hata':repr(e)[:100]}
+for s in('Volleyball','Handball','Ice_Hockey','Basketball','Rugby'):
+    for d in('2026-12-25','2026-12-27'):
+        j=g(f'https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d={d}&s={s}');e=j.get('events') or [];c=collections.Counter(x['strLeague'] for x in e)
+        print('MAC',s,d,len(e),dict(c.most_common(12)),j.get('hata',''),[(x['strEvent'],x['strTime'],x['intHomeScore'],x['strStatus']) for x in e[:2]])
