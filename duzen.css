@@ -196,3 +196,4 @@ body[data-v] main>.kan:is(#kan,#xkan){display:none!important}main>.ab a{white-sp
 .tm{grid-template-columns:28px minmax(0,1fr) auto!important}
 /* açılış: içerik gelmeden yer ayrılır, sayfa kaymaz */
 .sps:empty{min-height:48px}.yuk{min-height:100vh}
+.alt_>a:first-child:nth-last-child(odd){grid-column:1/-1}
