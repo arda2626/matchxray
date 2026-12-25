@@ -1,12 +1,10 @@
-import json,os,urllib.request as U,urllib.error,collections
-K=os.environ.get('HIGHLIGHT_KEY','').strip();print('MAC anahtar var',bool(K),len(K))
-def g(p):
-    try:
-        r=U.urlopen(U.Request('https://sports.highlightly.net/'+p,headers={'x-rapidapi-key':K,'user-agent':'matchxray.app'}),timeout=60);h={k:v for k,v in r.headers.items() if 'limit' in k.lower()};return json.loads(r.read()),h
-    except urllib.error.HTTPError as e:return {'hata':e.code,'g':e.read().decode()[:300]},{}
-for s in('hockey','volleyball','handball'):
-    for d in('2026-12-25','2026-12-27'):
-        j,h=g(f'{s}/matches?date={d}&limit=100');L=j.get('data',[]);print('MAC',s,d,len(L),j.get('pagination'),j.get('plan'),h,j.get('hata'),j.get('g'))
-        c=collections.Counter(x['country']['name']+' | '+x['league']['name']+' #'+str(x['league']['id']) for x in L);print('MAC',c.most_common(70))
-        f=[x for x in L if 'inished' in x['state']['description']][:1]+L[:1]
-        for x in f:print('MAC ORN',json.dumps(x,ensure_ascii=False)[:900])
+import subprocess,json,collections,os
+json.dump({'mac':[],'sonuc':{},'takim':{},'gm':{}},open('/tmp/y.json','w'))
+r=subprocess.run(['node','sporlar.mjs','/tmp/y.json'],capture_output=True,text=True)
+for l in (r.stdout+r.stderr).split('\n'):
+    if l:print('MAC',l[:900])
+y=json.load(open('/tmp/y.json'));L={v[0]:v[1] for v in json.load(open('spor-lig.json')).values()};e=json.load(open('spor-lig.json'))
+print('MAC mac',len(y['mac']),'yeni takim',len(y['takim']),'sonuc',y['sonuc'],'iptal',y.get('iptal'))
+print('MAC',collections.Counter(L[m['lg']] for m in y['mac']).most_common(90))
+print('MAC ad',[v['ad'] for v in list(y['takim'].values())[:60]])
+print('MAC eski takim',sum(1 for m in y['mac'] for k in(m['h'],m['a']) if k not in y['takim']))
