@@ -128,7 +128,7 @@ const F3={y:'',poz:null,px:null,
   sonra(ms,f){const b=S;clearTimeout(an);an=setTimeout(()=>{if(S===b)f()},ms)},
   sonuc:p=>p.kg?'Kendi kalesine gol':p.gol?'Gol!':p.don||'Şut',
   // kale görüntüsü: top, kaynağın verdiği gerçek noktaya gider; kurtarışta kaleci oraya uzanır
-  kaleye(p,son){F3.gor('ka',p);F3.px=null;const G=p.ev?100:0,v=p.ev?-1:1,y=p.hg[0],z=p.hg[1],ic=Math.abs(y-32)<3.07&&z<2.33,kur=/Kurtar/.test(p.don||''),ky=t=>32+(kur?(y-32)*.86:-Math.sign(y-32||1)*1.1)*t,a=[G+v*13,32+kis((p.a?p.a[1]:32)-32,-7,7)*.8,.2],H=[kur?G+v*.9:ic?G-v*1.4:G-v*5,y,Math.max(.25,z)];F3.yaz(p.pen?'Penaltı':'Şut',F3.alt(p),p.ev);
+  kaleye(p,son){F3.gor('ka',p);F3.px=null;const G=p.ev?100:0,v=p.ev?-1:1,y=p.hg[0],z=p.hg[1],ic=Math.abs(y-32)<3.07&&z<2.33,kur=/kurtar/.test(p.don||''),ky=t=>32+(kur?(y-32)*.86:-Math.sign(y-32||1)*1.1)*t,a=[G+v*13,32+kis((p.a?p.a[1]:32)-32,-7,7)*.8,.2],H=[kur?G+v*.9:ic?G-v*1.4:G-v*5,y,Math.max(.25,z)];F3.yaz(p.pen?'Penaltı':'Şut',F3.alt(p),p.ev);
     oynat(900,k=>{const t=k*k*(3-2*k);$('cvw').innerHTML=F3.kisi(!p.ev,G+v*.7,ky(Math.max(0,k-.35)/.65),'');$('cve').innerHTML=F3.top(a[0]+(H[0]-a[0])*t,a[1]+(H[1]-a[1])*t,a[2]+(H[2]-a[2])*t+Math.sin(t*Math.PI)*.5,k*700)},()=>{F3.yaz(F3.sonuc(p),F3.alt(p),p.ev);const sx=v;
       if(kur||p.don==='Direkten döndü')oynat(500,k=>{$('cve').innerHTML=F3.top(H[0]+sx*5*k,H[1]+(y<32?-1:1)*2.4*k,Math.max(.2,H[2]*(1-k)+.9*Math.sin(k*3.1)),k*300)});F3.sonra(p.gol?3600:2300,son)})},
   oyna(p,son){const hz=S.k.length>5?.65:1,ort=(ms,im)=>{F3.gor('genis');$('cvi').innerHTML='';iz=[];if(p.a&&!im){yer=p.a;$('cvw').innerHTML=p.ev==null?'':F3.kisi(p.ev,...p.a,'');$('cve').innerHTML=F3.top(...p.a,0)}else{$('cvw').innerHTML='';$('cve').innerHTML=''}F3.yaz(p.bas,p.alt??F3.alt(p),p.ev,null,im);F3.sonra(ms,son)};
@@ -152,7 +152,7 @@ function futTur(o,p,ty){const t=p.text||'',s=p.shortText||'',gy=p.goalPositionY,
   if(/red card|second yellow/i.test(ty))return ol('Kırmızı kart',{im:'kir'});if(/yellow/i.test(ty))return ol('Sarı kart',{im:'sari'});
   if(/^substitution/i.test(ty)){const k=t.match(/\. (.+?) replaces (.+?)(?: because|\.|$)/);return ol('Oyuncu değişikliği',{im:'deg',alt:k?`${kisa(k[1])} girdi, ${kisa(k[2])} çıktı`:F3.alt(o)})}
   const pen=/^penalty/i.test(ty)||/converts the penalty|penalty (saved|missed)/i.test(t),gol=/^(goal(?! kick)|own goal)|scored/i.test(ty);
-  if(gol||pen&&/scor|sav|miss/i.test(ty+t)||/^shot/i.test(ty)&&!/^assist/i.test(ty))return Object.assign(o,{tp:'sut',bu:1,pen,gol,kg:/own goal/i.test(ty),don:gol?'':/block/i.test(ty)?'Şut bloklandı':/woodwork|post|bar/i.test(ty)?'Direkten döndü':/on target|sav/i.test(ty)?'Kurtarış':'Dışarı'});
+  if(gol||pen&&/scor|sav|miss/i.test(ty+t)||/^shot/i.test(ty)&&!/^assist/i.test(ty))return Object.assign(o,{tp:'sut',bu:1,pen,gol,kg:/own goal/i.test(ty),don:gol?'':/block/i.test(ty)?'Şut bloklandı':/woodwork|post|bar/i.test(ty)?'Direkten döndü':/on target|sav/i.test(ty)?'Kaleci kurtardı':'Dışarı'});
   if(/^penalty/i.test(ty))return ol('Penaltı');
   if(/^corner/i.test(ty)&&o.a){o.a=[o.ev?100:0,o.a[1]>32?64:0];return ol('Korner',{alt:tk(o.ev)})}if(/^offside/i.test(ty)){o.b=null;return ol('Ofsayt')}if(/^foul/i.test(ty))return ol('Faul');if(/^handball/i.test(ty))return ol('Elle oynama');
   if(!o.a||/assist/i.test(ty))return;o.sahip=/pass$|cross|take on|throw|kick|intercept|^tackle|ball touch|claim|keeper|recover/i.test(ty)&&!/block/i.test(ty);
