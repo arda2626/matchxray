@@ -16,18 +16,13 @@ from playwright.sync_api import sync_playwright as P
 import time
 import base64
 with P() as p:
-    e=[];b=p.webkit.launch();c=b.new_context(timezone_id='Europe/Istanbul',locale='tr-TR',viewport={'width':414,'height':800},has_touch=True,is_mobile=True);g=c.new_page();g.on('pageerror',lambda x:e.append(str(x)[:300]))
-    g.route('**/*.espn.com/**',lambda r:r.abort());n=[0]
+    e=[];b=p.webkit.launch();c=b.new_context(timezone_id='Europe/Istanbul',locale='tr-TR',viewport={'width':414,'height':1500},has_touch=True,is_mobile=True);g=c.new_page();g.on('pageerror',lambda x:e.append(str(x)[:300]));n=0
     def res():
+        global n
         d=base64.b64encode(g.screenshot(type='jpeg',quality=50)).decode()
-        for q in range(0,len(d),3000):print('MAC RES',n[0],d[q:q+3000])
-        n[0]+=1
-    g.goto('https://matchxray.app/#m_nb-NYKSAS');g.wait_for_selector('#shb:visible',timeout=60000);g.wait_for_timeout(2000);g.click('#shb');son='';import time;t0=time.time()
-    while time.time()-t0<50:
-        x=g.evaluate("(document.querySelector('#cvy')?.textContent||'')+' | '+document.querySelector('#cvq2').innerText.replace(/\\n/g,' ')")
-        if x!=son:
-            son=x;print('MAC an',round(time.time()-t0),x)
-            if n[0]<5 and x[0]!=' ':g.wait_for_timeout(500);res()
-        g.wait_for_timeout(300)
-    g.reload();g.wait_for_timeout(15000);res();print('MAC yenile',g.evaluate('document.body.dataset.v'),g.locator('#ust').is_visible())
-    print('MAC hata',e)
+        for q in range(0,len(d),3000):print('MAC RES',n,d[q:q+3000])
+        n+=1
+    g.goto('https://matchxray.app/');g.wait_for_timeout(9000);print('MAC işaret',g.locator('.zrk').count())
+    g.goto('https://matchxray.app/?x=1#m_nb-NYKSAS');g.wait_for_timeout(14000)
+    if g.locator('#shb').is_visible():g.click('#shb');g.wait_for_timeout(8000)
+    res();g.locator('#tb button',has_text='Tahminler').click();g.wait_for_timeout(1500);res();print('MAC seçenek',g.locator('.sec>div').count());print('MAC hata',e)
