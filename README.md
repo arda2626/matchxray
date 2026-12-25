@@ -1,5 +1,7 @@
 # MatchXray
 
+Maç tahminleri, canlı skor ve istatistikler: https://matchxray.app
+
 Telegram mini uygulaması ve günlük kanal paylaşımı.
 
 - `index.html`: uygulama. `ayar.js`: bot ve kanal adı.
