@@ -8,21 +8,23 @@ G={}
 for x in j.get('gun',[]):G.setdefault(x['g'],{})[x['k']]=x['n']
 for g in sorted(G)[-7:]:print('MAC',g,G[g])
 print('MAC',{k:v for k,v in j.items() if k!='gun'})
-import os
-if not os.environ.get('VENV'):
-    r=subprocess.run('python3 -m venv /tmp/v && /tmp/v/bin/pip install -q playwright && /tmp/v/bin/playwright install --with-deps webkit',shell=True,capture_output=True,text=True);print('MAC kurulum',r.returncode,r.stderr[-200:].replace(chr(10),' '),flush=True)
-    os.environ['VENV']='1';os.execv('/tmp/v/bin/python',['/tmp/v/bin/python',__file__])
-from playwright.sync_api import sync_playwright as P
-import time
-import base64
-with P() as p:
-    e=[];b=p.webkit.launch();c=b.new_context(timezone_id='Europe/Istanbul',locale='tr-TR',viewport={'width':414,'height':1500},has_touch=True,is_mobile=True);g=c.new_page();g.on('pageerror',lambda x:e.append(str(x)[:300]));n=0
-    def res():
-        global n
-        d=base64.b64encode(g.screenshot(type='jpeg',quality=50)).decode()
-        for q in range(0,len(d),3000):print('MAC RES',n,d[q:q+3000])
-        n+=1
-    g.goto('https://matchxray.app/');g.wait_for_timeout(9000);print('MAC işaret',g.locator('.zrk').count())
-    g.goto('https://matchxray.app/?x=1#m_nb-NYKSAS');g.wait_for_timeout(14000)
-    if g.locator('#shb').is_visible():g.click('#shb');g.wait_for_timeout(8000)
-    res();g.locator('#tb button',has_text='Tahminler').click();g.wait_for_timeout(1500);res();print('MAC seçenek',g.locator('.sec>div').count());print('MAC hata',e)
+
+import collections,re
+for lg in('eng.1','esp.1','ita.1','ger.1','fra.1','tur.1','por.1','ned.1','eng.2','uefa.champions','sco.1','bel.1','ksa.1','usa.1','bra.1','arg.1','mex.1'):
+    try:
+        j={}
+        for d in('20261201-20261225','20261110-20261130','20261001-20261109'):
+            j=json.loads(al(f'https://site.api.espn.com/apis/site/v2/sports/soccer/{lg}/scoreboard?dates={d}&limit=60'));E=[x for x in j.get('events',[]) if x['status']['type']['state']=='post']
+            if E:break
+        if not E:print('MAC lig',lg,'maç yok');continue
+        e=E[-1]['id'];U=f'https://sports.core.api.espn.com/v2/sports/soccer/leagues/{lg}/events/{e}/competitions/{e}/plays?limit=1000&page='
+        P=json.loads(al(U+'1'));I=P['items']
+        for q in range(2,min(4,P['pageCount'])+1):I+=json.loads(al(U+str(q)))['items']
+        k=sum(1 for p in I if p.get('fieldPositionX'));print('MAC lig',lg,E[-1]['shortName'],E[-1]['date'][:10],'olay',P['count'],'konumlu',k)
+        if lg in('eng.1','tur.1'):
+            C=collections.Counter((p['type']['text'],bool(p.get('fieldPositionX')),bool(p.get('fieldPosition2X')),bool(p.get('team'))) for p in I);print('MAC tip',lg,C.most_common(70))
+            g={}
+            for p in I:g.setdefault(p['type']['text'],p)
+            for t,p in list(g.items())[:60]:
+                if re.search('corner|penal|free|goal|off|yellow|shot|foul|sub|throw|half|start|var|delay',t,re.I):print('MAC or',json.dumps({a:p.get(a) for a in('text','shortText','fieldPositionX','fieldPositionY','fieldPosition2X','fieldPosition2Y','goalPositionY','goalPositionZ','wallclock','clock')})[:420],t)
+    except Exception as x:print('MAC lig',lg,'hata',str(x)[:90])
