@@ -11,7 +11,7 @@ def oku(u,h={}):
 def tur():
     H=[]
     # sayfalar ve veri
-    for y in('','yaris/','maclar/bugun/','maclar/dun/','rss.xml','favicon.ico','sw.js','telegram-botu/','widget/kutu.html','karne/','puan-durumu/','istatistik/','sitemap.xml','zincir.json','net.json','kupon.json','gizlilik/'):
+    for y in('','yaris/','maclar/bugun/','maclar/dun/','rss.xml','favicon.ico','sw.js','say.js','isabet/','tahmin/en-guvenli/','telegram-botu/','widget/kutu.html','karne/','puan-durumu/','istatistik/','sitemap.xml','zincir.json','net.json','kupon.json','gizlilik/'):
         try:
             if len(oku(U+y))<20:H.append('boş sayfa: '+y)
         except Exception as x:H.append(f'açılmadı: /{y} {x}')
