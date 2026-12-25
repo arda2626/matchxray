@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="tr"><head><meta charset="utf-8"><script>if(location.protocol==='http:'&&location.hostname==='matchxray.app')location.replace('https:'+location.href.slice(5))</script>
+<html lang="tr"><head><meta charset="utf-8"><script>/* canlı maç kaynakları bazı telefonlardan açılmıyor (ağ ya da içerik engeli): cevap gelmezse aynı bilgi kendi servisimizden istenir, sonraki 10 dakika doğrudan oraya gidilir */(()=>{const F=window.fetch.bind(window),R=/^https:\/\/(site\.api\.espn\.com|sports\.core\.api\.espn\.com|live\.euroleague\.net)\//;let k={};try{k=JSON.parse(sessionStorage.getItem('mxyol'))||{}}catch(e){}window.fetch=async(u,o)=>{const s=typeof u==='string'?u:'',h=R.exec(s)?.[1],A=window.AYAR?.api;if(!h||!A)return F(u,o);const y=()=>F(A+'/kaynak?u='+encodeURIComponent(s),{cache:'no-store',signal:o?.signal});if(k[h]>Date.now()){const r=await y().catch(()=>null);if(r?.ok)return r}
+try{const c=new AbortController,t=setTimeout(()=>c.abort(),5500),r=await F(s,{...o,signal:c.signal});clearTimeout(t);if(r.ok||r.status===404)return r;throw r.status}catch(e){if(o?.signal?.aborted)throw e;const r=await y();if(r.ok){k[h]=Date.now()+6e5;try{sessionStorage.setItem('mxyol',JSON.stringify(k))}catch(x){}}return r}}})();if(location.protocol==='http:'&&location.hostname==='matchxray.app')location.replace('https:'+location.href.slice(5))</script>
 <meta name="google-site-verification" content="bTdAZwJMHUsbX2pN8Wm-tsnRKyxKdh3h-lNJdOp7JWw">
 <script>
 // eski adresten (pages.dev) gelen kayıtlı tahminler yeni adreste korunur
