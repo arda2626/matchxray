@@ -23,6 +23,8 @@ export default{
     if(u.pathname==='/grafik'){const i=u.searchParams.get('m')||'';if(!/^[a-z0-9]{8,24}$/.test(i))return yaz({hata:'maç'},400,o);y=await env.KAYIT.get(env.KAYIT.idFromName('grafik')).fetch('https://k/gver',{method:'POST',body:JSON.stringify({i})});return yaz(await y.json(),200,o)}
     // biten küçük lig maçlarının sonucu: herkese açık
     if(u.pathname==='/sonuc'){y=await env.KAYIT.get(env.KAYIT.idFromName('grafik')).fetch('https://k/sonuc',{method:'POST',body:'{}'});return yaz(await y.json(),200,o)}
+    // canlı skorun yedek yolu: telefon ESPN'e ulaşamazsa ya da bayat cevap alırsa buradan sorar. Yalnızca izinli skor adresleri, 12 saniye önbellek
+    if(u.pathname==='/skor'){const a=u.searchParams.get('y')||'',g_=u.searchParams.get('d')||'';if(!/^(soccer|basketball|hockey|football|tennis)\/[a-z0-9._-]{2,40}$/.test(a)||!/^\d{8}$/.test(g_))return yaz({hata:'adres'},400,o);const q=await fetch(`https://site.api.espn.com/apis/site/v2/sports/${a}/scoreboard?dates=${g_}`,{cf:{cacheTtl:12,cacheEverything:true}}).catch(()=>null);if(!q?.ok)return yaz({hata:'kaynak'},502,o);return yaz(await q.json(),200,o)}
     const w=await kim(r.headers.get('x-kim'),env.BOT_TOKEN);if(!w)return yaz({hata:'Kimlik okunamadı. Uygulamayı kapatıp yeniden aç.'},401,o);
     y=await K.fetch('https://k'+u.pathname,{method:'POST',body:JSON.stringify({w,d:d||{}})});return yaz(await y.json(),y.status,o)},
   async scheduled(e,env,c){c.waitUntil(env.KAYIT.get(env.KAYIT.idFromName('ana')).fetch('https://k/saat',{method:'POST',body:'{}'}));c.waitUntil(env.KAYIT.get(env.KAYIT.idFromName('grafik')).fetch('https://k/gsaat',{method:'POST',body:'{}'}))}};
