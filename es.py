@@ -1,5 +1,5 @@
-import json,urllib.request as U
-j=json.load(U.urlopen(U.Request('https://sportscore.com/api/v1/fixtures/?sport=football&date=2026-12-25&limit=500',headers={'user-agent':'matchxray.app'}),timeout=40))
-print('MAC n',len(j['matches']),{k:v for k,v in j.items() if k!='matches'})
-for x in j['matches']:
-    if '11:30'<=x['time'][11:16]<='13:00':print('MAC',x['time'][11:16],x['home'],'-',x['away'],x['home_score'],x['away_score'],x['status'],x['status_text'],x['live_minute'],x['competition'],x['url'])
+import subprocess,base64,gzip
+r=subprocess.run(['node','ekmac.mjs'],capture_output=True,text=True);print('MAC CIK',r.stdout.replace('\n',' ~ ')[:9000],r.stderr[-1500:].replace('\n',' ~ '))
+for f in('ekmac.js','ekmac.json'):
+    b=base64.b64encode(gzip.compress(open(f,'rb').read())).decode()
+    for i in range(0,len(b),3000):print('MACF',f,b[i:i+3000])
