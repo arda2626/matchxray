@@ -17,14 +17,13 @@ import time
 import base64
 with P() as p:
     b=p.chromium.launch(channel='chrome');e=[]
-    c=b.new_context(timezone_id='Europe/Istanbul',locale='tr-TR',viewport={'width':390,'height':844},has_touch=True,is_mobile=True);g=c.new_page();g.on('pageerror',lambda x:e.append(str(x)[:200]))
-    g.goto('https://matchxray.app/');g.wait_for_timeout(35000);n=0
-    for i in g.evaluate("MX.MZ.filter(m=>MX.lv(m)&&m.s==='fut').map(m=>m.id)"):
-        g.evaluate("i=>MX.ac(i)",i);g.wait_for_timeout(6000);v=g.locator('#shb').is_visible();print('MAC',i,'düğme',v)
-        if not v:continue
-        g.click('#shb');g.wait_for_timeout(9000);d=base64.b64encode(g.screenshot(type='jpeg',quality=45)).decode()
-        for k in range(0,len(d),3000):print('MAC RES',n,d[k:k+3000])
-        print('MAC durum',g.evaluate('[document.querySelector("#ust").offsetHeight,document.querySelector(".teams").offsetHeight,document.documentElement.scrollWidth]'));g.click('#usk');n+=1
-        if n>1:break
-        g.set_viewport_size({'width':1440,'height':844}) if 0 else None
+    for n,vw in enumerate(({'viewport':{'width':390,'height':844},'has_touch':True,'is_mobile':True},{'viewport':{'width':1440,'height':844}})):
+        c=b.new_context(timezone_id='Europe/Istanbul',locale='tr-TR',**vw);g=c.new_page();g.on('pageerror',lambda x:e.append(str(x)[:200]))
+        g.goto('https://matchxray.app/');g.wait_for_timeout(35000)
+        for i in g.evaluate("MX.MZ.filter(m=>MX.lv(m)&&m.s==='fut').map(m=>m.id)"):
+            g.evaluate("i=>MX.ac(i)",i);g.wait_for_timeout(6000);v=g.locator('#shb').is_visible();print('MAC',i,'düğme',v)
+            if not v:continue
+            g.click('#shb');g.wait_for_timeout(9000);d=base64.b64encode(g.screenshot(type='jpeg',quality=45,**({'clip':{'x':940,'y':0,'width':500,'height':844}} if n else {}))).decode()
+            for k in range(0,len(d),3000):print('MAC RES',n,d[k:k+3000])
+            print('MAC durum',g.evaluate('[document.querySelector("#ust").offsetHeight,document.documentElement.scrollWidth]'));break
     print('MAC hata',e)
