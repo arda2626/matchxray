@@ -53,6 +53,7 @@ jobs:
         continue-on-error: true
         env:
           FUTBOL_KEY: ${{ secrets.FUTBOL_KEY }}
+          HIGHLIGHT_KEY: ${{ secrets.HIGHLIGHT_KEY }}
       # UFC ve Formula 1
       - run: node yaris.mjs "$RUNNER_TEMP/yeni.json" && mkdir -p "$RUNNER_TEMP/spor" && cp f1.js "$RUNNER_TEMP/spor/"
         continue-on-error: true
