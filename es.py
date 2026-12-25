@@ -1,10 +1,11 @@
-import urllib.request as q,urllib.error as ue,json,time
-def g(u,d=None):
-    try:
-        r=q.urlopen(q.Request(u,data=d,headers={'user-agent':'Mozilla/5.0','origin':'https://matchxray.app'}),timeout=25);return r.status,r.read().decode()
-    except ue.HTTPError as e:return e.code,e.read().decode()
-S='https://matchxray.app/'
-for y in('','sw.js','say.js','isabet/','karne/','tahmin/en-guvenli/','sitemap.xml','yok-boyle-sayfa/'):
-    a=g(S+y);print('MAC',y or 'ana',a[0],len(a[1]),'tnt' in a[1],'en-guvenli' in a[1])
-A='https://matchxray-api.ardarn26.workers.dev'
-print('MAC say',g(A+'/say?y=p_d',b''));j=json.loads(g(A+'/sayi')[1]);print('MAC sayi',[x for x in j['gun'] if x['k'].startswith(('p_','e_'))][:4])
+from playwright.sync_api import sync_playwright as P
+import urllib.request as q,json,base64
+print('MAC servis',q.urlopen(q.Request('https://matchxray-api.ardarn26.workers.dev/',headers={'user-agent':'Mozilla/5.0'}),timeout=20).read().decode()[:80])
+with P() as p:
+    b=p.webkit.launch();c=b.new_context(**p.devices['iPhone 11']);g=c.new_page();e=[];g.on('pageerror',lambda x:e.append(str(x)[:200]))
+    g.goto('https://matchxray.app/');g.wait_for_timeout(9000)
+    J="JSON.stringify([...document.querySelectorAll('.gsw button')].map(x=>[x.firstChild.textContent,Math.round(x.getBoundingClientRect().left)]).slice(0,7))"
+    print('MAC gun',g.evaluate(J));g.evaluate("document.querySelector('.gsl').scrollLeft=0");g.wait_for_timeout(500);print('MAC gecmis',g.evaluate(J));g.reload();g.wait_for_timeout(8000);print('MAC yenile',g.evaluate(J))
+    print('MAC karne',g.evaluate("document.querySelector('.khr')?.innerText").replace('\n',' | '));print('MAC hata',e)
+    g.screenshot(path='s.png');s=base64.b64encode(open('s.png','rb').read()).decode();n=0
+    for i in range(0,len(s),6000):print('MAC RES',0,s[i:i+6000])
