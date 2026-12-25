@@ -197,3 +197,5 @@ body[data-v] main>.kan:is(#kan,#xkan){display:none!important}main>.ab a{white-sp
 /* açılış: içerik gelmeden yer ayrılır, sayfa kaymaz */
 .sps:empty{min-height:48px}.yuk{min-height:100vh}
 .alt_>a:first-child:nth-last-child(odd){grid-column:1/-1}
+.ska li{grid-template-columns:minmax(0,1fr) auto}.skp th small{font-weight:400;font-size:12.5px}#kad .kdt.skp td{padding-right:14px}#kad .cvh{margin:20px 0 8px}#kad .cvh h3{margin:0}
+.kt_ .tgk{color:var(--mint,#41d8ee)!important}

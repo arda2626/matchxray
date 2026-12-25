@@ -35,8 +35,10 @@ function kur(L){
   al('hok',sec(w2,.54,.95,2,m=>m.s==='hok'));
   al('ame',sec(w2,.55,.95,2,m=>m.s==='ame'));
   return O.map(({i,...x})=>x)}
+const anh=l=>l.map(o=>o.id+o.k).sort().join(),PAY=new Set(existsSync('gonderilen.json')?JSON.parse(readFileSync('gonderilen.json','utf8')).map(x=>anh(x.l||[])):[]);
 const gunler=[...new Set(M.map(m=>gun(m.t)))].sort().filter(g=>+new Date(g)<+new Date(bu)+8*GUN);let n=0;
-for(const g of gunler){if(E.G[g]?.length&&g<=bu)continue;const k=kur(M.filter(m=>gun(m.t)===g));if(k.length){E.G[g]=k;n+=k.length}else delete E.G[g]}
+for(const g of gunler){if(E.G[g]?.length&&g<=bu)continue;// kanalda paylaşılmış kupon, gün başlamadan da değişmez
+  const pay=(E.G[g]||[]).filter(x=>PAY.has(anh(x.l))),k=[...pay,...kur(M.filter(m=>gun(m.t)===g)).filter(x=>!pay.some(q=>q.c===x.c))];if(k.length){E.G[g]=k;n+=k.length}else delete E.G[g]}
 // maçı listeden çıkan ya da 42 günden eski kupon silinir
 const ID=new Set(V.M.map(m=>m[0]));for(const g in E.G){if(+new Date(g)<now-42*GUN){delete E.G[g];continue}if(g>bu){E.G[g]=E.G[g].filter(x=>x.l.every(o=>ID.has(o.id)));if(!E.G[g].length)delete E.G[g]}}
 kupYaz(E);console.log(`Kupon: ${Object.keys(E.G).length} gün, ${n} kupon yazıldı`);
