@@ -3,9 +3,9 @@
 import {readFileSync,writeFileSync,existsSync} from 'node:fs';
 import {oku,maclar,ihtimal} from './hesap.mjs';
 import {KABA,DK,SPO} from './ligler.mjs';
-import {kupYaz} from './iy.mjs';
+import {kupYaz,iyYol} from './iy.mjs';
 import {riskKur} from './risk.mjs';
-import {sec,SINIR,BUYUK,BILINEN,ALT_,ALT_P,ALT_F} from './secim.mjs';
+import {sec,SINIR,BUYUK,BILINEN,ALT_,ALT_P,ALT_F,GOL,golSec} from './secim.mjs';
 const V=oku(),F='kupon.json',E=existsSync(F)?JSON.parse(readFileSync(F,'utf8')):{G:{}},now=Date.now(),GUN=864e5,gun=t=>new Date(+t-3*36e5).toISOString().slice(0,10),bu=gun(now),M=maclar(V).filter(m=>!SPO[m.lg]&&(!(V.KUP||[]).includes(m.lg)||DK.has(m.lg)&&V.PZ?.[m.id])&&(!KABA.includes(m.lg)||V.PZ?.[m.id])&&!V.R[m.id]&&m.t>now+10*6e4);
 // KURAL (kullanıcı, 25 Aralık 2026): 2 maçlık kupon en az 1,50; 3 ve daha çok maçlık en az 2,00 denk oran. Bilinen ligler ve geçmişi güvenilir çıkan alt ligler (secim.mjs); haber araştırmasında riskli çıkan maç alınmaz.
 // Bir yıllık deneme (246 gün): 2 maçlıklar %67, 3 maçlıklar %50 tuttu; yazılan ihtimalle aynı. NBA ve EuroLeague oynanan her gün o ligin kuponu olur
@@ -20,7 +20,9 @@ function kur(L){L=L.filter(m=>(BILINEN.has(m.lg)||ALT_.has(m.lg)&&(m.s!=='fut'||
   yaz('kr2',sec(ada(()=>1,hep),3,1)||sec(ada(()=>1,hep),2,1));
   yaz('fvr',sec(ada(fut,()=>w2),3)||sec(ada(fut,()=>w2),2));yaz('cs',sec(ada(fut,()=>['d0','d2']),3));
   for(const c of['hok','ame','vol'])yaz(c,sec(ada(m=>m.s===c,()=>w2),2));
-  const SR=['gun','uc','kr2','nba','elk'];return O.sort((a,b)=>(SR.indexOf(a.c)+9)%9-(SR.indexOf(b.c)+9)%9).map(({i,...x})=>x)}
+  // gol kuponları: 2,5 / 3,5 üst-alt, karşılıklı gol ve ilk yarı 1,5 üst-alt karışık. İlk yarı tahmini yalnız ilk yarı skoru bulunabilen liglerde. Aynı maç dördünde en çok bir kez öne çıkar
+  {const g={},F=L.filter(m=>fut(m)&&V.PZ?.[m.id]);for(const c in GOL){const l=golSec(GOL[c],k=>F.filter(m=>k[0]!=='i'||iyYol(V,m.lg)).map(m=>{const p=ihtimal(m,k);return{id:m.id,s:'fut',m,k,p,q:p*(BUYUK.has(m.lg)?1.05:BILINEN.has(m.lg)?1.02:1)*(g[m.id]?.85:1)}}));if(yaz(c,l))for(const o of l)g[o.id]=1}}
+  const SR=['gun','uc','kr2','nba','elk'],SO=['gk2','ak3','gk3','iyk'];const si=c=>SR.includes(c)?SR.indexOf(c):SO.includes(c)?20+SO.indexOf(c):10;return O.sort((a,b)=>si(a.c)-si(b.c)).map(({i,...x})=>x)}
 const anh=l=>l.map(o=>o.id+o.k).sort().join(),PAY=new Set(existsSync('gonderilen.json')?JSON.parse(readFileSync('gonderilen.json','utf8')).map(x=>anh(x.l||[])):[]);
 const gunler=[...new Set(M.map(m=>gun(m.t)))].sort().filter(g=>+new Date(g)<+new Date(bu)+8*GUN);let n=0;
 for(const g of gunler){if(E.G[g]?.length&&g<=bu)continue;// kanalda paylaşılmış kupon, gün başlamadan da değişmez
