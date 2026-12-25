@@ -19,6 +19,8 @@ function kur(L){L=L.filter(m=>(BILINEN.has(m.lg)||ALT_.has(m.lg)&&(m.s!=='fut'||
     lig2=(c,g)=>{const l=L.filter(m=>m.lg===g);if(!l.length)return;const A=[...l.flatMap(m=>w2.map(k=>{const p=ihtimal(m,k);return{id:m.id,s:m.s,m,k,p,q:p}})),...say_(l)].filter(o=>o.p>=.55);if(l.length<2){yaz(c,A.filter(o=>o.p<=SINIR(2)).sort((a,b)=>b.q-a.q).slice(0,1));return}
       let b=null;for(const x of A)for(const y of A){if(x.id>=y.id)continue;const p=x.p*y.p,q=x.q*y.q;if(p<=SINIR(2)&&(!b||q>b.q))b={q,l:[x,y]}}yaz(c,b?.l)};
   for(const[c,g]of[['nba','nb'],['elk','el']])yaz(c,sec(ada(m=>m.lg===g,()=>w2),2)||sec(ada(m=>m.lg===g,()=>w2),2,0,.68))||lig2(c,g);
+  // gecenin tek maçı: çok maçlı kuponun yanında durur; denk oranı en az 1,50 olan en güçlü taraf
+  for(const[c,g]of[['nbt','nb'],['ekt','el']])if(L.filter(m=>m.lg===g).length>1)yaz(c,L.filter(m=>m.lg===g).flatMap(m=>w2.map(k=>({id:m.id,s:m.s,m,k,p:ihtimal(m,k)}))).filter(o=>o.p<=SINIR(1)).sort((a,b)=>b.p-a.p).slice(0,1));
   yaz('gun',sec(ada(()=>1,hep),2));yaz('uc',sec(ada(()=>1,hep),3));
   yaz('kr2',sec(ada(()=>1,hep),3,1)||sec(ada(()=>1,hep),2,1));
   yaz('fvr',sec(ada(fut,()=>w2),3)||sec(ada(fut,()=>w2),2));yaz('cs',sec(ada(fut,()=>['d0','d2']),3));
@@ -29,7 +31,7 @@ function kur(L){L=L.filter(m=>(BILINEN.has(m.lg)||ALT_.has(m.lg)&&(m.s!=='fut'||
   {const g={},T_={0:'w',2:'w',d0:'w',d2:'w',ust:'u',a2:'a',a3:'a',kg:'k',i1:'i',i0:'j'},tm=m=>(BUYUK.has(m.lg)?1.05:BILINEN.has(m.lg)?1.02:1),
     A=()=>[...L.flatMap(m=>(fut(m)?V.PZ?.[m.id]?Object.keys(T_).filter(k=>k[0]!=='i'||iyYol(V,m.lg)):[]:w2).map(k=>{const p=ihtimal(m,k);return{id:m.id,s:m.s,t:T_[k],m,k,p,q:p*tm(m)}})),...say_(L).map(o=>({...o,t:'s',q:o.p*tm(o.m)*.97}))].map(o=>({...o,q:o.q*(g[o.id]?.8:1)}));
    for(const c in KOMBIN){const l=komSec(KOMBIN[c],A())||komSec(KOMBIN[c],A(),0);if(l&&yaz(c,l))for(const o of l)g[o.id]=1}}
-  const SR=['gun','uc','kr2','nba','elk','ko1','ko2','ko3'],SO=['gk2','ak3','gk3','iyk'];const si=c=>SR.includes(c)?SR.indexOf(c):SO.includes(c)?20+SO.indexOf(c):10;return O.sort((a,b)=>si(a.c)-si(b.c)).map(({i,...x})=>x)}
+  const SR=['gun','uc','kr2','nba','nbt','elk','ekt','ko1','ko2','ko3'],SO=['gk2','ak3','gk3','iyk'];const si=c=>SR.includes(c)?SR.indexOf(c):SO.includes(c)?20+SO.indexOf(c):10;return O.sort((a,b)=>si(a.c)-si(b.c)).map(({i,...x})=>x)}
 const anh=l=>l.map(o=>o.id+o.k).sort().join(),PAY=new Set(existsSync('gonderilen.json')?JSON.parse(readFileSync('gonderilen.json','utf8')).map(x=>anh(x.l||[])):[]);
 const gunler=[...new Set(M.map(m=>gun(m.t)))].sort().filter(g=>+new Date(g)<+new Date(bu)+8*GUN);let n=0;
 for(const g of gunler){if(E.G[g]?.length&&g<=bu)continue;// kanalda paylaşılmış kupon, gün başlamadan da değişmez
