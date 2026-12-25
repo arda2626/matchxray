@@ -14,20 +14,16 @@ if not os.environ.get('VENV'):
     os.environ['VENV']='1';os.execv('/tmp/v/bin/python',['/tmp/v/bin/python',__file__])
 from playwright.sync_api import sync_playwright as P
 import time
+import base64
 with P() as p:
-    b=p.chromium.launch(channel='chrome')
-    for ad,vw in(('TELEFON',{'viewport':{'width':390,'height':844},'has_touch':True,'is_mobile':True}),('PC',{'viewport':{'width':1440,'height':900}})):
-        c=b.new_context(timezone_id='Europe/Istanbul',locale='tr-TR',**vw);g=c.new_page();e=[];g.on('pageerror',lambda x:e.append(str(x)[:200]));kot={}
-        g.on('response',lambda r:kot.__setitem__(r.url.split('?')[0][:70]+' '+str(r.status),1) if r.status>=400 else None)
-        g.goto('https://matchxray.app/');g.wait_for_timeout(40000)
-        print('MAC',ad,'pc düzeni',g.evaluate("document.documentElement.classList.contains('pc')"),'canlı',g.evaluate("JSON.stringify(MX.MZ.filter(MX.lv).reduce((a,m)=>(a[m.s]=(a[m.s]||0)+1,a),{}))"))
-        for v in('kup','lig','zin','karne','tara'):
-            g.evaluate("v=>document.querySelector(`#nav [data-v=${v}]`).click()",v);g.wait_for_timeout(1500);t=g.evaluate("document.body.innerText");print('MAC',ad,v,len(t),'taşma' if g.evaluate('document.documentElement.scrollWidth')>vw['viewport']['width'] else '','BOZUK' if 'undefined' in t or 'NaN' in t else '',e);e.clear()
-        for i in g.evaluate("MX.MZ.filter(MX.lv).sort(()=>Math.random()-.5).slice(0,6).map(m=>m.id)"):
-            g.evaluate("i=>MX.ac(i)",i);g.wait_for_timeout(3500);r=[]
-            for q in range(g.locator('#tb button').count()):
-                a=g.evaluate("q=>{const b=document.querySelectorAll('#tb button')[q];if(!b||b.hidden||!b.offsetWidth)return'';b.click();return b.textContent}",q)
-                if a:g.wait_for_timeout(1000);r.append((a,g.evaluate("document.querySelector('#mac').innerText.length")))
-            print('MAC',ad,g.evaluate("i=>{const m=MX.MZ.find(m=>m.id===i);return MX.LG[m.lg]+' '+MX.T[m.h][0]+'-'+MX.T[m.a][0]}",i),r,e);e.clear()
-        print('MAC',ad,'hatalı istek',list(kot)[:6]);c.close()
-    g=b.new_page();g.goto('https://matchxray.app/widget/kutu.html');g.wait_for_timeout(2500);print('MAC kutu',g.locator('.m').count());g.goto('https://matchxray.app/telegram-botu/');print('MAC bot sayfası',g.title())
+    b=p.chromium.launch(channel='chrome');e=[]
+    c=b.new_context(timezone_id='Europe/Istanbul',locale='tr-TR',viewport={'width':390,'height':844},has_touch=True,is_mobile=True);g=c.new_page();g.on('pageerror',lambda x:e.append(str(x)[:200]))
+    g.goto('https://matchxray.app/');g.wait_for_timeout(35000);n=0
+    for i in g.evaluate("MX.MZ.filter(m=>MX.lv(m)&&m.s==='fut').map(m=>m.id)"):
+        g.evaluate("i=>MX.ac(i)",i);g.wait_for_timeout(6000);v=g.locator('#shb').is_visible();print('MAC',i,'düğme',v)
+        if not v:continue
+        g.click('#shb');g.wait_for_timeout(9000);d=base64.b64encode(g.screenshot(type='jpeg',quality=45)).decode()
+        for k in range(0,len(d),3000):print('MAC RES',n,d[k:k+3000])
+        print('MAC durum',g.evaluate('[document.querySelector("#ust").offsetHeight,document.querySelector(".teams").offsetHeight,document.documentElement.scrollWidth]'));g.click('#usk');n+=1
+        if n>1:break
+    print('MAC hata',e)
