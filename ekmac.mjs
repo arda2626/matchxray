@@ -30,11 +30,11 @@ const kod=(s,x)=>{const id=s+':'+x.competition_slug;if(!D.L[id]){const var_=new 
 const gunler=[-1,0,1].map(i=>new Date(now+i*GUN).toISOString().slice(0,10)),S2={},SP={fut:'football',bas:'basketball',ten:'tennis'};let nk=0,yeni=0,sonuc=0,alindi=0;const LOG=[];
 const BL=new Map;for(const[l,s]of Object.entries(V.SP||{}).flatMap(([s,v])=>v[1].map(l=>[l,s])))BL.set(l,s);
 const VM=[...V.M,...V.AZ||[]].map(m=>({id:m[0],s:BL.get(m[1])||'fut',h:V.T[m[2]]?.[0],a:V.T[m[3]]?.[0],lg:V.LG[m[1]],t:+new Date(m[4])})),TM=TN.M.map(m=>({id:m[0],s:'ten',h:TN.T[m[2]]?.[0],a:TN.T[m[3]]?.[0],t:+new Date(m[4])})),SSV=new Set(Object.values(V.SS||{}));
-const kis=new Map;
+const kis=new Map,SX={},ESP=(()=>{try{const w={};new Function('window',readFileSync('saha.js','utf8'))(w);return w.SAHA?.M||{}}catch(e){return{}}})();
 for(const s in SP){const L=[];let tam=true;for(const g of gunler){const l=await al(`sport=${SP[s]}&date=${g}`);if(l)L.push(...l);else tam=false}if(!L.length)continue;alindi++;
   const X=[...new Map(L.filter(x=>x.home&&x.away&&x.time&&x.competition_slug).map(x=>[no(x.url)+x.time.slice(0,10),x])).values()],B=[...VM,...TM].filter(m=>m.s===s&&m.h&&m.a),pay=s==='ten'?14*36e5:75*6e4;
   // başka kaynaktan zaten gelen maç ve lig
-  for(const x of X){const t=+new Date(x.time);x.t=t;x.dost=/friendl/i.test(x.competition);if(s==='fut'&&SSV.has(no(x.url))){x.e=1;continue}let en=null,ep=1.05;for(const m of B){if(Math.abs(m.t-t)>pay)continue;const w=/kadın/i.test(m.lg||'');if(s!=='ten'&&w!==kad(x))continue;const a=ben(m.h,x.home),b=ben(m.a,x.away),q=s==='ten'?Math.max(a+b,ben(m.h,x.away)+ben(m.a,x.home)):a+b;if(Math.min(a,b)<.3&&!(s==='ten'))continue;if(q>ep){ep=q;en=m}}if(en){x.e=en;if(s==='bas'&&en.id)S2[en.id]=no(x.url)}}
+  for(const x of X){const t=+new Date(x.time);x.t=t;x.dost=/friendl/i.test(x.competition);if(s==='fut'&&SSV.has(no(x.url))){x.e=1;continue}let en=null,ep=1.05;for(const m of B){if(Math.abs(m.t-t)>pay)continue;const w=/kadın/i.test(m.lg||'');if(s!=='ten'&&w!==kad(x))continue;const a=ben(m.h,x.home),b=ben(m.a,x.away),q=s==='ten'?Math.max(a+b,ben(m.h,x.away)+ben(m.a,x.home)):a+b;if(Math.min(a,b)<.3&&!(s==='ten'))continue;if(q>ep){ep=q;en=m}}if(en){x.e=en;if(s==='bas'&&en.id)S2[en.id]=no(x.url);if(s==='fut'&&en.id&&!V.SS?.[en.id]&&!ESP[en.id]?.e)SX[en.id]=no(x.url)}}
   for(const x of X)if(x.e&&!x.dost)D.var[s+':'+x.competition_slug]=now;
   for(const x of X.sort((a,b)=>(b.status!=='upcoming')-(a.status!=='upcoming'))){if(x.e||ATLA.has(x.competition_slug)||KOTU.test(x.competition)||KOTU.test(x.home+' | '+x.away)||!x.dost&&D.var[s+':'+x.competition_slug])continue;if(s==='ten'&&/\b(atp|wta|grand slam|australian open|roland|wimbledon|us open|davis|united cup)\b/i.test(x.competition)&&!/challenger|125/i.test(x.competition))continue;
     if(/postpon|cancel|abandon|walk/i.test(x.status_text||''))continue;const an=[s,x.t,kk(x.home),kk(x.away)].join('|');if(kis.has(an))continue;
@@ -54,5 +54,5 @@ await Promise.all(Array.from({length:6},async()=>{for(let x;x=is.shift();)try{co
 for(const k in KIT){const c=D.renk[KIT[k]];KIT[k]=c&&c!=='-'?c:'77808f ffffff'}
 const KC=Object.values(D.L).filter(l=>l[5]).map(l=>l[0]),LG={},SPL={fut:[],bas:[],ten:[]},BY={},M=[],R={},SS={};for(const l of Object.values(D.L).sort((a,b)=>a[1].localeCompare(b[1],'tr'))){const n=Object.values(D.M).filter(m=>m.k===l[0]).length;if(!n)continue;LG[l[0]]=l[1];BY[l[0]]=l[2];SPL[l[3]].push(l[0]);LOG.push(`${l[3]} ${l[1]} ${n}`)}
 for(const[id,m]of Object.entries(D.M).sort((a,b)=>a[1].t-b[1].t)){M.push([id,m.k,m.h,m.a,new Date(m.t).toISOString().slice(0,16)+'Z',m.s==='fut'?[44,27,29]:[50,0,50],0,0]);if(m.r)R[id]=m.r;(m.s==='fut'?SS:S2)[id]=m.n}
-writeFileSync('ekmac.json',J(D)+'\n');writeFileSync('ekmac.js','window.EKM='+J({at:new Date(now).toISOString(),KC,T,KIT,LG,BY,SP:SPL,M,R,SS,S2})+';\n');
+writeFileSync('ekmac.json',J(D)+'\n');writeFileSync('ekmac.js','window.EKM='+J({at:new Date(now).toISOString(),KC,T,KIT,LG,BY,SP:SPL,M,R,SS,S2,SX})+';\n');
 console.log(`::notice::Ek maçlar: ${M.length} maç (${yeni} yeni), ${sonuc} sonuç, ${Object.keys(S2).filter(k=>k[1]!=='-').length} basketbol maçının canlı skoru bağlandı | ${LOG.join(', ')}`);
