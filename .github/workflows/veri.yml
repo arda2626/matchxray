@@ -8,3 +8,4 @@ jobs:
       - run: python3 -W ignore es.py
         env:
           FUTBOL_KEY: ${{ secrets.FUTBOL_KEY }}
+          HIGHLIGHT_KEY: ${{ secrets.HIGHLIGHT_KEY }}

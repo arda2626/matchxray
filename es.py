@@ -1,16 +1,12 @@
-import json,urllib.request as U,time
-n=[0]
-def g(u):
-    time.sleep(2.1);n[0]+=1
-    try:return json.loads(U.urlopen(U.Request('https://www.thesportsdb.com/api/v1/json/123/'+u,headers={'user-agent':'matchxray.app'}),timeout=40).read() or b'{}')
-    except Exception as e:return {'hata':repr(e)[:80]}
-A={}
-for s in('Ice Hockey','Volleyball','Handball'):
-    for c in('Russia','Sweden','Finland','Germany','Switzerland','Turkey','France','Poland','Denmark','Spain','Italy','Serbia','Czech%20Republic'):
-        j=g('search_all_leagues.php?c=%s&s=%s'%(c,s.replace(' ','%20')))
-        for x in j.get('countries') or j.get('countrys') or []:A[x['idLeague']]=(s,x['strLeague'])
-print('MAC lig',len(A),A)
-for i,(s,l) in list(A.items())[:45]:
-    e=(g('eventsnextleague.php?id='+i).get('events') or []);d=g(f'eventsday.php?d=2026-12-27&l={i}').get('events') or [];p=g('eventspastleague.php?id='+i).get('events') or []
-    print('MAC',s,'|',l,'| sonraki',len(e),(e[0]['dateEvent'],e[0]['strEvent']) if e else '','| 27 Ara',len(d),'| geçmiş',len(p),p[0]['dateEvent'] if p else '')
-print('MAC istek',n)
+import json,os,urllib.request as U,urllib.error,collections
+K=os.environ.get('HIGHLIGHT_KEY','').strip();print('MAC anahtar var',bool(K),len(K))
+def g(p):
+    try:
+        r=U.urlopen(U.Request('https://sports.highlightly.net/'+p,headers={'x-rapidapi-key':K,'user-agent':'matchxray.app'}),timeout=60);h={k:v for k,v in r.headers.items() if 'limit' in k.lower()};return json.loads(r.read()),h
+    except urllib.error.HTTPError as e:return {'hata':e.code,'g':e.read().decode()[:300]},{}
+for s in('hockey','volleyball','handball'):
+    for d in('2026-12-25','2026-12-27'):
+        j,h=g(f'{s}/matches?date={d}&limit=100');L=j.get('data',[]);print('MAC',s,d,len(L),j.get('pagination'),j.get('plan'),h,j.get('hata'),j.get('g'))
+        c=collections.Counter(x['country']['name']+' | '+x['league']['name']+' #'+str(x['league']['id']) for x in L);print('MAC',c.most_common(70))
+        f=[x for x in L if 'inished' in x['state']['description']][:1]+L[:1]
+        for x in f:print('MAC ORN',json.dumps(x,ensure_ascii=False)[:900])
