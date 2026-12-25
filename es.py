@@ -8,25 +8,26 @@ G={}
 for x in j.get('gun',[]):G.setdefault(x['g'],{})[x['k']]=x['n']
 for g in sorted(G)[-7:]:print('MAC',g,G[g])
 print('MAC',{k:v for k,v in j.items() if k!='gun'})
-
-import time,datetime as D,threading
-W=lambda s:D.datetime.fromisoformat(s.replace('Z','+00:00')).timestamp()
-j=json.loads(al('https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261225'));e=[x for x in j['events'] if 'NY' in x['shortName']][0]['id']
-C=f'https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/events/{e}/competitions/{e}/plays?limit=25&page='
-ilk={};pc=json.loads(al(C+'1'))['pageCount']
-for i in range(28):
-    t=time.time()
-    def k(ad,f):
-        try:
-            for id_,w in f():
-                ilk.setdefault((id_,w),{}).setdefault(ad,time.time())
-        except Exception as x:print('MAC h',ad,str(x)[:80])
-    k('core',lambda:[(p['id'],p['wallclock']) for q in(pc,) for p in json.loads(al(C+str(q)))['items']]);
-    k('ozet',lambda:[(p['id'],p['wallclock']) for p in json.loads(al('https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event='+e))['plays'][-25:]])
-    k('cdn',lambda:[(p['id'],p['wallclock']) for p in json.loads(al(f'https://cdn.espn.com/core/nba/playbyplay?xhr=1&gameId={e}'))['gamepackageJSON']['plays'][-25:]])
-    if i%8==7:
-        try:pc=json.loads(al(C+'1'))['pageCount']
-        except Exception:pass
-    time.sleep(max(0,3-(time.time()-t)))
-for (a,w),v in sorted(ilk.items(),key=lambda x:x[0][1])[-14:]:print('MAC gec',a[-3:],{q:round(z-W(w)) for q,z in v.items()})
-print('MAC simdi',D.datetime.utcnow())
+import os
+if not os.environ.get('VENV'):
+    r=subprocess.run('python3 -m venv /tmp/v && /tmp/v/bin/pip install -q playwright && /tmp/v/bin/playwright install --with-deps webkit',shell=True,capture_output=True,text=True);print('MAC kurulum',r.returncode,r.stderr[-200:].replace(chr(10),' '),flush=True)
+    os.environ['VENV']='1';os.execv('/tmp/v/bin/python',['/tmp/v/bin/python',__file__])
+from playwright.sync_api import sync_playwright as P
+import time
+import base64
+with P() as p:
+    e=[];b=p.webkit.launch();c=b.new_context(timezone_id='Europe/Istanbul',locale='tr-TR',viewport={'width':414,'height':800},has_touch=True,is_mobile=True);g=c.new_page();g.on('pageerror',lambda x:e.append(str(x)[:300]))
+    g.route('**/*.espn.com/**',lambda r:r.abort());n=[0]
+    def res():
+        d=base64.b64encode(g.screenshot(type='jpeg',quality=50)).decode()
+        for q in range(0,len(d),3000):print('MAC RES',n[0],d[q:q+3000])
+        n[0]+=1
+    g.goto('https://matchxray.app/#m_nb-NYKSAS');g.wait_for_selector('#shb:visible',timeout=60000);g.wait_for_timeout(2000);g.click('#shb');son='';import time;t0=time.time()
+    while time.time()-t0<75:
+        x=g.evaluate("(document.querySelector('#cvy')?.textContent||'')+' | '+document.querySelector('#cvq2').innerText.replace(/\\n/g,' ')")
+        if x!=son:
+            son=x;print('MAC an',round(time.time()-t0),x)
+            if n[0]<4 and x[0]!=' ':g.wait_for_timeout(500);res()
+        g.wait_for_timeout(300)
+    g.locator('#tb button',has_text='Kadro').click();g.wait_for_timeout(6000);g.evaluate("document.querySelector('.kdt').scrollIntoView({block:'center'})");res();print('MAC sahada',g.evaluate("[...document.querySelectorAll('.kdt tr')].filter(x=>x.querySelector('.tpo')).map(x=>x.querySelector('th').textContent)"))
+    print('MAC hata',e)
