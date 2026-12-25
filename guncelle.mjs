@@ -25,6 +25,8 @@ for(const[k,v]of Object.entries(Y.renk||{}))if(V.T[k]&&/^[0-9a-f]{3,6} [0-9a-f]{
 // yeni sonuç takımların karnesine de işlenir; aşağıdaki puan, cl ve gol kayıtları verildiyse onların yerine geçer
 V.UES??={};V.KUP??=[];const GRUP={cl:V.CLS,ue:V.UES};
 const isle=(m,[x,y])=>{if(V.KUP.includes(m[1]))return;const f=spor[m[1]]==='fut',gr=GRUP[m[1]];[[m[2],x,y],[m[3],y,x]].forEach(([k,a,b])=>{const t=gr?gr[k]:V.T[k],o=gr?1:2;if(!t)return;t[o+(a>b?1:a===b?2:3)]++;if(f)t[o]+=a>b?3:a===b?1:0;if(!gr&&V.G[k])V.G[k]=[V.G[k][0]+1,V.G[k][1]+a,V.G[k][2]+b]})};
+// maç bizdeki saatten farklı saatte oynandıysa önce saati düzeltilir; yoksa sonucu atlanır, maç da kaynaktan çıktığı için silinirdi
+for(const[k,t]of Object.entries(Y.saat||{})){const m=by()[k];if(m&&!V.R[k])m[4]=t}
 // saati değişen maçın sonucu bizdeki saatten önce gelebilir: o sonuç atlanır, bütün güncelleme durmaz
 for(const[k,v]of Object.entries(Y.sonuc||{})){const m=by()[k];if(m&&Date.now()<+new Date(m[4])+90*6e4){console.log('atlandı: erken sonuç '+k);continue}if(!m||v.length!==2||!v.every(int)||Date.now()<+new Date(m[4])+90*6e4||(!['fut','ame','hen','rug'].includes(spor[m[1]])&&v[0]===v[1]))SPO[m?.[1]||k.slice(0,2)]?console.log('atlandı: sonuç '+k):hata.push('sonuç '+k);else if(!V.R[k]){V.R[k]=v;isle(m,v)}else V.R[k]=v}
 for(const[k,v]of Object.entries(Y.puan||{})){if(!V.T[k]||v.length!==5||!v.every(int))hata.push('puan '+k);else V.T[k]=[V.T[k][0],...v]}

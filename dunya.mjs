@@ -31,8 +31,10 @@ const kotu=x=>VAR.has(x.league.id)||/U-?\d\d|Youth|Reserve|Primavera|Junior|Deve
 const F=[],gunler=[now-GUN,now,now+GUN].map(yd);let tamam=0;for(const g of [gunler[1],gunler[2],gunler[0]]){const j=await al('fixtures?date='+g);if(j){tamam++;for(const x of j.response||[])if(!kotu(x))F.push(x)}}
 // kupa olmayan liglerin biten maçı canlı skor kaynağından da işlenir; böylece sonuç günlük sorgu bitse de gelir
 {const bek=V.M.filter(m=>V.SS?.[m[0]]&&!V.R[m[0]]&&EK[m[1]]?.[4]!=='kupa'&&+new Date(m[4])<now-105*6e4&&now-new Date(m[4])<3*GUN);let n=0;
-  if(bek.length){const R=new Map;for(const g of new Set(bek.map(m=>m[4].slice(0,10))))try{const j=await(await fetch(`https://sportscore.com/api/v1/fixtures/?sport=football&date=${g}&limit=500`,{headers:{'user-agent':'matchxray.app'},signal:AbortSignal.timeout(30000)})).json();for(const x of j.matches||[])R.set(String(x.url).split('/').filter(Boolean).at(-1),x)}catch(e){}
-    for(const m of bek){const x=R.get(V.SS[m[0]]);if(x?.status==='finished'&&/^finished$/i.test(x.status_text||'')&&/^\d+$/.test(x.home_score)&&/^\d+$/.test(x.away_score)){Y.sonuc[m[0]]=[+x.home_score,+x.away_score];n++}}}
+  if(bek.length){const R=new Map,C=[];for(const g of new Set(bek.map(m=>m[4].slice(0,10))))try{const j=await(await fetch(`https://sportscore.com/api/v1/fixtures/?sport=football&date=${g}&limit=500`,{headers:{'user-agent':'matchxray.app'},signal:AbortSignal.timeout(30000)})).json();for(const x of j.matches||[]){R.set(String(x.url).split('/').filter(Boolean).at(-1),x);C.push(x)}}catch(e){}
+    // kaynak aynı maçı iki kez yazabiliyor: bizdeki kayıt eski kaldıysa aynı takımların aynı saatteki biten kaydına bakılır. İki farklı skor varsa alınmaz
+    const bt=x=>x?.status==='finished'&&/^finished$/i.test(x.status_text||'')&&/^\d+$/.test(x.home_score)&&/^\d+$/.test(x.away_score),es=x=>{if(!x||bt(x))return x;const q=C.filter(y=>y.home===x.home&&y.away===x.away&&bt(y)&&Math.abs(new Date(y.time)-new Date(x.time))<36e5);return new Set(q.map(y=>y.home_score+'-'+y.away_score)).size===1?q[0]:x};
+    for(const m of bek){const x=es(R.get(V.SS[m[0]]));if(bt(x)){Y.sonuc[m[0]]=[+x.home_score,+x.away_score];n++}}}
   console.log('canlı kaynaktan sonuç: '+n+'/'+bek.length)}
 if(!tamam){writeFileSync(f,J(Y));console.log('::warning::dünya ligleri alınamadı');process.exit(0)}
 for(const x of F)kod(x.league);
@@ -76,7 +78,7 @@ let nm=0,ns=0,yok=0;const tamK=new Set(ligler.map(l=>L[l.id][0]));// gün listel
 if(tamam===gunler.length)Y.tam=[...(Y.tam||[]),...tamK];else console.log(`::warning::dünya ligleri eksik geldi (${tamam}/${gunler.length} gün), eldeki maçlar korunuyor`);
 for(const x of F){const l=L[x.league.id],k=l[0],t=+new Date(x.fixture.date),bit=['FT','AET','PEN'].includes(x.fixture.status.short);
   if(!yak.includes(x)&&SS[x.fixture.id]){const[h]=takim(k,x.teams.home,l[5]),[a]=takim(k,x.teams.away,l[5]);if(h&&a)Y.ss.push([k,h,a,x.fixture.date.slice(0,16)+'Z',SS[x.fixture.id]])}
-  if(bit){const[h]=takim(k,x.teams.home,l[5]),[a]=takim(k,x.teams.away,l[5]),v=h&&a&&V.M.find(m=>m[1]===k&&m[2]===h&&m[3]===a&&Math.abs(new Date(m[4])-t)<2*GUN);if(v&&!V.R[v[0]]&&now>t+90*6e4&&Number.isInteger(x.score.fulltime.home)){Y.sonuc[v[0]]=[x.score.fulltime.home,x.score.fulltime.away];ns++}continue}
+  if(bit){const[h]=takim(k,x.teams.home,l[5]),[a]=takim(k,x.teams.away,l[5]),v=h&&a&&V.M.find(m=>m[1]===k&&m[2]===h&&m[3]===a&&Math.abs(new Date(m[4])-t)<2*GUN);if(v&&!V.R[v[0]]&&now>t+90*6e4&&Number.isInteger(x.score.fulltime.home)){if(Math.abs(new Date(v[4])-t)>9e5)(Y.saat??={})[v[0]]=new Date(t).toISOString().slice(0,16)+'Z';Y.sonuc[v[0]]=[x.score.fulltime.home,x.score.fulltime.away];ns++}continue}
   if(!yak.includes(x))continue;const o=D.oran[x.fixture.id],[,hi]=takim(k,x.teams.home,l[5]),[,ai]=takim(k,x.teams.away,l[5]),H=D.ist[hi],A=D.ist[ai],is=l[4]!=='kupa'&&H&&A&&H[1]>5&&A[1]>5,ge=(say[hi]||0)>7&&(say[ai]||0)>7;if(!o&&!is)yok++;
   const[h]=takim(k,x.teams.home,l[5],1),[a]=takim(k,x.teams.away,l[5],1);if(!h||!a||h===a)continue;let q=null;if(is){const c=Math.min(1.9,Math.max(.8,D.pu?.[x.league.id]?.[1]||1.28)),s=(g,n)=>(g+5*c)/(n+5)/c;q=dc(c*1.13*s(H[2],H[1])*s(A[3],A[1]),c*.87*s(A[2],A[1])*s(H[3],H[1]),-.05).p.map(v=>+v.toFixed(4))}
   const p0=(o?.[1]||q||[.44,.27,.29]).map(v=>+(v*100).toFixed(1));p0[2]=+(100-p0[0]-p0[1]).toFixed(1);const v=x.fixture.venue;
