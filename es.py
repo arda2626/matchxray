@@ -17,12 +17,12 @@ import time
 import base64
 with P() as p:
     b=p.chromium.launch(channel='chrome');e=[]
-    c=b.new_context(timezone_id='Europe/Istanbul',locale='tr-TR',viewport={'width':390,'height':844},has_touch=True,is_mobile=True);g=c.new_page();g.on('pageerror',lambda x:e.append(str(x)[:200]))
-    g.goto('https://matchxray.app/');g.wait_for_timeout(35000);n=0
-    for i in g.evaluate("[...MX.MZ.filter(m=>MX.lv(m)&&m.s==='fut'&&MX.ssn(m)).slice(0,8),...MX.MZ.filter(m=>MX.fin(m)&&m.s==='fut'&&MX.ssn(m)&&!MX.kod(m)).slice(0,5)].map(m=>m.id)"):
-        g.evaluate("i=>MX.ac(i)",i);g.wait_for_timeout(9000);v=g.locator('.grc').count();print('MAC',i,'grafik',v,g.evaluate("document.querySelector('#grf').innerText.slice(0,60)").replace(chr(10),' '))
-        if v and n<3:
-            d=base64.b64encode(g.screenshot(type='jpeg',quality=60)).decode()
-            for k in range(0,len(d),3000):print('MAC RES',n,d[k:k+3000])
-            n+=1
-    print('MAC hata',e)
+    c=b.new_context(timezone_id='Europe/Istanbul',locale='tr-TR',viewport={'width':390,'height':844},has_touch=True,is_mobile=True,device_scale_factor=1.5);g=c.new_page();g.on('pageerror',lambda x:e.append(str(x)[:200]))
+    def res(n,**k):
+        d=base64.b64encode(g.screenshot(type='jpeg',quality=65,**k)).decode()
+        for q in range(0,len(d),3000):print('MAC RES',n,d[q:q+3000])
+    g.goto('https://matchxray.app/');g.wait_for_timeout(35000)
+    for i in g.evaluate("MX.MZ.filter(m=>MX.lv(m)&&m.s==='fut'&&MX.ssn(m)).map(m=>m.id)")[:8]:
+        g.evaluate("i=>MX.ac(i)",i);g.wait_for_timeout(9000)
+        if g.locator('.grc').count():res(0);print('MAC grafik',i);break
+    g.goto('https://matchxray.app/#zin');g.wait_for_timeout(4000);g.evaluate("document.querySelector('#nav [data-v=zin]').click()");g.wait_for_timeout(2500);g.click('[data-zk]');g.wait_for_timeout(3500);res(1);print('MAC kart',g.locator('#hkd').is_visible());print('MAC hata',e)
