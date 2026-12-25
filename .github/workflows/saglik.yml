@@ -3,6 +3,10 @@ name: Site sağlığı
 on:
   schedule:
     - cron: '27 5,9,13,17,21 * * *'
+  # GitHub zamanlı işlerin çoğunu atlıyor; bu yüzden veri işi her bittiğinde de çalışır
+  workflow_run:
+    workflows: [Günlük maç verisi]
+    types: [completed]
   workflow_dispatch:
 permissions:
   contents: read

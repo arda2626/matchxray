@@ -3,6 +3,10 @@ name: Zincir adımı
 on:
   schedule:
     - cron: '4,19,34,49 * * * *'
+  # GitHub zamanlı işlerin çoğunu atlıyor; bu yüzden veri işi her bittiğinde de çalışır
+  workflow_run:
+    workflows: [Günlük maç verisi]
+    types: [completed]
   workflow_dispatch:
 permissions:
   contents: write
@@ -11,6 +15,7 @@ concurrency: zincir
 jobs:
   adim:
     runs-on: ubuntu-latest
+    timeout-minutes: 330
     steps:
       # NÖBET: günlük veri işi GitHub'da sık atlanıyor. Son veri 3 saatten eskiyse ve çalışan iş yoksa buradan başlatılır; sabah ve gece kanal paylaşımı atlandıysa o da
       - name: Veri nöbeti
@@ -30,14 +35,16 @@ jobs:
             if [ "$G" -ge 9 ] && [ "$V" -lt 240 ] && [ "$K" = 0 ]; then gh api -X POST "$R/actions/workflows/kanal.yml/dispatches" -f ref=main; echo "kanal başlatıldı"; fi
           fi
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: |
           git config user.name github-actions
           git config user.email github-actions@users.noreply.github.com
-          # maç bitmek üzereyse iş açık kalıp dört dakikada bir sorar; böylece sonuç ve sıradaki adım gecikmez
-          for i in $(seq 1 13); do
+          # adımın maçı oynanırken iş açık kalıp dört dakikada bir sorar; böylece sonuç ve sıradaki adım gecikmez
+          for i in $(seq 1 70); do
             C=$(node zincir.mjs --hizli); echo "$C"; node net.mjs || true
             if ! git diff --quiet zincir.json; then
               git add zincir.json net.json && git commit -qm "Zincir adımı"; git pull -q --rebase && git push -q || true

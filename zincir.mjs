@@ -32,4 +32,4 @@ D.E=Object.entries(NOT).filter(([i,n])=>n.o==='riskli').map(([i,n])=>{const m=ma
 if(!bek&&!yanan){const o=A.filter(o=>taze(o)?.o==='uygun').sort((a,b)=>(b.p-.004*(b.m.t-now)/SAAT)-(a.p-.004*(a.m.t-now)/SAAT))[0];if(o)T.l.push({id:o.m.id,k:o.k,p:+o.p.toFixed(3),t:o.m.t,k0:now,h:V.T[o.m.h][0],a:V.T[o.m.a][0],lg:V.LG[o.m.lg],sp:o.m.s,x:T.p,n:taze(o).n,rs:o.rs,y2:1})}
 D.T=D.T.slice(-60);{const e=existsSync(F)?JSON.parse(readFileSync(F,'utf8')):{},sade=x=>JSON.stringify(x,(k,v)=>k==='at'||k==='sk'?undefined:v);if(sade(e)!==sade(D)||now-(e.H?.at||0)>3*SAAT)writeFileSync(F,JSON.stringify(D)+'\n')}console.log(`Zincir: ${D.T.length}. tur, ${D.T.at(-1).l.length} adım, ${D.T.at(-1).p} puan`);
 // zincir.yml bunu görürse birkaç dakikada bir yeniden sorar (maç bitmek üzere)
-{const b=D.T.at(-1).l.at(-1);if(HIZ&&b&&!b.s&&now>b.t+70*6e4&&now<b.t+5*SAAT)console.log('BEKLE')}
+{const b=D.T.at(-1).l.at(-1);if(HIZ&&b&&!b.s&&now>b.t-20*6e4&&now<b.t+5*SAAT)console.log('BEKLE')}
