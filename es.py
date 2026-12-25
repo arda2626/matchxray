@@ -16,10 +16,11 @@ from playwright.sync_api import sync_playwright as P
 import time
 import base64
 with P() as p:
-    e=[];b=p.webkit.launch();c=b.new_context(timezone_id='Europe/Istanbul',locale='tr-TR',viewport={'width':414,'height':1100},has_touch=True,is_mobile=True);g=c.new_page();g.on('pageerror',lambda x:e.append(str(x)[:200]))
-    g.goto('https://matchxray.app/');g.wait_for_timeout(20000);g.evaluate("document.querySelector('#nav [data-v=zin]').click()");g.wait_for_timeout(3000);print('MAC sayaç',repr(g.evaluate("document.querySelector('[data-sy]')?.innerText")))
-    d=base64.b64encode(g.screenshot(type='jpeg',quality=60)).decode()
-    for q in range(0,len(d),3000):print('MAC RES',0,d[q:q+3000])
-    g.click('[data-zk]');g.wait_for_timeout(4000);d=base64.b64encode(g.screenshot(type='jpeg',quality=60)).decode()
-    for q in range(0,len(d),3000):print('MAC RES',1,d[q:q+3000])
+    e=[];b=p.webkit.launch()
+    for n,w in enumerate((414,1440)):
+        c=b.new_context(timezone_id='Europe/Istanbul',locale='tr-TR',viewport={'width':w,'height':1500});g=c.new_page();g.on('pageerror',lambda x:e.append(str(x)[:200]))
+        g.goto('https://matchxray.app/');g.wait_for_timeout(15000);g.evaluate("document.querySelector('#nav [data-v=zin]').click()");g.wait_for_timeout(3000);g.evaluate("document.querySelector('.rsk summary').click()");g.wait_for_timeout(2500)
+        print('MAC durum',g.evaluate("[document.querySelector('.rsk details').open,document.documentElement.scrollWidth,!!document.querySelector('.kr_'),document.querySelectorAll('.hu div').length]"))
+        d=base64.b64encode(g.screenshot(type='jpeg',quality=55)).decode()
+        for q in range(0,len(d),3000):print('MAC RES',n,d[q:q+3000])
     print('MAC hata',e)
