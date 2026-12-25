@@ -16,16 +16,10 @@ from playwright.sync_api import sync_playwright as P
 import time
 import base64
 with P() as p:
-    e=[]
-    for n,(mt,ad) in enumerate(((p.webkit,'iPhone'),(p.webkit,'iPhone açık'))):
-        b=mt.launch();c=b.new_context(timezone_id='Europe/Istanbul',locale='tr-TR',viewport={'width':414,'height':896},has_touch=True,is_mobile=True);g=c.new_page();g.on('pageerror',lambda x:e.append(str(x)[:200]))
-        g.goto('https://matchxray.app/');g.wait_for_timeout(35000);t=0
-        for i in g.evaluate("MX.MZ.filter(m=>MX.lv(m)&&m.s==='fut'&&MX.ssn(m)).map(m=>m.id)")[:9]:
-            g.evaluate("i=>MX.ac(i)",i);g.wait_for_timeout(8000);k=g.locator('#grf svg').count();print('MAC grafik',ad,i,k)
-            if not k:continue
-            if n:g.click('#shb');g.wait_for_timeout(9000)
-            d=base64.b64encode(g.screenshot(type='jpeg',quality=60)).decode()
-            for q in range(0,len(d),3000):print('MAC RES',n,d[q:q+3000])
-            break
-        b.close()
+    e=[];b=p.webkit.launch();c=b.new_context(timezone_id='Europe/Istanbul',locale='tr-TR',viewport={'width':414,'height':1100},has_touch=True,is_mobile=True);g=c.new_page();g.on('pageerror',lambda x:e.append(str(x)[:200]))
+    g.goto('https://matchxray.app/');g.wait_for_timeout(20000);g.evaluate("document.querySelector('#nav [data-v=zin]').click()");g.wait_for_timeout(3000);print('MAC sayaç',repr(g.evaluate("document.querySelector('[data-sy]')?.innerText")))
+    d=base64.b64encode(g.screenshot(type='jpeg',quality=60)).decode()
+    for q in range(0,len(d),3000):print('MAC RES',0,d[q:q+3000])
+    g.click('[data-zk]');g.wait_for_timeout(4000);d=base64.b64encode(g.screenshot(type='jpeg',quality=60)).decode()
+    for q in range(0,len(d),3000):print('MAC RES',1,d[q:q+3000])
     print('MAC hata',e)
