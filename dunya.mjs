@@ -62,7 +62,7 @@ if(!tamam){D.sl??={};const SI={},LI=[];for(const id in D.sl)if(!(D.sl[id] in SI)
       F.push({kay:m,fixture:{id:'s'+bas(m.url),date:new Date(t).toISOString(),timestamp:t/1e3,status:{short:'NS'},venue:null},league:{id,name:m.competition,country:m.country,standings:true},teams:{home:{id:h,name:m.home},away:{id:a,name:m.away}},score:{fulltime:{home:null,away:null}}})}}catch(e){console.log('yedek kaynak '+g+' '+e.message)}
   {const g=new Set;for(let i=0;i<F.length;i++){const T=[F[i].teams.home.id,F[i].teams.away.id].map(q=>q+'|'+F[i].fixture.date.slice(0,10));if(T.some(q=>g.has(q)))F.splice(i--,1);else T.forEach(q=>g.add(q))}}
   console.log(`::notice::yedek kaynak: tanınan ligde ${gor} maç, ${yt} maç başka kayıtla aynı takım ve günde, ${F.length} yeni maç`)}
-if(!tamam&&!F.length){writeFileSync(f,J(Y));console.log('::warning::dünya ligleri alınamadı');process.exit(0)}
+if(!tamam&&!F.length){writeFileSync(f,J(Y));writeFileSync('dunya.json',J(D)+'\n');console.log('::warning::dünya ligleri alınamadı');process.exit(0)}
 for(const x of F)kod(x.league);
 Y.ad??={};const satir=x=>{for(const s of['home','away'])Y.ad['f'+(N0+x.teams[s].id)]=temiz(x.teams[s].name);const k=L[x.league.id][0],[,h]=takim(k,x.teams.home,L[x.league.id][5]),[,a]=takim(k,x.teams.away,L[x.league.id][5]),s=x.score.fulltime;return[x.fixture.id,x.fixture.date.slice(0,16),h,a,s.home,s.away,'FULL_TIME',0,null,null,null,null]};
 for(const x of F)if(['FT','AET','PEN'].includes(x.fixture.status.short)&&Number.isInteger(x.score.fulltime.home))(Y.gm[L[x.league.id][0]]??=[]).push(satir(x));
