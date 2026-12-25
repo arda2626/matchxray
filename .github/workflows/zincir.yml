@@ -1,0 +1,25 @@
+name: Zincir adımı
+# 1000'den 1 milyona: maç bitince sonucu yazar, sıradaki adımı seçer. Veri hakkı harcamaz
+on:
+  schedule:
+    - cron: '4,19,34,49 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: zincir
+jobs:
+  adim:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          node zincir.mjs --hizli
+          git diff --quiet zincir.json && exit 0
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add zincir.json && git commit -qm "Zincir adımı"
+          git pull --rebase || exit 0
+          git push

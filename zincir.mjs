@@ -4,8 +4,16 @@
 import {readFileSync,writeFileSync,existsSync} from 'node:fs';
 import {oku,maclar,ihtimal,tuttu} from './hesap.mjs';
 import {KABA,DK,SPO} from './ligler.mjs';
+import {iyYol} from './iy.mjs';
 const F='zincir.json',now=Date.now(),SAAT=36e5,V=oku(),D=existsSync(F)?JSON.parse(readFileSync(F,'utf8')):{T:[]},gun=t=>new Date(+t-3*SAAT).toISOString().slice(0,10),yeni=()=>D.T.push({b:now,p:1000,l:[]}),BAS=1000,HEDEF=1e6;
 if(!D.T.length)yeni();let T=D.T.at(-1);
+// --hizli: maç bittiyse sonuç hemen sorulur (günlük veri üç saatte bir gelir). Yalnız normal sürede biten maç kabul edilir; emin olunamazsa günlük veri beklenir
+const HIZ=process.argv.includes('--hizli');if(HIZ){const a=T.l.at(-1),m=a&&!a.s&&V.M.find(m=>m[0]===a.id);if(m&&!V.R[a.id]&&now>+new Date(m[4])+95*6e4){const al=async(u,h={})=>{const r=await fetch(u,{headers:{'user-agent':'matchxray.app',...h},signal:AbortSignal.timeout(20000)});if(!r.ok)throw r.status;return r.json()},w={};let s=null;
+  try{new Function('window',readFileSync('saha.js','utf8')+';'+readFileSync('ekmac.js','utf8'))(w);const ev=w.SAHA?.M?.[a.id]?.e,y=iyYol(V,m[1]),yol={nb:'basketball/nba',nf:'football/nfl',nh:'hockey/nhl'}[m[1]]||(y&&'soccer/'+y);
+    if(ev&&yol){const g=new Date(m[4]).toLocaleDateString('sv-SE',{timeZone:'America/New_York'}).replace(/-/g,''),c=(await al(`https://site.api.espn.com/apis/site/v2/sports/${yol}/scoreboard?dates=${g}`)).events?.find(e=>String(e.id)===String(ev))?.competitions?.[0],t=c?.status?.type;if(t?.completed&&(t.name==='STATUS_FULL_TIME'||t.name==='STATUS_FINAL'))s=['home','away'].map(h=>+c.competitors.find(x=>x.homeAway===h).score)}
+    else if(w.EKM?.S2?.[a.id]){const x=(await al(`https://sportscore.com/api/widget/match/?sport=basketball&slug=${encodeURIComponent(w.EKM.S2[a.id])}&src=matchxray.app`)).match;if(x?.status==='finished'&&Math.abs(new Date(x.time)-new Date(m[4]))<864e5)s=[+x.home_score,+x.away_score]}
+    else{const x=(await al('https://matchxray-api.ardarn26.workers.dev/sonuc',{origin:'https://matchxray.app'})).l?.[a.id];if(x?.[4])s=[x[0],x[1]]}}catch(h){console.log('hızlı sonuç alınamadı: '+h)}
+  if(s&&s.every(Number.isInteger)&&s[0]+s[1]>=0&&(a.sp!=='bas'||s[0]!==s[1]))V.R[a.id]=s}}
 // bekleyen adımın sonucu
 const a=T.l.at(-1);if(a&&!a.s){const r=V.R[a.id];if(r){a.r=r;a.s=tuttu(r,a.k)?'t':'y';if(a.s==='t'){T.p=Math.round(T.p/a.p);a.y=T.p;if(T.p>=HEDEF){T.s='t';yeni()}}else{T.s='y';yeni()}T=D.T.at(-1)}else if(now-a.t>4*24*SAAT||!V.M.some(m=>m[0]===a.id)&&a.t>now)T.l.pop()}
 // yeni adım: bekleyen yoksa ve bugün iki deneme yanmadıysa
