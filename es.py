@@ -8,18 +8,18 @@ G={}
 for x in j.get('gun',[]):G.setdefault(x['g'],{})[x['k']]=x['n']
 for g in sorted(G)[-7:]:print('MAC',g,G[g])
 print('MAC',{k:v for k,v in j.items() if k!='gun'})
-import os
-if not os.environ.get('VENV'):
-    r=subprocess.run('python3 -m venv /tmp/v && /tmp/v/bin/pip install -q playwright && /tmp/v/bin/playwright install --with-deps webkit',shell=True,capture_output=True,text=True);print('MAC kurulum',r.returncode,r.stderr[-200:].replace(chr(10),' '),flush=True)
-    os.environ['VENV']='1';os.execv('/tmp/v/bin/python',['/tmp/v/bin/python',__file__])
-from playwright.sync_api import sync_playwright as P
-import time
-import base64
-with P() as p:
-    e=[];b=p.webkit.launch();c=b.new_context(timezone_id='Europe/Istanbul',locale='tr-TR',viewport={'width':414,'height':2600},has_touch=True,is_mobile=True);g=c.new_page();g.on('pageerror',lambda x:e.append(str(x)[:200]))
-    g.goto('https://matchxray.app/#m_nb-NYKSAS');g.wait_for_timeout(22000);print('MAC skor',g.inner_text('#score').replace(chr(10),' '),g.inner_text('#kick').replace(chr(10),' '),'düğme',g.locator('#shb').is_visible())
-    print('MAC sayılar',g.evaluate("[...document.querySelectorAll('.ck')].map(x=>x.innerText.replace(/\\n/g,' '))"),g.evaluate("[...document.querySelectorAll('#cvs2 .csi')].map(x=>x.innerText.replace(/\\n/g,' '))"))
-    if g.locator('#shb').is_visible():g.click('#shb');g.wait_for_timeout(7000);print('MAC şerit',g.inner_text('#cvq2').replace(chr(10),' '))
-    d=base64.b64encode(g.screenshot(type='jpeg',quality=50)).decode()
-    for q in range(0,len(d),3000):print('MAC RES',0,d[q:q+3000])
-    print('MAC hata',e)
+
+P=lambda *a:print('MAC',*a)
+for s in('basketball/nba','basketball/nba-development','basketball/nbl','basketball/mens-college-basketball','basketball/wnba','hockey/nhl','football/nfl'):
+    j=al(f'https://site.api.espn.com/apis/site/v2/sports/{s}/scoreboard')
+    try:
+        E=json.loads(j)['events'];P(s,len(E),[(e['shortName'],e['date'],e['status'].get('displayClock'),e['status'].get('period'),e['status']['type']['shortDetail']) for e in E][:4])
+    except Exception as x:P(s,str(x)[:80],j[:80])
+for sp in('basketball','ice-hockey','hockey','handball','volleyball'):
+    j=al(f'https://sportscore.com/api/widget/matches/?sport={sp}&status=live&limit=50&src=matchxray.app')
+    try:
+        L=json.loads(j);M=L.get('matches',[]);P(sp,len(M),json.dumps(M[:1])[:700])
+        for m in M[:4]:
+            sl=m['url'].rstrip('/').split('/')[-1];d=json.loads(al(f'https://sportscore.com/api/widget/match/?sport={sp}&slug={sl}&src=matchxray.app')).get('match',{});P('  detay',sl[:40],{k:d.get(k) for k in('status','status_text','live_minute','coverage_mlive','tracker','clock','timer','period','time')},sorted(d)[:60])
+    except Exception as x:P(sp,str(x)[:100],j[:200])
+for u in('https://live.euroleague.net/api/Header?gamecode=1&seasoncode=U2026','https://api-live.euroleague.net/v2/competitions/U/seasons/U2026/games?limit=3'):P(u[-50:],al(u)[:300])
