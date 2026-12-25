@@ -9,8 +9,7 @@ const V=oku(),F='kupon.json',E=existsSync(F)?JSON.parse(readFileSync(F,'utf8')):
 // Günün ikilisi 301 günde %82, farklı sporlardan karışık ikili 153 günde %81 tuttu. "2 oran" ikilisi 348 günde %55 tuttu (üçlüsü %49, o yüzden ikili).
 // Voleybolda güçlü taraf yazılandan daha sık kazandı (%80 yazınca %90): sıralamada öne alınır, yazılan yüzde değişmez
 const ES=.74,TAVAN=.93;
-// sabah 11'den önce başlayan maçlar kupona girmez: kuponu gören kişi yetişemiyor
-function kur(L){L=L.filter(m=>(h=>h>=11||h<6)(new Date(m.t+108e5).getUTCHours()));const kul={},O=[],fut=m=>m.s==='fut',w2=['0','2'],hep=m=>fut(m)?['0','2','d0','d2','o1','a3']:w2,carp=l=>l.reduce((a,o)=>a*o.p,1),pu=o=>o.m.s==='vol'?1/(1+Math.exp(-(1.11*Math.log(o.p/(1-o.p))+.1))):o.p,
+function kur(L){const kul={},O=[],fut=m=>m.s==='fut',w2=['0','2'],hep=m=>fut(m)?['0','2','d0','d2','o1','a3']:w2,carp=l=>l.reduce((a,o)=>a*o.p,1),pu=o=>o.m.s==='vol'?1/(1+Math.exp(-(1.11*Math.log(o.p/(1-o.p))+.1))):o.p,
     yaz=(c,l)=>{const i=l.map(o=>o.m.id+o.k).sort().join();if(O.some(x=>x.i===i))return;for(const o of l)kul[o.m.id]=(kul[o.m.id]||0)+1;l=[...l].sort((a,b)=>a.m.t-b.m.t);const s=new Set(l.map(o=>o.m.s));O.push({i,c,s:s.size>1?'mix':[...s][0],l:l.map(o=>({id:o.m.id,k:o.k,p:+o.p.toFixed(3)}))});return true},
     sira=(ks,f)=>L.filter(m=>f(m)&&(kul[m.id]||0)<2).map(m=>ks(m).map(k=>({m,k,p:ihtimal(m,k)})).filter(o=>o.p<=TAVAN).sort((a,b)=>b.p-a.p)[0]).filter(Boolean).sort((a,b)=>pu(b)-pu(a)),
     al=(c,ks,n,min=n,f=()=>1)=>{const l=sira(ks,f);for(let x=n;x>=min;x--)if(l.length>=x&&carp(l.slice(0,x))>=ES)return yaz(c,l.slice(0,x))};

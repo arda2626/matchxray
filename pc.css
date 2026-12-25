@@ -1,0 +1,49 @@
+/* Bilgisayar düzeni: solda menü, ortada liste, sağda açılan maç. Yalnızca 1100 px ve üstünde yüklenir; html.pc sınıfını index.html koyar */
+html.pc{--sol:236px;--sag:min(34vw,500px);--pay:max(0px,calc((100vw - 1640px)/2));background:var(--bg);scrollbar-color:#2a3342 transparent}
+.pc body{overflow-x:clip}
+.pc :is(#pcl,#pcs){position:fixed;top:0;bottom:0;z-index:9;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#2a3342 transparent;overscroll-behavior:contain}
+.pc #pcl{left:var(--pay);width:var(--sol);padding:22px 14px 24px;border-right:1px solid var(--cz)}
+.pc #pcs{right:var(--pay);width:var(--sag);border-left:1px solid var(--cz);background:#0e1219}
+.pc :is(#hd,body>main){margin-left:calc(var(--pay) + var(--sol));margin-right:calc(var(--pay) + var(--sag))}
+.pc #hd .in{max-width:none;margin-inline:0;padding-inline:28px}
+.pc main.in{max-width:none;padding-inline:28px;padding-bottom:60px;margin-left:calc(var(--pay) + var(--sol));margin-right:calc(var(--pay) + var(--sag));width:auto}
+/* sol menü */
+.pc #pclo{display:flex;align-items:center;gap:10px;padding:0 8px 20px;text-decoration:none;color:#fff}.pc #pclo img{width:36px;height:36px}.pc #pclo span{font-size:22px;font-weight:800;letter-spacing:-.045em}.pc #pclo b{color:var(--vu)}
+.pc #nav{position:static!important;display:grid!important;grid-template-columns:1fr!important;gap:2px;padding:0!important;border:0!important;background:none!important;view-transition-name:none}
+.pc #nav button{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:center;min-height:42px!important;padding:0 12px!important;font-size:15px!important;font-weight:600;text-align:left;border-radius:10px!important;letter-spacing:0;transition:background .15s,color .15s}
+.pc #nav svg{width:21px;height:21px;margin:0}
+.pc #nav button:hover{background:#ffffff0a!important;color:#fff!important}.pc #nav [aria-pressed=true]{background:#41d8ee1f!important;color:var(--vu)!important}
+.pc #pcl h4{margin:24px 12px 8px;font-size:12px;font-weight:600;color:var(--soft)}
+.pc #sps{display:grid!important;grid-auto-flow:row;grid-template-columns:1fr 1fr;gap:2px;margin:0!important;padding:0!important;border:0!important;overflow:visible}
+.pc #sps[hidden],.pc #pcsb:has(+#sps[hidden]){display:none!important}
+.pc #sps button{display:grid;grid-template-columns:20px 1fr;gap:9px;align-items:center;min-height:36px!important;padding:0 10px!important;border-radius:9px!important;font-size:13.5px!important;text-align:left}.pc #sps svg{width:18px;height:18px;margin:0}
+.pc #sps button:hover{background:#ffffff0a!important;color:#fff!important}.pc #sps [aria-pressed=true]{background:#41d8ee1f!important;box-shadow:none!important;color:var(--vu)!important}
+.pc #pclg button{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:center;width:100%;min-height:36px;padding:0 10px;border-radius:9px;background:none;box-shadow:none;font-size:14px;font-weight:500;text-align:left;color:#d5dae4}.pc #pclg button:hover{background:#ffffff0a;color:#fff}.pc #pclg i{font-style:normal;text-align:center}
+/* orta */
+.pc #hd{background:var(--bg)!important}.pc #hd[hidden]{display:none}.pc #brand{padding:18px 0 10px}.pc #ttl{font-size:28px!important}.pc .ic{cursor:pointer}
+.pc #tl .gs{margin:0;padding-inline:0}.pc #tl .ys{margin:0;padding:0 0 4px;scroll-padding:0}
+.pc .spk .spb{margin:0!important;padding:4px 0}
+.pc .m,.pc .yk,.pc .kt_,.pc .lgr,.pc .kst{cursor:pointer}
+.pc #tl .day .m{transition:background .12s}.pc :is(#tl,#klist,#takim) .day .m:hover{background:#ffffff08!important}
+.pc #tl .m.pcx,.pc #tl .m.pcx:hover{background:#41d8ee14!important;box-shadow:inset 3px 0 var(--vu)!important}
+.pc :is(#tl,#klist,#takim) .day .m{padding:11px 16px 11px 14px!important}
+.pc .yk:hover,.pc .kt_:hover{background-color:#1b2230}
+.pc .kgr{grid-template-columns:repeat(3,1fr)}.pc .kgr>.kac{grid-column:1/-1}
+.pc .kits{grid-template-columns:repeat(auto-fill,minmax(108px,1fr))}
+.pc .alt_{grid-template-columns:repeat(3,1fr)}
+.pc :is(button,a):focus-visible{outline:2px solid var(--vu);outline-offset:2px}
+.pc #msg{left:calc(var(--pay) + var(--sol) + 28px);right:calc(var(--pay) + var(--sag) + 28px);bottom:24px}
+.pc #yni{bottom:24px}.pc #ynl{right:calc(var(--pay) + var(--sag) + 90px)}
+.pc #aeb{display:none}
+/* sağ: maç */
+.pc #pcm{padding:14px 22px 60px;max-width:none}.pc:not(.pcm) #pcm{display:none}.pc.pcm #pcd{display:none}
+.pc #hero{display:block}.pc #hero[hidden]{display:none}.pc #pcs .tabs{margin:0 -22px 16px!important;padding:0 14px!important;background:#0e1219!important}
+.pc #pcs .tabs button{cursor:pointer}
+/* sağ: maç seçilmemişken */
+.pc #pcd{padding:24px 22px 40px;display:grid;gap:26px}.pc #pcd h3{margin:0 0 10px;font-size:17px;font-weight:700}
+.pc #pcd .pk{display:grid;grid-template-columns:1fr auto;gap:2px 12px;width:100%;padding:12px 14px;border-radius:12px;background:var(--card);box-shadow:none;text-align:left;color:#fff;cursor:pointer}.pc #pcd .pk+.pk{margin-top:8px}.pc #pcd .pk:hover{background:#1b2230}
+.pc #pcd .pk b{font-size:15px}.pc #pcd .pk em{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;font-size:24px;font-weight:800;color:var(--vu);font-variant-numeric:tabular-nums}.pc #pcd .pk small{font-size:13px;line-height:1.45;color:var(--soft)}
+.pc #pcd .day{border-radius:12px!important}.pc #pcd .m{display:grid!important;grid-template-columns:52px minmax(0,1fr)!important;gap:0 10px;align-items:center;width:100%;padding:9px 12px!important;background:none!important;box-shadow:none!important;border-radius:0;cursor:pointer;text-align:left}.pc #pcd .m:hover{background:#ffffff08!important}.pc #pcd .m+.m{border-top:1px solid var(--cz)}.pc #pcd .yl{display:none}.pc #pcd .m .tg{grid-column:2;grid-row:1}.pc #pcd .m .hr{grid-column:1;grid-row:1}
+.pc #pcd .bg{display:grid;gap:8px}.pc #pcd .bg a{display:block;padding:12px 14px;border-radius:12px;background:var(--card);color:#fff;text-decoration:none;font-size:14.5px;font-weight:600}.pc #pcd .bg a small{display:block;margin-top:2px;font-size:13px;font-weight:400;color:var(--soft)}.pc #pcd .bg a:hover{background:#1b2230}
+.pc #pcd .ip{font-size:13px;line-height:1.5;color:var(--soft);margin:0}
+@media(max-width:1280px){html.pc{--sol:204px;--sag:400px}.pc #sps{grid-template-columns:1fr}.pc .kgr{grid-template-columns:1fr 1fr}.pc #pclg{display:none}}
