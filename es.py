@@ -15,19 +15,19 @@ if not os.environ.get('VENV'):
 from playwright.sync_api import sync_playwright as P
 import time
 with P() as p:
-    b=p.chromium.launch(channel='chrome');c=b.new_context(viewport={'width':375,'height':812},has_touch=True,is_mobile=True,timezone_id='Europe/Istanbul',locale='tr-TR');g=c.new_page();e=[];g.on('pageerror',lambda x:e.append(str(x)[:200]))
-    kot={};g.on('response',lambda r:kot.__setitem__((r.url.split('/')[2],r.status),kot.get((r.url.split('/')[2],r.status),0)+1) if r.status>=400 else None)
-    g.goto('https://matchxray.app/');g.wait_for_timeout(45000)
-    print('MAC canlı',g.evaluate("JSON.stringify(MX.MZ.filter(MX.lv).reduce((a,m)=>(a[m.s]=(a[m.s]||0)+1,a),{}))"))
-    print('MAC başlamış ama canlı/bitmiş değil',g.evaluate("JSON.stringify(MX.MZ.filter(m=>m.t<Date.now()-6e5&&m.t>Date.now()-864e5&&!MX.lv(m)&&!MX.fin(m)).reduce((a,m)=>{const k=m.s+' '+MX.LG[m.lg];a[k]=(a[k]||0)+1;return a},{}))"))
-    ids=g.evaluate("(()=>{const o={};for(const m of MX.MZ)if(MX.lv(m)||MX.fin(m)&&m.t>Date.now()-864e5){const k=m.s+(MX.lv(m)?' canlı':' biten');(o[k]??=[]).push(m.id)}return Object.entries(o).flatMap(([k,l])=>l.sort(()=>Math.random()-.5).slice(0,4).map(i=>[k,i]))})()")
-    for k,i in ids:
-        g.evaluate("i=>MX.ac(i)",i);g.wait_for_timeout(3500);r=[]
-        n=g.locator('#tb button').count()
-        for q in range(n):
-            ad=g.evaluate("q=>{const b=document.querySelectorAll('#tb button')[q];if(!b||b.hidden||!b.offsetWidth)return'';b.click();return b.textContent}",q)
-            if not ad:continue
-            g.wait_for_timeout(1300);r.append((ad,g.evaluate("document.querySelector('#mac').innerText.length")))
-        w=g.evaluate('document.documentElement.scrollWidth')
-        print('MAC',k,g.evaluate("i=>{const m=MX.MZ.find(m=>m.id===i);return MX.LG[m.lg]+' '+MX.T[m.h][0]+'-'+MX.T[m.a][0]}",i),r,'TAŞMA' if w>375 else '',e);e.clear()
-    print('MAC kotu',kot)
+    b=p.chromium.launch(channel='chrome')
+    for ad,vw in(('TELEFON',{'viewport':{'width':390,'height':844},'has_touch':True,'is_mobile':True}),('PC',{'viewport':{'width':1440,'height':900}})):
+        c=b.new_context(timezone_id='Europe/Istanbul',locale='tr-TR',**vw);g=c.new_page();e=[];g.on('pageerror',lambda x:e.append(str(x)[:200]));kot={}
+        g.on('response',lambda r:kot.__setitem__(r.url.split('?')[0][:70]+' '+str(r.status),1) if r.status>=400 else None)
+        g.goto('https://matchxray.app/');g.wait_for_timeout(40000)
+        print('MAC',ad,'pc düzeni',g.evaluate("document.documentElement.classList.contains('pc')"),'canlı',g.evaluate("JSON.stringify(MX.MZ.filter(MX.lv).reduce((a,m)=>(a[m.s]=(a[m.s]||0)+1,a),{}))"))
+        for v in('kup','lig','zin','karne','tara'):
+            g.evaluate("v=>document.querySelector(`#nav [data-v=${v}]`).click()",v);g.wait_for_timeout(1500);t=g.evaluate("document.body.innerText");print('MAC',ad,v,len(t),'taşma' if g.evaluate('document.documentElement.scrollWidth')>vw['viewport']['width'] else '','BOZUK' if 'undefined' in t or 'NaN' in t else '',e);e.clear()
+        for i in g.evaluate("MX.MZ.filter(MX.lv).sort(()=>Math.random()-.5).slice(0,6).map(m=>m.id)"):
+            g.evaluate("i=>MX.ac(i)",i);g.wait_for_timeout(3500);r=[]
+            for q in range(g.locator('#tb button').count()):
+                a=g.evaluate("q=>{const b=document.querySelectorAll('#tb button')[q];if(!b||b.hidden||!b.offsetWidth)return'';b.click();return b.textContent}",q)
+                if a:g.wait_for_timeout(1000);r.append((a,g.evaluate("document.querySelector('#mac').innerText.length")))
+            print('MAC',ad,g.evaluate("i=>{const m=MX.MZ.find(m=>m.id===i);return MX.LG[m.lg]+' '+MX.T[m.h][0]+'-'+MX.T[m.a][0]}",i),r,e);e.clear()
+        print('MAC',ad,'hatalı istek',list(kot)[:6]);c.close()
+    g=b.new_page();g.goto('https://matchxray.app/widget/kutu.html');g.wait_for_timeout(2500);print('MAC kutu',g.locator('.m').count());g.goto('https://matchxray.app/telegram-botu/');print('MAC bot sayfası',g.title())
