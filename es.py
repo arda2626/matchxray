@@ -14,35 +14,15 @@ if not os.environ.get('VENV'):
     os.environ['VENV']='1';os.execv('/tmp/v/bin/python',['/tmp/v/bin/python',__file__])
 from playwright.sync_api import sync_playwright as P
 import time
-import base64,re,collections,time
-r=json.loads(al('https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261220'));EV=[x for x in r['events'] if x['shortName']=='IPS @ BHA'][0];e=EV['id'];C=EV['competitions'][0]
-U=f'https://sports.core.api.espn.com/v2/sports/soccer/leagues/eng.1/events/{e}/competitions/{e}/plays?limit=300&page=';J=[]
-for q in range(1,6):J+=json.loads(al(U+str(q)))['items']
-hi=[c['team']['id'] for c in C['competitors'] if c['homeAway']=='home'][0]
-S=json.loads(al('https://matchxray.app/saha.js')[len('window.SAHA='):].rstrip().rstrip(';'))['M']
+import base64
+UA='Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1'
 with P() as p:
-    er=[];b=p.webkit.launch();g=b.new_page();g.goto('https://matchxray.app/');g.wait_for_timeout(6000)
-    i,t=g.evaluate("i=>{const m=MX.MZ.filter(m=>i.includes(m.id)&&m.lg==='en'&&+m.t>Date.now()).sort((a,b)=>a.t-b.t)[0];return[m.id,+m.t]}",list(S));N=str(S[i]['e']);print('MAC mac',i,len(J))
-    c=b.new_context(timezone_id='Europe/Istanbul',locale='tr-TR',viewport={'width':414,'height':760},has_touch=True,is_mobile=True);g=c.new_page();g.on('pageerror',lambda x:er.append(str(x)[:300]))
-    g.add_init_script("{const D=Date,k=%d-D.now(),q=D.now.bind(D);globalThis.Date=class extends D{constructor(...a){a.length?super(...a):super(q()+k)}static now(){return q()+k}}}"%(t+40*60000))
-    st={'n':30};ok={'access-control-allow-origin':'*'};c2=json.loads(json.dumps(C));c2['id']=N;c2['status']={'period':1,'clock':600,'displayClock':"10'",'type':{'state':'in','name':'STATUS_FIRST_HALF'}}
-    def sb(r):r.fulfill(json={'events':[{'id':N,'competitions':[c2]}]},headers=ok)
-    def pl(r):
-        q=dict(x.split('=') for x in r.request.url.split('?')[1].split('&'));l=int(q['limit']);s=int(q['page']);L=J[:st['n']];r.fulfill(json={'count':len(L),'pageCount':-(-len(L)//l),'pageIndex':s,'items':L[(s-1)*l:s*l]},headers=ok)
-    g.route('**/scoreboard*',sb);g.route('**/plays?*',pl);g.goto('https://matchxray.app/#m_'+i);g.wait_for_selector('#shb:visible',timeout=60000);g.wait_for_timeout(1500);g.click('#shb');n=0;son='';lg=collections.Counter();tv=0
-    im=[k for k,x in enumerate(J) if re.search('Goal(?! Kick)|Corner|Yellow|Offside|Shot|Free Kick|Substi|Delay|Halftime',x['type']['text'])]
-    # önemli anların çevresini oynat
-    T0=time.time();hed=[k for k in im if k>60][:200]
-    while time.time()-T0<210:
-        x=g.evaluate("(document.querySelector('#cvy')?.textContent||'')+' | '+(document.querySelector('#cvp')?.textContent||'')")
-        if x!=son:
-            son=x;print('MAC an',round(time.time()-T0,1),st['n'],x[:110]);lg[x.split(' | ')[0][:9]]+=1
-            if n<8 and re.match('Kurtar|Gol!|Korner|Dışarı|Serbest|Ofsayt|Sarı',x) and time.time()-tv>9:
-                g.wait_for_timeout(700);tv=time.time();d=base64.b64encode(g.screenshot(type='jpeg',quality=50,clip={'x':0,'y':60,'width':414,'height':420})).decode()
-                for q in range(0,len(d),3000):print('MAC RES',n,d[q:q+3000])
-                n+=1
-        g.wait_for_timeout(200)
-        if time.time()-st.get('z',0)>5.2:
-            st['z']=time.time();k=next((k for k in hed if k>st['n']),None)
-            st['n']=min(len(J),k+1 if k and k-st['n']<14 else st['n']+3 if not k else (k-3))
-    print('MAC hata',er)
+    e=[];b=p.webkit.launch();g=b.new_context(viewport={'width':414,'height':800},has_touch=True,is_mobile=True,user_agent=UA,timezone_id='Europe/Istanbul',locale='tr-TR').new_page();g.on('pageerror',lambda x:e.append(str(x)[:200]))
+    N="[Math.round(scrollY),Math.round(innerHeight-document.querySelector('#nav').getBoundingClientRect().bottom),document.scrollingElement.scrollTop,document.body.scrollHeight]"
+    g.goto('https://matchxray.app/#zin');g.wait_for_timeout(9000)
+    for v in('zin','tara','kup','lig','karne'):
+        g.evaluate('v=>document.querySelector(`#nav [data-v=${v}]`).click()',v);g.wait_for_timeout(1800)
+        for y in(500,1100,0,700):g.evaluate('y=>scrollTo(0,y)',y);g.wait_for_timeout(250);print('MAC',v,y,g.evaluate(N))
+    g.evaluate("document.querySelector('#nav [data-v=zin]').click()");g.wait_for_timeout(1500);g.evaluate('scrollTo(0,500)');g.wait_for_timeout(1500);d=base64.b64encode(g.screenshot(type='jpeg',quality=50)).decode()
+    for q in range(0,len(d),3000):print('MAC RES',0,d[q:q+3000])
+    print('MAC hata',e)
