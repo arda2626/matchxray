@@ -1,4 +1,5 @@
-import json,urllib.request as U
-m=json.load(U.urlopen(U.Request('https://sportscore.com/api/widget/match/?sport=football&id=318q66hx9j8zqo9',headers={'user-agent':'matchxray.app'}),timeout=40))['match']
-print('MAC',m['home'],m['home_score'],m['away_score'],m['live_minute'],[(i['time'],i['type'],i['side']) for i in m['incidents']])
-print('MAC',U.urlopen(U.Request('https://matchxray-api.ardarn26.workers.dev/sonuc',headers={'user-agent':'Mozilla/5.0','origin':'https://matchxray.app'}),timeout=30).read().decode()[:700])
+import subprocess,base64,gzip
+r=subprocess.run(['node','ekmac.mjs'],capture_output=True,text=True);print('MAC CIK',r.stdout.replace('\n',' ~ ')[:9000],r.stderr[-1500:].replace('\n',' ~ '))
+for f in('ekmac.js','ekmac.json'):
+    b=base64.b64encode(gzip.compress(open(f,'rb').read())).decode()
+    for i in range(0,len(b),3000):print('MACF',f,b[i:i+3000])
