@@ -5,14 +5,14 @@ import {oku,maclar,ihtimal} from './hesap.mjs';
 import {KABA,DK,SPO} from './ligler.mjs';
 import {kupYaz} from './iy.mjs';
 import {riskKur} from './risk.mjs';
-import {sec,SINIR,BUYUK,BILINEN} from './secim.mjs';
+import {sec,SINIR,BUYUK,BILINEN,ALT_,ALT_P,ALT_F} from './secim.mjs';
 const V=oku(),F='kupon.json',E=existsSync(F)?JSON.parse(readFileSync(F,'utf8')):{G:{}},now=Date.now(),GUN=864e5,gun=t=>new Date(+t-3*36e5).toISOString().slice(0,10),bu=gun(now),M=maclar(V).filter(m=>!SPO[m.lg]&&(!(V.KUP||[]).includes(m.lg)||DK.has(m.lg)&&V.PZ?.[m.id])&&(!KABA.includes(m.lg)||V.PZ?.[m.id])&&!V.R[m.id]&&m.t>now+10*6e4);
-// KURAL (kullanıcı, 25 Aralık 2026): 2 maçlık kupon en az 1,50; 3 ve daha çok maçlık en az 2,00 denk oran. Yalnız bilinen ligler; haber araştırmasında riskli çıkan maç alınmaz.
+// KURAL (kullanıcı, 25 Aralık 2026): 2 maçlık kupon en az 1,50; 3 ve daha çok maçlık en az 2,00 denk oran. Bilinen ligler ve geçmişi güvenilir çıkan alt ligler (secim.mjs); haber araştırmasında riskli çıkan maç alınmaz.
 // Bir yıllık deneme (246 gün): 2 maçlıklar %67, 3 maçlıklar %50 tuttu; yazılan ihtimalle aynı. NBA ve EuroLeague oynanan her gün o ligin kuponu olur
 const js=f=>existsSync(f)?JSON.parse(readFileSync(f,'utf8')):{},NOT=js('zincir-not.json'),risk=riskKur(V,js('takim.json').S||{},js('ara.json')),taze=m=>{const n=NOT[m.id];return n&&now-n.at<48*36e5?n:null};
-function kur(L){L=L.filter(m=>BILINEN.has(m.lg)&&taze(m)?.o!=='riskli');const kul={},O=[],fut=m=>m.s==='fut',w2=['0','2'],hep=m=>fut(m)?['0','2','d0','d2','o1','a3']:w2,
+function kur(L){L=L.filter(m=>(BILINEN.has(m.lg)||ALT_.has(m.lg)&&(m.s!=='fut'||V.PZ?.[m.id]))&&taze(m)?.o!=='riskli');const kul={},O=[],fut=m=>m.s==='fut',w2=['0','2'],hep=m=>fut(m)?['0','2','d0','d2','o1','a3']:w2,
     // sıralama ölçüsü: ihtimal, büyük lig, son maçların tahmini desteklemesi, haber araştırması
-    ada=(f,ks)=>L.filter(m=>f(m)&&(kul[m.id]||0)<2).flatMap(m=>ks(m).map(k=>{const p=ihtimal(m,k),r=p>=.6?risk(m,k,p).ort:0,n=taze(m);return{id:m.id,s:m.s,m,k,p,q:p+(BUYUK.has(m.lg)?.05:0)+(r?.25*(r-.72):-.02)+(n?.k===k&&n.o==='uygun'?.05:0)-(kul[m.id]?.08:0)}})),
+    ada=(f,ks)=>L.filter(m=>f(m)&&(kul[m.id]||0)<2).flatMap(m=>ks(m).map(k=>{const p=ihtimal(m,k),r=p>=.6?risk(m,k,p).ort:0,n=taze(m);if(ALT_.has(m.lg)&&(p<ALT_P||r<ALT_F))return null;return{id:m.id,s:m.s,m,k,p,q:p+(BUYUK.has(m.lg)?.05:BILINEN.has(m.lg)?.03:0)+(r?.25*(r-.72):-.02)+(n?.k===k&&n.o==='uygun'?.05:0)-(kul[m.id]?.08:0)}}).filter(Boolean)),
     yaz=(c,l)=>{if(!l)return;const i=l.map(o=>o.id+o.k).sort().join();if(O.some(x=>x.i===i))return;for(const o of l)kul[o.id]=(kul[o.id]||0)+1;l=[...l].sort((a,b)=>a.m.t-b.m.t);const z=new Set(l.map(o=>o.s));O.push({i,c,s:z.size>1?'mix':[...z][0],l:l.map(o=>({id:o.id,k:o.k,p:+o.p.toFixed(3)}))});return true},
     tek=(c,g)=>{const l=L.filter(m=>m.lg===g);if(!l.length)return;const A=l.flatMap(m=>[...w2,...(m.n?[-6,-3,0,3,6].flatMap(d=>{const x=Math.floor(m.n.t)+d+.5;return['U'+x,'A'+x]}):[])].map(k=>({id:m.id,s:m.s,m,k,p:ihtimal(m,k)}))).filter(o=>o.p<=SINIR(2)).sort((a,b)=>b.p-a.p);yaz(c,A.slice(0,1))};
   for(const[c,g]of[['nba','nb'],['elk','el']])yaz(c,sec(ada(m=>m.lg===g,()=>w2),2)||sec(ada(m=>m.lg===g,()=>w2),2,0,.68))||tek(c,g);
