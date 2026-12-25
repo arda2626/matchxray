@@ -31,7 +31,7 @@ function listeler(saat){
   return o.slice(0,3)}
 // Kanalda, sitedeki günün kuponları paylaşılır; ikisi hep aynıdır. Sitede uygun kupon kalmadıysa eski yolla liste kurulur, site onu da gösterir
 function siteden(){const G=existsSync('kupon.json')?JSON.parse(readFileSync('kupon.json','utf8')).G||{}:{},g0=t=>new Date(t-3*36e5).toISOString().slice(0,10),used=new Set(K.flatMap(x=>x.l.map(o=>o.id))),n=l=>l.length>2?'üçlüsü':'ikilisi',o=[];
-  const ADI={gun:l=>'Günün '+n(l),say:()=>'Basketbolda toplam sayı',nba:()=>'NBA gecesi',elk:()=>'EuroLeague gecesi',fvr:()=>'Favoriler',bas:()=>'Basket favorileri',ust:()=>'Bol gol beklenenler',cs:()=>'Yenilmezler',a35:()=>'Az gol beklenenler',vol:()=>'Voleybol favorileri',hok:()=>'Hokey favorileri',ame:()=>'NFL favorileri',srp:()=>'Sürpriz tahminler'};
+  const ADI={gun:l=>'Günün '+n(l),kr2:l=>'Karışık '+(l.length>2?'üçlü':'ikili'),say:()=>'Basketbolda toplam sayı',nba:()=>'NBA gecesi',elk:()=>'EuroLeague gecesi',fvr:()=>'Favoriler',bas:()=>'Basket favorileri',ust:()=>'Bol gol beklenenler',cs:()=>'Yenilmezler',a35:()=>'Az gol beklenenler',vol:()=>'Voleybol favorileri',hok:()=>'Hokey favorileri',ame:()=>'NFL favorileri',srp:()=>'Sürpriz tahminler'};
   for(const g of[g0(now),g0(now+864e5)]){const l=G[g]||[];for(const c of Object.keys(ADI)){if(o.length>2)return o;const x=l.find(x=>x.c===c);if(!x||c==='srp'&&!o.length||!x.l.every(q=>by[q.id]&&TOP[by[q.id].s]&&/^([02]|d[02]|[oa]\d|ust|kg|[UA][\d.]+)$/.test(q.k)&&by[q.id].t>now+20*6e4&&!V.R[q.id]&&!used.has(q.id)))continue;o.push({ad:ADI[c](x.l),l:x.l});x.l.forEach(q=>used.add(q.id))}if(o.length)return o}
   return o}
 

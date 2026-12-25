@@ -14,8 +14,10 @@ export function toplam(G,lg,h,a){const z=Object.entries(G).filter(([k])=>k.start
 // Ayar: son bir yılın 23.644 maçında 2,5 üst/alt, karşılıklı gol ve 3,5 üst yüksek yüzdede yazılandan az tuttu; bu yüzdeler gerçek tutma oranına çekilir.
 // Piyasa beklentisi olan maçta düzeltme yarım uygulanır. Aynı hesap index.html ve hesap.mjs'te durur.
 export const kal_=(p,c,pz)=>.5+(p-.5)*(pz?(1+c)/2:c),kalU=(p,z)=>kal_(p,p>.5?.85:.65,z),kalG=(p,z)=>kal_(p,.65,z),kal3=(p,z)=>p>.5?kal_(p,.4,z):p;
+// en az 2 gol ve en çok 3 gol: yüksek yüzdeler geçmişte yazılandan az tuttu (%85 → %82), gerçek orana çekilir
+export const kalT=(p,k)=>p<=.5||p>=1?p:(l=>Math.min(p,1/(1+Math.exp(-(k==='o1'?.75*l+.28:.68*l+.33)))))(Math.log(p/(1-p)));
 export const maclar=V=>{const S=Object.fromEntries(Object.entries(V.SP).flatMap(([k,v])=>v[1].map(l=>[l,k])));
   return V.M.map(([id,lg,h,a,t,p,l,est])=>({id,lg,h,a,t:+new Date(t),p,s:S[lg],est,l:S[lg]==='fut'?l||fit(p):0,z:V.PZ?.[id]?1:0,d:S[lg]==='fut'?(d=>({...d,over:kalU(d.over,V.PZ?.[id]),both:kalG(d.both,V.PZ?.[id])}))(dist(...(l||fit(p)))):null,n:SS[lg]&&V.G[h]&&V.G[a]?{...toplam(V.G,lg,h,a),...(V.TO?.[id]?{t:V.TO[id]}:{})}:null}))};
 // i1: ilk yarı 1,5 üst. Gollerin yaklaşık yüzde 45'i ilk yarıda atılır
-export const ihtimal=(m,k)=>k==='i1'?(l=>1-Math.exp(-l)*(1+l))((m.l[0]+m.l[1])*.45):/^[UA]\d/.test(k)?(v=>k[0]==='U'?v:1-v)(Fi((m.n.t-+k.slice(1))/SS[m.lg])):/^d/.test(k)?(m.p[1]+m.p[+k[1]])/100:/^[oa]\d/.test(k)?(v=>(k[1]==='2'&&(v=1-m.d.over),k[1]==='3'&&(v=1-kal3(1-v,m.z)),k[0]==='o'?1-v:v))(poi(m.l[0]+m.l[1],+k[1]).reduce((a,b)=>a+b)):k==='ust'?m.d.over:k==='kg'?m.d.both:m.p[+k]/100;
+export const ihtimal=(m,k)=>k==='i1'?(l=>1-Math.exp(-l)*(1+l))((m.l[0]+m.l[1])*.45):/^[UA]\d/.test(k)?(v=>k[0]==='U'?v:1-v)(Fi((m.n.t-+k.slice(1))/SS[m.lg])):/^d/.test(k)?(m.p[1]+m.p[+k[1]])/100:/^[oa]\d/.test(k)?(v=>(k[1]==='2'&&(v=1-m.d.over),k[1]==='3'&&(v=1-kal3(1-v,m.z)),k==='o1'||k==='a3'?kalT(k==='o1'?1-v:v,k):k[0]==='o'?1-v:v))(poi(m.l[0]+m.l[1],+k[1]).reduce((a,b)=>a+b)):k==='ust'?m.d.over:k==='kg'?m.d.both:m.p[+k]/100;
 export const tuttu=(r,k)=>/^[UA]\d/.test(k)?(r[0]+r[1]>+k.slice(1))===(k[0]==='U'):/^d/.test(k)?(k==='d0'?r[0]>=r[1]:r[1]>=r[0]):/^[oa]\d/.test(k)?(r[0]+r[1]>+k[1])===(k[0]==='o'):k==='ust'?r[0]+r[1]>2:k==='kg'?r[0]>0&&r[1]>0:+k===(r[0]>r[1]?0:r[0]===r[1]?1:2);
