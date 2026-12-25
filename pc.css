@@ -21,7 +21,7 @@ html.pc{--sol:236px;--sag:min(34vw,500px);--pay:max(0px,calc((100vw - 1640px)/2)
 .pc #pclg button{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:center;width:100%;min-height:36px;padding:0 10px;border-radius:9px;background:none;box-shadow:none;font-size:14px;font-weight:500;text-align:left;color:#d5dae4}.pc #pclg button:hover{background:#ffffff0a;color:#fff}.pc #pclg i{font-style:normal;text-align:center}
 /* orta */
 .pc #hd{background:var(--bg)!important}.pc #hd[hidden]{display:none}.pc #brand{padding:18px 0 10px}.pc #ttl{font-size:28px!important}.pc .ic{cursor:pointer}
-.pc #tl .gs{margin:0;padding-inline:0}.pc #tl .ys{margin:0;padding:0 0 4px;scroll-padding:0}
+.pc #tl .gs{margin:0;padding-inline:0}.pc #tl .gsc+.gsl{margin-left:8px}.pc #tl .ys{margin:0;padding:0 0 4px;scroll-padding:0}
 .pc .spk .spb{margin:0!important;padding:4px 0}
 .pc .m,.pc .yk,.pc .kt_,.pc .lgr,.pc .kst{cursor:pointer}
 .pc #tl .day .m{transition:background .12s}.pc :is(#tl,#klist,#takim) .day .m:hover{background:#ffffff08!important}
