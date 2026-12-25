@@ -16,19 +16,14 @@ from playwright.sync_api import sync_playwright as P
 import time
 import base64
 with P() as p:
-    e=[];b=p.webkit.launch();c=b.new_context(timezone_id='Europe/Istanbul',locale='tr-TR',viewport={'width':414,'height':900},has_touch=True,is_mobile=True);g=c.new_page();g.on('pageerror',lambda x:e.append(str(x)[:200]));n=0
-    def res():
-        global n
-        d=base64.b64encode(g.screenshot(type='jpeg',quality=55)).decode()
-        for q in range(0,len(d),3000):print('MAC RES',n,d[q:q+3000])
-        n+=1
-    # ESPN telefonda kapalıymış gibi: skor kendi servisimizden gelmeli
-    g.route('**/site.api.espn.com/**/scoreboard*',lambda r:r.abort());g.goto('https://matchxray.app/');g.wait_for_timeout(16000);print('MAC espn kapalı',g.evaluate("JSON.stringify(MX.skor(MX.MZ.find(m=>m.id==='nb-NYKSAS')))"))
-    g.reload();g.wait_for_timeout(1500);print('MAC yenilemeden hemen sonra',g.evaluate("JSON.stringify(MX.skor(MX.MZ.find(m=>m.id==='nb-NYKSAS')))"))
-    L=g.evaluate("MX.MZ.filter(m=>MX.lv(m)&&m.s==='bas'&&MX.s2(m)&&!MX.kod(m)).map(m=>m.id)");print('MAC küçük basket',L)
-    for i in L[:5]:
-        g.evaluate("i=>MX.ac(i)",i);g.wait_for_timeout(6000);v=g.locator('#shb').is_visible();print('MAC düğme',i,v)
-        if v:g.click('#shb');g.wait_for_timeout(9000);res();break
-    g.unroute_all() if hasattr(g,'unroute_all') else None
-    g.evaluate("MX.ac('nb-BOSMIA')");g.wait_for_timeout(4000);g.locator('#tb button',has_text='Kadro').click();g.wait_for_timeout(5000);res();g.locator('#tb button',has_text='Tahminler').click();g.wait_for_timeout(1500);res()
+    e=[];b=p.webkit.launch()
+    for n,kapa in enumerate((1,)):
+        c=b.new_context(timezone_id='Europe/Istanbul',locale='tr-TR',viewport={'width':414,'height':2300},has_touch=True,is_mobile=True);g=c.new_page();g.on('pageerror',lambda x:e.append(str(x)[:300]))
+        if kapa:g.route('**/*.espn.com/**',lambda r:r.abort())
+        g.goto('https://matchxray.app/#m_nb-NYKSAS');g.wait_for_timeout(22000);print('MAC üst',g.inner_text('#score').replace(chr(10),' '),g.inner_text('#kick').replace(chr(10),' '),'saha',g.locator('#shb').is_visible(),'bölümler',g.evaluate("[...document.querySelectorAll('[data-t=ozet] h3')].filter(x=>x.offsetHeight).map(x=>x.innerText)"))
+        def res(i):
+            d=base64.b64encode(g.screenshot(type='jpeg',quality=50)).decode()
+            for q in range(0,len(d),3000):print('MAC RES',i,d[q:q+3000])
+        res(0);g.locator('#tb button',has_text='Tahminler').click();g.wait_for_timeout(2500);print('MAC tahminler',g.evaluate("[...document.querySelectorAll('[data-t=olas] h3')].filter(x=>x.offsetHeight).map(x=>x.innerText)"),g.evaluate("[document.querySelector('#mt').hidden,document.querySelector('#mt').children.length,document.querySelector('#mk').innerHTML.length]"));res(1)
+        g.locator('#tb button',has_text='Kadro').click();g.wait_for_timeout(5000);print('MAC kadro',g.inner_text('#kad').replace(chr(10),' ')[:200]);res(2)
     print('MAC hata',e)
