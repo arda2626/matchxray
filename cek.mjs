@@ -106,5 +106,6 @@ for(const[lg,yol]of Object.entries(LIG).sort((a,b)=>kupMu(a[0])-kupMu(b[0])))try
 }catch(e){uyar(`${lg}: alınamadı (${e.message})`)}
 for(const m of V.M)if(LIG[m[1]]&&+new Date(m[4])<now-6*36e5&&!V.R[m[0]]&&!Y.sonuc[m[0]])uyar('sonucu bulunamadı: '+m[0]);
 if(uyari.length)console.log('::warning::'+uyari.join(' | '));
-if(!calisan){console.error('Hiçbir lig alınamadı');process.exit(1)}
+// ana kaynak bütünüyle kapalıysa güncelleme durmaz: öbür kaynaklar (EuroLeague, FIVB, TVF, Highlightly, SportScore) işlenmeye devam eder
+if(!calisan)console.log('::warning::ana kaynaktan hiçbir lig alınamadı, öbür kaynaklarla devam ediliyor');
 writeFileSync(cikti,JSON.stringify(Y));
