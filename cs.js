@@ -1,0 +1,12 @@
+// Canlı skor sayfaları (site.mjs): süren maçların skorunu dakikada bir yeniler. Kaynak SportScore'un açık listesi
+(()=>{const S={fut:'football',bas:'basketball',ten:'tennis'},R=[...document.querySelectorAll('tr[data-n]')],kutu=document.getElementById('cs');if(!R.length)return;let son=0;
+const g=t=>new Date(t).toISOString().slice(0,10),no=x=>String(x.url).split('/').filter(Boolean).at(-1),al=async u=>{const r=await fetch('https://sportscore.com/api/'+u+'&src=matchxray.app',{referrerPolicy:'origin'});if(!r.ok)throw r.status;return r.json()};
+const dur=(s,x)=>{const t=x.status_text||'';if(s==='ten')return(parseInt(t)||1)+'. set';if(/half.?time|^ht$/i.test(t))return'Devre arası';if(/over.?time|extra/i.test(t))return'Uzatma';if(s==='bas')return parseInt(t)?parseInt(t)+'. çeyrek':'Canlı';return x.live_minute?String(x.live_minute).replace(/[^\d+]/g,'')+'’':'Canlı'};
+async function tur(){if(document.hidden||Date.now()-son<55e3)return;son=Date.now();const n=Date.now(),W=R.filter(r=>+r.dataset.t<n+6e4&&+r.dataset.t>n-12*36e5&&!r.dataset.b),G={};for(const r of W)(G[r.dataset.s+'|'+g(+r.dataset.t)]??=[]).push(r);
+  await Promise.allSettled(Object.entries(G).map(async([k,l])=>{const[s,d]=k.split('|'),M=new Map(((await al(`v1/fixtures/?sport=${S[s]}&date=${d}&limit=500`)).matches||[]).map(x=>[no(x),x])),sor=[];
+    const yaz=(r,x)=>{const c=r.cells,lv=x.status==='live';if(!lv&&x.status!=='finished')return;let a=+x.home_score||0,b=+x.away_score||0,ek='';if(s==='ten'&&x.periods?.length){const p=x.periods.filter(p=>p.home!=null);if(lv){a=b=0;p.slice(0,-1).forEach(p=>+p.home>+p.away?a++:b++)}ek=p.map(p=>p.home+'\u2011'+p.away).join(' ')}
+      c[0].textContent=lv?dur(s,x):'Bitti';c[0].style.color=lv?'#ff8a78':'';c[2].innerHTML='<b></b>'+(ek?'<br><small></small>':'');c[2].firstChild.textContent=a+'-'+b;if(ek)c[2].lastChild.textContent=ek;r.dataset.l=lv?1:'';if(!lv)r.dataset.b=1};
+    for(const r of l){const x=M.get(r.dataset.n);if(!x)continue;if(s==='ten'&&x.status==='live'&&sor.length<8)sor.push(r);else yaz(r,x)}
+    for(let i=0;i<sor.length;i+=4){if(i)await new Promise(z=>setTimeout(z,1100));await Promise.allSettled(sor.slice(i,i+4).map(async r=>{const x=(await al(`widget/match/?sport=tennis&slug=${encodeURIComponent(r.dataset.n)}`)).match;if(x)yaz(r,x)}))}}));
+  const c=R.filter(r=>r.dataset.l).length;if(kutu)kutu.innerHTML=c?`<p style="color:#ff8a78"><b>Şu an ${c} maç canlı.</b></p>`:''}
+tur();setInterval(tur,2e4);document.addEventListener('visibilitychange',tur)})();
