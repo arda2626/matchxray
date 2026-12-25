@@ -188,3 +188,9 @@ body[data-v] main>.kan:is(#kan,#xkan){display:none!important}main>.ab a{white-sp
 .yr .sh{width:26px;height:26px}
 .lgr .sh{width:32px;height:32px}
 .yt .ysp{flex:none;align-self:center;width:17px;height:17px;margin-left:auto;fill:none;stroke:#9aa3b2;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+/* bugün: başka gün ya da Canlı seçiliyken de belli olur */
+.gs .bgn[aria-pressed=false]{color:#fff;background:#41d8ee1c!important;box-shadow:inset 0 0 0 1.5px var(--vu)!important}.gs .bgn[aria-pressed=false] small{color:var(--vu);opacity:1}
+/* tenis: bu setteki oyun ve kazanılan set */
+.tm b u{display:inline-block;min-width:24px;margin-right:12px;text-align:right;text-decoration:none;color:#ff8a78}
+.m .hr .tnz{margin:0 0 3px;font-size:12px!important}
+.tm{grid-template-columns:28px minmax(0,1fr) auto!important}
