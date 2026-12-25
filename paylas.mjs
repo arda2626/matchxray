@@ -64,5 +64,8 @@ const bugun=gun(now),var_=K.filter(x=>now-x.at<8*36e5).length;
 // son 8 saatte paylaşım yapıldıysa gönderme (günde iki kez, 12 saat arayla); daha önce paylaşılmış aynı liste tekrar gitmez
 const anahtar=l=>l.map(o=>o.id+o.k).sort().join();const eski=new Set(K.map(x=>anahtar(x.l)));
 if(!var_)for(const x of L.filter(x=>!eski.has(anahtar(x.l)))){const mid=await yolla(metin(x),x.l,xMetin(x));K.push({gun:bugun,mid,at:now,ad:x.ad,l:x.l.map(o=>({...o,p:+o.p.toFixed(3)}))});yaz()}
+// sabah: %70 ve üstü verilen en net 5 tahmin (günde bir). Pazartesi: xRay'in geçen haftası
+if(sa_<15&&!K.some(x=>x.hafta==='net'+bugun)){const N=M.filter(m=>BILINEN.has(m.lg)&&!V.R[m.id]&&m.t>now+20*6e4&&m.t<now+24*36e5&&Math.max(m.p[0],m.p[2])>=70).sort((a,b)=>Math.max(...b.p)-Math.max(...a.p)).slice(0,5);
+  if(N.length>1){const ad=m=>T[m.p[0]>m.p[2]?m.h:m.a][0],yz=m=>'%'+Math.min(99,Math.round(Math.max(m.p[0],m.p[2])));await yolla(['☀️ <b>GÜNÜN EN NET TAHMİNLERİ</b>','',...N.flatMap(m=>[`${TOP[m.s]} ${gun(m.t)===bugun?'':'Yarın '}${tr(m.t,{hour:'2-digit',minute:'2-digit'})} ${e(T[m.h][0])} - ${e(T[m.a][0])}`,`<b>${e(ad(m))} kazanır ${yz(m)}</b>`,'']),...i7S(),'',`🔞 <i>${ALT}</i>`].join('\n'),[{id:N[0].id}],xBag(['☀️ Günün en net tahminleri','',...N.map(m=>`${TOP[m.s]} ${ad(m)} kazanır ${yz(m)}`)],[...new Set(N.map(m=>m.lg))]));K.push({hafta:'net'+bugun,at:0,l:[],b:'h'});yaz()}}
 console.log(var_?'Son 8 saatte zaten paylaşıldı':`${L.length} liste hazırlandı`,'|',biten.length,'sonuç');
 if(M.filter(m=>m.t>now).length<12)console.log('::warning::Yaklaşan maç azaldı, veri.js güncellenmeli');
