@@ -1,3 +1,6 @@
+import os,sys,subprocess as sp
+if not os.environ.get('MXV'):
+    sp.run('python3 -m venv /tmp/v && /tmp/v/bin/pip install -q playwright && /tmp/v/bin/playwright install --with-deps webkit >/dev/null 2>&1',shell=True,check=True);os.environ['MXV']='1';os.execv('/tmp/v/bin/python',['python','es.py'])
 from playwright.sync_api import sync_playwright as P
 import urllib.request as q,json,base64
 print('MAC servis',q.urlopen(q.Request('https://matchxray-api.ardarn26.workers.dev/',headers={'user-agent':'Mozilla/5.0'}),timeout=20).read().decode()[:80])
