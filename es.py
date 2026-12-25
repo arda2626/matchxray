@@ -16,11 +16,12 @@ from playwright.sync_api import sync_playwright as P
 import time
 import base64
 with P() as p:
-    e=[];b=p.webkit.launch()
-    for n,w in enumerate((414,1440)):
-        c=b.new_context(timezone_id='Europe/Istanbul',locale='tr-TR',viewport={'width':w,'height':1500});g=c.new_page();g.on('pageerror',lambda x:e.append(str(x)[:200]))
-        g.goto('https://matchxray.app/');g.wait_for_timeout(15000);g.evaluate("document.querySelector('#nav [data-v=zin]').click()");g.wait_for_timeout(3000);g.evaluate("document.querySelector('.rsk summary').click()");g.wait_for_timeout(2500)
-        print('MAC durum',g.evaluate("[document.querySelector('.rsk details').open,document.documentElement.scrollWidth,!!document.querySelector('.kr_'),document.querySelectorAll('.hu div').length]"))
-        d=base64.b64encode(g.screenshot(type='jpeg',quality=55)).decode()
-        for q in range(0,len(d),3000):print('MAC RES',n,d[q:q+3000])
+    e=[];b=p.webkit.launch();c=b.new_context(timezone_id='Europe/Istanbul',locale='tr-TR',viewport={'width':414,'height':1000},has_touch=True,is_mobile=True);g=c.new_page();g.on('pageerror',lambda x:e.append(str(x)[:200]))
+    g.goto('https://matchxray.app/');g.wait_for_timeout(15000);g.evaluate("[...document.querySelectorAll('.gs [data-gn]')].find(b=>/Yarın/.test(b.textContent)).click()");g.wait_for_timeout(1500);print('MAC liste',g.locator('.nts button').count())
+    g.locator('.nts button').first.click();g.wait_for_timeout(3000);print('MAC gerekçe',g.inner_text('#tk1').replace(chr(10),' ')[:400])
+    d=base64.b64encode(g.screenshot(type='jpeg',quality=55)).decode()
+    for q in range(0,len(d),3000):print('MAC RES',0,d[q:q+3000])
+    for i in g.evaluate("MX.MZ.filter(m=>!m.az&&m.t>Date.now()).sort(()=>Math.random()-.5).slice(0,25).map(m=>m.id)"):
+        g.evaluate("i=>MX.ac(i)",i);g.wait_for_timeout(350);t=g.inner_text('#tk1')
+        if 'undefined' in t or 'NaN' in t:print('MAC BOZUK',i)
     print('MAC hata',e)
