@@ -1,20 +1,14 @@
-import json,urllib.request as U,datetime as d,collections as C,time
-g=d.date.today()
+import json,urllib.request as U,datetime as d,time
+g=str(d.date.today())
 def al(u):
-    for i in range(3):
-        try:return json.loads(U.urlopen(U.Request(u,headers={'user-agent':'matchxray.app'}),timeout=40).read())
-        except Exception as e:h=str(e)[:90];time.sleep(3)
-    return {'HATA':h}
-for s,G in(('basketball',(-1,0,1)),('tennis',(-1,0,1)),('football',(-1,1))):
-  for k in G:
-    t=str(g+d.timedelta(k));j=al(f'https://sportscore.com/api/v1/fixtures/?sport={s}&date={t}&limit=500');L=j.get('matches',[]);c=C.Counter((x['competition'],x['status'],x['home_score'] is not None) for x in L)
-    print('MAC',s,t,j.get('count'),len(L),j.get('HATA'),[(*a,b) for a,b in c.items() if s!='football' or any(w in a[0] for w in('Friend','niversity','Indian'))]);time.sleep(2)
-    if s!='football':
-        f=[x for x in L if x['status'] in('live','finished')][:2]
-        for x in f:print('MAC ORNEK',{a:x[a] for a in x if 'logo' not in a})
-j=al('https://sportscore.com/api/v1/fixtures/?sport=tennis&date='+str(g));x=[x for x in j['matches'] if 'Bali' in x['competition']];print('MAC BALI',[(m['home'],m['away'],m['time'],m['status'],m['home_score'],m['away_score'],m['url']) for m in x])
-sl=x[0]['url'].strip('/').split('/')[-1] if x else ''
-for u in(f'https://sportscore.com/api/widget/match/?sport=tennis&slug={sl}',f'https://sportscore.com/api/v1/match/?sport=tennis&slug={sl}'):print('MAC W',u,json.dumps(al(u))[:900])
-j=al('https://sportscore.com/api/v1/fixtures/?sport=football&date='+str(g)+'&limit=500')
-for m in j['matches']:
-    if 'International' in m['competition'] or 'Japanese' in m['competition'] or 'Indian' in m['competition']:print('MAC F',m['competition'],m['home'],m['away'],m['time'],m['status'],m['home_score'],m['away_score'],m['url'],m.get('country'))
+    return json.loads(U.urlopen(U.Request(u,headers={'user-agent':'matchxray.app','origin':'https://matchxray.app'}),timeout=40).read())
+for s in('tennis','basketball'):
+    j=al(f'https://sportscore.com/api/v1/fixtures/?sport={s}&date={g}&limit=500');L=[x for x in j['matches'] if x['status']!='upcoming'][:5]
+    for x in L:
+        m=al(f"https://sportscore.com/api/widget/match/?sport={s}&slug={x['url'].strip('/').split('/')[-1]}")['match'];print('MAC',s,m['home'],m['away'],m['status'],m['status_text'],m['home_score'],m['away_score'],json.dumps({k:m[k] for k in m if k not in('home_logo','away_logo','competition_logo','country_logo')})[600:1900]);time.sleep(1)
+for u in('widget/live/?sport=tennis','widget/live/?sport=basketball','v1/live/?sport=tennis','widget/fixtures/?sport=tennis&date='+g,'widget/matches/?sport=tennis'):
+    try:
+        r=U.urlopen(U.Request('https://sportscore.com/api/'+u,headers={'user-agent':'matchxray.app','origin':'https://matchxray.app'}),timeout=30);print('MAC U',u,r.status,r.headers.get('access-control-allow-origin'),r.read()[:300])
+    except Exception as e:print('MAC U',u,e)
+    time.sleep(1)
+r=U.urlopen(U.Request(f'https://sportscore.com/api/v1/fixtures/?sport=tennis&date={g}&limit=500',headers={'origin':'https://matchxray.app'}),timeout=30);print('MAC H',dict(r.headers))
