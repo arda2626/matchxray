@@ -1,21 +1,12 @@
-import json,urllib.request as U,time,re
+import json,urllib.request as U,time
 def g(u,raw=0):
-    time.sleep(1.1)
+    time.sleep(1.3)
     try:
-        r=U.urlopen(U.Request('https://sportscore.com'+u,headers={'user-agent':'matchxray.app'}),timeout=40).read().decode();return r if raw else json.loads(r)
+        r=U.urlopen(U.Request('https://sportscore.com'+u,headers={'user-agent':'matchxray.app','origin':'https://matchxray.app'}),timeout=40);b=r.read().decode();print('MAC CORS',u[:60],r.headers.get('access-control-allow-origin'));return b if raw else json.loads(b)
     except Exception as e:return {'hata':repr(e)[:90]}
-def sh(o,d=0):
-    if isinstance(o,dict):return '{'+', '.join(f'{k}: {sh(v,d+1)}' for k,v in list(o.items())[:40])+'}'
-    if isinstance(o,list):return f'[{len(o)}x '+(sh(o[0],d+1) if o else '')+']'
-    return json.dumps(o,ensure_ascii=False)[:46]
-for sp in('basketball','football','tennis','cricket'):
-    j=g(f'/api/v1/fixtures/?sport={sp}&date=2026-12-25&limit=500');M=j.get('matches',[]);L=[x for x in M if x['status']=='live']
-    print('MAC ==',sp,len(M),'canlı',len(L),{x['status_text'] for x in L},'dakika',[x['live_minute'] for x in L][:12])
-    q=[x for x in L if x.get('coverage_mlive')][:3] or L[:3];q+=[x for x in M if x['status']=='finished'][:1]
-    for x in q:
-        s=x['url'].strip('/').split('/')[-1];k='id' if sp=='football' else 'slug'
-        r=g(f'/api/widget/match/?sport={sp}&{k}={s}');print('MAC',sp,x['competition'],x['status_text'],sh(r)[:3800])
-    if L:
-        x=L[0];print('MAC TAKIM',sp,sh(g(f"/api/widget/team/?sport={sp}&slug={x['home_slug']}&limit=3"))[:900]);print('MAC PUAN',sp,sh(g(f"/api/widget/standings/?sport={sp}&slug={x['competition_slug']}"))[:900])
-for p in('/api/','/api/v1/','/developers/','/api/docs/','/widgets/','/llms.txt','/openapi.json','/api/v1/openapi.json'):
-    r=g(p,1);print('MAC SAYFA',p,r if isinstance(r,dict) else len(r),'' if isinstance(r,dict) else sorted(set(re.findall(r'/api/[a-z0-9_/{}?=&.-]+',r)))[:60])
+print('MAC',g('/llms.txt',1).replace('\n',' ~ '))
+for u in('/api/v1/h2h/?sport=basketball&team1=taiwan-beer-leopards&team2=new-taipei-ctbc-dea','/api/v1/h2h/?sport=football&team1=persepolis&team2=chadormalu-sc','/api/widget/standings/?sport=basketball&slug=chinese-basketball-association','/api/widget/leaders/?sport=basketball&slug=chinese-basketball-association','/api/widget/topscorers/?sport=football&slug=iran-pro-league'):print('MAC',u,json.dumps(g(u),ensure_ascii=False)[:1100])
+r=g('/api/widget/match/?sport=football&id=4wyrn4hy85xwq86')['match'];print('MAC olay',{(i['type'],i['type_id']) for i in r['incidents']},r['stats'][:9])
+for x in g('/api/v1/fixtures/?sport=football&date=2026-12-24&limit=500')['matches'][:200]:
+    if x['coverage_mlive'] and x['competition'] in('Egyptian Division 2','Iraq Stars League','United Arab Emirates Adnoc Pro-League','Tunisian Professional League 1'):
+        m=g('/api/widget/match/?sport=football&id='+x['url'].strip('/').split('/')[-1])['match'];print('MAC st',x['competition'],[s['label'] for s in m['stats']],{i['type'] for i in m['incidents']},bool(m['lineups']))
