@@ -8,18 +8,31 @@ G={}
 for x in j.get('gun',[]):G.setdefault(x['g'],{})[x['k']]=x['n']
 for g in sorted(G)[-7:]:print('MAC',g,G[g])
 print('MAC',{k:v for k,v in j.items() if k!='gun'})
-
-P=lambda *a:print('MAC',*a)
-for s in('basketball/nba','basketball/nba-development','basketball/nbl','basketball/mens-college-basketball','basketball/wnba','hockey/nhl','football/nfl'):
-    j=al(f'https://site.api.espn.com/apis/site/v2/sports/{s}/scoreboard')
-    try:
-        E=json.loads(j)['events'];P(s,len(E),[(e['shortName'],e['date'],e['status'].get('displayClock'),e['status'].get('period'),e['status']['type']['shortDetail']) for e in E][:4])
-    except Exception as x:P(s,str(x)[:80],j[:80])
-for sp in('basketball','ice-hockey','hockey','handball','volleyball'):
-    j=al(f'https://sportscore.com/api/widget/matches/?sport={sp}&status=live&limit=50&src=matchxray.app')
-    try:
-        L=json.loads(j);M=L.get('matches',[]);P(sp,len(M),json.dumps(M[:1])[:700])
-        for m in M[:4]:
-            sl=m['url'].rstrip('/').split('/')[-1];d=json.loads(al(f'https://sportscore.com/api/widget/match/?sport={sp}&slug={sl}&src=matchxray.app')).get('match',{});P('  detay',sl[:40],{k:d.get(k) for k in('status','status_text','live_minute','coverage_mlive','tracker','clock','timer','period','time')},sorted(d)[:60])
-    except Exception as x:P(sp,str(x)[:100],j[:200])
-for u in('https://live.euroleague.net/api/Header?gamecode=1&seasoncode=U2026','https://api-live.euroleague.net/v2/competitions/U/seasons/U2026/games?limit=3'):P(u[-50:],al(u)[:300])
+import os
+if not os.environ.get('VENV'):
+    r=subprocess.run('python3 -m venv /tmp/v && /tmp/v/bin/pip install -q playwright && /tmp/v/bin/playwright install --with-deps webkit',shell=True,capture_output=True,text=True);print('MAC kurulum',r.returncode,r.stderr[-200:].replace(chr(10),' '),flush=True)
+    os.environ['VENV']='1';os.execv('/tmp/v/bin/python',['/tmp/v/bin/python',__file__])
+from playwright.sync_api import sync_playwright as P
+import time
+import base64
+with P() as p:
+    e=[];b=p.webkit.launch();c=b.new_context(timezone_id='Europe/Istanbul',locale='tr-TR',viewport={'width':414,'height':900},has_touch=True,is_mobile=True);g=c.new_page();g.on('pageerror',lambda x:e.append(str(x)[:200]))
+    n=0
+    def res():
+        global n
+        d=base64.b64encode(g.screenshot(type='jpeg',quality=55)).decode()
+        for q in range(0,len(d),3000):print('MAC RES',n,d[q:q+3000])
+        n+=1
+    g.goto('https://matchxray.app/');g.wait_for_timeout(14000)
+    T="i=>[...document.querySelectorAll(`[data-m='${i}']`)].map(x=>x.innerText.replace(/\\n/g,' ').slice(0,120))"
+    print('MAC liste',g.evaluate(T,'nb-NYKSAS'));g.evaluate("document.querySelector('.gs .cc')?.click()");g.wait_for_timeout(1500);print('MAC canlı',g.evaluate(T,'nb-NYKSAS'));res()
+    for v in('kup','zin','karne'):
+        g.evaluate('v=>document.querySelector(`#nav [data-v=${v}]`).click()',v);g.wait_for_timeout(3500);t=g.inner_text('body').replace(chr(10),' ');i=t.find('Knicks');print('MAC',v,t[max(0,i-160):i+220])
+    res()
+    B=json.loads(g.evaluate("""async()=>{const j=await(await fetch('https://sportscore.com/api/v1/fixtures/?sport=basketball&date='+new Date().toISOString().slice(0,10)+'&limit=500&src=matchxray.app')).json();return JSON.stringify((j.matches||[]).filter(m=>m.status==='live').map(m=>[m.home,m.away,m.status_text,m.url,m.coverage_mlive,m.competition]))}"""))
+    print('MAC canlı bas',len(B),B[:14])
+    for m in B[:7]:
+        s=m[3].strip('/').split('/')[-1];d=json.loads(g.evaluate("async s=>JSON.stringify((await(await fetch('https://sportscore.com/api/widget/match/?sport=basketball&slug='+s+'&src=matchxray.app')).json()).match||{})",s));print('MAC d',s,d.get('coverage_mlive'),d.get('id'),d.get('status_text'))
+        if d.get('coverage_mlive') and n<5:
+            g.set_content(f"<body style='margin:0;background:#111'><iframe style='width:414px;height:420px;border:0' src='https://sportscore.com/api/widget/tracker/?sport=basketball&id={d['id']}&src=matchxray.app'></iframe>") if 0 else g.evaluate("u=>{document.body.innerHTML=`<iframe style='width:414px;height:440px;border:0' src='${u}'></iframe>`}",f"https://sportscore.com/api/widget/tracker/?sport=basketball&id={d['id']}&src=matchxray.app");g.wait_for_timeout(9000);res()
+    print('MAC hata',e)
