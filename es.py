@@ -1,6 +1,5 @@
-import json,os,urllib.request as U
-def g(u):
-    try:return json.load(U.urlopen(U.Request(u,headers={'x-apisports-key':os.environ['FUTBOL_KEY']}),timeout=40))
-    except Exception as e:return repr(e)
-for h in('v3.football','v1.basketball','v1.hockey','v1.volleyball'):
-    j=g('https://%s.api-sports.io/status'%h);print('MAC',h,{k:j.get(k) if k!='response' else {q:v for q,v in j[k].items() if q!='account'} if isinstance(j.get(k),dict) else j.get(k) for k in('errors','response')} if isinstance(j,dict) else j)
+import json,urllib.request as U
+j=json.load(U.urlopen(U.Request('https://sportscore.com/api/v1/fixtures/?sport=football&date=2026-12-25&limit=500',headers={'user-agent':'matchxray.app'}),timeout=40))
+print('MAC n',len(j['matches']),{k:v for k,v in j.items() if k!='matches'})
+for x in j['matches']:
+    if '11:30'<=x['time'][11:16]<='13:00':print('MAC',x['time'][11:16],x['home'],'-',x['away'],x['home_score'],x['away_score'],x['status'],x['status_text'],x['live_minute'],x['competition'],x['url'])
