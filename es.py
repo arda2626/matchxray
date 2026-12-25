@@ -8,7 +8,10 @@ G={}
 for x in j.get('gun',[]):G.setdefault(x['g'],{})[x['k']]=x['n']
 for g in sorted(G)[-7:]:print('MAC',g,G[g])
 print('MAC',{k:v for k,v in j.items() if k!='gun'})
-subprocess.run([sys.executable,'-m','pip','install','-q','--break-system-packages','playwright'],check=False)
+import os
+if not os.environ.get('VENV'):
+    r=subprocess.run('python3 -m venv /tmp/v && /tmp/v/bin/pip install -q playwright',shell=True,capture_output=True,text=True);print('MAC kurulum',r.returncode,r.stderr[-200:].replace(chr(10),' '),flush=True)
+    os.environ['VENV']='1';os.execv('/tmp/v/bin/python',['/tmp/v/bin/python',__file__])
 from playwright.sync_api import sync_playwright as P
 import time
 with P() as p:
