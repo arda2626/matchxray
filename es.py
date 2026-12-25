@@ -1,14 +1,30 @@
-import json,os,urllib.request as U,collections
-K=os.environ['HIGHLIGHT_KEY'].strip()
-def g(p):
+import subprocess,sys,json,urllib.request
+def al(u,h={}):
     try:
-        r=U.urlopen(U.Request('https://sports.highlightly.net/'+p,headers={'x-rapidapi-key':K}),timeout=40);j=json.loads(r.read());print('MAC',p,r.headers.get('x-ratelimit-requests-remaining'),j.get('pagination'));return j['data']
-    except U.HTTPError as e:print('MAC HATA',p,e.code,e.read()[:300]);return []
-n=lambda i:(i-784)/851
-for p in('hockey/matches?date=2026-12-24','volleyball/matches?date=2026-12-23','basketball/matches?date=2026-12-25','rugby/matches?date=2026-12-27','hockey/matches?leagueId=30569&season=2026&offset=300'):
-    d=g(p);print('MAC tarih',sorted({x['date'][:13] for x in d})[:2],sorted({x['date'][:13] for x in d})[-2:]);s=set()
-    if 'basket' in p or 'rugby' in p:print('MAC lig',collections.Counter((x['country']['name'],x['country']['code'],x['league']['name'],n(x['league']['id'])) for x in d))
-    for x in d:
-        q=x['state']['description']
-        if q in s:continue
-        s.add(q);print('MAC',q,x['date'],n(x['id']),x['league']['name'],n(x['league']['id']),n(x['homeTeam']['id']),x['homeTeam']['name'],n(x['awayTeam']['id']),x['awayTeam']['name'],x['state'].get('score'))
+        r=urllib.request.urlopen(urllib.request.Request(u,headers={'user-agent':'Mozilla/5.0',**h}),timeout=30);return r.read().decode()
+    except Exception as x:return 'HATA '+str(x)[:150]
+j=json.loads(al('https://matchxray-api.ardarn26.workers.dev/sayi',{'origin':'https://matchxray.app'}) or '{}')
+G={}
+for x in j.get('gun',[]):G.setdefault(x['g'],{})[x['k']]=x['n']
+for g in sorted(G)[-7:]:print('MAC',g,G[g])
+print('MAC',{k:v for k,v in j.items() if k!='gun'})
+subprocess.run([sys.executable,'-m','pip','install','-q','--break-system-packages','playwright'],check=False)
+from playwright.sync_api import sync_playwright as P
+import time
+with P() as p:
+    b=p.chromium.launch(channel='chrome');c=b.new_context(viewport={'width':375,'height':812},has_touch=True,is_mobile=True,timezone_id='Europe/Istanbul',locale='tr-TR');g=c.new_page();e=[];g.on('pageerror',lambda x:e.append(str(x)[:200]))
+    kot={};g.on('response',lambda r:kot.__setitem__((r.url.split('/')[2],r.status),kot.get((r.url.split('/')[2],r.status),0)+1) if r.status>=400 else None)
+    g.goto('https://matchxray.app/');g.wait_for_timeout(45000)
+    print('MAC canlı',g.evaluate("JSON.stringify(MX.MZ.filter(MX.lv).reduce((a,m)=>(a[m.s]=(a[m.s]||0)+1,a),{}))"))
+    print('MAC başlamış ama canlı/bitmiş değil',g.evaluate("JSON.stringify(MX.MZ.filter(m=>m.t<Date.now()-6e5&&m.t>Date.now()-864e5&&!MX.lv(m)&&!MX.fin(m)).reduce((a,m)=>{const k=m.s+' '+MX.LG[m.lg];a[k]=(a[k]||0)+1;return a},{}))"))
+    ids=g.evaluate("(()=>{const o={};for(const m of MX.MZ)if(MX.lv(m)||MX.fin(m)&&m.t>Date.now()-864e5){const k=m.s+(MX.lv(m)?' canlı':' biten');(o[k]??=[]).push(m.id)}return Object.entries(o).flatMap(([k,l])=>l.sort(()=>Math.random()-.5).slice(0,4).map(i=>[k,i]))})()")
+    for k,i in ids:
+        g.evaluate("i=>MX.ac(i)",i);g.wait_for_timeout(3500);r=[]
+        n=g.locator('#tb button').count()
+        for q in range(n):
+            ad=g.evaluate("q=>{const b=document.querySelectorAll('#tb button')[q];if(!b||b.hidden||!b.offsetWidth)return'';b.click();return b.textContent}",q)
+            if not ad:continue
+            g.wait_for_timeout(1300);r.append((ad,g.evaluate("document.querySelector('#mac').innerText.length")))
+        w=g.evaluate('document.documentElement.scrollWidth')
+        print('MAC',k,g.evaluate("i=>{const m=MX.MZ.find(m=>m.id===i);return MX.LG[m.lg]+' '+MX.T[m.h][0]+'-'+MX.T[m.a][0]}",i),r,'TAŞMA' if w>375 else '',e);e.clear()
+    print('MAC kotu',kot)
