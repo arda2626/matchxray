@@ -26,4 +26,5 @@ with P() as p:
         for k in range(0,len(d),3000):print('MAC RES',n,d[k:k+3000])
         print('MAC durum',g.evaluate('[document.querySelector("#ust").offsetHeight,document.querySelector(".teams").offsetHeight,document.documentElement.scrollWidth]'));g.click('#usk');n+=1
         if n>1:break
+        g.set_viewport_size({'width':1440,'height':844}) if 0 else None
     print('MAC hata',e)
