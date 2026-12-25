@@ -12,4 +12,4 @@ if(!son||J.S[son].t<n+30*6e4){const kul=new Set(Object.values(J.S).flatMap(s=>s.
 const K=Object.keys(J.S).sort().slice(-8);J.S=Object.fromEntries(K.map(k=>[k,J.S[k]]));const I=new Set(K.flatMap(k=>J.S[k].m.map(m=>m[0])));J.R=Object.fromEntries(Object.entries({...J.R,...V.R}).filter(([i])=>I.has(i)));
 // formanın deseni ve kısa adı için: m[8]=[ev kodu, dep kodu, ev deseni, dep deseni]
 const PD=Object.fromEntries(Object.entries(V.PT||{}).flatMap(([p,l])=>l.map(k=>[k,p]))),BM=Object.fromEntries(V.M.map(m=>[m[0],m]));for(const k of K)for(const m of J.S[k].m)if(!m[8]&&BM[m[0]]){const[,,h,a]=BM[m[0]];m[8]=[h,a,PD[h]||'',PD[a]||'']}
-writeFileSync(D,JSON.stringify(J)+'\n');console.log('::notice::Yarışma turu: '+K.at(-1)+', '+(J.S[K.at(-1)]?.m||[]).map(m=>m[1]+'-'+m[2]).join(', '));
+{const no=K.at(-1);writeFileSync('yarisma.js','window.YRJ='+JSON.stringify(no?[no,J.S[no].t]:[])+';\n')}writeFileSync(D,JSON.stringify(J)+'\n');console.log('::notice::Yarışma turu: '+K.at(-1)+', '+(J.S[K.at(-1)]?.m||[]).map(m=>m[1]+'-'+m[2]).join(', '));
