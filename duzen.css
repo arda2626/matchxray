@@ -150,7 +150,7 @@ header.on{position:relative!important}
 .f1d{margin-top:8px!important}.f1d summary{text-decoration:none!important;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;padding:11px 14px;font-size:15px;list-style:none;cursor:pointer}.f1d summary::-webkit-details-marker{display:none}.f1d small{display:block;color:var(--soft);font-size:12.5px}.f1d em{font-style:normal;font-size:13.5px}.f1d ol{margin:0;padding:4px 14px 12px 42px;color:var(--soft);font-size:14.5px;line-height:1.7}
 /* maç takibi yıldızı */
 :is(#tl,#klist,#takim) .day .m,:is(#tl,#klist,#takim) .m{grid-template-columns:52px minmax(0,1fr) 34px!important;padding-right:4px!important;gap:0 6px}
-.yl{display:grid;place-items:center;align-self:stretch;min-height:44px;width:34px;cursor:pointer;-webkit-tap-highlight-color:transparent}.yl svg{width:19px;height:19px;fill:none;stroke:#6d7686;stroke-width:1.700;stroke-linejoin:round;pointer-events:none}.yl[aria-pressed=true] svg,#mfy[aria-pressed=true] svg{fill:#ffd24a;stroke:#ffd24a}.yl:focus-visible{outline:2px solid var(--vu);border-radius:8px}
+.yl{display:grid;place-items:center;align-self:stretch;min-height:48px;width:48px;margin:0 -4px 0 -10px;cursor:pointer;-webkit-tap-highlight-color:transparent}.yl svg{width:21px;height:21px;fill:none;stroke:#6d7686;stroke-width:1.700;stroke-linejoin:round;pointer-events:none}.yl[aria-pressed=true] svg,#mfy[aria-pressed=true] svg{fill:#ffd24a;stroke:#ffd24a}.yl:focus-visible{outline:2px solid var(--vu);border-radius:8px}
 #mfy{display:flex;align-items:center;justify-content:center;gap:7px;width:max-content;min-height:36px;margin:0;padding:0 14px;border:1px solid #ffffff26;border-radius:18px;background:#1a202b;color:#fff;font-family:inherit;font-size:14px;font-weight:600}#mfy[hidden]{display:none}#mfy svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:1.800;stroke-linejoin:round}#mfy b{font-weight:600}
 .shr{flex-wrap:wrap}
 /* eksikler ve son 5 maç: her takım kendi kutusunda, başlığı formalı */
@@ -199,3 +199,6 @@ body[data-v] main>.kan:is(#kan,#xkan){display:none!important}main>.ab a{white-sp
 .alt_>a:first-child:nth-last-child(odd){grid-column:1/-1}
 .ska li{grid-template-columns:minmax(0,1fr) auto}.skp th small{font-weight:400;font-size:12.5px}#kad .kdt.skp td{padding-right:14px}#kad .cvh{margin:20px 0 8px}#kad .cvh h3{margin:0}
 .kt_ .tgk{color:var(--mint,#41d8ee)!important}
+#msg button{margin-left:14px;padding:8px 4px;min-height:36px;background:none;border:0;color:#0b6f80;font:inherit;font-weight:700}
+.ylh{display:block;width:100%;min-height:46px;background:none;border:0;border-top:1px solid #ffffff14;color:#aab2c0;font:inherit;font-size:14px}
+.m .sbk{font-size:11px;line-height:1.25;overflow-wrap:anywhere;color:#aab2c0}
