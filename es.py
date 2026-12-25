@@ -9,6 +9,8 @@ for x in j.get('gun',[]):G.setdefault(x['g'],{})[x['k']]=x['n']
 for g in sorted(G)[-7:]:print('MAC',g,G[g])
 print('MAC',{k:v for k,v in j.items() if k!='gun'})
 
-P=lambda *a:print('MAC',*a)
-j=json.loads(al('https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/statistics/byathlete?region=us&lang=en&contentorigin=espn&isqualified=false&page=1&limit=200&sort=offensive.avgPoints:desc'))
-P(j['pagination'],[(c['name'],c.get('names')) for c in j['categories']]);a=j['athletes'][0];P(len(j['athletes']),{k:v for k,v in a['athlete'].items() if 'team' in k.lower() or k in('id','displayName','shortName','status','position')});P(json.dumps(a['categories'])[:1500]);P(j.get('currentSeason',{}) and str(j.get('requestedSeason'))[:300])
+import base64,gzip
+r=subprocess.run('git clone -q --depth 1 https://github.com/arda2626/matchxray /tmp/r && cd /tmp/r && GITHUB_ACTIONS=1 node oyuncu.mjs',shell=True,capture_output=True,text=True);print('MAC',r.stdout[-300:],r.stderr[-300:])
+d=base64.b64encode(gzip.compress(open('/tmp/r/oyuncu.json','rb').read())).decode()
+for q in range(0,len(d),3000):print('MAC RES',0,d[q:q+3000])
+print('MAC servis',al('https://matchxray-api.ardarn26.workers.dev/skor?y=basketball/nba&d=20261225',{'origin':'https://matchxray.app'})[:160])
