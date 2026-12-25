@@ -3,6 +3,7 @@
 import {EK,VOL,SPO} from './ligler.mjs';
 import {writeFileSync,readFileSync,existsSync} from 'node:fs';
 import {oku,maclar,ihtimal,tuttu} from './hesap.mjs';
+import {sec,BUYUK,BILINEN} from './secim.mjs';
 const DENE=process.argv.includes('--dene'),tar=process.argv.find(x=>/^20\d\d-/.test(x)),now=tar?+new Date(tar):Date.now();
 const V=oku(),YAY=JSON.parse(readFileSync('yayin.js','utf8').replace(/^[\s\S]*?window\.YAY=/,'').replace(/;\s*$/,'')),M=maclar(V),T=V.T,by=Object.fromEntries(M.map(m=>[m.id,m])),ayar=k=>readFileSync('ayar.js','utf8').match(new RegExp(k+":'([^']*)'"))?.[1]||'',bot=ayar('bot'),kanal='@'+ayar('kanal');
 if(!DENE&&kanal==='@'){console.log('Kanal adı ayar.js içinde yok, gönderim yapılmadı');process.exit()}
@@ -21,17 +22,13 @@ const AD=l=>{const g=new Set(l.map(o=>gun(by[o.id].t-6*36e5)));if(g.size!==1)ret
 function listeler(saat){
   // kupaların ihtimali fazla kaba olduğu için kanala girmez
   const w=M.filter(m=>!SPO[m.lg]&&!(V.KUP||[]).includes(m.lg)&&(!EK[m.lg]||V.PZ?.[m.id])&&m.t>now+20*6e4&&m.t<now+saat*36e5&&!V.R[m.id]),used=new Set(K.flatMap(x=>x.l.map(o=>o.id)));
-  const en=(ks,lo,hi,n,s)=>w.filter(m=>!used.has(m.id)&&(!s||m.s===s)).map(m=>(typeof ks==='function'?ks(m):ks).filter(k=>m.d||m.n&&/^[UA]/.test(k)||k.length===1).map(k=>({id:m.id,k,p:ihtimal(m,k)})).filter(o=>o.p>=lo&&o.p<=hi).sort((a,b)=>b.p-a.p)[0]).filter(Boolean).sort((a,b)=>b.p-a.p).slice(0,n);
-  const o=[],al=(ad,l,min)=>{if(l.length>=min){o.push({ad:typeof ad==='function'?ad(l):ad,l});l.forEach(x=>used.add(x.id))}};
-  al(l=>AD(l)+(l.length>2?' üçlüsü':' ikilisi'),en(['0','2','ust','kg'],.55,.9,3),2);
-  al('Bol gol beklenenler',en(['ust'],.58,1,3,'fut'),2);
-  al('Basketbolda toplam sayı',en(m=>m.n?['U'+m.n.c,'A'+m.n.c]:[],.58,1,3,'bas'),2);
-  al('Sürpriz ikili',en(['0','2'],.25,.4,2),2);
-  if(o.length<3)al(l=>AD(l)+' ikilisi',en(['0','2','ust','kg'],.5,.9,2),2);
+  // sitedeki kuponla aynı kural: bilinen ligler, 2 maç en az 1,50, 3 maç en az 2,00
+  const o=[],aday=()=>w.filter(m=>BILINEN.has(m.lg)&&!used.has(m.id)).flatMap(m=>(m.s==='fut'?['0','2','d0','d2','o1','a3']:['0','2']).map(k=>{const p=ihtimal(m,k);return{id:m.id,s:m.s,k,p,q:p+(BUYUK.has(m.lg)?.05:0)}}));
+  for(const n of[2,3]){const l=sec(aday(),n)?.map(({id,k,p})=>({id,k,p}));if(l){o.push({ad:AD(l)+(n>2?' üçlüsü':' ikilisi'),l});l.forEach(x=>used.add(x.id))}}
   return o.slice(0,3)}
 // Kanalda, sitedeki günün kuponları paylaşılır; ikisi hep aynıdır. Sitede uygun kupon kalmadıysa eski yolla liste kurulur, site onu da gösterir
 function siteden(){const G=existsSync('kupon.json')?JSON.parse(readFileSync('kupon.json','utf8')).G||{}:{},g0=t=>new Date(t-3*36e5).toISOString().slice(0,10),used=new Set(K.flatMap(x=>x.l.map(o=>o.id))),n=l=>l.length>2?'üçlüsü':'ikilisi',o=[];
-  const ADI={gun:l=>'Günün '+n(l),kr2:l=>'Karışık '+(l.length>2?'üçlü':'ikili'),say:()=>'Basketbolda toplam sayı',nba:()=>'NBA gecesi',elk:()=>'EuroLeague gecesi',fvr:()=>'Favoriler',bas:()=>'Basket favorileri',ust:()=>'Bol gol beklenenler',cs:()=>'Yenilmezler',a35:()=>'Az gol beklenenler',vol:()=>'Voleybol favorileri',hok:()=>'Hokey favorileri',ame:()=>'NFL favorileri',srp:()=>'Sürpriz tahminler'};
+  const ADI={gun:l=>'Günün '+n(l),uc:()=>'Günün üçlüsü',kr2:l=>'Karışık '+(l.length>2?'üçlü':'ikili'),say:()=>'Basketbolda toplam sayı',nba:()=>'NBA gecesi',elk:()=>'EuroLeague gecesi',fvr:()=>'Favoriler',bas:()=>'Basket favorileri',ust:()=>'Bol gol beklenenler',cs:()=>'Yenilmezler',a35:()=>'Az gol beklenenler',vol:()=>'Voleybol favorileri',hok:()=>'Hokey favorileri',ame:()=>'NFL favorileri',srp:()=>'Sürpriz tahminler'};
   for(const g of[g0(now),g0(now+864e5)]){const l=G[g]||[];for(const c of Object.keys(ADI)){if(o.length>2)return o;const x=l.find(x=>x.c===c);if(!x||c==='srp'&&!o.length||!x.l.every(q=>by[q.id]&&TOP[by[q.id].s]&&/^([02]|d[02]|[oa]\d|ust|kg|[UA][\d.]+)$/.test(q.k)&&by[q.id].t>now+20*6e4&&!V.R[q.id]&&!used.has(q.id)))continue;o.push({ad:ADI[c](x.l),l:x.l});x.l.forEach(q=>used.add(q.id))}if(o.length)return o}
   return o}
 
