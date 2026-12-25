@@ -1,0 +1,17 @@
+name: Site sağlığı
+# günde beş kez siteyi gerçek kullanıcı gibi gezer; hata varsa iş başarısız olur
+on:
+  schedule:
+    - cron: '27 5,9,13,17,21 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: saglik
+jobs:
+  gez:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q playwright && playwright install --with-deps webkit chromium > /dev/null
+      - run: python3 saglik.py
