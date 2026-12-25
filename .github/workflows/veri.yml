@@ -78,6 +78,9 @@ jobs:
       - run: |
           node tenis.mjs && mkdir -p "$RUNNER_TEMP/tenis" && cp tenis.js tenis-guc.json "$RUNNER_TEMP/tenis/"
         continue-on-error: true
+      # öbür kaynaklarda olmayan maçlar ve basketbolun canlı skor adresleri
+      - run: node ekmac.mjs && mkdir -p "$RUNNER_TEMP/ekmac" && cp ekmac.js ekmac.json "$RUNNER_TEMP/ekmac/"
+        continue-on-error: true
       # form, eksikler, hava ve zemin
       - run: |
           node saha.mjs "$RUNNER_TEMP/yeni.json" && mkdir -p "$RUNNER_TEMP/saha" && cp saha.js yer.json "$RUNNER_TEMP/saha/"
@@ -105,6 +108,7 @@ jobs:
             node takim.mjs "$RUNNER_TEMP/yeni.json"
             node sinav.mjs
             [ -d "$RUNNER_TEMP/tenis" ] && cp "$RUNNER_TEMP"/tenis/* . || true
+            [ -d "$RUNNER_TEMP/ekmac" ] && cp "$RUNNER_TEMP"/ekmac/* . || true
             [ -d "$RUNNER_TEMP/saha" ] && cp "$RUNNER_TEMP"/saha/* . || true
             [ -d "$RUNNER_TEMP/kral" ] && cp "$RUNNER_TEMP"/kral/* . || true
             node kupon.mjs
@@ -113,7 +117,7 @@ jobs:
             CHROME=$(command -v google-chrome || command -v chromium) timeout 180 node kart.mjs || echo "::warning::paylaşım resimleri çizilemedi"
             node yarisma.mjs || true
             node site.mjs
-            git add $(ls renk.json yarisma.json 2>/dev/null) tahmin takim maclar puan-durumu istatistik karne nasil-calisir robots.txt dunya.json dunya-lig.json $(ls spor.json spor-lig.json f1.js 2>/dev/null) kupon.json sinav.json takim.json kral.json veri.js gecmis.json bildir.json ara.json saha.js yer.json m.css tenis.js tenis-guc.json ist.js ist-ham.json m kart sitemap.xml && git commit -qm "Günlük maç verisi"
+            git add $(ls renk.json yarisma.json 2>/dev/null) tahmin takim maclar puan-durumu istatistik karne nasil-calisir robots.txt dunya.json dunya-lig.json $(ls spor.json spor-lig.json f1.js 2>/dev/null) kupon.json sinav.json takim.json kral.json veri.js gecmis.json bildir.json ara.json saha.js yer.json m.css tenis.js tenis-guc.json $(ls ekmac.js ekmac.json 2>/dev/null) ist.js ist-ham.json m kart sitemap.xml && git commit -qm "Günlük maç verisi"
             git push && { sleep 60; node indexnow.mjs || true; exit 0; }
             sleep 5
           done

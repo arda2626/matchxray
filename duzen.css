@@ -187,3 +187,4 @@ body[data-v] main>.kan:is(#kan,#xkan){display:none!important}main>.ab a{white-sp
 .tm .sh{width:28px!important;height:28px!important}
 .yr .sh{width:26px;height:26px}
 .lgr .sh{width:32px;height:32px}
+.yt .ysp{flex:none;align-self:center;width:17px;height:17px;margin-left:auto;fill:none;stroke:#9aa3b2;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
