@@ -36,7 +36,7 @@ function ciz(d){const k=$('kad');if(!k)return;let h='';
       else h=X.fin(m)?'<p class="soft">Oyuncu istatistikleri yayınlanmamış.</p>':sec()+oyu()+'<div id="kdo"></div>'}
     h+=lider(d)+alt(d)}
   if(k.dataset.h!==ev+m.id+h.length+h.slice(-300)){k.dataset.h=ev+m.id+h.length+h.slice(-300);const y=k.querySelector('.kdt')?.scrollLeft;k.innerHTML=h;if(y)k.querySelector('.kdt').scrollLeft=y;if($('kdo'))once(d)}}
-async function yukle(){clearTimeout(sa);const b=m,k=$('kad');if(!b||!k)return;if(!k.innerHTML)k.innerHTML='<p class="none">Yükleniyor</p>';try{const d=await ozet(b);if(m===b)ciz(d)}catch(h){if(m===b&&!k.querySelector('.cv'))k.innerHTML='<p class="none">Bu maçın kadrosu şu an alınamadı.</p>'}if(m===b&&X.lv(b))sa=setTimeout(()=>{if(X.tab()==='kad'&&!document.hidden)yukle()},6e4)}
+async function yukle(){clearTimeout(sa);const b=m,k=$('kad');if(!b||!k)return;if(!k.innerHTML)k.innerHTML='<p class="none">Yükleniyor</p>';try{const d=await ozet(b);if(m===b)ciz(d)}catch(h){if(m===b&&!k.querySelector('.cv'))k.innerHTML=oyu()?sec()+oyu():'<p class="none">Bu maçın kadrosu şu an alınamadı.</p>'}if(m===b&&X.lv(b))sa=setTimeout(()=>{if(X.tab()==='kad'&&!document.hidden)yukle()},6e4)}
 document.addEventListener('click',v=>{const b=v.target.closest('[data-kd]');if(b){ev=+b.dataset.kd;yukle()}});
 // aralarındaki maçlar: ara.json (her güncellemede gecmis.json'dan çıkar)
 let AR=null;async function ara(y){const k=$('ara');if(!k)return;k.innerHTML='';try{AR??=fetch('ara.json').then(r=>r.json());const l=(await AR)[y.id];if(!l||X.cur()!==y||!$('ara'))return;const g=[0,0,0];for(const[,ev,p,q]of l){const a=ev?p:q,b=ev?q:p;g[a>b?0:a===b?1:2]++}
