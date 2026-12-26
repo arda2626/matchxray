@@ -1,4 +1,4 @@
-// Tutan kuponu kart olarak X hesabında paylaşır. Kartı sitenin kendi çizimi üretir (index.html, hkKup).
+// Tutan tahmini kart olarak X hesabında paylaşır. Kartı sitenin kendi çizimi üretir (index.html, hkKup).
 // Dört anahtar GitHub Secrets'tan okunur: X_API_KEY, X_API_SECRET, X_TOKEN, X_TOKEN_SECRET. Yoksa hiçbir şey yapmaz.
 // Yazıda site adresi geçmez: X, bağlantılı gönderiden 13 kat fazla ücret alır. Adres kartın üstünde ve profilde yazar.
 // node xat.mjs [--dene klasör]  --dene: göndermez, kartı ve yazıyı klasöre bırakır
@@ -6,9 +6,9 @@ import {readFileSync,writeFileSync} from 'node:fs';
 import {createHmac,randomBytes} from 'node:crypto';
 import {createServer} from 'node:http';
 const DN=process.argv.indexOf('--dene'),DENE=DN>0?process.argv[DN+1]||'.':'',E=process.env,A=[E.X_API_KEY,E.X_API_SECRET,E.X_TOKEN,E.X_TOKEN_SECRET].map(x=>(x||'').trim());
-const D='gonderilen.json',K=JSON.parse(readFileSync(D,'utf8')),BAS='2026-12-24'; // bu günden önceki kuponlar elle paylaşıldı
+const D='gonderilen.json',K=JSON.parse(readFileSync(D,'utf8')),BAS='2026-12-24'; // bu günden önceki tahminler elle paylaşıldı
 const L=K.filter(x=>x.b==='t'&&!x.x&&(DENE||x.gun>=BAS&&Date.now()-x.at<5*864e5)).slice(0,3);
-if(!L.length){console.log('X: paylaşılacak tutan kupon yok');process.exit()}
+if(!L.length){console.log('X: paylaşılacak tutan tahmin yok');process.exit()}
 if(process.argv.includes('--var')){console.log('var=1');process.exit()}
 if(!DENE&&A.some(x=>!x)){console.log('X: anahtarlar girilmemiş, gönderilmedi');process.exit()}
 const enc=s=>encodeURIComponent(s).replace(/[!'()*]/g,c=>'%'+c.charCodeAt(0).toString(16).toUpperCase());

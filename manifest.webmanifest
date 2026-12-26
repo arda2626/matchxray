@@ -6,8 +6,8 @@
  "start_url": "/?k=ana",
  "scope": "/",
  "display": "standalone",
- "background_color": "#080b18",
- "theme_color": "#080b18",
+ "background_color": "#07090e",
+ "theme_color": "#07090e",
  "icons": [
   {
    "src": "/simge-192.png",

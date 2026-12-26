@@ -8,7 +8,7 @@ const text=`🚀 <b>MATCHXRAY YAYINDA</b> 🚀
 🏆 20'den çok lig ve kupa, tek uygulama
 
 📊 Kim kazanır, kaç gol olur, alt mı üst mü: hepsi yüzdeyle
-🧩 Lig lig kuponlar ve kendi karışımın
+🧩 Lig lig tahminler ve kendi karışımın
 ⭐ Takımını takip et, tahminini modelle yarıştır
 
 📣 Burada günde iki kez, sabah ve akşam, en çok 3 tahmin listesi paylaşılır.
