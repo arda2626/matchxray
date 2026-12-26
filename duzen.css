@@ -358,3 +358,5 @@ body::before{height:460px;background:radial-gradient(90% 60% at 12% -8%,#4fdcf12
 #mac#mac .grb h3{font-size:14px!important;font-weight:500!important;letter-spacing:0}
 #ayp:not(:empty)~#kad>.none{display:none}#mac#mac [data-t=ist]>.cvh:first-child{margin-top:8px!important}#mk{padding:14px 16px;border-radius:24px;background:var(--yuz);box-shadow:var(--ken)}#mac#mac #mk h3:first-child{margin-top:0!important}
 #mac.bl_ #cse,#mac.bl_ .cse_{display:none!important}.kst,.kgc_{margin-bottom:14px}.kt>.ktk:first-child{border-top:0;margin-top:0;padding-top:0}
+/* futbolda atak sahası açıkken pozisyon sahası gizlenir */
+#ust.atk:has(>#shn)>:not(#shn){display:none!important}#shn+.cv{margin-top:10px}
