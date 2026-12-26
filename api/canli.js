@@ -37,7 +37,8 @@ export class Canli{
     this.L=Y;this.o=n;if(n-(this.te||0)>36e5){this.te=n;this.K.q('DELETE FROM asb WHERE t<?',n-36*36e5);this.K.q('DELETE FROM asm WHERE t<?',n-36*36e5)}}
   async cevap(ten){await this.yenile(ten);const n=Date.now();return{z:this.o||0,n:this.n||0,h:this.hata||0,m:{...Object.fromEntries(this.K.q('SELECT m,v FROM asb').map(r=>[r.m,JSON.parse(r.v)])),...(n-(this.o||0)<6e4?this.L:{})},...(ten?{t:n-(this.Tz||0)<6e4?this.T:[]}:{})}}
   // tek maçın istatistikleri. x: bizim maç numaramız ya da listede görünen tenis maçı (t123)
-  async detay(x){const t=/^t(\d{4,12})$/.exec(x),r=t?this.T.some(q=>q.a===+t[1])&&{a:+t[1],s:'ten'}:this.K.q('SELECT a,s FROM asm WHERE m=?',x)[0];if(!r)return{l:[]};const n=Date.now(),b=this.D.get(x),bit=!t&&this.K.q('SELECT 1 FROM asb WHERE m=?',x).length;if(b&&n-b.t<(bit?18e5:b.l.length?25e3:12e4))return b.p||{l:b.l};
+  async detay(x){const j=await this.detay_(x),b=this.L[x]||JSON.parse(this.K.q('SELECT v FROM asb WHERE m=?',x)[0]?.v||'null');return b?{...j,o:b.o,s:b.s}:j}
+  async detay_(x){const t=/^t(\d{4,12})$/.exec(x),r=t?this.T.some(q=>q.a===+t[1])&&{a:+t[1],s:'ten'}:this.K.q('SELECT a,s FROM asm WHERE m=?',x)[0];if(!r)return{l:[]};const n=Date.now(),b=this.D.get(x),bit=!t&&this.K.q('SELECT 1 FROM asb WHERE m=?',x).length;if(b&&n-b.t<(bit?18e5:b.l.length?25e3:12e4))return b.p||{l:b.l};
     const c={t:n,l:b?.l||[]};this.D.set(x,c);if(this.D.size>300)this.D.delete(this.D.keys().next().value);
     c.p=this.sor(YOL[r.s]+(r.s==='ten'?'event/':'match/')+r.a+'/statistics').then(j=>{const G=(j?.statistics||[]).find(p=>p.period==='ALL')?.groups||[],g=new Set,l=[];for(const i of G.flatMap(q=>q.statisticsItems||[])){if(g.has(i.name))continue;g.add(i.name);const f=v=>/\((\d+)%\)/.exec(v)?.[1]??String(v??'').replace('%','');l.push([i.name,f(i.home),f(i.away),/%/.test(String(i.home)+i.away)?'%':''])}if(l.length)c.l=l;c.p=null;return{l:c.l}}).catch(()=>{c.p=null;return{l:c.l}});return c.p}
 }
