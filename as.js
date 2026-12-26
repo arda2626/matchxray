@@ -19,8 +19,8 @@ const L_=(m,q)=>{const n=X.LEN(m),s=q.s.map(Number),c=q.c,o=q.o||[],S=m.s;if(q.e
   const k=c>=13&&c<=16?c-12:c>=9&&c<=11&&S==='hok'?c-8:i;if(q.y!=null&&S==='bas'){const r=saat(m,q,k);return{...L,min:Math.min(n-.2,k*u-r/q.l*u),d:sy(k,r)}}
   return{...L,yk:k,min:Math.min(n-.2,(k-.5)*u),d:`${k}. ${ad}`}};
 const gor=()=>X.MZ.filter(m=>X.started(m)&&!X.fin(m)&&Date.now()-m.t<(m.s==='ten'?7:4.5)*36e5);
-async function al(){clearTimeout(t);if(document.hidden||is)return;is=true;const W=gor();let sn=6e4;if(W.length||!ilk&&X.MZ.some(m=>X.started(m)&&!X.fin(m)&&Date.now()-m.t<4*864e5)){ilk=1;sn=!W.length?6e5:X.view()==='mac'?1e4:15e3;const ten=W.filter(m=>m.s==='ten');
-  try{const r=await fetch(A+'/canli'+(ten.length?'?t=1':''),{cache:'no-store',signal:AbortSignal.timeout(1e4)});if(r.ok){const j=await r.json(),yn=[];if(j.s)fark=j.s-Date.now();for(const m of W){let q=j.m?.[m.id];
+async function al(){clearTimeout(t);if(document.hidden||is)return;is=true;const W=gor();let sn=6e4;if(W.length||!ilk&&X.MZ.some(m=>X.started(m)&&!X.fin(m)&&Date.now()-m.t<4*864e5)){ilk=1;sn=!W.length?6e5:X.view()==='mac'?5e3:7e3;const ten=W.filter(m=>m.s==='ten');
+  try{const r=await fetch(A+'/canli'+(ten.length?'?t=1':''),{cache:'no-store',signal:AbortSignal.timeout(1e4)});if(r.ok){const j=await r.json(),yn=[];if(j.s)fark=j.s-Date.now();if(j.b)sn=Math.max(sn,j.b);for(const m of W){let q=j.m?.[m.id];
     if(m.s==='ten'&&j.t){const h=X.T[m.h]?.[0],a=X.T[m.a]?.[0],l=j.t.filter(x=>Math.abs(x.t-m.t)<8*36e5&&(ayni(h,x.h)&&ayni(a,x.d)||ayni(h,x.d)&&ayni(a,x.h)));if(l.length===1){q=l[0];if(!ayni(h,q.h))q={...q,s:[...q.s].reverse(),o:q.o.map(z=>[z[1],z[0]]),p:q.p&&[...q.p].reverse()};TE[m.id]=[l[0].a,l[0]!==q&&!ayni(h,l[0].h)]}}
     if(!q)continue;if(q.o?.length)OS[m.id]={o:q.o,s:q.s};const L=L_(m,q);if(!L)continue;
     // kaynak saati vermiyorsa öbür kaynağın saati korunur
