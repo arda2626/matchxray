@@ -4,7 +4,7 @@ def g(y):
     try:
         t=time.time();r=q.urlopen(q.Request('https://'+H+y,headers={'x-rapidapi-host':H,'x-rapidapi-key':K,'user-agent':'matchxray'}),timeout=30);b=r.read();h=r.headers
         print('MAC',y,r.status,len(b)//1024,'KB',round(time.time()-t,2),'sn kalan',h.get('x-ratelimit-requests-remaining'),h.get('content-encoding'));return json.loads(b) if b else {}
-    except ue.HTTPError as e:print('MAC',y,'HATA',e.code,e.read().decode()[:160].replace(K,'***') if K else '');return None
+    except ue.HTTPError as e:print('MAC',y,'HATA',e.code,e.read().decode()[:160].replace(K or '\0','***'));return None
     except Exception as e:print('MAC',y,type(e).__name__);return None
 if K:
     for y in('/api/matches/live','/api/basketball/matches/live','/api/tennis/events/live','/api/volleyball/matches/live','/api/ice-hockey/matches/live','/api/handball/matches/live'):
