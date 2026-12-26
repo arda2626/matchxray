@@ -93,7 +93,7 @@ header.on{position:relative!important}
 #rings>div{display:grid;justify-items:center;align-content:start}#rings>div>svg{grid-area:1/1;width:76px;height:76px}#rings>div>b{grid-area:1/1;position:static!important;align-self:center;margin:0!important;transform:none!important;inset:auto!important}#rings>div>span{margin-top:8px;text-align:center}
 
 /* verisi az maç ve dünya liglerinin canlı ayrıntısı */
-.tk1.azn{color:#e2b45c}#hero.az .pct,#hero.az #pitch{display:none}#mac.az #tk1>b{font-size:18px;color:#e2b45c}#mac.az [data-t=ozet]>:not(#izl,#sah,#grf,#cnl,#thm,#ssd,#yay){display:none!important}
+.tk1.azn{color:#e2b45c}#hero.az .pct,#hero.az #pitch{display:none}#mac.az #tk1>b{font-size:18px;color:#e2b45c}#mac.az [data-t=ozet]>:not(#izl,#sah,#grf,#cnl,#thm,#ssd,#yay,#ozi,#ozg){display:none!important}
 .sko{list-style:none;margin:0 0 18px;padding:4px 14px!important}.sko li{display:flex;align-items:center;gap:9px;min-height:40px;font-size:14.5px}.sko li+li{border-top:1px solid var(--cz)}.sko small{min-width:30px;color:var(--soft);font-variant-numeric:tabular-nums}.sko b{font-weight:600}.sko em{font-style:normal;font-weight:700}.sko li:not(.dp) em{margin-left:auto}.sko .dp{flex-direction:row-reverse;text-align:right}.sko .dp em{margin-right:auto}
 #ssd .cvh{margin:20px 0 8px}#ssd .cvh h3{margin:0}#tl .spb+.day{margin-top:8px}
 .yk .ya{display:block;margin-top:6px;font-size:12px;color:#e2b45c}
@@ -357,3 +357,4 @@ body::before{height:460px;background:radial-gradient(90% 60% at 12% -8%,#4fdcf12
 .ktm_{width:100%;min-height:46px;margin-top:10px;border-radius:16px;background:#00e5ff14;box-shadow:inset 0 0 0 1px #00e5ff40;color:#8ff1ff;font-size:15px;font-weight:600}
 #mac#mac .grb h3{font-size:14px!important;font-weight:500!important;letter-spacing:0}
 #ayp:not(:empty)~#kad>.none{display:none}#mac#mac [data-t=ist]>.cvh:first-child{margin-top:8px!important}#mk{padding:14px 16px;border-radius:24px;background:var(--yuz);box-shadow:var(--ken)}#mac#mac #mk h3:first-child{margin-top:0!important}
+#mac.bl_ #cse,#mac.bl_ .cse_{display:none!important}.kst,.kgc_{margin-bottom:14px}.kt>.ktk:first-child{border-top:0;margin-top:0;padding-top:0}
