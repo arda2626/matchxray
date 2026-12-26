@@ -1,18 +1,17 @@
-import subprocess,os,time,base64,json
-if not os.environ.get('MXV'):
-    subprocess.run('python3 -m venv /tmp/v && /tmp/v/bin/pip install -q playwright',shell=True,capture_output=True)
-    os.environ['MXV']='1';os.execv('/tmp/v/bin/python',['/tmp/v/bin/python',__file__])
-from playwright.sync_api import sync_playwright as P
-with P() as p:
-    b=p.chromium.launch(channel='chrome');c=b.new_context(viewport={'width':414,'height':896},device_scale_factor=1,has_touch=True,is_mobile=True,timezone_id='Europe/Istanbul',locale='tr-TR',user_agent='Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X) AppleWebKit/605.1.15 Version/26.0 Mobile/15E148 Safari/604.1');g=c.new_page();e=[];g.on('pageerror',lambda x:e.append(str(x)[:200]))
-    def ss(n):print('MAC SS_%s '%n+base64.b64encode(g.screenshot(type='jpeg',quality=60,full_page=True)).decode(),flush=True)
-    g.goto('https://matchxray.app/?z=%d'%time.time());g.wait_for_timeout(8000)
-    L=g.evaluate("""(()=>{const X=MX,V=X.MZ.filter(m=>X.lv(m)),b=(f)=>V.find(f)?.id;return{en:b(m=>/^(en|es|it|de|fr|tr|be|sc)$/.test(m.lg)),kucuk:b(m=>m.s==='fut'&&X.ssn(m)&&m.id[1]!=='-'&&!/^(en|be|sc)$/.test(m.lg)),bas:b(m=>m.s==='bas'&&m.id[1]!=='-'),vol:b(m=>m.s==='vol'&&m.id[1]!=='-'),ten:b(m=>m.s==='ten'),bitti:X.MZ.find(m=>m.s==='fut'&&X.fin(m)&&/^(en|es|it|be|nl|pt|ch)$/.test(m.lg))?.id,once:X.MZ.find(m=>m.s==='fut'&&!X.started(m)&&/^(en|sc)$/.test(m.lg))?.id}})()""");print('MAC',L,flush=True)
-    for n,i in L.items():
-        if not i:continue
-        g.goto('https://matchxray.app/?z=%d#m_%s'%(time.time()*1000,i));g.wait_for_timeout(11000)
-        g.evaluate("(()=>{for(const s of ['#nav','#hd'])document.querySelector(s)?.style.setProperty('position','absolute')})()")
-        print('MAC DUZ',n,json.dumps(g.evaluate("[...document.querySelectorAll('#mac h3')].filter(x=>x.offsetParent).map(x=>x.textContent)"),ensure_ascii=False),flush=True);ss('m_'+n)
-        if n in('en','bas'):
-            for t in g.evaluate("[...document.querySelectorAll('#mac [role=tab],#tabs button,#mt button')].map(x=>x.textContent)"):print('MAC TAB',t)
-    print('MAC hata',e)
+import json,urllib.request,os,time
+def al(u,h={}):
+    try:
+        r=urllib.request.urlopen(urllib.request.Request(u,headers={'user-agent':'Mozilla/5.0','origin':'https://matchxray.app',**h}),timeout=30);return json.loads(r.read())
+    except Exception as x:return {'hata':str(x)[:150]}
+A='https://matchxray-api.ardarn26.workers.dev';T='https://prod.api.market/api/v1/recodex/allsportsapi/api/';K={'x-api-market-key':os.environ['ALLSPORTS_KEY']}
+B=al('https://matchxray.app/bildir.json');n=time.time()*1000
+import datetime
+for y,s in(('matches/live','fut'),('basketball/matches/live','bas'),('volleyball/matches/live','vol')):
+    j=al(T+y,K).get('events',[]);print('MAC kaynak',s,len(j))
+    if s=='fut':
+        print('MAC',[ (e['homeTeam']['name'],e['id']) for e in j if (e.get('tournament',{}).get('uniqueTournament') or {}).get('userCount',0)>200000][:20])
+c=al(A+'/canli');M=c.get('m',{});print('MAC servis',len(M),c.get('n'),c.get('h'))
+C=[m for m in B['M']+(B.get('AZ') or []) if 0<n-datetime.datetime.fromisoformat(m[4].replace('Z','+00:00')).timestamp()*1000<110*6e4]
+yok=[m[0] for m in C if m[0] not in M];print('MAC oynanan',len(C),'servisten yok',len(yok),yok[:60])
+for i in ['AVLLEE','pg-PJPG','vb-ZRTIGK']+[m[0] for m in C[:6]]:
+    d=al(A+'/detay?m='+i);a=al(A+'/ayrinti?m='+i);print('MAC',i,json.dumps(M.get(i))[:160],len(d.get('l') or []),[b[0] for b in d.get('b') or []],{k:(len(v) if hasattr(v,'__len__') else v) for k,v in a.items()})
