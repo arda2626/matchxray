@@ -5,7 +5,6 @@ if not os.environ.get('MXV'):
 from playwright.sync_api import sync_playwright as P
 with P() as p:
     b=p.webkit.launch();c=b.new_context(**{**p.devices['iPhone 11'],'timezone_id':'Europe/Istanbul','locale':'tr-TR'});g=c.new_page();e=[];g.on('pageerror',lambda x:e.append(str(x)[:200]))
-    for i in('AVLLEE','be-BRUCHA','ch-BOLBUR','ln-ALDWOK','th-BURBAN'):
-        g.goto('https://matchxray.app/?z=%d#m_%s'%(time.time()*1000,i));g.wait_for_timeout(11500);n=g.evaluate("document.querySelectorAll('#grf svg rect').length");print('MAC',i,n,flush=True)
-        if n:print('MAC SS_%s '%i+base64.b64encode(g.locator('#grf').screenshot(type='jpeg',quality=70,scale='css')).decode(),flush=True)
+    for i in('be-BRUCHA','AVLLEE'):
+        g.goto('https://matchxray.app/?z=%d#m_%s'%(time.time()*1000,i));g.wait_for_timeout(12500);print('MAC',i,g.evaluate("[document.querySelectorAll('#grf svg rect').length,AYRB[MX.cur().id]?.g?.p.length]"),flush=True);print('MAC SS_%s '%i+base64.b64encode(g.locator('#grf').screenshot(type='jpeg',quality=70,scale='css')).decode(),flush=True)
     print('MAC hata',e)
