@@ -1,11 +1,15 @@
-import urllib.request,urllib.error,os,time,json
-T='https://prod.api.market/api/v1/recodex/allsportsapi/api/';K={'x-api-market-key':os.environ['ALLSPORTS_KEY'],'user-agent':'Mozilla/5.0'}
-for i in range(6):
-    t=time.time()
+import json,urllib.request,time
+def al(u):
     try:
-        r=urllib.request.urlopen(urllib.request.Request(T+('matches/live' if i%2==0 else 'basketball/matches/live'),headers=K),timeout=20);b=r.read();print('MAC',r.status,len(b),round(time.time()-t,2),{k:v for k,v in r.headers.items() if any(z in k.lower() for z in('limit','remain','reset','retry','quota','usage'))},flush=True)
-    except urllib.error.HTTPError as x:
-        print('MAC',x.code,x.read()[:400],{k:v for k,v in x.headers.items() if k.lower() not in('set-cookie','report-to','nel')},flush=True)
-    except Exception as x:print('MAC',x,flush=True)
-    time.sleep(7)
-s=json.loads(urllib.request.urlopen(urllib.request.Request('https://matchxray-api.ardarn26.workers.dev/canli',headers={'user-agent':'Mozilla/5.0','origin':'https://matchxray.app'})).read());print('MAC servis',s.get('n'),s.get('h'),s.get('z'),int(time.time()*1000))
+        r=urllib.request.urlopen(urllib.request.Request(u,headers={'user-agent':'Mozilla/5.0','origin':'https://matchxray.app'}),timeout=30);return json.loads(r.read())
+    except Exception as x:return {'hata':str(x)[:150]}
+A='https://matchxray-api.ardarn26.workers.dev'
+c=al(A+'/canli');L=[i for i in c['m'] if not c['m'][i].get('e')];print('MAC',len(L),c.get('n'),c.get('h'),'429:',c.get('q'))
+t=time.time();n=0;A_=0;D_=0
+for i in L[:25]:
+    d=al(A+'/detay?m='+i);a=al(A+'/ayrinti?m='+i);n+=1;D_+=bool(d.get('l'));A_+=len(a)>0
+    print('MAC',i,len(d.get('l') or []),[b[0] for b in d.get('b') or []],{k:(len(v) if hasattr(v,'__len__') else v) for k,v in a.items()},(a.get('o') or {}).get('e','')[-2:] if isinstance(a.get('o'),dict) and a['o'].get('e') else '')
+print('MAC dolu istatistik',D_,'ayrinti',A_,'/',n,round(time.time()-t),'sn');w=[]
+for _ in range(8):
+    c=al(A+'/canli');w.append(round((c['s']-c['z'])/1e3,1));time.sleep(2)
+print('MAC liste yasi sn',w,c.get('n'),'429:',c.get('q'),c.get('h'))
