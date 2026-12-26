@@ -1,17 +1,18 @@
-import subprocess,os,json,time,base64
+import subprocess,os,json,time,urllib.request
+def al(u):
+    try:
+        r=urllib.request.urlopen(urllib.request.Request(u,headers={'user-agent':'Mozilla/5.0','origin':'https://matchxray.app'}),timeout=30);return json.loads(r.read())
+    except Exception as x:return {'hata':str(x)[:150]}
 if not os.environ.get('MXV'):
-    subprocess.run('python3 -m venv /tmp/v && /tmp/v/bin/pip install -q playwright pillow && /tmp/v/bin/playwright install --with-deps webkit',shell=True,capture_output=True)
+    s=al('https://matchxray-api.ardarn26.workers.dev/sayi');print('MAC',{k:v for k,v in s.items() if k!='gun'},[x for x in s.get('gun',[])][:12],flush=True)
+    subprocess.run('python3 -m venv /tmp/v && /tmp/v/bin/pip install -q playwright && /tmp/v/bin/playwright install --with-deps webkit',shell=True,capture_output=True)
     os.environ['MXV']='1';os.execv('/tmp/v/bin/python',['/tmp/v/bin/python',__file__])
+B=al('https://matchxray.app/bildir.json');ID={m[0] for m in B['M']}|{m[0] for m in B.get('AZ') or []};A=set(al('https://matchxray.app/aslist.json'))
 from playwright.sync_api import sync_playwright as P
 with P() as p:
-    b=p.webkit.launch();c=b.new_context(**{**p.devices['iPhone 11'],'timezone_id':'Europe/Istanbul','locale':'tr-TR'});g=c.new_page();e=[];g.on('pageerror',lambda x:e.append(str(x)[:200]))
+    b=p.webkit.launch();c=b.new_context(**{**p.devices['iPhone 11'],'timezone_id':'Europe/Istanbul','locale':'tr-TR'});g=c.new_page()
     g.goto('https://matchxray.app/?z=%d'%time.time());g.wait_for_timeout(9000)
-    L=g.evaluate("(()=>{const X=MX,o=[],n={};for(const m of X.MZ){if(!X.lv(m)&&!(X.started(m)&&!X.fin(m)&&Date.now()-m.t<7e6))continue;n[m.s]=(n[m.s]||0)+1;if(n[m.s]<=(m.s==='fut'?4:1))o.push([m.id,m.s])}return o})()");print('MAC canli',L,flush=True);j=0
-    for i,s in L[:10]:
-        g.goto('https://matchxray.app/#m_'+i);g.wait_for_timeout(9000)
-        if s=='fut':
-            g.evaluate("(()=>{const b=document.getElementById('shb');if(b&&!b.hidden&&b.getAttribute('aria-expanded')!=='true')b.click()})()");g.wait_for_timeout(4000)
-        print('MAC',i,s,g.evaluate("[document.querySelectorAll('#grf svg rect').length,document.querySelectorAll('.ktg').length,document.querySelectorAll('.ktc').length,[...document.querySelectorAll('.kts button')].map(x=>x.textContent).join('/'),[...document.querySelectorAll('.cvh h3')].filter(x=>x.offsetParent).slice(0,6).map(x=>x.textContent).join('|'),document.documentElement.scrollWidth]"),flush=True)
-        if s=='fut' and j<2 and g.evaluate("!!document.querySelector('#grf svg')"):
-            g.evaluate("scrollBy(0,document.getElementById('grf').getBoundingClientRect().top-130)");g.wait_for_timeout(700);print('MAC SS%d'%j,base64.b64encode(g.screenshot(type='jpeg',quality=60,scale='css')).decode(),flush=True);j+=1
-    print('MAC hata',e)
+    L=g.evaluate("MX.MZ.filter(m=>m.t>Date.now()-864e5/4&&m.t<Date.now()+864e5).map(m=>[m.id,m.s,MX.T[m.h][0],MX.lv(m)?1:0])")
+    yok=[x for x in L if x[0] not in ID and not(x[0][:2]=='a-' and x[0].split('-')[2] in A)]
+    import collections
+    print('MAC toplam',len(L),'bildirimsiz',len(yok),collections.Counter((x[0].split('-')[0],x[1]) for x in yok),flush=True);print('MAC',yok[:12],[x for x in L if x[3]][:60])
