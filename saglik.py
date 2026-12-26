@@ -36,8 +36,8 @@ def tur():
                     for y in(400,1500,0):
                         g.evaluate('y=>scrollTo(0,y)',y);g.wait_for_timeout(300);r=g.evaluate("[scrollY,innerHeight-document.querySelector('#nav').getBoundingClientRect().bottom,document.scrollingElement.scrollTop]")
                         if abs(r[0]-y)>5 or r[1]<0 or r[1]>60 or r[2]:H.append(f'telefon: alt menü yerinde değil {r}')
-                for v in('kup','lig','zin','karne','tara'):
-                    g.evaluate('v=>document.querySelector(`#nav [data-v=${v}]`).click()',v);g.wait_for_timeout(1800);bak(v)
+                for v in('kup','cn','lig','zin','karne','tara'):
+                    g.evaluate('v=>(document.querySelector(`#nav [data-v=${v}]`)||document.querySelector(`#lgb[data-v=${v}]`)).click()',v);g.wait_for_timeout(1800);bak(v)
                 L=g.evaluate('''(()=>{const n=Date.now(),k=f=>MX.MZ.filter(f).sort(()=>Math.random()-.5);return[...k(m=>MX.lv(m)).slice(0,5),...k(m=>!m.az&&m.t>n&&m.t<n+2*864e5).slice(0,6),...k(m=>MX.fin(m)).slice(0,3)].map(m=>m.id)})()''')
                 for i in L:
                     g.evaluate('i=>MX.ac(i)',i);g.wait_for_timeout(2500);bak('maç '+i)
