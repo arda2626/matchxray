@@ -257,3 +257,4 @@ section h3,#tl .hd h3,.nth h3{font-size:20px!important;font-weight:700!important
 #aeb{display:block;width:100%;max-width:340px;min-height:48px!important;margin:0 auto 18px!important;border-radius:15px!important;background:#fff!important;color:#07090e!important;font-size:15px!important;font-weight:700;text-decoration:none!important}#aeb[hidden]{display:none!important}
 /* bilgisayar */
 .pc #nav button svg{padding:0!important;background:none!important}.pc #nav{background:none!important;border:0!important}.pc #nav [aria-pressed=true]{background:#4fdcf11c!important}.pc .sps [aria-pressed=true]::after{display:none}.pc body::before{display:none}
+.csq td:last-child,.csq th:last-child{padding-left:12px!important}
