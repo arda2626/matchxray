@@ -1,15 +1,17 @@
-import json,urllib.request,time
-def al(u):
-    try:
-        r=urllib.request.urlopen(urllib.request.Request(u,headers={'user-agent':'Mozilla/5.0','origin':'https://matchxray.app'}),timeout=30);return json.loads(r.read())
-    except Exception as x:return {'hata':str(x)[:150]}
-A='https://matchxray-api.ardarn26.workers.dev'
-c=al(A+'/canli');L=[i for i in c['m'] if not c['m'][i].get('e')];print('MAC',len(L),c.get('n'),c.get('h'),'429:',c.get('q'))
-t=time.time();n=0;A_=0;D_=0
-for i in L[:25]:
-    d=al(A+'/detay?m='+i);a=al(A+'/ayrinti?m='+i);n+=1;D_+=bool(d.get('l'));A_+=len(a)>0
-    print('MAC',i,len(d.get('l') or []),[b[0] for b in d.get('b') or []],{k:(len(v) if hasattr(v,'__len__') else v) for k,v in a.items()},(a.get('o') or {}).get('e','')[-2:] if isinstance(a.get('o'),dict) and a['o'].get('e') else '')
-print('MAC dolu istatistik',D_,'ayrinti',A_,'/',n,round(time.time()-t),'sn');w=[]
-for _ in range(8):
-    c=al(A+'/canli');w.append(round((c['s']-c['z'])/1e3,1));time.sleep(2)
-print('MAC liste yasi sn',w,c.get('n'),'429:',c.get('q'),c.get('h'))
+import subprocess,os,time,base64,json
+if not os.environ.get('MXV'):
+    subprocess.run('python3 -m venv /tmp/v && /tmp/v/bin/pip install -q playwright',shell=True,capture_output=True)
+    os.environ['MXV']='1';os.execv('/tmp/v/bin/python',['/tmp/v/bin/python',__file__])
+from playwright.sync_api import sync_playwright as P
+with P() as p:
+    b=p.chromium.launch(channel='chrome');c=b.new_context(viewport={'width':414,'height':2300},device_scale_factor=1,has_touch=True,is_mobile=True,timezone_id='Europe/Istanbul',locale='tr-TR',user_agent='Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X) AppleWebKit/605.1.15 Version/26.0 Mobile/15E148 Safari/604.1');g=c.new_page();e=[];g.on('pageerror',lambda x:e.append(str(x)[:200]))
+    def ss(n):print('MAC SS_%s '%n+base64.b64encode(g.screenshot(type='jpeg',quality=62)).decode(),flush=True)
+    g.goto('https://matchxray.app/?z=%d'%time.time());g.wait_for_timeout(8000)
+    L=g.evaluate("(()=>{const X=MX,V=X.MZ.filter(m=>X.lv(m)),b=f=>V.find(f)?.id;return{en:b(m=>/^(en|es|it|be|nl|pt|sc|ch)$/.test(m.lg)),th:b(m=>m.lg==='th'),bas:b(m=>m.s==='bas'&&m.id[1]!=='-'),hok:b(m=>m.s==='hok')}})()");print('MAC',L)
+    for v in('cn','kup','zin','karne'):
+        g.evaluate("v=>document.querySelector(`#nav [data-v=${v}]`).click()",v);g.wait_for_timeout(2500);ss('s_'+v)
+    for n,i in L.items():
+        if not i:continue
+        g.goto('https://matchxray.app/?z=%d#m_%s'%(time.time()*1000,i));g.wait_for_timeout(12000);ss(n+'_ozet')
+        if g.evaluate("!!document.querySelector('#tb [data-k=ist]')"):g.evaluate("document.querySelector('#tb [data-k=ist]').click()");g.wait_for_timeout(3000);ss(n+'_ist')
+    print('MAC hata',e)
