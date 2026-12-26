@@ -121,8 +121,6 @@ header.on{position:relative!important}
 .kt{padding:16px 12px!important}.kth{display:flex;justify-content:space-around;gap:6px}.kth div{flex:1;min-width:0;text-align:center}.kth span,.ktc span{display:block;font-size:13px;color:var(--soft);text-align:center;line-height:1.25}.kth p{display:flex;align-items:center;justify-content:center;gap:6px;margin:8px 0 0}.kth b{font-size:16px;font-weight:700;min-width:20px}.kth svg{width:42px;height:42px;flex:none}.ktm{display:flex;align-items:center;gap:10px;margin-top:18px}.kth+.ktm{border-top:1px solid var(--cz);padding-top:14px;margin-top:14px}.ktb{flex:1;min-width:0}.kto{display:flex;gap:7px}.kto span{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:17px}.kto svg{width:20px;height:20px}.kto b{font-size:15px}.ktc p{display:flex;align-items:center;gap:7px;margin:3px 0 0}.ktc b{font-size:15px;min-width:16px;text-align:center}.ktc i{flex:1;display:flex;gap:3px;height:5px}.ktc u{border-radius:3px}.ktc+.ktc{margin-top:10px}.ktk{border-top:1px solid var(--cz);margin-top:16px;padding-top:14px}
 .shw{border-radius:18px;overflow:hidden;background:#0c1020;height:min(108vw,440px)}.shw iframe{display:block;width:100%;height:100%;border:0}
 
-/* canlı saha açıkken aynı bilgi iki kez görünmesin diye baskı grafiği gizlenir */
-#sah:not(:empty)+#grf{display:none}
 
 /* kupondaki canlı maçlar */
 .lx .kcs{display:inline!important;font-size:12.5px!important;font-weight:700;color:#ff8f7d}.lp .smd{font-style:normal;color:var(--soft)}.lp i{text-align:right;display:block;line-height:1.25}
@@ -331,3 +329,5 @@ body::before{height:460px;background:radial-gradient(90% 60% at 12% -8%,#4fdcf12
 :is(#tl,#takim) .lgh{border-radius:18px!important;margin-bottom:8px!important;background:var(--yuz)!important}
 .spk .spb{background:none!important;padding:4px 16px 8px!important}.spb button{min-height:50px!important;padding:0 16px!important;border-radius:18px!important;background:linear-gradient(180deg,#1b2430f7,#131a23f7)!important;box-shadow:var(--ken),0 8px 20px #0007!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 #sna_ b{white-space:normal!important}
+/* tek istatistik kutusu: genel ve bölüm seçimi */
+.kts{display:flex;gap:4px;padding:4px;margin:0 0 10px;border-radius:16px;background:#141a22;overflow-x:auto;scrollbar-width:none}.kts::-webkit-scrollbar{display:none}.kts button{flex:1 0 auto;min-height:40px;padding:0 14px;border:0;border-radius:12px;background:none;color:#a6afbd;font:600 14px/1 inherit;font-family:inherit;white-space:nowrap;cursor:pointer}.kts button[aria-pressed=true]{background:#2b323d;color:#fff}
