@@ -12,5 +12,5 @@ export async function iyBul(V,m,ev){const al=async u=>{const r=await fetch(u,{he
   const s=V.SS?.[m[0]];if(s)try{const x=(await al(`https://sportscore.com/api/widget/match/?sport=football&id=${s}&src=matchxray.app`)).match;if(x?.status==='finished'&&x.home_ht_score!=null&&x.away_ht_score!=null)return[+x.home_ht_score,+x.away_ht_score]}catch(e){}
   return null}
 if(import.meta.url===pathToFileURL(process.argv[1]).href){const V=oku(),E=JSON.parse(readFileSync('kupon.json','utf8')),SH=existsSync('saha.js')?JSON.parse(readFileSync('saha.js','utf8').replace(/^window\.SAHA=/,'').replace(/;\s*$/,'')).M:{};E.IY??={};let n=0,b=0;
-  for(const id of new Set(Object.values(E.G).flat().flatMap(x=>x.l.filter(o=>/^i[01]$/.test(o.k)).map(o=>o.id)))){const m=V.M.find(m=>m[0]===id);if(!m||!V.R[id]||E.IY[id])continue;b++;const r=await iyBul(V,m,SH[id]?.e);if(r&&r[0]<=V.R[id][0]&&r[1]<=V.R[id][1]){E.IY[id]=r;n++}}
+  for(const id of new Set(Object.values(E.G).flat().flatMap(x=>x.l.filter(o=>/^i[0-3]$/.test(o.k)).map(o=>o.id)))){const m=V.M.find(m=>m[0]===id);if(!m||!V.R[id]||E.IY[id])continue;b++;const r=await iyBul(V,m,SH[id]?.e);if(r&&r[0]<=V.R[id][0]&&r[1]<=V.R[id][1]){E.IY[id]=r;n++}}
   kupYaz(E);console.log(`ilk yarı skoru: ${n}/${b}`)}

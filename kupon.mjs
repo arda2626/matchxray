@@ -37,7 +37,7 @@ function kur(L){L=L.filter(m=>(BILINEN.has(m.lg)||ALT_.has(m.lg)&&(m.s!=='fut'||
   {const g={},T_={0:'w',2:'w',d0:'w',d2:'w',ust:'u',a2:'a',a3:'a',kg:'k',i1:'i',i0:'j'},tm=m=>(BUYUK.has(m.lg)?1.05:BILINEN.has(m.lg)?1.02:1),
     A=()=>[...L.flatMap(m=>(fut(m)?V.PZ?.[m.id]?Object.keys(T_).filter(k=>k[0]!=='i'||iyYol(V,m.lg)):[]:w2).map(k=>{const p=ihtimal(m,k);return{id:m.id,s:m.s,t:T_[k],m,k,p,q:p*tm(m)}})),...say_(L).map(o=>({...o,t:'s',q:o.p*tm(o.m)*.97}))].map(o=>({...o,q:o.q*(g[o.id]?.8:1)}));
    for(const c in KOMBIN){const l=komSec(KOMBIN[c],A())||komSec(KOMBIN[c],A(),0);if(l&&yaz(c,l))for(const o of l)g[o.id]=1}}
-  const SR=['gun','uc','kr2','nba','nb3','nbu','nb4','nbt','elk','ekt','ko1','ko2','ko3'],SO=['gk2','ak3','gk3','iyk'];const si=c=>SR.includes(c)?SR.indexOf(c):SO.includes(c)?20+SO.indexOf(c):10;return O.sort((a,b)=>si(a.c)-si(b.c)).map(({i,...x})=>x)}
+  const SR=['gun','uc','kr2','nba','nb3','nbu','nb4','nbt','elk','ekt','ko1','ko2','ko3'],SO=['gk2','iy5','iya','ak3','gk3','iyk'];const si=c=>SR.includes(c)?SR.indexOf(c):SO.includes(c)?20+SO.indexOf(c):10;return O.sort((a,b)=>si(a.c)-si(b.c)).map(({i,...x})=>x)}
 const anh=l=>l.map(o=>o.id+o.k).sort().join(),PAY=new Set(existsSync('gonderilen.json')?JSON.parse(readFileSync('gonderilen.json','utf8')).map(x=>anh(x.l||[])):[]);
 const gunler=[...new Set(M.map(m=>gun(m.t)))].sort().filter(g=>+new Date(g)<+new Date(bu)+8*GUN);let n=0;
 for(const g of gunler){if(E.G[g]?.length&&g<=bu)continue;// kanalda paylaşılmış kupon, gün başlamadan da değişmez
