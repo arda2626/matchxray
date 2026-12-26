@@ -20,9 +20,11 @@ export class Canli{
   say(){const g=new Date().toISOString().slice(0,10);if(this.g!==g){const[a,b]=String(this.K.ayar('assay')||'').split(':');this.g=g;this.n=a===g?+b+10:0}this.n++;if(this.n%10===1)this.K.ayar('assay',g+':'+this.n);return this.n}
   async sor(y){const k=this.K.ayar('ask'),n=Date.now();if(!k||n<+(this.K.ayar('asdur')||0))return null;if(this.say()>SINIR){const d=new Date;d.setUTCHours(24,0,0,0);this.K.ayar('asdur',+d);return null}
     const r=await fetch(TABAN+y,{headers:{'x-api-market-key':k,accept:'application/json'},signal:AbortSignal.timeout(9e3)});this.hata=r.status===200?0:r.status;if([401,402,403,429].includes(r.status))this.K.ayar('asdur',n+(r.status===429?6e4:6e5));if(r.status!==200)return null;return r.json().catch(()=>null)}
-  async yenile(ten){if(this.is)return this.is;if(Date.now()-this.z<9e3&&(!ten||Date.now()-this.tz<9e3))return;return this.is=this.yenile_(ten).catch(h=>console.log('canli '+h)).finally(()=>{this.is=null})}
+  // günlük hak gece yarısına (UTC) yetsin: kalan hak azsa aralık 9 saniyeden en çok 45 saniyeye uzar
+  aralik(){const d=(864e5-Date.now()%864e5)/1e3;return Math.min(45e3,Math.max(9e3,(this.kac||1)*d/Math.max(1,SINIR-(this.g===new Date().toISOString().slice(0,10)?this.n:0))*1e3))}
+  async yenile(ten){if(this.is)return this.is;const ar=this.aralik();if(Date.now()-this.z<ar&&(!ten||Date.now()-this.tz<ar))return;return this.is=this.yenile_(ten).catch(h=>console.log('canli '+h)).finally(()=>{this.is=null})}
   async yenile_(ten){const n=Date.now(),V=await this.K.veri();this.z=n;const B=new Set(this.K.q('SELECT m FROM asb').map(r=>r.m)),G={};for(const m of[...V.M,...(V.AZ||[])]){const s=sporu(V,m[1]),t=+new Date(m[4]);if(s&&n>t-3*6e4&&n<t+SURE[s]*36e5&&!B.has(m[0]))(G[s]??=[]).push(m)}
-    const E=Object.fromEntries(this.K.q('SELECT m,a,s,c,n,z FROM asm').map(r=>[r.m,r])),Y={};if(ten)this.tz=n;
+    const E=Object.fromEntries(this.K.q('SELECT m,a,s,c,n,z FROM asm').map(r=>[r.m,r])),Y={};this.kac=Object.keys(G).length+(ten?1:0);if(ten)this.tz=n;
     await Promise.all([...Object.keys(G),...(ten?['ten']:[])].map(async s=>{const j=await this.sor(s==='ten'?'tennis/events/live':YOL[s]+'matches/live').catch(()=>null);if(!Array.isArray(j?.events))return;
       if(s==='ten'){this.T=j.events.filter(e=>e.homeTeam?.name&&e.awayTeam?.name).slice(0,80).map(e=>({a:e.id,h:e.homeTeam.name,d:e.awayTeam.name,t:e.startTimestamp*1e3,...kisalt(e,s)}));this.Tz=n;return}
       const X=new Map(j.events.map(e=>[e.id,e])),dolu=new Set(G[s].map(m=>E[m[0]]?.a).filter(Boolean)),ac=G[s].filter(m=>!E[m[0]]),P=[];
