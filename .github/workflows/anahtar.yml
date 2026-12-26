@@ -1,0 +1,20 @@
+# Canlı skor anahtarını (ALLSPORTS_KEY) servise imzalı olarak iletir. Anahtar değişince bir kez elle çalıştırılır; anahtar hiçbir yere yazdırılmaz
+name: Canlı skor anahtarı
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  ilet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          K: ${{ secrets.ALLSPORTS_KEY }}
+        run: |
+          cat > a.mjs <<'S'
+          import {createHmac} from 'node:crypto';const k=(process.env.K||'').trim(),z=Date.now();if(!k)throw Error('anahtar yok');
+          const i=createHmac('sha256',process.env.BOT_TOKEN).update('as:'+z+':'+k).digest('hex'),r=await fetch('https://matchxray-api.ardarn26.workers.dev/anahtar',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({k,z,i})});
+          console.log('cevap',r.status);if(!r.ok)process.exit(1);
+          S
+          node a.mjs
