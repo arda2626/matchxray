@@ -18,15 +18,19 @@ function kur(L){L=L.filter(m=>(BILINEN.has(m.lg)||ALT_.has(m.lg)&&(m.s!=='fut'||
     say_=l=>l.flatMap(m=>m.n?[-9,-6,-3,3,6,9].map(d=>{const x=Math.floor(m.n.t)+d+.5,k=(d<0?'U':'A')+x;return{id:m.id,s:m.s,m,k,p:ihtimal(m,k)}}):[]).map(o=>({...o,q:o.p-.04})),
     lig2=(c,g)=>{const l=L.filter(m=>m.lg===g);if(!l.length)return;const A=[...l.flatMap(m=>w2.map(k=>{const p=ihtimal(m,k);return{id:m.id,s:m.s,m,k,p,q:p}})),...say_(l)].filter(o=>o.p>=.55);if(l.length<2){yaz(c,A.filter(o=>o.p<=SINIR(2)).sort((a,b)=>b.q-a.q).slice(0,1));return}
       let b=null;for(const x of A)for(const y of A){if(x.id>=y.id)continue;const p=x.p*y.p,q=x.q*y.q;if(p<=SINIR(2)&&(!b||q>b.q))b={q,l:[x,y]}}yaz(c,b?.l)};
-  // AZ VE ÖZ (26 Aralık 2026): günde 18 kuponun çoğu %50'nin altındaydı ve doğal olarak yatıyordu. Artık günün tek maçı, günün ikilisi, NBA ve EuroLeague; ayrıca kullanıcının istediği üç oranlı liste (o2, o3, o5).
-  // Tek maç: bilinen liglerin en yüksek ihtimallisi (%80-%93). Bir yıllık denemede 244 günün 217'sinde (%89) tuttu. Bir maç yalnız bir listeye girer, biri bozulunca öbürü etkilenmez
-  yaz('tek',ada(m=>BILINEN.has(m.lg),hep).filter(o=>o.p>=.8&&o.p<=.93).map(o=>({...o,q:o.p+(taze(o.m)?.k===o.k&&taze(o.m).o==='uygun'?.03:0)})).sort((a,b)=>b.q-a.q).slice(0,1).filter(Boolean));
+  // GÜNDE 10 TAHMİN (kullanıcı kararı, 26 Aralık 2026): hedef ortalama 7'sinin tutması. NBA, EuroLeague, günün ikilisi (en az 1,50), 2 / 3-5 / 5-10 oranlı listeler; kalanı en yüksek ihtimalli tek maçlar.
+  // Bir yıllık denemede 10 tahmin çıkan 194 günde ortalama 6,9'u tuttu; günlerin %63'ünde en az 7. Tek maçlar %88, ikili %65, 2 oran %49, 3-5 oran %31, 5-10 oran %26
+  // Önce bilinen ligler; yetmezse bilinen liglerin başka listede geçen maçları; alt lig en son çare (kullanıcı: yalnız bilinen ligler)
+  const TK=new Set,tekler=(n,alt,f=m=>BILINEN.has(m.lg),tek=0)=>{const y={...kul};if(tek)for(const i in kul)if(!TK.has(i))delete kul[i];const A=ada(f,hep).filter(o=>o.p>=alt&&o.p<=.93).map(o=>({...o,q:o.p+(taze(o.m)?.k===o.k&&taze(o.m).o==='uygun'?.03:0)})).sort((a,b)=>b.q-a.q);Object.assign(kul,y);for(const o of A){if(O.length>=n)return;if(TK.has(o.id)||!tek&&kul[o.id])continue;if(yaz('tek'+(TK.size?TK.size+1:''),[o]))TK.add(o.id)}};
+  tekler(1,.8);
+  const TR={ust:'u',a2:'a',a3:'a',kg:'k',0:'w',2:'w',d0:'w',d2:'w'},hz=l=>l.map(o=>({...o,q:o.p*(BUYUK.has(o.m.lg)?1.03:1)*(taze(o.m)?.k===o.k&&taze(o.m).o==='uygun'?1.03:1)*(kul[o.id]?.88:1)})),A=L.filter(m=>fut(m)&&BILINEN.has(m.lg)&&V.PZ?.[m.id]).flatMap(m=>Object.keys(TR).map(k=>({id:m.id,s:'fut',t:TR[k],m,k,p:ihtimal(m,k)}))),W=L.filter(m=>BILINEN.has(m.lg)).flatMap(m=>w2.map(k=>({id:m.id,s:m.s,t:'w',m,k,p:ihtimal(m,k)}))),
+    // az maçlı günde öbür sporların kazananları da katılır; yine en az bir gol tahmini aranır, o da yoksa yalnız kazananlar
+    KW={o2:['wu','wa','wk','ww'],o3:['uaw','ukw','akw','uww','aww','kww','www'],o5:['uaww','ukww','akww','uwww','awww','kwww','wwww']},oranli=c=>yaz(c,oranSec(ORANLI[c],hz(A))||oranSec({...ORANLI[c],K:KW[c]},hz(W.concat(A.filter(o=>o.t!=='w')))));
+  oranli('o2');
   for(const[c,g]of[['nba','nb'],['elk','el']])yaz(c,sec(ada(m=>m.lg===g,()=>w2),2)||sec(ada(m=>m.lg===g,()=>w2),2,0,.68))||lig2(c,g);
-  yaz('gun',sec(ada(()=>1,hep),2));
-  // 2 / 3-5 / 5-10 oranlı listeler (kullanıcı kararı): üst, alt ve karşılıklı gol karışık, bilinen liglerin futbol maçları. Bir yıllık denemede %46, %33, %23 tuttu. Önce boşta kalan maçlardan kurulur; yetmezse maç tekrar kullanılabilir
-  {const TR={ust:'u',a2:'a',a3:'a',kg:'k',0:'w',2:'w',d0:'w',d2:'w'},A=L.filter(m=>fut(m)&&BILINEN.has(m.lg)&&V.PZ?.[m.id]).flatMap(m=>Object.keys(TR).map(k=>{const p=ihtimal(m,k),n=taze(m);return{id:m.id,s:'fut',t:TR[k],m,k,p,q:p*(BUYUK.has(m.lg)?1.03:1)*(n?.k===k&&n.o==='uygun'?1.03:1)}}));
-   for(const c in ORANLI)yaz(c,oranSec(ORANLI[c],A.filter(o=>!kul[o.id]))||oranSec(ORANLI[c],A.map(o=>({...o,q:o.q*(kul[o.id]?.85:1)}))))}
-  const SR=['tek','gun','nba','elk','o2','o3','o5'],si=c=>SR.indexOf(c);return O.sort((a,b)=>si(a.c)-si(b.c)).map(({i,...x})=>x)}
+  yaz('gun',sec(ada(()=>1,hep),2));tekler(8,.8);oranli('o3');oranli('o5');
+  tekler(10,.76);tekler(10,.74,m=>BILINEN.has(m.lg),1);tekler(10,.76,()=>1);tekler(10,.66,()=>1,1);
+  const SR=['tek','gun','nba','elk','o2','o3','o5'],si=c=>SR.includes(c)?SR.indexOf(c):10+ +c.slice(3);return O.sort((a,b)=>si(a.c)-si(b.c)).map(({i,...x})=>x)}
 const anh=l=>l.map(o=>o.id+o.k).sort().join(),PAY=new Set(existsSync('gonderilen.json')?JSON.parse(readFileSync('gonderilen.json','utf8')).map(x=>anh(x.l||[])):[]);
 const gunler=[...new Set(M.map(m=>gun(m.t)))].sort().filter(g=>+new Date(g)<+new Date(bu)+8*GUN);let n=0;
 for(const g of gunler){if(E.G[g]?.length&&g<=bu)continue;// kanalda paylaşılmış kupon, gün başlamadan da değişmez

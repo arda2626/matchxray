@@ -45,9 +45,9 @@ jobs:
           git config user.email github-actions@users.noreply.github.com
           # adımın maçı oynanırken iş açık kalıp dört dakikada bir sorar; böylece sonuç ve sıradaki adım gecikmez
           for i in $(seq 1 70); do
-            C=$(node zincir.mjs --hizli); echo "$C"; node net.mjs || true
-            if ! git diff --quiet zincir.json; then
-              git add zincir.json net.json && git commit -qm "Zincir adımı"; git pull -q --rebase && git push -q || true
+            C=$(node zincir.mjs --hizli); echo "$C"; node net.mjs || true; node onkat.mjs || true
+            if ! git diff --quiet zincir.json onkat.json; then
+              git add zincir.json net.json onkat.json && git commit -qm "Zincir adımı"; git pull -q --rebase && git push -q || true
             fi
             echo "$C" | grep -q '^BEKLE' || break
             sleep 240; git pull -q --rebase || true
