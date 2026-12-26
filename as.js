@@ -1,8 +1,14 @@
 // CANLI SKOR: kendi servisimizden 10-15 saniyede bir (api/canli.js). Cevap gelmezse sayfadaki ücretsiz kaynaklar olduğu gibi sürer
-(()=>{const A=window.AYAR?.api,X=window.MX;if(!A||!X)return;const $=i=>document.getElementById(i),e=X.esc,ST={},TE={};let t=0,is=false,dk='',dz=0,dis=false;
+(()=>{const A=window.AYAR?.api,X=window.MX;if(!A||!X)return;const $=i=>document.getElementById(i),e=X.esc,ST={},TE={};let t=0,is=false,ilk=0,dk='',dz=0,dis=false;
 const sade=s=>String(s||'').toLowerCase().replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z ]+/g,' ').trim().split(/\s+/).filter(x=>x.length>1);
 // tenis: iki oyuncunun da soyadı tutmalı; adlar iki yerde farklı sırada yazılabilir
 const ayni=(a,b)=>{if(/\//.test(a)!==/\//.test(b))return false;const p=sade(a),q=sade(b);if(!p.length||!q.length)return false;const[k,u]=p.length<=q.length?[p,q]:[q,p],f=k.filter(x=>!u.includes(x)),g=u.filter(x=>!k.includes(x));/* Petr ile Pyotr gibi tek adı farklı yazılanlar: soyadı aynı, adın ilk harfi aynı */return!f.length||f.length===1&&k.length>1&&k.some(x=>x.length>3&&u.includes(x))&&g.some(x=>x[0]===f[0][0])};
+// BASKETBOL SAATİ: kaynak 5-10 saniyede bir ölçüm verir, arada saat işliyorsa ekranda saniye saniye akar. Mola ve faulde durur
+const SA={};let fark=0;const sy=(k,r)=>`${k}. çeyrek ${Math.floor(r/60)}:${String(r%60).padStart(2,'0')}`,saat=(m,q,k)=>{const n=Date.now()+fark,o=SA[m.id],ay=o&&o.k===k,is=q.r===1||q.r===-1&&(ay&&o.y!==q.y||ay&&o.is&&n/1e3-q.u<12),g=is&&q.u?Math.min(20,Math.max(0,n/1e3-q.u)):0,r=Math.min(q.l,Math.max(0,Math.round(q.l*k-q.y-g)));
+  // küçük ölçüm farkında saat geri sıçramaz, gerçek süre yetişene kadar bekler
+  const b=ay&&is&&r>o.b&&r-o.b<=15?o.b:r;SA[m.id]={k,y:q.y,is,r,b,z:Date.now(),d:sy(k,b)};return b};
+setInterval(()=>{if(document.hidden)return;for(const i in SA){const o=SA[i],gc=(Date.now()-o.z)/1e3;if(!o.is||gc>35||o.b<=0)continue;const y=Math.max(0,Math.min(o.b,Math.round(o.r-gc)));if(y===o.b)continue;const m=X.MZ.find(m=>m.id===i),L=m&&X.skor(m),e_=o.d;o.b=y;o.d=sy(o.k,y);if(L?.st!=='in'||L.d!==e_)continue;L.d=o.d;
+  const es=e_.split(' ').at(-1),ye=o.d.split(' ').at(-1),K=[...document.querySelectorAll(`[data-m="${i}"]`)];if(X.view()==='mac'&&X.cur()===m)K.push($('kick'));for(const k of K){if(!k)continue;const w=document.createTreeWalker(k,4);for(let t;t=w.nextNode();)if(t.data.includes(e_))t.data=t.data.replace(e_,o.d);else if(t.data.trim()===es)t.data=t.data.replace(es,ye)}}},1000);
 const L_=(m,q)=>{const n=X.LEN(m),s=q.s.map(Number),c=q.c,o=q.o||[],S=m.s;if(q.e===2)return{st:'x',s:[0,0],d:'Ertelendi'};
   if(q.e===1){if(S==='ten'||S==='vol')return{s,st:'post',d:'Bitti',n:'STATUS_FINAL',o};const uz=c!==100;return{s,st:'post',d:uz?'Uzatma sonu':'Bitti',n:m.w2?'STATUS_FINAL':uz?'':'STATUS_FULL_TIME',...(S==='fut'&&o[0]?{iy:o[0]}:{}),...(S==='fut'?{k:q.k}:{})}}
   if(S==='ten'||S==='vol'){const i=o.length;return{s,st:'in',n:'',o,d:(i||1)+'. set'+(S==='vol'&&i?', '+o[i-1].join('-'):q.p&&i?', '+q.p.join('-'):'')}}
@@ -10,16 +16,16 @@ const L_=(m,q)=>{const n=X.LEN(m),s=q.s.map(Number),c=q.c,o=q.o||[],S=m.s;if(q.e
   if(S==='hen'){const L={s,st:'in',n:''};if(c===31)return{...L,min:n/2,d:'Devre arası'};if(c===6||c===7)return{...L,yk:c-5,min:c===6?n/4:n*.75,d:(c-5)+'. yarı'};return c>=32&&c<=50?{...L,min:n-1,d:'Uzatma'}:null}
   // basketbol, hokey, Amerikan futbolu: 13-16 çeyrek, 40 uzatma, 30/31 ara
   const ad=S==='hok'?'periyot':'çeyrek',N=S==='hok'?3:4,u=n/N,i=o.length||1,L={s,st:'in',n:''};if(c===40||c===41||c===42||i>N)return{...L,min:n-1,d:'Uzatma'};if(c===30||c===31)return c===31||S!=='hok'&&i===2?{...L,min:u*Math.min(i,2),d:'Devre arası'}:{...L,min:u*i,d:`${i}. ${ad} bitti`};
-  const k=c>=13&&c<=16?c-12:c>=9&&c<=11&&S==='hok'?c-8:i;if(q.y!=null&&S==='bas'){const r=Math.min(q.l,Math.max(0,Math.round(q.l*k-q.y)));return{...L,min:Math.min(n-.2,k*u-r/q.l*u),d:`${k}. ${ad} ${Math.floor(r/60)}:${String(r%60).padStart(2,'0')}`}}
+  const k=c>=13&&c<=16?c-12:c>=9&&c<=11&&S==='hok'?c-8:i;if(q.y!=null&&S==='bas'){const r=saat(m,q,k);return{...L,min:Math.min(n-.2,k*u-r/q.l*u),d:sy(k,r)}}
   return{...L,yk:k,min:Math.min(n-.2,(k-.5)*u),d:`${k}. ${ad}`}};
 const gor=()=>X.MZ.filter(m=>X.started(m)&&!X.fin(m)&&Date.now()-m.t<(m.s==='ten'?7:4.5)*36e5);
-async function al(){clearTimeout(t);if(document.hidden||is)return;is=true;const W=gor();let sn=6e4;if(W.length){sn=X.view()==='mac'?1e4:15e3;const ten=W.filter(m=>m.s==='ten');
-  try{const r=await fetch(A+'/canli'+(ten.length?'?t=1':''),{cache:'no-store',signal:AbortSignal.timeout(1e4)});if(r.ok){const j=await r.json(),yn=[];for(const m of W){let q=j.m?.[m.id];
+async function al(){clearTimeout(t);if(document.hidden||is)return;is=true;const W=gor();let sn=6e4;if(W.length||!ilk&&X.MZ.some(m=>X.started(m)&&!X.fin(m)&&Date.now()-m.t<4*864e5)){ilk=1;sn=!W.length?6e5:X.view()==='mac'?1e4:15e3;const ten=W.filter(m=>m.s==='ten');
+  try{const r=await fetch(A+'/canli'+(ten.length?'?t=1':''),{cache:'no-store',signal:AbortSignal.timeout(1e4)});if(r.ok){const j=await r.json(),yn=[];if(j.s)fark=j.s-Date.now();for(const m of W){let q=j.m?.[m.id];
     if(m.s==='ten'&&j.t){const h=X.T[m.h]?.[0],a=X.T[m.a]?.[0],l=j.t.filter(x=>Math.abs(x.t-m.t)<8*36e5&&(ayni(h,x.h)&&ayni(a,x.d)||ayni(h,x.d)&&ayni(a,x.h)));if(l.length===1){q=l[0];if(!ayni(h,q.h))q={...q,s:[...q.s].reverse(),o:q.o.map(z=>[z[1],z[0]]),p:q.p&&[...q.p].reverse()};TE[m.id]=[l[0].a,l[0]!==q&&!ayni(h,l[0].h)]}}
     if(!q)continue;if(q.o?.length)OS[m.id]={o:q.o,s:q.s};const L=L_(m,q);if(!L)continue;
     // kaynak saati vermiyorsa öbür kaynağın saati korunur
     const o=X.skor(m);if(L.yk&&o?.st==='in'&&parseInt(o.d)===L.yk&&o.d.length>L.d.length){L.d=o.d;L.min=o.min}
-    if(L.st==='in'){L.an=Date.now();if(!L.yk)L.as=L.an}X.koy(m,L,yn)}if(yn.length)X.cnC(yn)}else sn=3e4}catch(x){sn=3e4}}is=false;t=setTimeout(al,sn)}
+    if(L.st==='in'){L.an=Date.now();if(!L.yk)L.as=L.an}X.koy(m,L,yn)}for(const m of X.MZ){const q=j.m?.[m.id];if(!q?.e||m.s==='ten'||X.fin(m)||W.includes(m)||!X.started(m))continue;if(q.o?.length)OS[m.id]={o:q.o,s:q.s};X.koy(m,L_(m,q),yn)}if(yn.length)X.cnC(yn)}else sn=3e4}catch(x){sn=3e4}}is=false;t=setTimeout(al,sn)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)al()});al();
 // İSTATİSTİK
 const AD={'Ball possession':'Topa sahip olma','Expected goals':'Gol beklentisi (xG)','Big chances':'Net gol fırsatı','Total shots':'Şut','Shots on target':'İsabetli şut','Shots off target':'İsabetsiz şut','Blocked shots':'Bloklanan şut','Corner kicks':'Korner','Fouls':'Faul','Yellow cards':'Sarı kart','Red cards':'Kırmızı kart','Offsides':'Ofsayt','Goalkeeper saves':'Kurtarış','Passes':'Pas','Accurate passes':'İsabetli pas','Free kicks':'Serbest vuruş','Throw-ins':'Taç','Shots inside box':'Ceza sahasından şut','Touches in penalty area':'Rakip ceza sahasında top',

@@ -62,6 +62,9 @@ jobs:
           pip install -q --break-system-packages pillow || true
           node renk.mjs "$RUNNER_TEMP/yeni.json" && mkdir -p "$RUNNER_TEMP/renk" && cp renk.json "$RUNNER_TEMP/renk/"
         continue-on-error: true
+      # öbür kaynaklarda sonucu gelmeyen maçlar
+      - run: node canlison.mjs "$RUNNER_TEMP/yeni.json"
+        continue-on-error: true
       - run: node oran.mjs "$RUNNER_TEMP/yeni.json"
         continue-on-error: true
       - run: |
