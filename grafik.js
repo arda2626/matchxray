@@ -35,6 +35,7 @@ const saha=(m,d)=>{const k=$('ust');if(!k||!window.UST||!window.SAHNE)return;con
 // ücretli kaynağın dakika dakika baskı değeri: öbür iki kaynakta anlatım ya da atak sayısı yoksa
 const ucr=m=>{const q=window.AYRB?.[m.id],g=q?.g;if(!g||g.p.length<3)return null;const v=[Array(91).fill(0),Array(91).fill(0)];let son=0;for(const[d,x]of g.p){const t=Math.min(90,Math.round(d));if(t<1)continue;v[x<0?1:0][t]=Math.abs(x);son=Math.max(son,t)}return{v,o:(q.o?.e||[]).map(i=>[Math.min(90,i[0]),i[1],i[2]]),son,ham:1,bas:0}};
 let id='',z=0,is=0;setInterval(async()=>{const k=$('grf');if(!k||document.hidden||X.view()!=='mac'||X.tab()!=='ozet')return;const m=X.cur();if(id!==m.id){id=m.id;z=0;k.innerHTML='';$('ust').dataset.k=''}
+  {/* değişiklik ve gol bilgisi sonradan gelirse işaretler hemen eklenir */const o=window.AYRB?.[id]?.o,q=id+(o?.l?.length||0)+'.'+(o?.e?.length||0);if(B[id]&&k._q!==q&&k.innerHTML){k._q=q;k.innerHTML=ciz(m,B[id])}}
   if(is||m.s!=='fut'||!X.started(m)||Date.now()-z<(X.fin(m)&&B[id]?36e5:3e4))return;const e_=X.kod(m)&&X.YOL[m.lg],y=X.ssy(m);z=Date.now();is=1;
   try{const d=y&&!(X.fin(m)&&e_)?await window.SK?.al(m).catch(()=>null):null;if(id===m.id){if(d)window.SK.kat(m,d);saha(m,d)}let r=e_?await espn(m).catch(()=>null):null;r??=y?await ss(m).catch(()=>null):null;r??=ucr(m);
   if(X.cur()===m&&id===m.id){if(r){B[id]=r;k.innerHTML=ciz(m,r)}else{/* ayrıntı birkaç saniye sonra gelir */z=Date.now()-24e3;if(B[id])k.innerHTML=ciz(m,B[id])}}}catch(x){}is=0},700)})();
