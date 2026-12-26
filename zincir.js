@@ -78,7 +78,7 @@ async function ciz(k){if(!k)return;if(!D){k.innerHTML='<p class="soft">Yükleniy
   <li><b>Son maçlar da desteklemeli</b>Tahmin, iki takımın son maçlarında, evinde ve deplasmanda ortalama en az %70 tutmuş olmalı.</li>
   <li><b>Haber araştırması</b>Sakat, cezalı, dinlendirme ve son haberlere internetten bakılır. Şüpheli maç, ihtimali yüksek olsa da elenir.</li>
   <li><b>Maç öncesi son kontrol</b>Durum kötüleşirse maç başlamadan vazgeçilir ve bu burada açıkça yazılır.</li>
-  <li><b>Tutarsa devam</b>Sonuç kesinleşince puan artar, güvenilen sıradaki maç yayınlanır.</li>
+  <li><b>Bir günde birden fazla maç olabilir</b>Günlük sınır yok. Maç tutunca puan artar ve xRay aynı gün güvendiği başka maç varsa hemen onu yayınlar.</li>
   <li><b>Tutmazsa durur</b>O gün yenisi yayınlanmaz. Ertesi sabah 1.000 puandan yeni deneme başlar.</li>
   <li><b>Zorla maç yok</b>Güvenilir maç çıkmazsa o gün boş geçer.</li>
   <li><b>Hiçbir sonuç silinmez</b>Tutmayanlar da listede kalır, yayınlanan tahmin sonradan değişmez.</li></ol>
