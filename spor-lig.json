@@ -195,5 +195,19 @@
 "bas:48":["lj","İzlanda Basketbol Úrvalsdeild","🇮🇸","IzlandaUrvalsdeild","bas"],
 "bas:41":["lm","Almanya Kadınlar Basketbol 1. DBBL","🇩🇪","Almanya1DbblWomen","bas"],
 "bas:78":["lq","Romanya Basketbol Liga Națională","🇷🇴","RomanyaLigaNationala","bas"],
-"bas:113":["ls","Bulgaristan NBL","🇧🇬","BulgaristanNbl","bas"]
+"bas:113":["ls","Bulgaristan NBL","🇧🇬","BulgaristanNbl","bas"],
+"rug:16":["lw","Fransa Rugby Top 14","🇫🇷","FransaTop14","rug"],
+"hen:108":["lx","İspanya Kadınlar Hentbol División de Honor","🇪🇸","IspanyaDivisionDeHonorWo","hen"],
+"vol:93":["lz","İtalya Voleybol Kupası","🇮🇹","ItalyaCoppaItaliaA1","vol"],
+"vol:64":["mb","Fransa Voleybol Ligue B","🇫🇷","FransaLigueB","vol"],
+"vol:65":["mf","Fransa Kadınlar Voleybol Ligue A","🇫🇷","FransaLigueAWomen","vol"],
+"vol:158":["mh","İspanya Kadınlar Voleybol Kupası","🇪🇸","IspanyaSuperCupWomen","vol"],
+"vol:146":["mj","Slovakya Kadınlar Voleybol Extraliga","🇸🇰","SlovakyaExtraligaWomen","vol"],
+"vol:77":["mp","Yunanistan Voleybol Ligi","🇬🇷","YunanistanVolleyLeague","vol"],
+"vol:145":["mq","Slovakya Voleybol Extraliga","🇸🇰","SlovakyaExtraliga","vol"],
+"hok:14":["ms","Finlandiya Buz Hokeyi Mestis","🇫🇮","FinlandiyaMestis","hok"],
+"hok:62":["mv","ABD USHL","🇺🇸","AbdUshl","hok"],
+"bas:74":["my","Portekiz LPB","🇵🇹","PortekizLpb","bas"],
+"bas:73":["pk","Polonya Kadınlar BLK","🇵🇱","PolonyaBlkWomen","bas"],
+"bas:61":["mz","Litvanya NKL","🇱🇹","LitvanyaNkl","bas"]
 }
