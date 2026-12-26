@@ -746,7 +746,7 @@ function drawTara(){if(ACL)return;if(sp==='f1'&&(lg!=='home'||!window.F1G))sp='h
   const q=$('find').value.trim(),home=lg==='home',isL=!!LG[lg],kok=['home','old','kup','zin'].includes(lg),l=pool(),left=l.filter(m=>!saved[m.id]?.ai&&!started(m)),n=Math.min(10,left.length),ara=home&&sopen;ksp=sp==='hep'?'mix':sp;
   $('find').hidden=!ara;$('so').setAttribute('aria-expanded',sopen);
   if(view==='tara'){$('up').hidden=kok;$('so').hidden=!home||ara;ttl(home?ara?'Ligler':null:LG[lg]||CT[lg][0]);navs()}
-  requestAnimationFrame(()=>document.documentElement.style.setProperty('--hdh',$('hd').getBoundingClientRect().height+'px'));const sw=kok&&lg!=='zin'&&!ara,ll=isL?SP[SL[lg]][1]:[];$('sps').hidden=!sw;if(sw)$('sps').innerHTML=spc();$('hd').classList.toggle('sw',sw);
+  requestAnimationFrame(()=>document.documentElement.style.setProperty('--hdh',$('hd').getBoundingClientRect().height+'px'));/* maç sayfası yenilenince spor çubuğu orada görünmesin */const sw=(PC||view==='tara')&&kok&&lg!=='zin'&&!ara,ll=isL?SP[SL[lg]][1]:[];$('sps').hidden=!sw;if(sw)$('sps').innerHTML=spc();$('hd').classList.toggle('sw',sw);
   $('lgs').hidden=ll.length<2;if(ll.length>1){$('lgs').innerHTML=lser(ll,lg);seen($('lgs'))}
   $('sbox').hidden=!AI||kok||!l.length;$('scan').disabled=!ready||(!run&&!n);$('scan').textContent=run?'Durdur':!ready?'Yükleniyor':n?(left.length>n?`İlk ${n} maçı tara`:`${n} maçı tara`):'Güncel';
   let h='',one=l[0];
