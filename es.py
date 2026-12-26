@@ -1,33 +1,39 @@
-import os,subprocess,sys
-if not os.environ.get('MXV'):
-    r=subprocess.run('python3 -m venv /tmp/v && /tmp/v/bin/pip install -q playwright && /tmp/v/bin/python -m playwright install --with-deps webkit',shell=True,capture_output=True,text=True)
-    os.environ['MXV']='1';os.execv('/tmp/v/bin/python',['/tmp/v/bin/python',__file__])
-import base64,urllib.request,json,time
-def al(u):
-    t=time.time();s=urllib.request.urlopen(urllib.request.Request('https://matchxray-api.ardarn26.workers.dev'+u,headers={'user-agent':'Mozilla/5.0'}),timeout=40).read();return json.loads(s),round(time.time()-t,2)
-from playwright.sync_api import sync_playwright as P
-with P() as p:
-    b=p.webkit.launch();c=b.new_context(**p.devices['iPhone 11'],timezone_id='Europe/Istanbul',locale='tr-TR');g=c.new_page();n=0;e=[];g.on('pageerror',lambda x:e.append(str(x)[:200]))
-    U=[];g.on('request',lambda r:U.append((time.time(),r.url)) if '/canli?' in r.url else None)
-    def ss():
-        global n
-        s=base64.b64encode(g.screenshot(type='jpeg',quality=45,scale='css')).decode()
-        for j in range(0,len(s),3000):print('MAC SS%d %d %s'%(n,j//3000,s[j:j+3000]))
-        n+=1
-    t=time.time();g.goto('https://matchxray.app/');g.wait_for_function("window.MX&&document.querySelectorAll('#tl button').length>20");print('MAC acilis',round(time.time()-t,1));g.wait_for_timeout(20000)
-    L=json.loads(g.evaluate("JSON.stringify(MX.MZ.filter(m=>MX.lv(m)).map(m=>[m.id,m.s,MX.skor(m).s.join('-'),MX.skor(m).d,MX.skor(m).as?1:0]))"));S={}
-    for x in L:S.setdefault(x[1],[]).append(x)
-    print('MAC canli',{k:len(v) for k,v in S.items()});print('MAC',{k:v[:3] for k,v in S.items() if k not in('fut','ten')});print('MAC istek araligi',[round(U[i+1][0]-U[i][0],1) for i in range(len(U)-1)][:8],U[-1][1][-200:] if U else '')
-    g.evaluate("document.querySelectorAll('dialog[open]').forEach(d=>d.close());document.querySelector('#nav [data-v=cn]').click()");g.wait_for_timeout(1500);ss()
-    for s in('esp','kri','vol','fsl'):
-        if S.get(s):
-            i=S[s][0][0];g.goto('about:blank');g.goto('https://matchxray.app/#m_'+i);g.wait_for_timeout(9000);print('MAC',i,g.evaluate("[document.getElementById('score').textContent,document.getElementById('kick').textContent,[...document.querySelectorAll('#ayr h3,#asd h3')].map(x=>x.textContent),document.getElementById('shb').hidden]"))
-    for x in S.get('fut',[]):
-        if x[4]:
-            i=x[0];g.goto('about:blank');g.goto('https://matchxray.app/#m_'+i);g.wait_for_timeout(9000)
-            if g.evaluate("!document.getElementById('shb').hidden"):g.evaluate("document.getElementById('shb').click()");g.wait_for_timeout(6000);print('MAC',i,g.evaluate("[document.getElementById('snv')?.innerText,document.getElementById('xgu')?.innerText,JSON.stringify(XGH(MX.cur()))]"));ss();break
-    print('MAC hata',e);b.close()
-A=[]
-for i in range(12):
-    j,s=al('/canli?t=1');A.append((round((j['s']-j['z'])/1e3,1),s));time.sleep(2.5)
-print('MAC yas/sure',A,'kullanim',j['n'],'hata',j['h'])
+import os,json,gzip,base64,urllib.request,time,threading
+from concurrent.futures import ThreadPoolExecutor as T
+k=os.environ['ALLSPORTS_KEY'].strip();B='https://prod.api.market/api/v1/recodex/allsportsapi/api/';K=threading.Lock();son=[0];N=[0]
+def al(y):
+    for d in range(4):
+        with K:
+            b=max(time.time(),son[0]+.17);son[0]=b
+        time.sleep(max(0,b-time.time()));N[0]+=1
+        try:
+            s=urllib.request.urlopen(urllib.request.Request(B+y,headers={'x-api-market-key':k,'accept':'application/json','user-agent':'Mozilla/5.0'}),timeout=30).read();return json.loads(s) if s else None
+        except urllib.error.HTTPError as x:
+            if x.code==429:time.sleep(1.5);continue
+            return None
+        except Exception:time.sleep(1)
+    return None
+O={};Lg={17:'en',8:'es',23:'it',35:'de',34:'fr',52:'tr'}
+for u in Lg:
+    S=(al(f'tournament/{u}/seasons') or {}).get('seasons',[]);print('MAC',Lg[u],[(s['id'],s.get('year')) for s in S[:3]])
+    for s in S[:2]:
+        for p in range(0,14):
+            j=al(f"tournament/{u}/season/{s['id']}/matches/last/{p}") or al(f"tournament/{u}/season/{s['id']}/events/last/{p}")
+            E=(j or {}).get('events',[])
+            for e in E:
+                if e['status']['type']=='finished' and e['homeScore'].get('normaltime',e['homeScore'].get('current')) is not None:O[e['id']]=[Lg[u],e['startTimestamp'],e['homeTeam']['id'],e['awayTeam']['id'],e['homeScore'].get('normaltime',e['homeScore'].get('current')),e['awayScore'].get('normaltime',e['awayScore'].get('current')),None,None]
+            if not (j or {}).get('hasNextPage'):break
+    print('MAC',Lg[u],len([1 for v in O.values() if v[0]==Lg[u]]),'soru',N[0],flush=True)
+ID=sorted(O,key=lambda i:-O[i][1])[:3200];t0=time.time()
+def xg(i):
+    if time.time()-t0>430:return
+    j=al(f'match/{i}/statistics')
+    for p in (j or {}).get('statistics',[]):
+        if p['period']=='ALL':
+            for g in p['groups']:
+                for q in g['statisticsItems']:
+                    if q['name']=='Expected goals':O[i][6],O[i][7]=float(q['home']),float(q['away'])
+with T(5) as x:list(x.map(xg,ID))
+print('MAC toplam',len(O),'xg',sum(v[6] is not None for v in O.values()),'soru',N[0])
+b=base64.b64encode(gzip.compress(json.dumps(list(O.values())).encode())).decode()
+for i in range(0,len(b),3000):print('MAC RES',i//3000,b[i:i+3000])
