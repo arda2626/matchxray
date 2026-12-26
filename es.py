@@ -1,23 +1,15 @@
-import subprocess,os,time,json,base64
-if not os.environ.get('MXV'):
-    subprocess.run('python3 -m venv /tmp/v && /tmp/v/bin/pip install -q playwright',shell=True,capture_output=True)
-    os.environ['MXV']='1';os.execv('/tmp/v/bin/python',['/tmp/v/bin/python',__file__])
-from playwright.sync_api import sync_playwright as P
-J="""()=>{const X=MX,m=X.cur(),v=s=>{const x=document.querySelector(s);return !!(x&&x.offsetParent&&x.offsetHeight>4)};return [m.id,(X.LG[m.lg]||m.x?.e||'').slice(0,28),'saha:'+(v('#shn .sns')||v('#shs')?1:0),[...document.querySelectorAll('#shn [data-o]')].map(x=>x.textContent).join('/'),(document.getElementById('sna_')||document.getElementById('syb'))?.innerText.replace(/\\n/g,' / '),'grf:'+document.querySelectorAll('#grf svg rect').length,'ist:'+(v('#ozi .kt')?1:0),'gol:'+(v('#ozg ul')?1:0),'ssy:'+(X.ssy?.(m)?1:0),document.getElementById('score').textContent,[...document.querySelectorAll('[data-t=ozet] h3')].filter(x=>x.offsetParent).map(x=>x.textContent).slice(0,4).join('|')]}"""
-with P() as p:
-    b=p.chromium.launch(channel='chrome')
-    c=b.new_context(viewport={'width':414,'height':1300},timezone_id='Europe/Istanbul',locale='tr-TR');g=c.new_page();e=[]
-    g.goto('https://matchxray.app/?z=%d'%time.time());g.wait_for_timeout(9000)
-    L=g.evaluate("(()=>{const X=MX,o=[],n={};for(const m of X.MZ){if(!X.lv(m)||!/^(fut|ten|vol|hok)$/.test(m.s))continue;const k=m.lg+(m.x?.e||'');n[k]=(n[k]||0)+1;if(n[k]<2)o.push([m.id,m.s,X.kod(m)?1:0])}const s={};return o.sort((a,b)=>b[2]-a[2]).filter(x=>{s[x[1]]=(s[x[1]]||0)+1;return s[x[1]]<=(x[1]==='fut'?42:4)})})()")
-    print('MAC adet',len(L),flush=True);pg=[c.new_page() for _ in range(5)];j=0
-    for q in pg:q.on('pageerror',lambda x:e.append(str(x)[:200]))
-    for n in range(0,len(L),5):
-        q=L[n:n+5]
-        for k,x in enumerate(q):pg[k].goto('https://matchxray.app/?z=%d#m_%s'%(time.time()*1000,x[0]),wait_until='commit')
-        g.wait_for_timeout(11000)
-        for k,x in enumerate(q):
-            try:
-                pg[k].bring_to_front();pg[k].wait_for_timeout(900);pg[k].evaluate("(()=>{const b=document.getElementById('shb');if(b&&!b.hidden)b.click()})()");pg[k].wait_for_timeout(3800);print('MAC',json.dumps(pg[k].evaluate(J),ensure_ascii=False),flush=True)
-                if x[0].startswith(('be-','ln-','AVL','ch-')) and j<3:print('MAC SS_%d '%j+base64.b64encode(pg[k].screenshot(type='jpeg',quality=62)).decode(),flush=True);j+=1
-            except Exception as y:print('MAC HATA',x,str(y)[:120],flush=True)
-    print('MAC hata',set(e))
+import json,urllib.request,datetime,time,re
+def al(u,ham=0):
+    try:
+        t=urllib.request.urlopen(urllib.request.Request(u,headers={'user-agent':'Mozilla/5.0','origin':'https://matchxray.app'}),timeout=30).read().decode();return t if ham else json.loads(t)
+    except Exception as x:return {'hata':str(x)[:150]}
+A='https://matchxray-api.ardarn26.workers.dev';S='https://matchxray.app/';z='?z=%d'%time.time()
+s=al(A+'/sayi');print('MAC bildirim',{k:v for k,v in s.items() if k!='gun'})
+B=al(S+'bildir.json'+z);c=al(A+'/canli');n=time.time();print('MAC veri',B['at'],'servis',c.get('n'),c.get('h'),'429',c.get('q'))
+Y=B.get('SM',{});vol=[l for l,e in Y.items() if e=='🏐'];E=[]
+for m in B['M']:
+    t=datetime.datetime.fromisoformat(m[4].replace('Z','+00:00')).timestamp()
+    if n-6*86400<t<n-4*3600 and m[0] not in B['R'] and not(c['m'].get(m[0]) or {}).get('e'):E.append((m[0],m[4],round((n-t)/3600)))
+print('MAC sonucsuz',len(E),E[:40]);v=[m[0] for m in B['M'] if (m[1] in vol or re.match(r'v[a-z]$',m[1])) and m[0] in B['R']];print('MAC sonuclu voleybol',len(v),'SAKSTI',B['R'].get('vg-SAKSTI-1226'),c['m'].get('vg-SAKSTI-1226'))
+k=al(S+'kupon.json'+z);print('MAC iy',{x:len(re.findall(x,json.dumps(k))) for x in('iy5','iya')})
+a=al(S+'asmac.json'+z);print('MAC ekmac',len(a.get('M',{})) if isinstance(a,dict) else a)
