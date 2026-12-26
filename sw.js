@@ -1,7 +1,7 @@
 // Bildirimler ve hızlı açılış. Sayfa ve maç verisi hep önce internetten alınır, saklanan kopya yalnızca bağlantı yokken gösterilir
 const DP='mx1';
 self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==DP).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
-self.addEventListener('push',e=>{let d={};try{d=e.data.json()}catch(h){}e.waitUntil(self.registration.showNotification(d.t||'MatchXray',{body:d.b||'',icon:'/simge-192.png',badge:'/simge-192.png',lang:'tr',data:{u:/^\/(#m_[A-Za-z0-9-]{4,30})?$/.test(d.u)?d.u:'/'}}))});
+self.addEventListener('push',e=>{let d={};try{d=e.data.json()}catch(h){}e.waitUntil(self.registration.showNotification(d.t||'MatchXray',{body:d.b||'',icon:'/simge-192.png',badge:'/simge-192.png',lang:'tr',data:{u:/^\/(#m_[A-Za-z0-9-]{4,90})?$/.test(d.u)?d.u:'/'}}))});
 self.addEventListener('notificationclick',e=>{e.notification.close();const u=e.notification.data?.u||'/';e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(l=>{const c=l.find(c=>new URL(c.url).pathname==='/');if(c){c.postMessage({ac:u});return c.focus()}return self.clients.openWindow(u)}))});
 const koy=async(k,r)=>{if(r.ok&&r.type==='basic'){const c=await caches.open(DP);await c.put(k,r)}};
 self.addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url);if(q.method!=='GET'||u.origin!==location.origin||q.headers.has('range'))return;
