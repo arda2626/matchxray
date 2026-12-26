@@ -86,7 +86,7 @@ jobs:
       - run: node ekmac.mjs && mkdir -p "$RUNNER_TEMP/ekmac" && cp ekmac.js ekmac.json "$RUNNER_TEMP/ekmac/"
         continue-on-error: true
       # öbür kaynaklarda olmayan maçlar ve yeni sporlar (e-spor, kriket, futsal, dart...)
-      - run: node asmac.mjs && [ -f asmac.js ] && mkdir -p "$RUNNER_TEMP/asmac" && cp asmac.js asmac.json asid.json "$RUNNER_TEMP/asmac/"
+      - run: node asmac.mjs && [ -f asmac.js ] && mkdir -p "$RUNNER_TEMP/asmac" && cp asmac.js asmac.json asid.json aslist.json "$RUNNER_TEMP/asmac/"
         continue-on-error: true
         timeout-minutes: 8
         env:
@@ -131,7 +131,7 @@ jobs:
             CHROME=$(command -v google-chrome || command -v chromium) timeout 180 node kart.mjs || echo "::warning::paylaşım resimleri çizilemedi"
             node yarisma.mjs || true
             node site.mjs
-            git add 404.html canli-skor $(ls renk.json yarisma.json yarisma.js 2>/dev/null) tahmin takim maclar puan-durumu istatistik karne nasil-calisir robots.txt dunya.json dunya-lig.json $(ls spor.json spor-lig.json f1.js 2>/dev/null) kupon.json $(ls zincir.json net.json oyuncu.json 2>/dev/null) telegram-botu widget sinav.json takim.json kral.json veri.js gecmis.json bildir.json ara.json saha.js yer.json m.css tenis.js tenis-guc.json $(ls ekmac.js ekmac.json asmac.js asmac.json asid.json 2>/dev/null) ist.js ist-ham.json m kart sitemap.xml $(ls rss.xml 2>/dev/null) && git commit -qm "Günlük maç verisi"
+            git add 404.html canli-skor $(ls renk.json yarisma.json yarisma.js 2>/dev/null) tahmin takim maclar puan-durumu istatistik karne nasil-calisir robots.txt dunya.json dunya-lig.json $(ls spor.json spor-lig.json f1.js 2>/dev/null) kupon.json $(ls zincir.json net.json oyuncu.json 2>/dev/null) telegram-botu widget sinav.json takim.json kral.json veri.js gecmis.json bildir.json ara.json saha.js yer.json m.css tenis.js tenis-guc.json $(ls ekmac.js ekmac.json asmac.js asmac.json asid.json aslist.json 2>/dev/null) ist.js ist-ham.json m kart sitemap.xml $(ls rss.xml 2>/dev/null) && git commit -qm "Günlük maç verisi"
             git push && { sleep 60; node indexnow.mjs || true; exit 0; }
             sleep 5
           done
