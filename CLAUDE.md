@@ -7,6 +7,7 @@ Kod: `index.html` içinde `CNK`, `cnPiy`, `window.CNTAH`.
 - Çok eminse taraf yazılır: "kazanır" en az %85, "yenilmez" en az %90. Varsa yanına ikinci piyasa eklenir.
 - Emin değilse alternatif piyasa: ilk yarı, gol alt/üst, karşılıklı gol, handikap, toplam sayı (en az %72).
 - Yeterli güven yoksa tahmin gösterilmez. Zorlama tahmin yok, sürekli aynı kalıp yok.
+- Handikap ve toplam sayı çizgisi her sporda canlı skora göre kayar, beklenen sonuca yakın kalır (basketbol 5, NFL 3,5 sayı, hokey 1, futbol 1,5 gol). Bahis sitelerinin canlıda açmayacağı çizgi yazılmaz.
 - Korner ve kart yalnızca canlı verisi olduğunda eklenir. Yüzde uydurulmaz.
 
 ## Arayüz
