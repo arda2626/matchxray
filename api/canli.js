@@ -26,7 +26,7 @@ const oyunlar=P=>{const l=[];for(const t of P)for(const g of t.games||[])l.push(
 // büyük liglerin kaynaktaki numarası; eşleşme yine takım adı ve saatle doğrulanır
 const LIG={en:17,es:8,it:23,de:35,fr:34,tr:52,cl:7,ue:679,ch:18,nl:37,pt:238,be:38,sc:36,gr:185,sa:955,nb:132,el:138,nf:9464,nh:234};
 export class Canli{
-  constructor(K){this.K=K;this.z=0;this.L={};this.T=[];this.D=new Map;this.A=new Map;this.tz=0;K.q('CREATE TABLE IF NOT EXISTS asm(m TEXT PRIMARY KEY,a INTEGER,s TEXT,c INTEGER,n INTEGER,z INTEGER,t INTEGER)');K.q('CREATE TABLE IF NOT EXISTS asb(m TEXT PRIMARY KEY,v TEXT,t INTEGER)');K.q('CREATE TABLE IF NOT EXISTS asl(l TEXT PRIMARY KEY,u INTEGER)');K.q('CREATE TABLE IF NOT EXISTS asa(g TEXT PRIMARY KEY,n INTEGER,z INTEGER)')}
+  constructor(K){this.K=K;this.z=0;this.L={};this.T=[];this.D=new Map;this.A=new Map;this.tz=0;K.kur('asm(m TEXT PRIMARY KEY,a INTEGER,s TEXT,c INTEGER,n INTEGER,z INTEGER,t INTEGER)');K.kur('asb(m TEXT PRIMARY KEY,v TEXT,t INTEGER)');K.kur('asl(l TEXT PRIMARY KEY,u INTEGER)');K.kur('asa(g TEXT PRIMARY KEY,n INTEGER,z INTEGER)')}
   anahtar(k){this.K.ayar('ask',k);this.K.ayar('asdur',0);this.hata=0}
   // kullanım on soruda bir yazılır; yeniden başlarsa eksik sayılmasın diye on eklenir
   say(){const g=new Date().toISOString().slice(0,10);if(this.g!==g){const[a,b]=String(this.K.ayar('assay')||'').split(':');this.g=g;this.n=a===g?+b+10:0}this.n++;if(this.n%10===1)this.K.ayar('assay',g+':'+this.n);return this.n}
