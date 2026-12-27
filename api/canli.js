@@ -43,7 +43,7 @@ export class Canli{
   // canlı listeyi sorar; aynı spor en sık 2,5 saniyede (futbol 5) bir sorulur, arada son liste kullanılır
   async liste(s){this.H??={};const h=this.H[s];if(h&&(h.p||Date.now()-h.z<Math.max(this.aralik(),/fut|ame|bey/.test(s)?5e3:0)-100))return h.p||h.l;const c=this.H[s]={z:Date.now(),l:h?.l||null,o:h?.o||0};c.p=this.sor(s==='ten'?'tennis/events/live':YOL[s]+'matches/live').then(j=>{c.p=null;if(!Array.isArray(j?.events))return this.yok?[]:null;c.l=j.events;c.o=Date.now();return c.l}).catch(()=>{c.p=null;return null});return c.p}
   async yenile(ten){if(this.is)return this.is;const ar=this.aralik();if(Date.now()-this.z<ar&&(!ten||Date.now()-this.tz<ar))return;return this.is=this.yenile_(ten).catch(h=>console.log('canli '+h)).finally(()=>{this.is=null})}
-  async yenile_(ten){const n=Date.now(),V=await this.K.veri();this.z=n;const B=new Set(this.K.q('SELECT m FROM asb').map(r=>r.m)),G={};for(const m of[...V.M,...(V.AZ||[])]){const s=sporu(V,m[1]),t=+new Date(m[4]);if(s&&n>t-3*6e4&&n<t+SURE[s]*36e5&&!B.has(m[0]))(G[s]??=[]).push(m)}
+  async yenile_(ten){const n=Date.now(),V=await this.K.veri();this.z=n;const B=new Set(this.K.q('SELECT m,v,t FROM asb').map(r=>r.m)),G={};for(const m of[...V.M,...(V.AZ||[])]){const s=sporu(V,m[1]),t=+new Date(m[4]);if(s&&n>t-3*6e4&&n<t+SURE[s]*36e5&&!B.has(m[0]))(G[s]??=[]).push(m)}
     // takip edilen SportScore maçları da ada ve saate göre eşleştirilir (yalnızca bildirim için)
     if(this.XM&&n-this.xt<18e4)for(const[i,s,h,a,z]of this.XM){const t=+new Date(z);if(n<t-18e4||n>t+(SURE[s]||6)*36e5||B.has(i))continue;V.T['~'+i+'h']=h;V.T['~'+i+'a']=a;(G[s]??=[]).push([i,'','~'+i+'h','~'+i+'a',z])}
     const E=Object.fromEntries(this.K.q('SELECT m,a,s,c,n,z FROM asm').map(r=>[r.m,r])),Y={};this.kac=Object.keys(G).length+(ten?1:0);if(ten)this.tz=n;
@@ -60,7 +60,7 @@ export class Canli{
   lig(l,e){if(!l)return;const u=e.tournament?.uniqueTournament?.id;if(u)this.K.q('INSERT OR REPLACE INTO asl VALUES(?,?)',l,u)}
   // SONUCU GELMEYENLER: maç bittiği hâlde listemizde sonucu yoksa o günün programından bulunur. Lig biliniyorsa tek soru yeter; bilinmiyorsa o sporun günü bir kez taranır.
   // Her çağrıda tek gün işlenir, bulunamayan gün 20 dakika, 1, 3 ve 8 saat sonra yeniden denenir. Futbolda yalnızca ligi bilinenler sorulur (günde yüzlerce turnuva var)
-  async tamamla(){const n=Date.now(),V=await this.K.veri(),B=new Set(this.K.q('SELECT m FROM asb').map(r=>r.m)),LG=Object.fromEntries(this.K.q('SELECT l,u FROM asl').map(r=>[r.l,r.u])),D=Object.fromEntries(this.K.q('SELECT g,n,z FROM asa').map(r=>[r.g,r])),G={};
+  async tamamla(){const n=Date.now(),V=await this.K.veri(),B=new Set(this.K.q('SELECT m,v,t FROM asb').map(r=>r.m)),LG=Object.fromEntries(this.K.q('SELECT l,u FROM asl').map(r=>[r.l,r.u])),D=Object.fromEntries(this.K.q('SELECT g,n,z FROM asa').map(r=>[r.g,r])),G={};
     for(const m of[...V.M,...(V.AZ||[])]){const s=sporu(V,m[1]),t=+new Date(m[4]);if(!s||V.R?.[m[0]]||B.has(m[0])||this.L[m[0]]||n<t+2.2*36e5||n>t+4*864e5||s==='fut'&&!LG[m[1]])continue;(G[s+' '+m[4].slice(0,10)]??=[]).push(m)}
     const k=Object.keys(G).find(g=>!D[g]||D[g].n<6&&n-D[g].z>[12e5,12e5,36e5,108e5,288e5,288e5][D[g].n]);if(!k)return 0;this.K.q('INSERT INTO asa VALUES(?,1,?) ON CONFLICT(g) DO UPDATE SET n=n+1,z=excluded.z',k,n);
     const[s,g]=k.split(' '),[y,a,d]=g.split('-').map(Number),W=new Set(G[k]),gun=async u=>{const E=(await this.sor(`${YOL[s]}tournament/${u}/schedules/${d}/${a}/${y}`,1).catch(()=>null))?.events||[];
