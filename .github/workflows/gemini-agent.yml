@@ -13,7 +13,6 @@ permissions:
 
 jobs:
   run-gemini:
-    # Yalnızca repo sahibi komut verdiğinde ve mesajda @gemini geçtiğinde çalışır
     if: |
       github.actor == github.repository_owner &&
       (
@@ -38,6 +37,7 @@ jobs:
       - name: Gemini Ajanını Çalıştır
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
           ISSUE_TITLE: ${{ github.event.issue.title }}
           ISSUE_BODY: ${{ github.event.issue.body }}
@@ -68,5 +68,3 @@ jobs:
           else
             gh issue comment "$ISSUE_NUMBER" --body "Kod tabanında herhangi bir değişiklik yapılmadı."
           fi
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
