@@ -1,0 +1,72 @@
+name: Gemini Coding Agent
+
+on:
+  issues:
+    types: [opened, edited]
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  run-gemini:
+    # Yalnızca repo sahibi komut verdiğinde ve mesajda @gemini geçtiğinde çalışır
+    if: |
+      github.actor == github.repository_owner &&
+      (
+        (github.event_name == 'issues' && contains(github.event.issue.body, '@gemini')) ||
+        (github.event_name == 'issue_comment' && contains(github.event.comment.body, '@gemini'))
+      )
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Gemini CLI kur
+        run: npm install -g @google/gemini-cli
+
+      - name: Gemini Ajanını Çalıştır
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          COMMENT_BODY: ${{ github.event.comment.body }}
+        run: |
+          BRANCH="gemini/issue-${ISSUE_NUMBER}-$(date +%s)"
+          git config user.name "Gemini Agent"
+          git config user.email "gemini-agent@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+
+          PROMPT="Sen Matchxray.app projesinde çalışan uzman bir geliştiricisin. Mevcut kod yapısını ve tasarım kurallarını bozmadan aşağıdaki GitHub Issue görevini kod tabanında doğrudan uygula:
+
+          Başlık: $ISSUE_TITLE
+          Açıklama: $ISSUE_BODY
+          Son Yorum: $COMMENT_BODY"
+
+          gemini -p "$PROMPT" --yolo
+
+          if [ -n "$(git status --porcelain)" ]; then
+            git add -A
+            git commit -m "fix: Gemini ajanı tarafından #${ISSUE_NUMBER} çözüldü"
+            git push -u origin "$BRANCH"
+            gh pr create \
+              --title "Fix #${ISSUE_NUMBER}: ${ISSUE_TITLE}" \
+              --body "Gemini arka plan ajanı tarafından #${ISSUE_NUMBER} numaralı görev için otomatik oluşturuldu." \
+              --base main \
+              --head "$BRANCH"
+          else
+            gh issue comment "$ISSUE_NUMBER" --body "Kod tabanında herhangi bir değişiklik yapılmadı."
+          fi
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
