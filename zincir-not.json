@@ -4,11 +4,13 @@
 "be-BRUCHA":{"k":"d0","o":"uygun","n":"Club Brugge'de tek eksik var, evinde güçlü. Charleroi son dört lig maçında kazanamadı.","kaynak":["bet-experts.nl","lokaalnieuws.online"],"at":1798215916170},
 "be-STAUSG":{"k":"d2","o":"uygun","n":"Union bu sezon ligde yenilmedi, yedi deplasmanın yedisini kazandı. Standard'ın savunması ve hücumu eksik.","kaynak":["pensebet.com","fotmob.com"],"at":1798215916170},
 "HULLFC":{"k":"d2","o":"riskli","n":"Hull lige döndüğünden beri evinde yenilmedi, Liverpool'da Araujo cezalı, Van Dijk şüpheli.","kaynak":["liverpoolfc.com","express-gazette.com"],"at":1798215916170},
-"sc-HEAHIB":{"k":"o1","o":"uygun","n":"Hearts bu sezon her lig maçında gol attı ve 50 golle ligin en golcü takımı. Hibernian son 12 maçının 10'unda gol buldu.","kaynak":["sportsmole.co.uk","squawka.com"],"at":1798271007848},
-"COVCFC":{"k":"o1","o":"uygun","n":"Coventry son 11 lig maçının yalnızca birinde gol yemedi. Chelsea'nin son beş maçının hepsinde en az iki gol vardı.","kaynak":["khelnow.com","readchelsea.com"],"at":1798271007848},
-"CRYARS":{"k":"o1","o":"uygun","n":"Palace 16 lig maçında 38 gol yedi. Arsenal son altı lig maçının hepsinde gol yedi. Mateta ve Saka yok.","kaynak":["sportsmole.co.uk","thefalse9.com"],"at":1798289027967},
+"sc-HEAHIB":{"k":"o1","o":"uygun","n":"Hearts bu sezon her lig maçında gol attı ve 50 golle ligin en golcü takımı. Hibernian son 12 maçının 10'unda gol buldu.","kaynak":["sportsmole.co.uk","squawka.com","aol.ca"],"at":1798357385165},
+"COVCFC":{"k":"o1","o":"uygun","n":"Coventry son 11 lig maçının yalnızca birinde gol yemedi. Chelsea'de Colwill cezalı, James ve Hato yok; Palmer ile João Pedro'nun dönmesi bekleniyor.","kaynak":["khelnow.com","thefalse9.com"],"at":1798357385165},
+"CRYARS":{"k":"o1","o":"uygun","n":"Palace 16 lig maçında 38 gol yedi. Arsenal son altı lig maçının hepsinde gol yedi. Mateta yok, Saka'nın oynaması zor.","kaynak":["sportsmole.co.uk","thefalse9.com","cpfc.co.uk"],"at":1798357385165},
 "MUNNFO":{"k":"o1","o":"riskli","n":"United'da Sesko yok, Mbeumo şüpheli. Forest'ta Wood yok. İki takımın da hücumu eksik.","kaynak":["sportsmole.co.uk","khelnow.com"],"at":1798289027967},
 "be-GNKLOM":{"k":"o1","o":"riskli","n":"Genk'in golcüsü Durosinmi tam hazır değil, ilk 11'de beklenmiyor. Gol beklentisini destekleyen yeterli haber yok.","kaynak":["voetbalfocus.be","voetbalprimeur.be"],"at":1798289027967},
 "be-GENANT":{"k":"o1","o":"riskli","n":"Gent'te Goore ve Delorge'un durumu belirsiz, Burgess ve Ngom yok. Yeterli haber bulunamadı.","kaynak":["voetbalfocus.be","voetbalprimeur.be"],"at":1798289027967},
-"be-MECZUL":{"k":"o1","o":"uygun","n":"Zulte Waregem 8 Kasım'dan beri ligde yenilmiyor ve hızlı hücumlarıyla tehlikeli. Mechelen'de çok sakat var.","kaynak":["voetbalkrant.com","radioreflex.be"],"at":1798313046999}
+"be-MECZUL":{"k":"o1","o":"uygun","n":"Zulte Waregem 8 Kasım'dan beri ligde yenilmiyor ve hızlı hücumlarıyla tehlikeli. Mechelen'de çok sakat var.","kaynak":["voetbalkrant.com","radioreflex.be"],"at":1798357385165},
+"pt-STCEST":{"k":"d0","o":"riskli","n":"Santa Clara evindeki son üç lig maçını kazanamadı. Estrela, iki takımın son üç maçında yenilmedi.","kaynak":["diadejogo.pt"],"at":1798357385165},
+"pt-GILARO":{"k":"d0","o":"riskli","n":"Arouca, Gil Vicente'ye karşı son 19 maçta yenilmedi. Gil Vicente evindeki son altı lig maçının yalnızca birini kazandı.","kaynak":["sportsmole.co.uk"],"at":1798357385165}
 }
