@@ -26,45 +26,23 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Node.js kur
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-
-      - name: Gemini CLI kur
-        run: npm install -g @google/gemini-cli
-
       - name: Gemini Ajanını Çalıştır
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          ISSUE_NUMBER: ${{ github.event.issue.number }}
-          ISSUE_TITLE: ${{ github.event.issue.title }}
-          ISSUE_BODY: ${{ github.event.issue.body }}
-          COMMENT_BODY: ${{ github.event.comment.body }}
-        run: |
-          BRANCH="gemini/issue-${ISSUE_NUMBER}-$(date +%s)"
-          git config user.name "Gemini Agent"
-          git config user.email "gemini-agent@users.noreply.github.com"
-          git checkout -b "$BRANCH"
+        uses: google-github-actions/run-gemini-cli@v0
+        with:
+          gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          settings: |
+            {
+              "general": {
+                "previewFeatures": true
+              }
+            }
+          prompt: |
+            Sen Matchxray.app projesinde çalışan uzman bir geliştiricisin.
+            Mevcut kod yapısını ve tasarım dilini bozmadan aşağıdaki GitHub Issue görevini doğrudan kod tabanında uygula:
 
-          PROMPT="Sen Matchxray.app projesinde çalışan uzman bir geliştiricisin. Mevcut kod yapısını ve tasarım kurallarını bozmadan aşağıdaki GitHub Issue görevini kod tabanında doğrudan uygula:
+            Issue #${{ github.event.issue.number }}: ${{ github.event.issue.title }}
+            Açıklama: ${{ github.event.issue.body }}
+            Son Yorum: ${{ github.event.comment.body }}
 
-          Başlık: $ISSUE_TITLE
-          Açıklama: $ISSUE_BODY
-          Son Yorum: $COMMENT_BODY"
-
-          gemini -p "$PROMPT" --yolo
-
-          if [ -n "$(git status --porcelain)" ]; then
-            git add -A
-            git commit -m "fix: Gemini ajanı tarafından #${ISSUE_NUMBER} çözüldü"
-            git push -u origin "$BRANCH"
-            gh pr create \
-              --title "Fix #${ISSUE_NUMBER}: ${ISSUE_TITLE}" \
-              --body "Gemini arka plan ajanı tarafından #${ISSUE_NUMBER} numaralı görev için otomatik oluşturuldu." \
-              --base main \
-              --head "$BRANCH"
-          else
-            gh issue comment "$ISSUE_NUMBER" --body "Kod tabanında herhangi bir değişiklik yapılmadı."
-          fi
+            İşlemi tamamladıktan sonra değişiklikleri yeni bir branch'e commit/push et ve main dalına Pull Request aç.
