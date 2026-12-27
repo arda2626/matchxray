@@ -373,3 +373,10 @@ body::before{height:460px;background:radial-gradient(90% 60% at 12% -8%,#4fdcf12
 .kbc .kbn{margin-top:6px;color:#c9d3e2}
 .kbc{box-sizing:border-box}.kbc>span{flex:1 1 0!important;min-width:0!important;width:auto!important}.kbc>em{flex:none!important;margin:0!important;padding:0!important;width:auto!important}
 .kbr{margin-top:2px!important;padding-top:4px!important;padding-bottom:4px!important}
+
+/* İLK İZLENİM VE GÜVEN (27 Aralık 2026): tek cümlelik tanıtım, karne çubuğu, neden MatchXray */
+#dgr{padding:14px 0 0}#dgr h1{font-size:clamp(21px,5.9vw,28px);line-height:1.15;letter-spacing:-.03em;font-weight:800;text-wrap:balance}#dgr p{margin-top:5px;font-size:15px;line-height:1.35;color:#a7b4c3}
+.khr .cub{display:flex;gap:4px;margin:14px 0 10px;font-size:13.5px;font-weight:700;line-height:1}.khr .cub i,.khr .cub u{padding:9px 6px;border-radius:9px;font-style:normal;text-decoration:none;white-space:nowrap;text-align:center}.khr .cub i{background:#35e9ff;color:#04181d}.khr .cub u{min-width:34px;background:#ff8a783d;color:#ffc2b8}.khr em{display:block;font-style:normal;font-size:14px;font-weight:600;color:#8fe9f6}
+.ndn{margin:26px 0 0}.ndn h2{font-size:21px;font-weight:800;letter-spacing:-.025em;margin:0 0 10px}.ndn p{font-size:15px;line-height:1.55;color:#a7b4c3;margin:0 0 10px}.ndn p a{color:#8fe9f6}.yn_ a{display:block;padding:13px 16px;border-radius:16px;background:#11151d;text-decoration:none;color:inherit}.yn_ a+a{margin-top:7px}.yn_ b{display:block;font-size:16px;line-height:1.3}.yn_ small{display:block;margin-top:2px;font-size:14px;line-height:1.35;color:#a7b4c3}
+html:not(.pc) body:is([data-v=mac],[data-v=takim]) #ndnA{display:none}
+body[data-v]:not([data-v=tara]) #dgr{display:none}#ttl:not(.lo){font-weight:800}
