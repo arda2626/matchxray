@@ -1,7 +1,8 @@
-import urllib.request,json
+import urllib.request,time
 B='https://matchxray-api.ardarn26.workers.dev'
-for p in ['/sayi','/sonuc','/push/anahtar','/grafik?id=x','/canli?s=fut','/as/fut','/saglik','/']:
+print('MAC',time.strftime('%H:%M:%S',time.gmtime()))
+for p in ['/sayi','/sonuc','/canli']:
     r=urllib.request.Request(B+p,headers={'origin':'https://matchxray.app','user-agent':'Mozilla/5.0'})
     try:
-        x=urllib.request.urlopen(r,timeout=20);print('MAC',p,x.status,x.read().decode()[:160].replace('\n',' '))
+        x=urllib.request.urlopen(r,timeout=20);b=x.read().decode();print('MAC',p,x.status,len(b),b[:1500 if p=='/sayi' else 200].replace('\n',' '))
     except Exception as e:print('MAC',p,e,getattr(e,'read',lambda:b'')()[:200])
