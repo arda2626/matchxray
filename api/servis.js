@@ -14,8 +14,8 @@ export async function kim(b,token){const[t,...r]=String(b||'').split(':'),v=r.jo
   return null}
 export const gizli=async t=>hex(await hmac(t,'webhook')).slice(0,40);
 // KISA HAFIZA: aynı açık soru birkaç saniye içinde yeniden gelirse kayıt nesnesi uyandırılmaz (ücretsiz günlük süre sınırı var). Kayıt nesnesi cevap veremezse son bilinen cevap verilir
-const HZ=new Map(),SUR={'/canli':2e3,'/detay':5e3,'/ayrinti':5e3,'/sonuc':2e4,'/grafik':15e3,'/sayi':3e4};
-const kisa=async(y,k,al)=>{const n=Date.now(),b=HZ.get(k);if(b&&n-b.t<SUR[y])return b.v;try{const v=await al();HZ.delete(k);HZ.set(k,{t:n,v});if(HZ.size>150)HZ.delete(HZ.keys().next().value);return v}catch(h){if(b&&n-b.t<9e5)return b.v;throw h}};
+const HZ=new Map(),HSN={'/canli':2e3,'/detay':5e3,'/ayrinti':5e3,'/sonuc':2e4,'/grafik':15e3,'/sayi':3e4};
+const kisa=async(y,k,al)=>{const n=Date.now(),b=HZ.get(k);if(b&&n-b.t<HSN[y])return b.v;try{const v=await al();HZ.delete(k);HZ.set(k,{t:n,v});if(HZ.size>150)HZ.delete(HZ.keys().next().value);return v}catch(h){if(b&&n-b.t<9e5)return b.v;throw h}};
 export default{
   async fetch(r,env){try{return await this.cevapla(r,env)}catch(h){const m=String(h?.message||h);console.log('hata '+m);return yaz({hata:'Şu an cevap veremiyorum, birazdan yeniden dene.',neden:/exceeded|limit|free/i.test(m)?m.slice(0,120):'iç hata'},503,r.headers.get('origin'))}},
   async cevapla(r,env){const o=r.headers.get('origin');if(r.method==='OPTIONS')return yaz({},200,o);const u=new URL(r.url);
