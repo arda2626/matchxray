@@ -1,0 +1,23 @@
+# MatchXray: ajan kuralları
+
+İki ana eksen: canlı tahmin mantığı ve modern arayüz. Her değişiklik bunların üzerine kurulur, birini düzeltirken öbürünü bozmaz.
+
+## Canlı tahmin
+Kod: `index.html` içinde `CNK`, `cnPiy`, `window.CNTAH`.
+- Çok eminse taraf yazılır: "kazanır" en az %85, "yenilmez" en az %90. Varsa yanına ikinci piyasa eklenir.
+- Emin değilse alternatif piyasa: ilk yarı, gol alt/üst, karşılıklı gol, handikap, toplam sayı (en az %72).
+- Yeterli güven yoksa tahmin gösterilmez. Zorlama tahmin yok, sürekli aynı kalıp yok.
+- Korner ve kart yalnızca canlı verisi olduğunda eklenir. Yüzde uydurulmaz.
+
+## Arayüz
+Kod: `yeni.css` (`duzen.css`'ten sonra, `pc.css`'ten önce yüklenir), `index.html`, `secki.js`.
+- Koyu tema, mobil öncelik, dokunma alanı en az 44 px.
+- Kartlar kısa kalır: açıklama cümlesi ve tekrar eden bilgi eklenmez.
+- Dolu rozet yalnızca yüksek yüzdede. Seçki camgöbeği, Yüksek ihtimal yeşil, Zor denemeler kehribar.
+- Hareketler hafif olur, `prefers-reduced-motion` ayarına uyar.
+
+## Çalışma düzeni
+- Görünüm ve mantık değişikliği yayından önce kullanıcıya gösterilir.
+- Yayından önce `node kontrol.mjs` çalıştırılır, 390 px ekranda bakılır.
+- `yeni.css` veya `secki.js` değişince `index.html` içindeki `?v=` sayısı artırılır.
+- `veri.js` ve diğer üretilen veriler elle değiştirilmez. Gizli anahtar hiçbir dosyaya yazılmaz.
