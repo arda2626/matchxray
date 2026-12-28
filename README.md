@@ -4,13 +4,14 @@
 
 **Site:** https://matchxray.app
 
-- [Bugünkü maç tahminleri](https://matchxray.app/tahmin/bugun/)
+- [Bugünkü maç tahminleri](https://matchxray.app/bugunku-mac-tahminleri/)
 - [Bugünün en yüksek ihtimalli tahminleri](https://matchxray.app/tahmin/en-guvenli/)
 - [Canlı skor](https://matchxray.app/canli-skor/)
 - [Puan durumları](https://matchxray.app/puan-durumu/)
 - [xRay ne biliyor? Açık karne](https://matchxray.app/karne/)
 - [Nasıl hesaplanıyor?](https://matchxray.app/nasil-calisir/)
 - [Telegram botu](https://matchxray.app/telegram-botu/) ve [günlük kanal](https://t.me/matchxray)
+- [Ücretsiz maç widget'ı](https://matchxray.app/widget/) — maç programını başka sitelere eklemek için
 
 ## xRay nedir?
 
