@@ -46,7 +46,9 @@ jobs:
   guncelle:
     needs: bak
     if: ${{ needs.bak.outputs.calis == '1' }}
-    concurrency: kanal
+    concurrency:
+      group: kanal
+      cancel-in-progress: true
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
