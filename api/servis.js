@@ -19,7 +19,19 @@ const kisa=async(y,k,al)=>{const n=Date.now(),b=HZ.get(k);if(b&&n-b.t<HSN[y])ret
 export default{
   async fetch(r,env){try{return await this.cevapla(r,env)}catch(h){const m=String(h?.message||h);console.log('hata '+m);return yaz({hata:'Şu an cevap veremiyorum, birazdan yeniden dene.',neden:/exceeded|limit|free/i.test(m)?m.slice(0,120):'iç hata'},503,r.headers.get('origin'))}},
   async cevapla(r,env){const o=r.headers.get('origin');if(r.method==='OPTIONS')return yaz({},200,o);const u=new URL(r.url);
-    if(u.pathname==='/')return yaz({ad:'MatchXray',hazir:!!env.BOT_TOKEN},200,o);
+    if(u.pathname==='/')return yaz({ad:'MatchXray',hazir:!!env.BOT_TOKEN,apisport:!!env.APISPORT_KEY},200,o);
+    // APISport: anahtar yalnızca Worker secret olarak saklanır. Şimdilik dokümanda kesin tanımlı /sports uç noktası.
+    if(u.pathname==='/apisport/sports'){
+      if(!env.APISPORT_KEY)return yaz({hata:'APISPORT_KEY secret tanımlı değil'},503,o);
+      const q=await fetch('https://api.apisport.online/api/v1/sports',{headers:{'x-api-key':env.APISPORT_KEY,accept:'application/json'},signal:AbortSignal.timeout(10000),cf:{cacheTtl:60,cacheEverything:true}}).catch(()=>null);
+      if(!q)return yaz({hata:'APISport kaynağına ulaşılamadı'},502,o);
+      const data=await q.json().catch(()=>null);
+      if(!q.ok)return yaz({hata:'APISport isteği başarısız',kaynakDurum:q.status,detay:data?.message||data?.error||null},q.status===401||q.status===403?502:q.status,o);
+      const h=new Headers(yaz({},200,o).headers);
+      for(const k of ['x-ratelimit-limit','x-ratelimit-remaining','x-quota-limit','x-quota-remaining']){const v=q.headers.get(k);if(v)h.set(k,v)}
+      h.set('cache-control','public, max-age=60');
+      return new Response(JSON.stringify(data),{status:200,headers:h});
+    }
     if(+(r.headers.get('content-length')||0)>8192)return yaz({hata:'çok büyük'},413,o);
     const g=r.method==='POST'?await r.text():'';if(g.length>8192)return yaz({hata:'çok büyük'},413,o);let d=null;if(g)try{d=JSON.parse(g)}catch(e){return yaz({hata:'biçim'},400,o)}
     const K=env.KAYIT.get(env.KAYIT.idFromName('ana'));let y;
