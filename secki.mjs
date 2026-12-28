@@ -63,6 +63,12 @@ function kur(L){const X=[];for(const m of L){const P=IST.P?.[m.id];for(const[k,p
 if(process.argv[1]?.endsWith('secki.mjs')){
   const M=maclar(V).filter(m=>m.s==='fut'&&BILINEN.has(m.lg)&&V.PZ?.[m.id]&&!V.R[m.id]&&m.t>now+30*6e4&&!(NOT[m.id]?.o==='riskli'&&now-NOT[m.id].at<48*36e5));let yeni=0,son=0;
   // günü başlayan seçki bir daha değişmez, silinmez
-  for(let i=0;i<4;i++){const g=gun(now+i*GUN);if(g<=bu&&E.G[g])continue;const o=kur(M.filter(m=>gun(m.t)===g));if(o.length){E.G[g]=o;yeni+=o.length}else if(g>bu)delete E.G[g];else E.G[g]=[]}
+  for(let i=0;i<4;i++){const g=gun(now+i*GUN);
+    // Geçmiş günler değişmez. Bugün yalnızca gerçekten doluysa kilitlenir;
+    // boş kayıt, veri/odds sonradan geldiğinde yeniden denenebilmelidir.
+    if(g<bu&&E.G[g]||g===bu&&E.G[g]?.length)continue;
+    const o=kur(M.filter(m=>gun(m.t)===g));
+    if(o.length){E.G[g]=o;yeni+=o.length}else if(g>bu)delete E.G[g];else E.G[g]=[]
+  }
   for(const g in E.G)for(const o of E.G[g]){if(o.s!=null||o.t>now-100*6e4)continue;const R=V.R[o.id],m=V.M.find(m=>m[0]===o.id);if(!R){if(now-o.t>6*GUN)o.s=-1;continue}let iy=null;if(/^[ihf]/.test(o.k)&&m)iy=await iyBul(V,m,SH[o.id]?.e);const s=sonuc(o.k,R,iy,IST.S?.[o.id]);if(s==null){if(now-o.t>6*GUN)o.s=-1;continue}o.s=s?1:0;o.R=R.slice(0,2);son++}
   writeFileSync(F,'{"G":{\n'+Object.keys(E.G).sort().map(g=>JSON.stringify(g)+':'+JSON.stringify(E.G[g])).join(',\n')+'\n}}\n');console.log(`seçki: ${yeni} yeni, ${son} sonuç`)}
