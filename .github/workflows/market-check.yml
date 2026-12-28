@@ -9,6 +9,8 @@ on:
       - 'paylas.mjs'
       - 'secki.mjs'
       - 'secki.js'
+      - 'check-html.mjs'
+      - 'index.html'
       - 'sporlar.mjs'
       - 'dunya.mjs'
       - 'market-secim.mjs'
