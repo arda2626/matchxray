@@ -530,7 +530,7 @@ const RSK=p=>p>=.75?['g4','İdeal']:p>=.58?['g3','Dengeli']:p>=.4?['g2','Riskli'
             baselineRemain=Math.max(0,totalMean*(1-elapsed)),
             paceRemain=current/elapsed*(1-elapsed),
             mean=current+.65*baselineRemain+.35*paceRemain,
-            sd=({bas:18,ame:14,hok:2.8,hen:5.5,rug:13,bey:9,afl:24})[m.s]||Math.max(1,(S2[m.s]?.sig||4)*1.5),
+            sd=(({bas:18,ame:14,hok:2.8,hen:5.5,rug:13,bey:9,afl:24})[m.s]||Math.max(1,(S2[m.s]?.sig||4)*1.5))*Math.sqrt(1-elapsed),
             low=Math.floor(mean-.4*sd)+.5,mid=Math.floor(mean)+.5,high=Math.ceil(mean+.4*sd)-.5;
           for(const line of new Set([low,mid,high])){
             const over=1-Fi((line+.5-mean)/sd);
