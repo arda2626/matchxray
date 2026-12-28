@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {adayDogrula,tekliSec,kombinSec} from './market-secim.mjs';
+import {adayDogrula,tekliSec,kombinSec,oranGruplari} from './market-secim.mjs';
 
 const simdi = 1_800_000_000_000;
 const aday = (macId, oran, p, extra={}) => ({
