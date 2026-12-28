@@ -174,3 +174,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   box-sizing:border-box!important
  }
 }
+
+/* 2026-12-28: narrowly scoped alignment fixes requested by the site owner.
+   Keep the sports navigation and all match content sizing unchanged. */
+#tara #dgr{margin-top:0!important}
+#hero>.top{
+  box-sizing:border-box!important;
+  width:min(100%,820px)!important;
+  margin-inline:auto!important;
+  padding:8px 16px 0!important;
+}
+@media(min-width:760px){
+  #hero>.top{padding-inline:28px!important}
+}
