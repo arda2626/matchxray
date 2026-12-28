@@ -187,3 +187,25 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 @media(min-width:760px){
   #hero>.top{padding-inline:28px!important}
 }
+
+/* Follow-up: remove the remaining main content inset above the home intro.
+   Widen only the match detail back bar slightly; leave all other sections alone. */
+main.in{padding-top:0!important}
+#tara #dgr{margin-top:0!important}
+#hero>.top{
+  width:calc(100% + 24px)!important;
+  max-width:none!important;
+  margin-left:-12px!important;
+  margin-right:-12px!important;
+  padding-left:20px!important;
+  padding-right:20px!important;
+}
+@media(min-width:760px){
+  #hero>.top{
+    width:calc(100% + 32px)!important;
+    margin-left:-16px!important;
+    margin-right:-16px!important;
+    padding-left:28px!important;
+    padding-right:28px!important;
+  }
+}
