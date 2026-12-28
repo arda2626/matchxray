@@ -110,7 +110,12 @@ export class Kayit{
   async fetch_(r){const y=new URL(r.url).pathname,x=JSON.parse(await r.text()||'{}'),C=(o,s=200)=>new Response(JSON.stringify(o),{status:s});
     try{if(y==='/apisport/schema'){
       const rows=this.q('SELECT payload,at FROM apisport_hook ORDER BY at DESC LIMIT 100'),paths={},types={},events={};
-      const walk=(v,p,d=0)=>{if(d>5)return;const t=Array.isArray(v)?'array':v===null?'null':typeof v;types[p||'
+      const walk=(v,p,d=0)=>{if(d>5)return;const key=p||'root',t=Array.isArray(v)?'array':v===null?'null':typeof v;types[key]=types[key]||new Set();types[key].add(t);if(v&&typeof v==='object'&&!Array.isArray(v))for(const [k,z] of Object.entries(v))walk(z,p?p+'.'+k:k,d+1);else if(Array.isArray(v)&&v.length)walk(v[0],p+'[]',d+1)};
+      for(const row of rows){try{const v=JSON.parse(row.payload);walk(v,'');const e=v.event||v.type||v.topic||v.name;if(e)events[e]=(events[e]||0)+1}catch{}}
+      for(const [k,v] of Object.entries(types))paths[k]=[...v];
+      return C({count:rows.length,events,fields:paths,latestAt:rows[0]?.at||null});
+    }if(y==='/apisport/webhook'){
+      const raw=JSON.stringify(x),id=hex(await crypto.subtle.digest('SHA-256',te.encode(raw))),now=Date.now();
       this.q('INSERT OR REPLACE INTO apisport_hook(id,payload,at) VALUES(?,?,?)',id,raw,now);
       this.q('DELETE FROM apisport_hook WHERE at<?',now-7*864e5);
       this.q('DELETE FROM apisport_hook WHERE id NOT IN (SELECT id FROM apisport_hook ORDER BY at DESC LIMIT 5000)');
