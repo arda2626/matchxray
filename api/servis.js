@@ -20,6 +20,16 @@ export default{
   async fetch(r,env){try{return await this.cevapla(r,env)}catch(h){const m=String(h?.message||h);console.log('hata '+m);return yaz({hata:'Şu an cevap veremiyorum, birazdan yeniden dene.',neden:/exceeded|limit|free/i.test(m)?m.slice(0,120):'iç hata'},503,r.headers.get('origin'))}},
   async cevapla(r,env){const o=r.headers.get('origin');if(r.method==='OPTIONS')return yaz({},200,o);const u=new URL(r.url);
     if(u.pathname==='/')return yaz({ad:'MatchXray',hazir:!!env.BOT_TOKEN,apisport:!!env.APISPORT_KEY},200,o);
+    // APISport webhook: sağlayıcının POST bildirimlerini alır ve kayıt nesnesine güvenli boyut sınırıyla iletir.
+    if(u.pathname==='/apisport/webhook'){
+      if(r.method==='GET')return yaz({ok:true,endpoint:'MatchXray APISport webhook',method:'POST'},200,o);
+      if(r.method!=='POST')return yaz({hata:'yalnızca POST'},405,o);
+      const raw=await r.text();if(raw.length>65536)return yaz({hata:'yük çok büyük'},413,o);
+      let payload;try{payload=JSON.parse(raw)}catch(e){return yaz({hata:'geçersiz JSON'},400,o)}
+      const K=env.KAYIT.get(env.KAYIT.idFromName('ana'));
+      const q=await K.fetch('https://k/apisport/webhook',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)});
+      const result=await q.json().catch(()=>({}));return yaz(result,q.status,o);
+    }
     // APISport: anahtar yalnızca Worker secret olarak saklanır. Şimdilik dokümanda kesin tanımlı /sports uç noktası.
     if(u.pathname==='/apisport/sports'){
       if(!env.APISPORT_KEY)return yaz({hata:'APISPORT_KEY secret tanımlı değil'},503,o);
@@ -87,12 +97,18 @@ export class Kayit{
     this.q=(s,...a)=>{let T=TB.get(s);if(!T)TB.set(s,T=[/^\s*SELECT/i.test(s),[...new Set(tab(s))]]);if(!T[0]){try{return ham(s,a)}finally{for(const t of T[1])TV[t]=(TV[t]||0)+1}}
       const k=s+'|'+a.join('|'),v=T[1].map(t=>TV[t]||0).join(),b=SR.get(k);if(b&&b.v===v)return b.l.map(x=>({...x}));const l=ham(s,a);if(SR.size>400)SR.clear();SR.set(k,{v,l});return l.map(x=>({...x}))};
     const VAR=new Set(ham("SELECT name FROM sqlite_master WHERE type='table'",[]).map(x=>x.name));this.kur=s=>{if(!VAR.has(/^\w+/.exec(s)[0]))ham('CREATE TABLE IF NOT EXISTS '+s,[])};
-    for(const s of['push(u TEXT PRIMARY KEY,e TEXT,p TEXT,a TEXT,t INTEGER)','takip(u TEXT,k TEXT,PRIMARY KEY(u,k))','lig(kod TEXT PRIMARY KEY,ad TEXT,kuran TEXT,at INTEGER)','uye(kod TEXT,u TEXT,isim TEXT,at INTEGER,PRIMARY KEY(kod,u))','tahmin(u TEXT,h TEXT,m TEXT,v INTEGER,PRIMARY KEY(u,m))','mac(m TEXT PRIMARY KEY,h TEXT,t INTEGER,p INTEGER,r0 INTEGER,r1 INTEGER)','giden(m TEXT,tur TEXT,PRIMARY KEY(m,tur))','kuyruk(i INTEGER PRIMARY KEY AUTOINCREMENT,u TEXT,x TEXT)','ayar(k TEXT PRIMARY KEY,v TEXT)','gun(g TEXT,k TEXT,n INTEGER,PRIMARY KEY(g,k))','yg(kod TEXT,u TEXT,ad TEXT,at INTEGER,PRIMARY KEY(kod,u))','yp(u TEXT,s TEXT,p TEXT,PRIMARY KEY(u,s))','skor(m TEXT PRIMARY KEY,a INTEGER,b INTEGER,t INTEGER)','golsuz(u TEXT PRIMARY KEY)','sessiz(u TEXT PRIMARY KEY)','kupon(u TEXT,i TEXT,ad TEXT,l TEXT,b INTEGER,PRIMARY KEY(u,i))','bitti(m TEXT PRIMARY KEY,a INTEGER,b INTEGER,t INTEGER)','grf(m TEXT,d INTEGER,a INTEGER,b INTEGER,c INTEGER,e INTEGER,PRIMARY KEY(m,d))','grv(m TEXT,d INTEGER,a INTEGER,b INTEGER,c INTEGER,e INTEGER,PRIMARY KEY(m,d)) WITHOUT ROWID','grk(m TEXT,d INTEGER,a INTEGER,b INTEGER,c INTEGER,e INTEGER,PRIMARY KEY(m,d))','bil(m TEXT PRIMARY KEY,v TEXT,t INTEGER)','grm(m TEXT PRIMARY KEY,t INTEGER,z INTEGER,n INTEGER)','bt(m TEXT PRIMARY KEY,a INTEGER,b INTEGER,x INTEGER,y INTEGER,k INTEGER,t INTEGER,n INTEGER,s TEXT)','krt(m TEXT PRIMARY KEY,a INTEGER,b INTEGER,x INTEGER,y INTEGER,t INTEGER)','grp(id INTEGER PRIMARY KEY,s INTEGER,son TEXT)','hcn(m TEXT PRIMARY KEY,a INTEGER,b INTEGER,d TEXT,c INTEGER,o TEXT,t INTEGER)','livearsiv(m TEXT NOT NULL,lg TEXT NOT NULL,s TEXT NOT NULL,d INTEGER NOT NULL,h INTEGER NOT NULL,a INTEGER NOT NULL,p0 REAL NOT NULL,p1 REAL NOT NULL,p2 REAL NOT NULL,r INTEGER,at INTEGER NOT NULL,PRIMARY KEY(m,d))'])this.kur(s)}
+    for(const s of['push(u TEXT PRIMARY KEY,e TEXT,p TEXT,a TEXT,t INTEGER)','takip(u TEXT,k TEXT,PRIMARY KEY(u,k))','lig(kod TEXT PRIMARY KEY,ad TEXT,kuran TEXT,at INTEGER)','uye(kod TEXT,u TEXT,isim TEXT,at INTEGER,PRIMARY KEY(kod,u))','tahmin(u TEXT,h TEXT,m TEXT,v INTEGER,PRIMARY KEY(u,m))','mac(m TEXT PRIMARY KEY,h TEXT,t INTEGER,p INTEGER,r0 INTEGER,r1 INTEGER)','giden(m TEXT,tur TEXT,PRIMARY KEY(m,tur))','kuyruk(i INTEGER PRIMARY KEY AUTOINCREMENT,u TEXT,x TEXT)','ayar(k TEXT PRIMARY KEY,v TEXT)','gun(g TEXT,k TEXT,n INTEGER,PRIMARY KEY(g,k))','yg(kod TEXT,u TEXT,ad TEXT,at INTEGER,PRIMARY KEY(kod,u))','yp(u TEXT,s TEXT,p TEXT,PRIMARY KEY(u,s))','skor(m TEXT PRIMARY KEY,a INTEGER,b INTEGER,t INTEGER)','golsuz(u TEXT PRIMARY KEY)','sessiz(u TEXT PRIMARY KEY)','kupon(u TEXT,i TEXT,ad TEXT,l TEXT,b INTEGER,PRIMARY KEY(u,i))','bitti(m TEXT PRIMARY KEY,a INTEGER,b INTEGER,t INTEGER)','grf(m TEXT,d INTEGER,a INTEGER,b INTEGER,c INTEGER,e INTEGER,PRIMARY KEY(m,d))','grv(m TEXT,d INTEGER,a INTEGER,b INTEGER,c INTEGER,e INTEGER,PRIMARY KEY(m,d)) WITHOUT ROWID','grk(m TEXT,d INTEGER,a INTEGER,b INTEGER,c INTEGER,e INTEGER,PRIMARY KEY(m,d))','bil(m TEXT PRIMARY KEY,v TEXT,t INTEGER)','grm(m TEXT PRIMARY KEY,t INTEGER,z INTEGER,n INTEGER)','bt(m TEXT PRIMARY KEY,a INTEGER,b INTEGER,x INTEGER,y INTEGER,k INTEGER,t INTEGER,n INTEGER,s TEXT)','krt(m TEXT PRIMARY KEY,a INTEGER,b INTEGER,x INTEGER,y INTEGER,t INTEGER)','grp(id INTEGER PRIMARY KEY,s INTEGER,son TEXT)','hcn(m TEXT PRIMARY KEY,a INTEGER,b INTEGER,d TEXT,c INTEGER,o TEXT,t INTEGER)','livearsiv(m TEXT NOT NULL,lg TEXT NOT NULL,s TEXT NOT NULL,d INTEGER NOT NULL,h INTEGER NOT NULL,a INTEGER NOT NULL,p0 REAL NOT NULL,p1 REAL NOT NULL,p2 REAL NOT NULL,r INTEGER,at INTEGER NOT NULL,PRIMARY KEY(m,d))','apisport_hook(id TEXT PRIMARY KEY,payload TEXT NOT NULL,at INTEGER NOT NULL)'])this.kur(s)}
   // günlük okunan ve yazılan satır toplamı
   olc(){const S=this.SY,a=S.ok-(S.o0||0),b=S.yz-(S.y0||0);if(a<300&&b<20)return;try{const g=new Date().toISOString().slice(0,10),[h,x,z]=String(this.ayar('olc')||'').split(':'),k=h===g;S.o0=S.ok;S.y0=S.yz;this.ayar('olc',`${g}:${(k?+x:0)+a}:${(k?+z:0)+b+1}`)}catch(h){}}
   async fetch(r){const c=await this.fetch_(r);this.olc();return c}
   async fetch_(r){const y=new URL(r.url).pathname,x=JSON.parse(await r.text()||'{}'),C=(o,s=200)=>new Response(JSON.stringify(o),{status:s});
-    try{if(y==='/livearchive'){
+    try{if(y==='/apisport/webhook'){
+      const raw=JSON.stringify(x),id=hex(await crypto.subtle.digest('SHA-256',te.encode(raw))),now=Date.now();
+      this.q('INSERT OR REPLACE INTO apisport_hook(id,payload,at) VALUES(?,?,?)',id,raw,now);
+      this.q('DELETE FROM apisport_hook WHERE at<?',now-7*864e5);
+      this.q('DELETE FROM apisport_hook WHERE id NOT IN (SELECT id FROM apisport_hook ORDER BY at DESC LIMIT 5000)');
+      return C({ok:true,received:true,id});
+    }if(y==='/livearchive'){
       const id=String(x.m||''),lg=String(x.lg||''),sp=String(x.s||'fut'),now=Date.now();
       if(!/^[A-Za-z0-9_-]{3,48}$/.test(id)||!/^[a-z0-9]{2,8}$/.test(lg)||sp!=='fut')return C({hata:'maç'},400);
       if(Number.isInteger(x.r)&&x.r>=0&&x.r<=2){this.q('UPDATE livearsiv SET r=?,at=? WHERE m=?',x.r,now,id);return C({ok:1})}
