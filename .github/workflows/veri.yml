@@ -31,6 +31,7 @@ permissions:
   contents: write
 jobs:
   bak:
+    if: ${{ github.event_name != 'push' || github.actor != 'github-actions[bot]' }}
     runs-on: ubuntu-latest
     outputs:
       calis: ${{ steps.b.outputs.calis }}
