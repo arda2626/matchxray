@@ -6,7 +6,7 @@ const V=oku(),M=maclar(V),T=V.T,KOK='https://matchxray.app/',GUN=864e5,now=Date.
 const YAY=JSON.parse(readFileSync('yayin.js','utf8').replace(/^[\s\S]*?window\.YAY=/,'').replace(/;\s*$/,''));
 const IST=JSON.parse(readFileSync('ist.js','utf8').replace(/^window\.IST=/,'').replace(/;\s*$/,''));
 // arama motorlarına bildirilen "son değişiklik" günü: sayfanın asıl metni değişmediyse eski gün korunur (başka maç listeleri sayılmaz)
-const oz=x=>createHash('md5').update(x.replace(/^[\s\S]*?<main>/,'').replace(/<!--son-->[\s\S]*/,'')).digest('hex'),ESKI={},ESG=Object.fromEntries([...(existsSync('sitemap.xml')?readFileSync('sitemap.xml','utf8'):'').matchAll(/<loc>https:\/\/matchxray\.app\/([^<]*)<\/loc><lastmod>([^<]+)/g)].map(x=>[x[1],x[2]])),KLS=['m','takim','tahmin','maclar','puan-durumu','istatistik','karne','nasil-calisir','telegram-botu'],
+const oz=x=>createHash('md5').update(x.replace(/^[\s\S]*?<main(?:\s[^>]*)?>/,'').replace(/<!--son-->[\s\S]*/,'')).digest('hex'),ESKI={},ESG=Object.fromEntries([...(existsSync('sitemap.xml')?readFileSync('sitemap.xml','utf8'):'').matchAll(/<loc>https:\/\/matchxray\.app\/([^<]*)<\/loc><lastmod>([^<]+)/g)].map(x=>[x[1],x[2]])),KLS=['m','takim','tahmin','maclar','puan-durumu','istatistik','karne','nasil-calisir','telegram-botu'],
   // aynı konunun tek adresi olsun: eski tahmin adresleri yeni açılış sayfalarına yönlenir, iç bağlantılar da yeni adresi gösterir
   YENI={'tahmin/bugun/':'bugunku-mac-tahminleri/','tahmin/super-lig/':'super-lig-tahmin/','tahmin/nba/':'nba-tahmin/'},yeniY=x=>x.replace(/\btahmin\/(bugun|super-lig|nba)\//g,m=>YENI[m]);
 for(const y of['bugunku-mac-tahminleri/','super-lig-tahmin/','nba-tahmin/','voleybol-tahmin/'])if(existsSync(y+'index.html'))ESKI[y]=oz(readFileSync(y+'index.html','utf8'));
