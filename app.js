@@ -460,8 +460,18 @@ const RSK=p=>p>=.75?['g4','İdeal']:p>=.58?['g3','Dengeli']:p>=.4?['g2','Riskli'
         add(line+' gol üst',over,'toplam');
         add(line+' gol alt',1-over,'toplam');
       }
-      add(n(0)+' gol atar',homeGoal,'takim-gol');
-      add(n(1)+' gol atar',awayGoal,'takim-gol');
+      // Takım golü pazarları: her takım için 0,5 / 1,5 / 2,5 çizgileri
+      // ayrı hesaplanır; seçici her takımdan en uygun bir seçeneği gösterebilir.
+      for(const [i,team] of [[0,n(0)],[1,n(1)]]){
+        for(const line of [.5,1.5,2.5]){
+          const over=P((h,a)=>(i===0?h:a)>line),q=String(line).replace('.',','),
+            under=1-over,descOver=line===.5?'En az 1 gol atması gerekir':'En az '+(Math.floor(line)+1)+' gol atması gerekir',
+            descUnder=line===.5?'Gol atamaz':'En fazla '+Math.floor(line)+' gol atabilir',
+            side=i===0?'takim-gol-ev':'takim-gol-dep';
+          add(team+' '+q+' gol üstü',over,side,descOver);
+          add(team+' '+q+' gol altı',under,side,descUnder);
+        }
+      }
       add(n(0)+' kazanır',d.p[0],'sonuc');
       add('Beraberlik',d.p[1],'sonuc');
       add(n(1)+' kazanır',d.p[2],'sonuc');
