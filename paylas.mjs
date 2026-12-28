@@ -3,6 +3,7 @@
 import {EK,VOL,SPO} from './ligler.mjs';
 import {writeFileSync,readFileSync,existsSync} from 'node:fs';
 import {oku,maclar,tuttu} from './hesap.mjs';
+import {BILINEN} from './secim.mjs';
 const DENE=process.argv.includes('--dene'),tar=process.argv.find(x=>/^20\d\d-/.test(x)),now=tar?+new Date(tar):Date.now();
 const V=oku(),YAY=JSON.parse(readFileSync('yayin.js','utf8').replace(/^[\s\S]*?window\.YAY=/,'').replace(/;\s*$/,'')),M=maclar(V),T=V.T,by=Object.fromEntries(M.map(m=>[m.id,m])),ayar=k=>readFileSync('ayar.js','utf8').match(new RegExp(k+":'([^']*)'"))?.[1]||'',bot=ayar('bot'),kanal='@'+ayar('kanal');
 if(!DENE&&kanal==='@'){console.log('Kanal adı ayar.js içinde yok, gönderim yapılmadı');process.exit()}
