@@ -13,6 +13,8 @@ on:
       - 'dunya.mjs'
       - 'sporlar.mjs'
       - 'index.html'
+      - 'site.mjs'
+      - 'acilis.mjs'
       - '.github/workflows/veri.yml'
   schedule:
     # GitHub zamanlı işleri sık sık atlıyor ya da geciktiriyor. Bu yüzden yarım saatte bir denenir;
