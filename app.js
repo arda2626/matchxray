@@ -279,11 +279,25 @@ const sayi=v=>{const q=String(v??'').replace(',','.').match(/-?\d+(?:\.\d+)?/);r
   liveGoalRates=(m,L)=>{if(m.s!=='fut'||!L||L.st!=='in'||L.min==null||!Array.isArray(L.stats))return null;const z=L.stats;
     const val=(i,re)=>{const q=z[i]||{};for(const[k,v]of Object.entries(q))if(re.test(k)){const n=sayi(Array.isArray(v)?v[i]:v);if(n!=null)return n}return null},
     get=(i,re)=>{for(const q of z){const name=String(q.name||q.label||q.key||'');if(re.test(name)){const v=q.values||q;const n=sayi(v[i===0?'home':'away']??v[i===0?'homeValue':'awayValue']??v[i===0?'h':'a']);if(n!=null)return n}}return val(i,re)},
-    sh=[0,1].map(i=>get(i,/total.?shots|shots.?total|totalShots/i)),so=[0,1].map(i=>get(i,/shots.?on.?target|onTarget|shotsOnTarget/i)),co=[0,1].map(i=>get(i,/won.?corners|corner.?kicks|corners/i));
-    const metrics=[sh,so,co].filter(a=>a.every(v=>v!=null)).length;if(metrics<2||sh.every(v=>v==null)&&so.every(v=>v==null))return null;
-    const n=LEN(m),k=Math.max(.008,(n-L.min)/n),base=kirK(m,L.k),rate=[0,1].map(i=>m.l[i]*k*base[i]);
+    sh=[0,1].map(i=>get(i,/total.?shots|shots.?total|totalShots/i)),so=[0,1].map(i=>get(i,/shots.?on.?target|onTarget|shotsOnTarget/i)),co=[0,1].map(i=>get(i,/won.?corners|corner.?kicks|corners/i)),
+    xg=[0,1].map(i=>get(i,/^(xg|expected.?goals|expectedGoals|expected goals)$/i));
+    const metrics=[sh,so,co].filter(a=>a.every(v=>v!=null)).length,
+      hasXG=xg.every(v=>v!=null);
+    // xG varsa tek başına bile canlı hücum kalitesini ölçmek için kullanılabilir.
+    if((metrics<2&&!hasXG)||sh.every(v=>v==null)&&so.every(v=>v==null)&&!hasXG)return null;
+    const n=LEN(m),elapsed=Math.max(.04,Math.min(.96,L.min/n)),k=Math.max(.008,(n-L.min)/n),base=kirK(m,L.k),rate=[0,1].map(i=>m.l[i]*k*base[i]);
     const pressure=i=>{let d=0;if(sh.every(v=>v!=null))d+=(sh[i]-sh[1-i])*.035;if(so.every(v=>v!=null))d+=(so[i]-so[1-i])*.11;if(co.every(v=>v!=null))d+=(co[i]-co[1-i])*.025;return Math.max(.7,Math.min(1.35,1+d))};
-    return rate.map((v,i)=>v*pressure(i))},
+    return rate.map((v,i)=>{
+      let adj=pressure(i);
+      if(hasXG){
+        // Gerçekleşen xG'yi maç öncesi gol beklentisinin aynı dakikaya düşen kısmıyla kıyasla.
+        // Küçük örneklem etkisini azaltmak için xG etkisi zamanla artar ve sınırlandırılır.
+        const expected=Math.max(.08,m.l[i]*elapsed),ratio=xg[i]/expected,
+          weight=Math.min(.55,.15+elapsed*.45),xgFactor=Math.max(.65,Math.min(1.5,1+(ratio-1)*weight));
+        adj*=xgFactor;
+      }
+      return v*adj;
+    })},
   liveDist=m=>{const L=CN[m.id];if(!L||L.st!=='in'||L.min==null)return null;const n=LEN(m),k=Math.max(.008,(n-L.min)/n),c=kirK(m,L.k),r=liveGoalRates(m,L)||m.l.map((v,i)=>v*k*c[i]);return dist(r[0],r[1],...L.s)};
 const iyE=(m,c)=>{const t=['home','away'].map(h=>c.competitors.find(x=>x.homeAway===h));if(t.some(x=>!x))return null;if(m.s==='bas'){const l=t.map(x=>(x.linescores||[]).slice(0,2).map(v=>+v.value));return l.every(x=>x.length===2)?l.map(x=>x[0]+x[1]):null}if(m.s!=='fut')return null;
   const g=t.map(x=>(c.details||[]).filter(d=>d.scoringPlay&&!d.shootout&&String(d.team?.id)===String(x.team?.id)));return g.every((l,i)=>l.length===+t[i].score)?g.map(l=>l.filter(d=>parseInt(d.clock?.displayValue)<=45).length):null};
