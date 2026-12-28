@@ -23,7 +23,8 @@ function parseOdds(event,match){
 }
 if(oddsKey){
  const candidates=local.filter(m=>sports[m.lg]).sort((a,b)=>Math.abs(+new Date(a.t)-now)-Math.abs(+new Date(b.t)-now));
- const chosen=candidates[0],sport=chosen&&sports[chosen.lg];
+ // Ücretsiz kotayı korumak için her veri yenilemesinde tek spor/lig anahtarı sorgulanır; aktif anahtarlar 3 saatlik dilimlerle döndürülür.
+ const groups=[...new Set(candidates.map(m=>sports[m.lg]))].sort(),slot=groups.length?Math.floor(now/(3*H))%groups.length:0,sport=groups[slot],chosen=candidates.find(m=>sports[m.lg]===sport);
  if(!sport)status.oddsApi='no_matching_fixture_in_24h';
  else try{
   const url='https://api.the-odds-api.com/v4/sports/'+encodeURIComponent(sport)+'/odds/?regions=eu&markets=h2h,totals&oddsFormat=decimal';
