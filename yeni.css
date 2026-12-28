@@ -49,3 +49,27 @@ body.cnl_[data-v=tara] #dgr{display:none}
 @media(max-width:350px){#tl>.seg button{font-size:12px;white-space:normal;line-height:1.2}.skb a svg{display:none}.sck .yz{min-width:62px;font-size:21px}}
 .bol>header:not(:has(p)) i{grid-row:1}
 .xr:not(:has(.xa))>.yz{grid-row:1}
+
+
+/* MatchXray arayüz cilası: giriş alanı, okunabilirlik ve reklam entegrasyonu için güvenli yuva */
+#dgr{position:relative;margin:10px 0 16px;padding:20px 18px 18px;border:1px solid #41d8ee24;border-radius:22px;background:radial-gradient(110% 130% at 100% 0,#41d8ee18,transparent 58%),linear-gradient(145deg,#111a27,#0c111b 72%);box-shadow:inset 0 1px #ffffff0a}
+#dgr h1{max-width:720px;margin:0;font-size:clamp(23px,5vw,30px);font-weight:800;line-height:1.13;letter-spacing:-.035em;color:#f5f8fc}
+#dgr p{max-width:620px;margin:9px 0 0;font-size:14.5px;line-height:1.5;color:#b4c1d1}
+#tl>.bol:first-child{margin-top:18px}
+#tl .bol>header{margin-bottom:12px}
+#tl .bol>header h3{letter-spacing:-.025em}
+#nav button:focus-visible,#tl button:focus-visible,#tl a:focus-visible{outline:2px solid #41d8ee;outline-offset:3px}
+@media(min-width:760px){
+  #dgr{margin:16px 0 22px;padding:26px 28px;border-radius:26px}
+  #dgr p{font-size:15.5px}
+}
+@media(max-width:380px){
+  #dgr{padding:16px 14px;border-radius:18px}
+  #dgr h1{font-size:22px}
+  #dgr p{font-size:13.5px}
+}
+/* Reklam sağlayıcısı bağlandığında kullanılacak alan: reklam kodu yokken boşluk üretmez. */
+.mx-ad-slot{display:none;position:relative;box-sizing:border-box;width:100%;min-height:90px;margin:18px 0;padding:8px;border:1px solid #ffffff12;border-radius:14px;background:#0c101b;text-align:center;overflow:hidden}
+.mx-ad-slot[data-ad-loaded="true"]{display:grid;place-items:center}
+.mx-ad-slot::before{content:"REKLAM";position:absolute;top:5px;left:9px;font-size:9px;letter-spacing:.12em;color:#8793a5}
+.mx-ad-slot[data-ad-format="rectangle"]{min-height:250px}
