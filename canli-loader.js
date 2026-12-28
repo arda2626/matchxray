@@ -1,4 +1,4 @@
-/* Lazy-load live match screen; failed loads must fall back to the normal match opener. */
+/* Load live modules after the app and its API configuration are ready. */
 (() => {
   let pending = null, bypass = null;
   const add = src => new Promise((resolve, reject) => {
@@ -10,19 +10,19 @@
     document.head.appendChild(script);
   });
   function ensureLive() {
-    if (window.CS && window.SAHNE) return Promise.resolve();
+    if (window.CS) return Promise.resolve();
     if (!pending) {
-      pending = add('/canli.js?v=27')
-        .then(() => add('/sahne.js?v=14'))
+      pending = add('/canli.js?v=28')
         .then(() => {
-          if (!window.CS || !window.SAHNE) throw new Error('Live modules did not initialize');
+          if (!window.CS) throw new Error('Live module did not initialize');
+          return add('/sahne.js?v=15');
         })
         .catch(error => { pending = null; throw error; });
     }
     return pending;
   }
   function replay(el, id) {
-    let target = el && el.isConnected ? el :
+    const target = el && el.isConnected ? el :
       [...document.querySelectorAll('[data-m]')].find(node => node.getAttribute('data-m') === id);
     if (target) { bypass = target; target.click(); }
   }
@@ -30,7 +30,7 @@
     const el = event.target && event.target.closest('[data-m]');
     if (!el) return;
     if (bypass === el) { bypass = null; return; }
-    if (window.CS && window.SAHNE) return;
+    if (window.CS) return;
     const id = el.getAttribute('data-m');
     event.preventDefault();
     event.stopImmediatePropagation();
