@@ -6,6 +6,7 @@ import {KABA,DK,SPO} from './ligler.mjs';
 import {kupYaz} from './iy.mjs';
 import {riskKur} from './risk.mjs';
 import {sec,SINIR,BUYUK,BILINEN,ALT_,ALT_P,ALT_F,ORANLI,oranSec} from './secim.mjs';
+import {oranGruplari} from './market-secim.mjs';
 const V=oku(),F='kupon.json',E=existsSync(F)?JSON.parse(readFileSync(F,'utf8')):{G:{}},now=Date.now(),GUN=864e5,gun=t=>new Date(+t).toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'}),bu=gun(now),M=maclar(V).filter(m=>!SPO[m.lg]&&(!(V.KUP||[]).includes(m.lg)||DK.has(m.lg)&&V.PZ?.[m.id])&&(!KABA.includes(m.lg)||V.PZ?.[m.id])&&!V.R[m.id]&&m.t>now+10*6e4);
 // KURAL (kullanıcı, 25 Aralık 2026): 2 maçlık kupon en az 1,50; 3 ve daha çok maçlık en az 2,00 denk oran. Bilinen ligler ve geçmişi güvenilir çıkan alt ligler (secim.mjs); haber araştırmasında riskli çıkan maç alınmaz.
 // Bir yıllık deneme (246 gün): 2 maçlıklar %67, 3 maçlıklar %50 tuttu; yazılan ihtimalle aynı. NBA ve EuroLeague oynanan her gün o ligin kuponu olur
@@ -35,7 +36,7 @@ function kur(L){L=L.filter(m=>(BILINEN.has(m.lg)||ALT_.has(m.lg)&&(m.s!=='fut'||
   // GÜNDE 10 TAHMİN (kullanıcı kararı, 26 Aralık 2026): hedef ortalama 7'sinin tutması. NBA, EuroLeague, günün ikilisi (en az 1,50), 2 / 3-5 / 5-10 oranlı listeler; kalanı en yüksek ihtimalli tek maçlar.
   // 27 Aralık 2026: tek maçlar en az 1,25, iki maçlılar en az 1,50 ve NBA / EuroLeague ile birlikte günde dört tane
   // Önce bilinen ligler; yetmezse bilinen liglerin başka listede geçen maçları; alt lig en son çare (kullanıcı: yalnız bilinen ligler)
-  const TK=new Set,tekler=(n,alt,f=m=>BILINEN.has(m.lg),tek=0)=>{const y={...kul};if(tek)for(const i in kul)if(!TK.has(i))delete kul[i];const A=[...ada(f,hep),...spread_(L.filter(f))].filter(o=>o.p>=alt&&+o.p.toFixed(3)<=TEKU&&o.oran>=1.30).map(o=>({...o,q:o.p+(taze(o.m)?.k===o.k&&taze(o.m).o==='uygun'?.03:0)})).sort((a,b)=>b.q-a.q);Object.assign(kul,y);for(const o of A){if(O.length>=n)return;if(TK.has(o.id)||!tek&&kul[o.id])continue;if(yaz('tek'+(TK.size?TK.size+1:''),[o]))TK.add(o.id)}};
+  const TK=new Set,tekler=(n,alt,f=m=>BILINEN.has(m.lg),tek=0)=>{const say=()=>O.filter(x=>/^tek\\d*$/.test(x.c)&&x.l.length===1).length;if(say()>=n)return;const y={...kul};if(tek)for(const i in kul)if(!TK.has(i))delete kul[i];const A=[...ada(f,hep),...spread_(L.filter(f))].filter(o=>o.p>=alt&&+o.p.toFixed(3)<=TEKU&&o.oran>=1.30).map(o=>({...o,q:o.p+(taze(o.m)?.k===o.k&&taze(o.m).o==='uygun'?.03:0)})).sort((a,b)=>b.q-a.q);Object.assign(kul,y);for(const o of A){if(say()>=n)return;if(TK.has(o.id)||!tek&&kul[o.id])continue;if(yaz('tek'+(TK.size?TK.size+1:''),[o]))TK.add(o.id)}};
   tekler(1,.76);
   const TR={ust:'u',a2:'a',a3:'a',kg:'k',0:'w',2:'w',d0:'w',d2:'w'},hz=l=>l.map(o=>({...o,q:o.p*(BUYUK.has(o.m.lg)?1.03:1)*(taze(o.m)?.k===o.k&&taze(o.m).o==='uygun'?1.03:1)*(kul[o.id]?.88:1)})),A=L.filter(m=>fut(m)&&BILINEN.has(m.lg)&&V.PZ?.[m.id]).flatMap(m=>Object.keys(TR).map(k=>{const oran=fiyat(m,k);return oran==null||oran<1.25?null:{id:m.id,s:'fut',t:TR[k],m,k,p:modelP(m,k),oran}}).filter(Boolean)),W=[...L.filter(m=>BILINEN.has(m.lg)).flatMap(m=>w2.map(k=>{const oran=fiyat(m,k);return oran==null||oran<1.25?null:{id:m.id,s:m.s,t:'w',m,k,p:modelP(m,k),oran}}).filter(Boolean)),...spread_(L.filter(m=>BILINEN.has(m.lg)))],
     // az maçlı günde öbür sporların kazananları da katılır; yine en az bir gol tahmini aranır, o da yoksa yalnız kazananlar
@@ -47,10 +48,21 @@ function kur(L){L=L.filter(m=>(BILINEN.has(m.lg)||ALT_.has(m.lg)&&(m.s!=='fut'||
   {const g=O.filter(x=>/^gun/.test(x.c)),p=x=>x.l[0].p*x.l[1].p;g.sort((a,b)=>p(b)-p(a)).forEach((x,i)=>x.c='gun'+(i?i+1:''))}
   oranli('o3');oranli('o5');
   tekler(10,.74);tekler(10,.74,m=>BILINEN.has(m.lg),1);tekler(10,.76,()=>1);tekler(10,.62,()=>1,1);
-  const SR=['tek','gun','gun2','gun3','gun4','nba','elk','o2','o3','o5'],si=c=>SR.includes(c)?SR.indexOf(c):10+ +c.slice(3);return O.sort((a,b)=>si(a.c)-si(b.c)).map(({i,...x})=>x)}
+  // Oran grupları: mevcut kuponlardan bağımsız biçimde günün tüm uygun maçlarını tara.
+  const eskiKul={...kul};for(const id in kul)delete kul[id];
+  const tierA=[...ada(m=>BILINEN.has(m.lg),hep),...spread_(L.filter(m=>BILINEN.has(m.lg)))];
+  Object.assign(kul,eskiKul);
+  for(const g of oranGruplari(tierA,{limit:10}))g.picks.forEach((p,i)=>{
+    const l=[...p.legs].sort((a,b)=>a.m.t-b.m.t),imza=l.map(o=>o.id+o.k).sort().join();
+    if(O.some(x=>x.i===imza))return;
+    const sporlar=new Set(l.map(o=>o.s));
+    O.push({i:imza,c:g.key+(i+1),s:sporlar.size>1?'mix':[...sporlar][0],oranToplam:+p.oran.toFixed(3),beklenenGetiri:+(p.edge*100).toFixed(2),l:l.map(o=>({id:o.id,k:o.k,p:+o.p.toFixed(3),oran:o.oran}))});
+  });
+  const SR=['tek','gun','gun2','gun3','gun4','nba','elk','o2','o3','o5'],si=c=>c.startsWith('dusuk')?0:c.startsWith('orta')?1:c.startsWith('yuksek')?2:SR.includes(c)?3+SR.indexOf(c):10+ +(c.match(/\\d+$/)?.[0]||0);return O.sort((a,b)=>si(a.c)-si(b.c)).map(({i,...x})=>x)}
 const anh=l=>l.map(o=>o.id+o.k).sort().join(),PAY=new Set(existsSync('gonderilen.json')?JSON.parse(readFileSync('gonderilen.json','utf8')).map(x=>anh(x.l||[])):[]);
 const gunler=[...new Set(M.map(m=>gun(m.t)))].sort().filter(g=>+new Date(g)<+new Date(bu)+8*GUN);let n=0;
-for(const g of gunler){if(E.G[g]?.length&&g<=bu)continue;// kanalda paylaşılmış kupon, gün başlamadan da değişmez
+const istSaat=Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Istanbul',hour:'2-digit',hourCycle:'h23'}).format(now));
+for(const g of gunler){if(E.G[g]?.length&&(g<bu||g===bu&&istSaat>=6))continue;// Günün kayıtları Türkiye saatiyle 06.00'da kilitlenir; öncesinde yeni veri geldikçe yenilenebilir
   const pay=(E.G[g]||[]).filter(x=>PAY.has(anh(x.l))),k=[...pay,...kur(M.filter(m=>gun(m.t)===g)).filter(x=>!pay.some(q=>q.c===x.c))];if(k.length){for(const x of k)if(!pay.includes(x)&&x.l.reduce((a,o)=>a*o.p,1)>(x.l.length>1?SINIR(x.l.length)+.002:TEKU))throw Error('kupon oranı düşük: '+g+' '+x.c);E.G[g]=k;n+=k.length}else delete E.G[g]}
 // maçı listeden çıkan ya da 42 günden eski kupon silinir
 const ID=new Set(V.M.map(m=>m[0]));for(const g in E.G){if(+new Date(g)<now-42*GUN){delete E.G[g];continue}if(g>bu){E.G[g]=E.G[g].filter(x=>x.l.every(o=>ID.has(o.id)));if(!E.G[g].length)delete E.G[g]}}
