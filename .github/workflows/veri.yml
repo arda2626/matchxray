@@ -5,6 +5,7 @@ on:
     paths:
       - 'oran.mjs'
       - 'ihtimal.mjs'
+      - 'hesap.mjs'
       - 'kupon.mjs'
       - 'paylas.mjs'
       - 'secki.mjs'
