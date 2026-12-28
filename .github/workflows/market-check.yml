@@ -20,6 +20,7 @@ on:
       - 'canli-loader.js'
       - 'sw.js'
       - 'app.js'
+      - 'pazar.js'
       - 'ui.css'
       - 'gizlilik/index.html'
       - 'index.html'
@@ -59,6 +60,7 @@ jobs:
           node --check canli-loader.js
           node --check sw.js
           node --check app.js
+          node --check pazar.js
           node --check sporlar.mjs
           node --check dunya.mjs
           node --check zincir.mjs
