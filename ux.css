@@ -2,7 +2,7 @@
 :root{--mx-nav-line:rgba(175,205,235,.13)}
 #hd{margin:0 0 8px!important;padding:0!important}
 #hd>.in{padding-top:env(safe-area-inset-top,0px)!important}
-#hd .top{min-height:54px;margin:0 auto 4px;padding:7px 0 5px!important;border:0!important;border-bottom:1px solid var(--mx-nav-line)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#hd .top{min-height:54px;margin:0 auto 4px;padding:0 0 5px!important;border:0!important;border-bottom:1px solid var(--mx-nav-line)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
 #hd .top .lo img{width:38px;height:38px}
 #hd .top .lo span{font-size:25px!important}
 #hd .sps{margin-top:5px}
