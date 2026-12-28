@@ -38,3 +38,7 @@ jobs:
           node --check market-secim.mjs
       - name: Market selector tests
         run: node --test market-secim.test.mjs
+      - name: Build odds-gated coupons on repository snapshot
+        run: |
+          node kupon.mjs
+          node paylas.mjs --dene
