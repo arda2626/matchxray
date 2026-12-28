@@ -431,10 +431,10 @@ const riskC=(p,b)=>{const R=Math.max(1,Math.round((1-p)*100)),c=p>=.82?'#35d07f'
 // SEÇENEKLER: canlıda mevcut skor/süre/istatistiklerden tüm hesaplanabilir pazarları karşılaştır.
 const RSK=p=>p>=.75?['g4','İdeal']:p>=.58?['g3','Dengeli']:p>=.4?['g2','Riskli']:['g1','Çok riskli'],
   canliSecenek=(m,L)=>{
-    const C=[],add=(t,p,grup,aciklama='')=>{if(Number.isFinite(p)&&p>=.55&&p<=.8333)C.push({t,p,grup,a:aciklama})},
+    const C=[],add=(t,p,grup,aciklama='')=>{if(Number.isFinite(p)&&p>=.55&&p<=.8)C.push({t,p,grup,a:aciklama})},
       n=i=>T[i?m.a:m.h][0],score=L.s||[0,0];
     if(m.s==='fut'){
-      const d=liveDist(m);if(!d)return[];
+      if(!liveGoalRates(m,L))return[];const d=liveDist(m);if(!d)return[];
       const P=f=>d.s.reduce((v,[h,a,q])=>v+(f(h,a)?q:0),0),
         total=n=>P((h,a)=>h+a>n),homeGoal=P((h)=>h>0),awayGoal=P((h,a)=>a>0);
       add('Karşılıklı gol VAR',d.b,'kg');
@@ -568,7 +568,7 @@ const tnO=(m,i)=>{const o=/ten|vol|mtn|bad|plv/.test(m.s)&&lv(m)&&CN[m.id].o?.at
 const zinB=(m,s)=>{const z=window.ZINCIR?.mac?.(m.id);return z?s?`<div class="zrt" data-zrt="1"><b>1000 → 1M maçı</b><span>${z.adim}. adımın seçimi: ${esc(z.t)}</span></div>`:`<p class="zrk">1000 → 1M maçı, ${z.adim}. adım</p>`:''};
 // CANLI TAHMİN KURALLARI. Çok eminse (%85+ kazanır, %90+ yenilmez) taraf yazılır, varsa yanına ikinci piyasa eklenir.
 // Emin değilse gol, ilk yarı, karşılıklı gol, handikap, toplam sayı aranır (en az %72). Hiçbiri yoksa null: tahmin gösterilmez.
-const CNK={kaz:.85,yen:.9,alt:.72,ust:.9},cnPiy=(m,L)=>{const n=LEN(m),k=Math.max(.008,(n-L.min)/n),O=[],kis=p=>.5+(p-.5)*.85,ek=(t,p,b,g)=>{p=kis(p);if(p>=CNK.alt&&p<=CNK.ust)O.push({t,p,g,s:p-kis(b)+.25*p})};
+const CNK={kaz:.8,yen:.8,alt:.58,ust:.8},cnPiy=(m,L)=>{const n=LEN(m),k=Math.max(.008,(n-L.min)/n),O=[],kis=p=>.5+(p-.5)*.85,ek=(t,p,b,g)=>{p=kis(p);if(p>=CNK.alt&&p<=CNK.ust)O.push({t,p,g,s:p-kis(b)+.25*p})};
   // çizgi her sporda canlı skora göre kayar: bahis siteleri yalnızca beklenen sonuca yakın çizgileri açar. Maçın son %5'inde piyasa kapalı sayılır
   if(k<=.05)return O;
   if(m.w2){const v=tpl(m),yk={bas:5,ame:3.5,hok:1}[m.s];if(yk){const y=L.s[0]+L.s[1],sg=S2[m.s].sig*Math.sqrt(k)*(m.s==='bas'?1+.24*Math.min(1,(1-k)*4):1),f=mu(m)*k+L.s[0]-L.s[1],h=Math.ceil(Math.abs(f)-yk)+.5;
@@ -576,14 +576,14 @@ const CNK={kaz:.85,yen:.9,alt:.72,ust:.9},cnPiy=(m,L)=>{const n=LEN(m),k=Math.ma
       if(h>1)ek(`${T[f>0?m.h:m.a][0]} -${vir(h)} handikap`,Fi((Math.abs(f)-h)/sg),.5,'han')}
     return O.sort((a,b)=>b.s-a.s)}
   // b: sıradan bir maçta aynı dakika ve skorda beklenen; seçim, sıradandan en çok ayrılan piyasaya gider
-  const c=kirK(m,L.k),[h,a]=L.s,g=h+a,l=[m.l[0]*k*c[0],m.l[1]*k*c[1]],hep=q=>{const r={},t=q[0]+q[1],d=dist(...q,h,a);for(const x of[1,2,3])if(g<=x)r[x]=1-psn(t,x-g);r.kg=d.both;r.h2=d.s.reduce((s,[H,A,v])=>s+(H-A>1?v:0),0);r.a2=d.s.reduce((s,[H,A,v])=>s+(A-H>1?v:0),0);return r},p=hep(l),b=hep([1.45*k,1.2*k]);
-  const E_=g+l[0]+l[1],F_=h-a+l[0]-l[1];for(const x of[1,2,3])if(p[x]!=null&&Math.abs(x+.5-E_)<=1.5){ek(x+',5 gol üstü',p[x],b[x],'gol');ek(x+',5 gol altı',1-p[x],1-b[x],'gol')}
+  const c=kirK(m,L.k),[h,a]=L.s,g=h+a,live=liveGoalRates(m,L);if(!live)return O;const l=live,hep=q=>{const r={},t=q[0]+q[1],d=dist(...q,h,a);for(const x of[1,2,3])if(g<=x)r[x]=1-psn(t,x-g);r.kg=d.both;r.h2=d.s.reduce((s,[H,A,v])=>s+(H-A>1?v:0),0);r.a2=d.s.reduce((s,[H,A,v])=>s+(A-H>1?v:0),0);return r},p=hep(l),b=hep([1.45*k,1.2*k]);
+  const E_=g+l[0]+l[1],F_=h-a+l[0]-l[1];for(const x of[0,1,2,3,4])if(p[x]!=null&&Math.abs(x+.5-E_)<=2.5){ek(x+',5 gol üstü',p[x],b[x],'gol');ek(x+',5 gol altı',1-p[x],1-b[x],'gol')}
   if(!(h&&a)){ek('İki takım da gol atar',p.kg,b.kg,'kg');ek('En az bir takım gol atamaz',1-p.kg,1-b.kg,'kg')}
   if(Math.abs(F_-1.5)<=1)ek(T[m.h][0]+' 2+ farkla kazanır',p.h2,b.h2,'han');if(Math.abs(F_+1.5)<=1)ek(T[m.a][0]+' 2+ farkla kazanır',p.a2,b.a2,'han');
   if(L.min<40&&!/arası/.test(L.d||'')){const q=(45-L.min)/45*.45,i=(m.l[0]*c[0]+m.l[1]*c[1])*q,j=2.65*q;for(const x of[0,1])if(g<=x){const u=1-psn(i,x-g),w=1-psn(j,x-g);ek(`İlk yarı ${x},5 gol üstü`,u,w,'iy');ek(`İlk yarı ${x},5 gol altı`,1-u,1-w,'iy')}}
   return O.sort((a,b)=>b.s-a.s)};
 window.CNTAH=m=>{const L=lv(m)&&CN[m.id];if(!L?.p||m.az||L.min==null)return null;const p=L.p.map(v=>v/100),i=p[0]>=p[2]?0:2,A=cnPiy(m,L),tk=T[i?m.a:m.h][0];let o=null;
-  if(p[i]>=CNK.kaz)o={t:tk+' kazanır',p:p[i]};else if(!m.w2&&p[i]>p[1]&&p[i]+p[1]>=CNK.yen)o={t:tk+' yenilmez',p:p[i]+p[1]};
+  if(p[i]>=CNK.kaz&&p[i]<=CNK.ust)o={t:tk+' kazanır',p:p[i]};else if(!m.w2&&p[i]>p[1]&&p[i]+p[1]>=CNK.yen&&p[i]+p[1]<=CNK.ust)o={t:tk+' yenilmez',p:p[i]+p[1]};
   if(o)return A[0]?{...o,alt:A[0]}:o;return A[0]?{t:A[0].t,p:A[0].p,alt:A.find(x=>x.g!==A[0].g)}:null};
 // ARAYÜZ: yüzde kademesi. s3 dolu, s2 renkli, s1 gri, s0 kehribar. Canlıda dolu rozet yalnızca %85 ve üstünde
 const sev=(p,c)=>p>=(c?.85:.75)?'s3':p>=(c?.65:.5)?'s2':p>=.25?'s1':'s0',
