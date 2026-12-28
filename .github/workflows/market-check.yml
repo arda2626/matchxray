@@ -15,6 +15,8 @@ on:
       - 'index.html'
       - 'sporlar.mjs'
       - 'dunya.mjs'
+      - 'zincir.mjs'
+      - 'risk.mjs'
       - 'market-secim.mjs'
       - 'market-secim.test.mjs'
       - '.github/workflows/market-check.yml'
@@ -42,6 +44,8 @@ jobs:
           node --check check-html.mjs
           node --check sporlar.mjs
           node --check dunya.mjs
+          node --check zincir.mjs
+          node --check risk.mjs
           node --check market-secim.mjs
       - name: Validate inline UI scripts
         run: node check-html.mjs
@@ -51,4 +55,5 @@ jobs:
         run: |
           node kupon.mjs
           node secki.mjs
+          node zincir.mjs --aday 30
           node paylas.mjs --dene
