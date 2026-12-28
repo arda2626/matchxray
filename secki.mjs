@@ -67,7 +67,18 @@ if(process.argv[1]?.endsWith('secki.mjs')){
     // Geçmiş günler değişmez. Bugün yalnızca gerçekten doluysa kilitlenir;
     // boş kayıt, veri/odds sonradan geldiğinde yeniden denenebilmelidir.
     if(g<bu&&E.G[g]||g===bu&&E.G[g]?.length)continue;
-    const o=kur(M.filter(m=>gun(m.t)===g));
+    const gunM=M.filter(m=>gun(m.t)===g),o=kur(gunM);
+    // Gerçek oranlarda yeterli değer bulunmazsa gün boş kalmasın: yalnızca modelin
+    // açıkça öne çıkardığı 1X2 seçimleri ekle. Gerçek oran/değer uydurulmaz.
+    if(o.length<3){
+      const var_=new Set(o.map(x=>x.id));
+      const model=gunM.flatMap(m=>['0','2'].map(k=>({m,k,p:ihtimal(m,k),f:ihtimal(m,k)-ORT[k]})))
+        .filter(x=>!var_.has(x.m.id)&&Number.isFinite(x.p)&&x.p>=.60&&x.p<=.92&&x.f>=.10)
+        .sort((a,b)=>b.p-a.p||b.f-a.f)
+        .slice(0,3-o.length)
+        .map(x=>({id:x.m.id,lg:x.m.lg,t:x.m.t,h:V.T[x.m.h][0],a:V.T[x.m.a][0],k:x.k,ad:ad(x.m,x.k),p:+x.p.toFixed(3),n:neden(x.m,x.k,x.p,IST.P?.[x.m.id]),model:1}));
+      for(const x of model)if(!var_.has(x.id)){o.push(x);var_.add(x.id)}
+    }
     if(o.length){E.G[g]=o;yeni+=o.length}else if(g>bu)delete E.G[g];else E.G[g]=[]
   }
   for(const g in E.G)for(const o of E.G[g]){if(o.s!=null||o.t>now-100*6e4)continue;const R=V.R[o.id],m=V.M.find(m=>m[0]===o.id);if(!R){if(now-o.t>6*GUN)o.s=-1;continue}let iy=null;if(/^[ihf]/.test(o.k)&&m)iy=await iyBul(V,m,SH[o.id]?.e);const s=sonuc(o.k,R,iy,IST.S?.[o.id]);if(s==null){if(now-o.t>6*GUN)o.s=-1;continue}o.s=s?1:0;o.R=R.slice(0,2);son++}
