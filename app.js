@@ -492,8 +492,9 @@ const RSK=p=>p>=.75?['g4','İdeal']:p>=.58?['g3','Dengeli']:p>=.4?['g2','Riskli'
             remain=Math.max(.05,.65*priorRemain+.35*paceRemain);
           for(const line of [7.5,8.5,9.5,10.5,11.5,12.5]){
             const over=overCount(current,remain,line);
-            add(line+' korner üst',over,'korner');
-            add(line+' korner alt',1-over,'korner');
+            const cLine=String(line).replace('.',',');
+            add('Toplam korner '+cLine+' üst',over,'korner');
+            add('Toplam korner '+cLine+' alt',1-over,'korner');
           }
         }
         const yc=pairStat(/yellow.?card|yellowCards/i);
