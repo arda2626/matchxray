@@ -431,7 +431,7 @@ const riskC=(p,b)=>{const R=Math.max(1,Math.round((1-p)*100)),c=p>=.82?'#35d07f'
 // SEÇENEKLER: canlıda mevcut skor/süre/istatistiklerden tüm hesaplanabilir pazarları karşılaştır.
 const RSK=p=>p>=.75?['g4','İdeal']:p>=.58?['g3','Dengeli']:p>=.4?['g2','Riskli']:['g1','Çok riskli'],
   canliSecenek=(m,L)=>{
-    const C=[],add=(t,p,grup,aciklama='')=>{if(Number.isFinite(p)&&p>=.55&&p<=.82)C.push({t,p,grup,a:aciklama})},
+    const C=[],add=(t,p,grup,aciklama='')=>{if(Number.isFinite(p)&&p>=.35&&p<=.95)C.push({t,p,grup,a:aciklama})},
       n=i=>T[i?m.a:m.h][0],score=L.s||[0,0];
     if(m.s==='fut'){
       if(!liveGoalRates(m,L))return[];const d=liveDist(m);if(!d)return[];
