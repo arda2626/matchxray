@@ -209,3 +209,27 @@ main.in{padding-top:0!important}
     padding-right:28px!important;
   }
 }
+
+
+/* Final palette-only pass: replace remaining cyan/teal accents with blue.
+   No layout, sizing, spacing, or component rules are changed. */
+:root{
+ --sicak:#8eb8ff!important;
+ --vu:#76aaff!important;--iyi:#8eb8ff!important;--isik:#477fc8!important;
+ --mx-cyan:#76aaff!important;--mx-mint:#9ac5ff!important;
+ --r:#76aaff!important;--c:#76aaff!important;
+}
+body{
+ --sicak:#8eb8ff!important;
+ --vu:#76aaff!important;--iyi:#8eb8ff!important;--isik:#477fc8!important;
+ --mx-cyan:#76aaff!important;--mx-mint:#9ac5ff!important;
+}
+.lo b,.s2 .yz,.xr>b i,.xr>.xa span{color:#a9caff!important}
+.s2 .yz,.xr>b i{background:rgba(112,166,245,.18)!important}
+.xr.s3{background:linear-gradient(110deg,rgba(75,132,211,.2),rgba(75,132,211,.08))!important;box-shadow:inset 0 0 0 1px rgba(117,169,255,.25)!important}
+.sck.s3,.sck.s2{--c:#76aaff!important}
+.sck .sm u{background:linear-gradient(90deg,#76aaff var(--w),#ffffff14 var(--w))!important}
+.kt_.str{border-color:rgba(117,169,255,.24)!important}
+.skb a{background:rgba(83,139,220,.14)!important;box-shadow:inset 0 0 0 1px rgba(117,169,255,.3)!important;color:#b9d4ff!important}
+#dgr{border-color:rgba(112,163,239,.28)!important;background:radial-gradient(110% 130% at 100% 0,rgba(67,127,211,.2),transparent 58%),linear-gradient(145deg,#14243a,#0b1524 72%)!important}
+#nav button:focus-visible,#tl button:focus-visible,#tl a:focus-visible{outline-color:#76aaff!important}
