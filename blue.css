@@ -153,8 +153,24 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 #tl .gsw>.gsl button.bgn small{color:#8fa6c5!important}
 #tl .gsw>.gsl button.bgn[aria-pressed="true"]{background:linear-gradient(145deg,rgba(54,103,174,.72),rgba(34,68,119,.78))!important;border-color:rgba(117,169,255,.55)!important;color:#fff!important}
 #tl .gsw>.gsl button.bgn[aria-pressed="true"] small{color:#d4e4ff!important}
-/* Sport selector: full bleed across the header content, taller and easier to tap. */
-#hd #sps{box-sizing:border-box!important;width:calc(100% + 40px)!important;max-width:none!important;margin:0 -20px 6px!important;padding:8px 14px!important;min-height:76px!important;border-radius:0 0 20px 20px!important;gap:5px!important}
-#hd #sps button{min-height:62px!important;padding:9px 5px 8px!important;font-size:13.5px!important;line-height:1.2!important}
-#hd #sps svg{width:25px!important;height:25px!important;margin-bottom:5px!important}
-@media(min-width:800px){#hd #sps{border-radius:18px!important;margin-top:8px!important}}
+
+/* Header action row only: align MatchXray, leagues and search to the viewport.
+   Sport selector below keeps its previous sizing and spacing. */
+@media(max-width:799px){
+ #hd>.in>.top#brand{
+  width:calc(100% + 32px)!important;
+  max-width:none!important;
+  margin-left:-16px!important;
+  margin-right:-16px!important;
+  padding-left:16px!important;
+  padding-right:16px!important;
+  box-sizing:border-box!important
+ }
+}
+@media(min-width:800px){
+ #hd>.in>.top#brand{
+  width:100%!important;
+  max-width:none!important;
+  box-sizing:border-box!important
+ }
+}
