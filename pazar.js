@@ -6,13 +6,13 @@ const pois=(l,n=12)=>{const a=[Math.exp(-Math.max(0,l))];for(let i=1;i<=n;i++)a.
 const goalDist=(lh,la,sh=0,sa=0)=>{const h=pois(lh),a=pois(la);let w=0,d=0,l=0,b=0,tot=0;for(let i=0;i<h.length;i++)for(let j=0;j<a.length;j++){const q=h[i]*a[j],x=sh+i,y=sa+j;tot+=q;if(x>y)w+=q;else if(x===y)d+=q;else l+=q;if(x>0&&y>0)b+=q}return{p:[w/tot,d/tot,l/tot],b:b/tot,over:n=>{let v=0;for(let i=0;i<h.length;i++)for(let j=0;j<a.length;j++)if(sh+sa+i+j>n)v+=h[i]*a[j];return v/tot}}};
 const pct=p=>Number.isFinite(p)?Math.max(0,Math.min(100,p*100)).toFixed(1)+'%':'—';
 const decOdds=x=>Number.isFinite(+x)&&+x>1?(+x).toFixed(2):'';
-const oddsFor=(o,kind)=>{if(!o)return'';if(kind==='win'&&Array.isArray(o.moneyline))return o.moneyline.map(decOdds);if(kind==='total'&&o.total)return[decOdds(o.total.over),decOdds(o.total.under)];if(kind==='spread'&&o.spread)return[decOdds(o.spread.home),decOdds(o.spread.away)];return[]};
+const oddsFor=(o,kind)=>{if(!o)return'';if(kind==='win'&&Array.isArray(o.moneyline))return o.moneyline.length===3?o.moneyline.map(decOdds):o.moneyline.map(decOdds);if(kind==='total'&&o.total)return[decOdds(o.total.over),decOdds(o.total.under)];if(kind==='spread'&&o.spread)return[decOdds(o.spread.home),decOdds(o.spread.away)];return[]};
 const label=m=>({fut:'Futbol',bas:'Basketbol',ame:'NFL',hok:'NHL',vol:'Voleybol',ten:'Tenis'}[m.s]||m.s);
 const market=(name,p,odds,meta='')=>({name,p,odds,meta});
 function build(m,MX){
  const out=[],live=!!MX.lv?.(m),L=live?MX.skor?.(m):null,od=MX.ORAN?.[m.id]||{},names=[MX.T?.[m.h]?.[0]||'Ev sahibi',MX.T?.[m.a]?.[0]||'Deplasman'];
- let p=(live&&Array.isArray(L?.p)?L.p:m.p||[]).map(Number);
- if(p.length===3&&p.every(Number.isFinite)){const oo=oddsFor(od,'win');out.push(market('Maç kazananı',p,oo,names.join(' – ')));if(m.s==='fut'){out.push(market('Çifte şans',[p[0]+p[1],p[1]+p[2],p[0]+p[2]],[], '1X · X2 · 12'))}}
+ let p=(live&&Array.isArray(L?.p)?L.p:m.p||[]).map(v=>Number(v)/100);
+ if(p.length===3&&p.every(Number.isFinite)){const twoWay=['bas','ame','hok','vol','ten'].includes(m.s),oo=oddsFor(od,'win');out.push(market('Maç kazananı',twoWay?[p[0],p[2]]:p,twoWay&&oo.length===3?[oo[0],oo[2]]:oo,twoWay?names.join(' · '):names.join(' – ')));if(m.s==='fut'){out.push(market('Çifte şans',[p[0]+p[1],p[1]+p[2],p[0]+p[2]],[], '1X · X2 · 12'))}}
  if(m.s==='fut'&&Array.isArray(m.l)&&m.l.length===2){
    let lh=Math.max(.02,+m.l[0]||0),la=Math.max(.02,+m.l[1]||0),sh=0,sa=0;
    if(live&&Array.isArray(L?.s)&&L.s.length===2){sh=+L.s[0]||0;sa=+L.s[1]||0;const mins=Number(L.min);if(Number.isFinite(mins)){const remain=Math.max(.01,(90-mins)/90);lh*=remain;la*=remain}}
