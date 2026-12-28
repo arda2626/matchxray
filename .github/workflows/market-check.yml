@@ -46,4 +46,5 @@ jobs:
       - name: Build odds-gated coupons on repository snapshot
         run: |
           node kupon.mjs
+          node secki.mjs
           node paylas.mjs --dene
