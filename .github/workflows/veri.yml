@@ -113,6 +113,7 @@ jobs:
       - run: |
           node kral.mjs && mkdir -p "$RUNNER_TEMP/kral" && cp kral.json "$RUNNER_TEMP/kral/"
         continue-on-error: true
+        timeout-minutes: 5
       # paylaşım resimlerini çizen tarayıcı sürücüsü; Chrome makinede hazır
       - run: npm i --no-save --silent --no-package-lock playwright-core@1
         continue-on-error: true
