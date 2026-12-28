@@ -47,7 +47,7 @@ jobs:
     needs: bak
     if: ${{ needs.bak.outputs.calis == '1' }}
     concurrency:
-      group: kanal
+      group: matchxray-data
       cancel-in-progress: true
     runs-on: ubuntu-latest
     timeout-minutes: 25
