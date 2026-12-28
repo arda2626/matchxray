@@ -17,7 +17,15 @@
     script.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
     document.head.appendChild(script);
   }
-  function clearAnalyticsCookies() {\n    document.cookie.split(';').forEach(part => {\n      const name = part.split('=')[0].trim();\n      if (name === '_ga' || name.indexOf('_ga_') === 0) {\n        document.cookie = name + '=; Max-Age=0; path=/; SameSite=Lax';\n      }\n    });\n  }\n  function close() {
+  function clearAnalyticsCookies() {
+    document.cookie.split(';').forEach(part => {
+      const name = part.split('=')[0].trim();
+      if (name === '_ga' || name.indexOf('_ga_') === 0) {
+        document.cookie = name + '=; Max-Age=0; path=/; SameSite=Lax';
+      }
+    });
+  }
+  function close() {
     if (panel) panel.remove();
     panel = null;
   }
