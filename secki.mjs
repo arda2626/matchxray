@@ -66,7 +66,7 @@ if(process.argv[1]?.endsWith('secki.mjs')){
   for(let i=0;i<4;i++){const g=gun(now+i*GUN);
     // Geçmiş günler değişmez. Bugün yalnızca gerçekten doluysa kilitlenir;
     // boş kayıt, veri/odds sonradan geldiğinde yeniden denenebilmelidir.
-    if(g<bu&&E.G[g]||g===bu&&E.G[g]?.length)continue;
+    if(g<bu&&E.G[g]||g===bu&&(E.G[g]?.length||0)>=6)continue;
     const gunM=M.filter(m=>gun(m.t)===g),o=kur(gunM);
     // Gerçek oranlarda yeterli değer bulunmazsa gün boş kalmasın: yalnızca modelin
     // açıkça öne çıkardığı 1X2 seçimleri ekle. Gerçek oran/değer uydurulmaz.
