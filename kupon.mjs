@@ -10,7 +10,7 @@ const V=oku(),F='kupon.json',E=existsSync(F)?JSON.parse(readFileSync(F,'utf8')):
 // KURAL (kullanıcı, 25 Aralık 2026): 2 maçlık kupon en az 1,50; 3 ve daha çok maçlık en az 2,00 denk oran. Bilinen ligler ve geçmişi güvenilir çıkan alt ligler (secim.mjs); haber araştırmasında riskli çıkan maç alınmaz.
 // Bir yıllık deneme (246 gün): 2 maçlıklar %67, 3 maçlıklar %50 tuttu; yazılan ihtimalle aynı. NBA ve EuroLeague oynanan her gün o ligin kuponu olur
 const js=f=>existsSync(f)?JSON.parse(readFileSync(f,'utf8')):{},NOT=js('zincir-not.json'),risk=riskKur(V,js('takim.json').S||{},js('ara.json')),taze=m=>{const n=NOT[m.id];return n&&now-n.at<48*36e5?n:null};
-// tek maç en az 1,25 denk oran, yani ihtimal en çok %80 (kullanıcı kararı, 27 Aralık 2026)
+// Tekli seçimde gerçek oran en az 1,30; kombin ayaklarında en az 1,25.
 const TEKU=.8;
 // Yalnızca son 3 saatte alınmış gerçek sağlayıcı fiyatları kullanılabilir.
 const fiyat=(m,k)=>{const o=V.ORAN?.[m.id];if(!o||!Number.isFinite(o.updatedAt)||now-o.updatedAt>3*36e5||now-o.updatedAt< -5000)return null;
