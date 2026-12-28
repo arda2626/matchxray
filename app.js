@@ -413,12 +413,75 @@ const kirI=n=>`<i class="rk" role="img" aria-label="${n} kırmızı kart">${n>1?
 const riskC=(p,b)=>{const R=Math.max(1,Math.round((1-p)*100)),c=p>=.82?'#35d07f':p>=.7?'#ffc24a':'#ff6b5e';return`<div class="rkm" style="--rc:${c}"><small>Tutmama riski <b>%${R}</b></small><u><i style="width:${Math.min(100,R*2)}%"></i></u>${b?.length?`<p>${b.map(([t,q])=>`${esc(t)} tutmaz <b>%${b.length<2?R:Math.max(1,Math.round(q*100))}</b>`).join('<br>')}</p>`:''}</div>`},
   // son 10 maçın sayıları, iki takım yan yana
   s10=()=>{const q=$('s10');if(!q)return;const S=NET?.[cur.id]?.[6];if(!S||fin(cur)){q.innerHTML='';return}const[a,b]=S,f=v=>String(v).replace('.',','),u=cur.s==='vol'?'set':cur.s==='fut'||cur.s==='hok'||cur.s==='hen'?'gol':'sayı',L=[['Galibiyet',a[1],b[1],1],...(a[2]+b[2]?[['Beraberlik',a[2],b[2],0]]:[]),['Yenilgi',a[3],b[3],-1],[`Maç başı attığı ${u}`,f(a[4]),f(b[4]),1],[`Maç başı ${u==='gol'?'yediği':'verdiği'} ${u}`,f(a[5]),f(b[5]),-1],...(a.length>6&&b.length>6?[['3 ve üstü gollü maç',a[6],b[6],0],['İki takımın da gol attığı',a[7],b[7],0],['Gol yemediği maç',a[8],b[8],1]]:[])],n=Math.min(a[0],b[0]);q.style.cssText=duo(cur);q.innerHTML=`<h3>Son ${n} maçın sayıları</h3><div class="cv kcm">${L.map(CM).join('')}</div>`};
-// SEÇENEKLER: aynı maç için ihtimali yüksekten düşüğe dört seçim; maç öncesi hesapla, maç başlayınca değişmez
-const RSK=p=>p>=.75?['g4','İdeal']:p>=.58?['g3','Dengeli']:p>=.4?['g2','Riskli']:['g1','Çok riskli'],secenek=m=>{if(m.az||!m.p)return[];const C=[],n=i=>T[i?m.a:m.h][0],yk=(t,p,a='')=>{if(p>.01&&p<.96)C.push({t,p,a})},b=m.s==='ten'||m.s==='vol'||m.s==='mma'?{t:n(m.p[0]>=m.p[2]?0:1)+' kazanır',p:Math.max(m.p[0],m.p[2])/100}:(o=>o&&{t:legT(m,o.k),p:o.p})(tekT(m));if(!b)return[];
-  if(m.w2&&S2[m.s]?.sig){const i=m.p[0]>=m.p[2]?0:1,u=m.s==='hok'||m.s==='hen'?'gol':m.s==='vol'?'set':'sayı';yk(n(i)+' kazanır',m.p[i*2]/100);for(let x=2;x<(m.s==='vol'?4:30);x++){const p=mar(m,x)[i];yk(`${n(i)} −${x-1},5`,p,`En az ${x} ${u} farkla kazanırsa tutar`);if(m.s!=='vol')yk(`${n(i)} +${x-1},5`,1-mar(m,x)[1-i],`Kazanırsa ya da en çok ${x-1} ${u} farkla kaybederse tutar`)}const t=top_(m);if(t)for(let d=-14;d<=14;d++){const x=Math.round(t.t)+d+.5,q=ust(m,x);yk(vir(x)+' sayı '+(d<0?'üstü':'altı'),d<0?q:1-q)}}
-  else if(!m.w2){const i=m.p[0]>=m.p[2]?0:1,z=i?['0','d0']:['2','d2'];for(const k of Object.keys(TBN))if(!z.includes(k))yk(legT(m,k),prob(m,k));const d=dist(...m.l).s,P=f=>d.reduce((s,[a,c,v])=>s+(f(a,c)?v:0),0);yk(`${n(i)} −1,5`,P((a,c)=>(i?c-a:a-c)>1),'En az 2 gol farkla kazanırsa tutar');yk(`${n(i)} kazanır, 2,5 gol üstü`,P((a,c)=>(i?c>a:a>c)&&a+c>2));yk(`${n(i)} kazanır, iki takım da gol atar`,P((a,c)=>(i?c>a:a>c)&&a&&c))}
-  const L=[],al=(lo,hi,he,ad)=>{const q=C.filter(c=>c.p>=lo&&c.p<=hi&&!L.some(l=>l.t===c.t)).sort((x,y)=>Math.abs(x.p-he)-Math.abs(y.p-he))[0];if(q&&(!L.length||q.p<L.at(-1).p-.04))L.push({...q,b:ad})};if(b.p<.75)al(.76,.88,.8,'En sağlamı');L.push({...b,b:L.length?'xRay tahmini':'xRay tahmini, en sağlamı'});if(b.p>=.7)al(.58,.69,.64,'Biraz daha yüksek oran');{const q=L.at(-1).p>.54&&iki2(m);if(q){const j=/ en az (\d+) (gol|sayı) farkla kazanır$/.exec(q.t);L.push({t:j?q.t.slice(0,j.index)+` −${j[1]-1},5`:q.t,a:j?`En az ${j[1]} ${j[2]} farkla kazanırsa tutar`:'',p:q.p,b:'2 oran ve üstü isteyene'})}}al(.24,.345,.31,'3 oran ve üstü isteyene');return L},
-  secH=m=>{const L=secenek(m);return L.length?`<h3>Seçenekler</h3><div class="sec">${L.map(o=>{const[g,ad]=RSK(o.p);return`<div><small>${o.b}</small><i class="guv ${g}">${ad}</i><b>${esc(o.t)}</b>${o.a?`<small class="sa_">${o.a}</small>`:''}<p><span>İhtimal<b>%${y9(o.p)}</b></span><span>Denk oran<b>${denk(o.p)}</b></span><span>10 tahminde<b>${Math.round(o.p*10)} tutar</b></span></p></div>`}).join('')}</div><p class="soft" style="margin:12px 0 26px">${lv(m)||fin(m)?'Maç öncesi hesaptır, maç başlayınca değişmez. ':''}Denk oran, ihtimalin karşılığıdır, bir bahis sitesinin oranı değildir. Oran yükseldikçe tutma ihtimali düşer.</p>`:''};
+// SEÇENEKLER: canlıda mevcut skor/süre/istatistiklerden tüm hesaplanabilir pazarları karşılaştır.
+const RSK=p=>p>=.75?['g4','İdeal']:p>=.58?['g3','Dengeli']:p>=.4?['g2','Riskli']:['g1','Çok riskli'],
+  canliSecenek=(m,L)=>{
+    const C=[],add=(t,p,grup,aciklama='')=>{if(Number.isFinite(p)&&p>=.55&&p<=.8333)C.push({t,p,grup,a:aciklama})},
+      n=i=>T[i?m.a:m.h][0],score=L.s||[0,0];
+    if(m.s==='fut'){
+      const d=liveDist(m);if(!d)return[];
+      const P=f=>d.s.reduce((v,[h,a,q])=>v+(f(h,a)?q:0),0),
+        total=n=>P((h,a)=>h+a>n),homeGoal=P((h)=>h>0),awayGoal=P((h,a)=>a>0);
+      add('Karşılıklı gol VAR',d.b,'kg');
+      add('Karşılıklı gol YOK',1-d.b,'kg');
+      for(const line of [.5,1.5,2.5,3.5]){
+        const over=total(line);
+        add(line+' gol üst',over,'toplam');
+        add(line+' gol alt',1-over,'toplam');
+      }
+      add(n(0)+' gol atar',homeGoal,'takim-gol');
+      add(n(1)+' gol atar',awayGoal,'takim-gol');
+      add(n(0)+' kazanır',d.p[0],'sonuc');
+      add('Beraberlik',d.p[1],'sonuc');
+      add(n(1)+' kazanır',d.p[2],'sonuc');
+      add('1X',d.p[0]+d.p[1],'cifte-sans');
+      add('X2',d.p[1]+d.p[2],'cifte-sans');
+      add('12',d.p[0]+d.p[2],'cifte-sans');
+      add(n(0)+' -1,5 handikap',P((h,a)=>h-a>1),'handikap');
+      add(n(1)+' +1,5 handikap',P((h,a)=>a-h>=-1),'handikap');
+      add(n(1)+' -1,5 handikap',P((h,a)=>a-h>1),'handikap');
+      add(n(0)+' +1,5 handikap',P((h,a)=>h-a>=-1),'handikap');
+    }else{
+      const p=lpr(m,L);if(!p)return[];
+      if(m.w3){add(n(0)+' kazanır',p[0]/100,'sonuc');add('Beraberlik',p[1]/100,'sonuc');add(n(1)+' kazanır',p[2]/100,'sonuc')}
+      else{add(n(0)+' kazanır',p[0]/100,'sonuc');add(n(1)+' kazanır',p[2]/100,'sonuc')}
+      if(!['ten','vol','mma'].includes(m.s)&&L.min!=null){
+        const k=Math.max(.008,(LEN(m)-L.min)/LEN(m)),adj=liveSportEdge(m,L),
+          edge=mu(m)*k+(score[0]-score[1])+adj,
+          sig=S2[m.s].sig*Math.sqrt(k)*(m.s==='bas'?1+.24*Math.min(1,(1-k)*4):1);
+        if(Number.isFinite(sig)&&sig>0){
+          add(n(0)+' -1,5 handikap',1-Fi((1.5-edge)/sig),'handikap');
+          add(n(0)+' +1,5 handikap',1-Fi((-1.5-edge)/sig),'handikap');
+          add(n(1)+' -1,5 handikap',Fi((-1.5-edge)/sig),'handikap');
+          add(n(1)+' +1,5 handikap',Fi((1.5-edge)/sig),'handikap');
+        }
+        const base=top_?.(m),totalMean=Number(base?.t??V.TG?.[m.id]);
+        if(Number.isFinite(totalMean)&&totalMean>0){
+          const current=score[0]+score[1],elapsed=Math.max(0,Math.min(.98,L.min/LEN(m))),
+            mean=current+Math.max(0,totalMean*(1-elapsed)),
+            sd=m.s==='bas'?18:m.s==='ame'?14:m.s==='hok'?2.8:Math.max(1,S2[m.s]?.sig||4);
+          const low=Math.floor(mean-.4*sd)+.5,high=Math.ceil(mean+.4*sd)-.5;
+          add(low+' toplam üst',1-Fi((low+.5-mean)/sd),'toplam');
+          add(high+' toplam alt',Fi((high+.5-mean)/sd),'toplam');
+        }
+      }
+    }
+    // Aynı pazar ailesini doldurmak yerine farklı seçenekleri yarıştır; yalnızca model denk oranı >=1.20 olanları tut.
+    const chosen=[],groups=new Set();
+    C.sort((a,b)=>b.p-a.p);
+    for(const o of C){if(groups.has(o.grup))continue;chosen.push({...o,b:chosen.length?'Canlı alternatif':'Canlı xRay seçimi'});groups.add(o.grup);if(chosen.length===4)break}
+    return chosen;
+  },
+  secenek=m=>{
+    if(m.az||!m.p)return[];
+    const live=CN[m.id];if(live?.st==='in')return canliSecenek(m,live);
+    const C=[],n=i=>T[i?m.a:m.h][0],yk=(t,p,a='')=>{if(p>.01&&p<.96)C.push({t,p,a})},b=m.s==='ten'||m.s==='vol'||m.s==='mma'?{t:n(m.p[0]>=m.p[2]?0:1)+' kazanır',p:Math.max(m.p[0],m.p[2])/100}:(o=>o&&{t:legT(m,o.k),p:o.p})(tekT(m));if(!b)return[];
+    if(m.w2&&S2[m.s]?.sig){const i=m.p[0]>=m.p[2]?0:1,u=m.s==='hok'||m.s==='hen'?'gol':m.s==='vol'?'set':'sayı';yk(n(i)+' kazanır',m.p[i*2]/100);for(let x=2;x<(m.s==='vol'?4:30);x++){const p=mar(m,x)[i];yk(`${n(i)} −${x-1},5`,p,`En az ${x} ${u} farkla kazanırsa tutar`);if(m.s!=='vol')yk(`${n(i)} +${x-1},5`,1-mar(m,x)[1-i],`Kazanırsa ya da en çok ${x-1} ${u} farkla kaybederse tutar`)}const t=top_(m);if(t)for(let d=-14;d<=14;d++){const x=Math.round(t.t)+d+.5,q=ust(m,x);yk(vir(x)+' sayı '+(d<0?'üstü':'altı'),d<0?q:1-q)}}
+    else if(!m.w2){const i=m.p[0]>=m.p[2]?0:1,z=i?['0','d0']:['2','d2'];for(const k of Object.keys(TBN))if(!z.includes(k))yk(legT(m,k),prob(m,k));const d=dist(...m.l).s,P=f=>d.reduce((s,[a,c,v])=>s+(f(a,c)?v:0),0);yk(`${n(i)} −1,5`,P((a,c)=>(i?c-a:a-c)>1),'En az 2 gol farkla kazanırsa tutar');yk(`${n(i)} kazanır, 2,5 gol üstü`,P((a,c)=>(i?c>a:a>c)&&a+c>2));yk(`${n(i)} kazanır, iki takım da gol atar`,P((a,c)=>(i?c>a:a>c)&&a&&c))}
+    const L=[],al=(lo,hi,he,ad)=>{const q=C.filter(c=>c.p>=lo&&c.p<=hi&&!L.some(l=>l.t===c.t)).sort((x,y)=>Math.abs(x.p-he)-Math.abs(y.p-he))[0];if(q&&(!L.length||q.p<L.at(-1).p-.04))L.push({...q,b:ad})};if(b.p<.75)al(.76,.88,.8,'En sağlamı');L.push({...b,b:L.length?'xRay tahmini':'xRay tahmini, en sağlamı'});if(b.p>=.7)al(.58,.69,.64,'Biraz daha yüksek oran');{const q=L.at(-1).p>.54&&iki2(m);if(q){const j=/ en az (\d+) (gol|sayı) farkla kazanır$/.exec(q.t);L.push({t:j?q.t.slice(0,j.index)+` −${j[1]-1},5`:q.t,a:j?`En az ${j[1]} ${j[2]} farkla kazanırsa tutar`:'',p:q.p,b:'2 oran ve üstü isteyene'})}}al(.24,.345,.31,'3 oran ve üstü isteyene');return L
+  },
+  secH=m=>{const L=secenek(m),isLive=CN[m.id]?.st==='in';return L.length?`<h3>${isLive?'Canlıda en iyi seçenekler':'Seçenekler'}</h3><div class="sec">${L.map(o=>{const[g,ad]=RSK(o.p);return`<div><small>${o.b}</small><i class="guv ${g}">${ad}</i><b>${esc(o.t)}</b>${o.a?`<small class="sa_">${esc(o.a)}</small>`:''}<p><span>İhtimal<b>%${y9(o.p)}</b></span><span>Model denk oranı<b>${denk(o.p)}</b></span><span>10 tahminde<b>${Math.round(o.p*10)} tutar</b></span></p></div>`}).join('')}</div><p class="soft" style="margin:12px 0 26px">${isLive?'Canlı skor, süre ve yeterli istatistik varsa güncel olasılıkla yeniden hesaplanır. ':' ' }Denk oran model olasılığının karşılığıdır; gerçek bahis sitesi oranı değildir. Canlı bahis oranı kaynağı bağlı olmadığından açık oran doğrulanamaz.</p>`:''
+  };
 let NET=null,NETy=0;const guvH=(m,o)=>{const g=NET?.[m.id]?.[4]?.[0]?['g2','Haber riski']:guv(o.p);return`<i class="guv ${g[0]}">${g[1]}</i>`},nedH=(m,o)=>{if(!NET){if(!NETy){NETy=1;fetch('net.json?z='+Math.floor(Date.now()/18e5)).then(r=>r.json()).then(j=>{NET=j;if(cur&&view==='mac')s10();const q=$('ndn');if(q&&cur&&view==='mac'){const o=!cur.az&&tekT(cur);if(o){q.innerHTML=nedH(cur,o);const w=document.querySelector('#tk1>.guv');if(w)w.outerHTML=guvH(cur,o)}}}).catch(()=>{NETy=0})}return''}
   const x=NET[m.id];if(!x)return riskC(o.p,null);const ks=n=>esc(n.length>18?n.split(' ')[0]:n),H=ks(T[m.h][0]),A=ks(T[m.a][0]),st=(v,t)=>v[1]>=4?`<li class="${v[0]/v[1]>=.7?'ok':'dk'}"><span>${t}</span><u><i style="width:${v[0]/v[1]*100}%"></i></u><b>${v[0]}/${v[1]}</b></li>`:'',ayn=x[0]===o.k,b=ayn?st(x[1][0],H+', son maçları')+st(x[1][1],A+', son maçları')+st(x[1][2],H+', evinde')+st(x[1][3],A+', deplasmanda')+(x[2]?st(x[2][1]>=4?x[2]:[x[2][0],0],'Aralarındaki maçlar'):''):'',d=x[3]||[],din=d.every(v=>v!=null)&&d.length&&Math.min(...d)<=3?`<p>Dinlenme: ${H} ${d[0]} gün, ${A} ${d[1]} gün.</p>`:'';
   const rk=riskC(o.p,x[5]&&x[0]===o.k?x[5]:null);return rk+(b||x[4]?`<div class="ned">${b?`<small>Bu tahmin son maçlarda kaç kez tutardı?</small><ul>${b}</ul>${din}`:''}${x[4]?`<p class="${x[4][0]?'uy':'iy'}"><b>${x[4][0]?'Dikkat':'Haber araştırması'}</b>${esc(x[4][1])}</p>`:''}</div>`:'')};
