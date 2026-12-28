@@ -12,6 +12,7 @@ on:
       - 'secki.mjs'
       - 'secki.js'
       - 'check-html.mjs'
+      - 'site.mjs'
       - 'index.html'
       - 'sporlar.mjs'
       - 'dunya.mjs'
@@ -42,6 +43,7 @@ jobs:
           node --check secki.mjs
           node --check secki.js
           node --check check-html.mjs
+          node --check site.mjs
           node --check sporlar.mjs
           node --check dunya.mjs
           node --check zincir.mjs
