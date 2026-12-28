@@ -164,3 +164,20 @@ html,body{background-color:#071426!important}
 #nav{border-color:rgba(117,169,255,.24)!important;background:rgba(9,20,37,.96)!important}
 #nav button[aria-pressed=true]{background:linear-gradient(145deg,rgba(54,111,190,.34),rgba(39,76,130,.32))!important;color:#b9d6ff!important;box-shadow:inset 0 0 0 1px rgba(117,169,255,.24)!important}
 button:focus-visible,a:focus-visible{outline-color:#76aaff!important}
+
+
+/* Compact pre-match prediction card */
+.prexray{position:relative;overflow:hidden;margin:10px 8px 14px 2px;padding:13px 14px 11px;border:1px solid rgba(116,160,220,.2);border-radius:15px;background:linear-gradient(135deg,rgba(24,43,69,.94),rgba(12,25,43,.96));box-shadow:0 7px 20px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.035)}
+.prexray:before{content:"";position:absolute;left:0;top:13px;bottom:13px;width:3px;border-radius:0 4px 4px 0;background:linear-gradient(180deg,#76b5ff,#477de0)}
+.prexray header{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.prexray-icon{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border:1px solid rgba(120,174,245,.2);border-radius:10px;background:rgba(91,145,218,.13);color:#a9ceff;font-size:18px;font-weight:800}
+.prexray header>span:nth-child(2){display:flex;flex:1;min-width:0;flex-direction:column;gap:2px}
+.prexray header b{font-size:13px;line-height:1.25;font-weight:800;color:#e4efff}
+.prexray header small{font-size:10px;color:#91a8c5;letter-spacing:.01em}
+.prexray header em{padding:4px 7px;border:1px solid rgba(117,169,255,.16);border-radius:20px;background:rgba(86,139,213,.1);color:#9fc5fa;font-size:9px;font-style:normal;font-weight:800;letter-spacing:.06em;white-space:nowrap}
+.prexray-list{display:grid;gap:6px}
+.prexray-item{display:flex;align-items:center;gap:9px;min-height:38px;padding:7px 9px;border:1px solid rgba(133,164,204,.1);border-radius:10px;background:rgba(5,15,29,.34)}
+.prexray-num{display:grid;place-items:center;flex:0 0 21px;width:21px;height:21px;border-radius:7px;background:rgba(111,159,224,.13);color:#91b9ee;font-size:10px;font-weight:800}
+.prexray-pick{flex:1;min-width:0;color:#d5e2f3;font-size:12px;font-weight:650;line-height:1.35}
+.prexray-pct{padding:5px 8px;border-radius:8px;background:rgba(64,126,204,.16);color:#a9ceff;font-size:12px;font-weight:850;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:420px){.prexray{margin-right:5px;padding:11px 11px 10px}.prexray-pick{font-size:11px}}
