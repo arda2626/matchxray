@@ -17,6 +17,7 @@ on:
       - 'sporlar.mjs'
       - 'dunya.mjs'
       - 'zincir.mjs'
+      - 'zincir.js'
       - 'risk.mjs'
       - 'market-secim.mjs'
       - 'market-secim.test.mjs'
@@ -47,6 +48,7 @@ jobs:
           node --check sporlar.mjs
           node --check dunya.mjs
           node --check zincir.mjs
+          node --check zincir.js
           node --check risk.mjs
           node --check market-secim.mjs
       - name: Validate inline UI scripts
