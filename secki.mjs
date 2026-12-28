@@ -41,7 +41,7 @@ const fiyat=(m,k)=>{const o=V.ORAN?.[m.id];if(!o||!Number.isFinite(o.updatedAt)|
       else if(aile==='margin')ok=value.includes(side)&&(/2\+|2 or more|by 2|2 goals/i.test(value));
       else if(aile==='halfResult')ok=value===side||side==='home'&&value==='1'||side==='away'&&value==='2';
       else if(aile==='halfFull')ok=value===side||value===side.replace('/',' / ');
-      else if(aile==='teamGoal')ok=(value===side+' '+line.toFixed(1)||value===team+' '+side+' '+line.toFixed(1)||value===team+' team '+side+' '+line.toFixed(1));
+      else if(aile==='teamGoal'){const named=team==='home'?/home|team 1|1st team/i.test(market.name):/away|team 2|2nd team/i.test(market.name);ok=named&&value===side+' '+line.toFixed(1)||value===team+' '+side+' '+line.toFixed(1)||value===team+' team '+side+' '+line.toFixed(1)}
       else ok=value===side+' '+line.toFixed(1);
       if(ok)best=Math.max(best,n);
     }}
