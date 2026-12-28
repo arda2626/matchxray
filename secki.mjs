@@ -53,8 +53,8 @@ function neden(m,k,p,P){const h=V.T[m.h][0],a=V.T[m.a][0],ust=`Bu sonuç ortalam
   if(/^[ih]/.test(k)&&k[0]==='i')return`İlk yarıda yaklaşık ${vr((m.l[0]+m.l[1])*.45)} gol bekleniyor. ${ust}`;
   const A=z10(m.h),B=z10(m.a);if(aile(k)==='g'){const L=[...A,...B],f=x=>sonuc(k,x);return(L.length>=12?`İki takımın son ${L.length} maçının ${L.filter(f).length} tanesinde böyle oldu. `:'')+ust}
   const d=/2$/.test(k),L=d?B:A,t=d?a:h,q=x=>k[0]==='t'?x[0]>1:k[0]==='d'?x[0]>=x[1]:k[0]==='m'?x[0]-x[1]>1:x[0]>x[1],n=L.filter(q).length;return(L.length>=6?`${t} son ${L.length} maçının ${n} tanesinde ${k[0]==='t'?'en az 2 gol attı':k[0]==='d'?'yenilmedi':k[0]==='m'?'en az 2 farkla kazandı':'kazandı'}. `:'')+ust}
-function kur(L){const X=[];for(const m of L){const P=IST.P?.[m.id];for(const[k,p]of Object.entries(hepsi(m,P)))if(ORT[k]&&Number.isFinite(p))X.push({m,k,p,f:p-ORT[k],P})}X.sort((a,b)=>b.f-a.f);
-  const u=new Set,t={},O=[],koy=(x,r)=>{u.add(x.m.id);O.push({id:x.m.id,lg:x.m.lg,t:x.m.t,h:V.T[x.m.h][0],a:V.T[x.m.a][0],k:x.k,ad:ad(x.m,x.k),p:+x.p.toFixed(3),n:neden(x.m,x.k,x.p,x.P),...(r?{r:1}:{})})};
+function kur(L){const X=[];for(const m of L){const P=IST.P?.[m.id];for(const[k,p]of Object.entries(hepsi(m,P)))if(ORT[k]&&Number.isFinite(p)){const oran=fiyat(m,k),deger=oran==null?null:p*oran-1;if(oran!=null&&oran>=1.30&&deger>=.025)X.push({m,k,p,oran,deger,f:p-ORT[k],P})}}X.sort((a,b)=>b.deger-a.deger||b.f-a.f);
+  const u=new Set,t={},O=[],koy=(x,r)=>{u.add(x.m.id);O.push({id:x.m.id,lg:x.m.lg,t:x.m.t,h:V.T[x.m.h][0],a:V.T[x.m.a][0],k:x.k,ad:ad(x.m,x.k),p:+x.p.toFixed(3),oran:x.oran,deger:+(x.deger*100).toFixed(2),n:neden(x.m,x.k,x.p,x.P),...(r?{r:1}:{})})};
   for(const x of X){if(O.length>=ENCOK)break;const q=aile(x.k);if(x.f<FARK||x.p<ALT||x.p>UST||u.has(x.m.id)||(t[q]||0)>=AILE[q])continue;t[q]=(t[q]||0)+1;koy(x)}
   // 3,00 üstü: günde en çok bir tane, uyarıyla. Denemede 145 seçimin %32'si tuttu
   const r=X.find(x=>x.p<1/3&&x.p>=.2&&x.f>=.06&&!u.has(x.m.id));if(r&&O.length)koy(r,1);return O.sort((a,b)=>(a.r||0)-(b.r||0)||a.t-b.t)}
