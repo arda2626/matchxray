@@ -6,6 +6,7 @@ on:
       - 'oran.mjs'
       - 'ihtimal.mjs'
       - 'hesap.mjs'
+      - 'guc.mjs'
       - 'kupon.mjs'
       - 'paylas.mjs'
       - 'secki.mjs'
@@ -33,6 +34,7 @@ jobs:
           node --check oran.mjs
           node --check ihtimal.mjs
           node --check hesap.mjs
+          node --check guc.mjs
           node --check kupon.mjs
           node --check paylas.mjs
           node --check secki.mjs
