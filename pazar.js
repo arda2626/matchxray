@@ -17,7 +17,7 @@ function build(m,MX){
    let lh=Math.max(.02,+m.l[0]||0),la=Math.max(.02,+m.l[1]||0),sh=0,sa=0;
    if(live&&Array.isArray(L?.s)&&L.s.length===2){sh=+L.s[0]||0;sa=+L.s[1]||0;const mins=Number(L.min);if(Number.isFinite(mins)){const remain=Math.max(.01,(90-mins)/90);lh*=remain;la*=remain}}
    const d=goalDist(lh,la,sh,sa);
-   for(const n of [.5,1.5,2.5,3.5]){const over=d.over(n);out.push(market(n+' gol üst/alt',[over,1-over],n===2.5?oddsFor(od,'total'):[], 'Üst · Alt'))}
+   for(const n of [.5,1.5,2.5,3.5]){const over=d.over(n);out.push(market(n+' gol üst/alt',[over,1-over],n===od.total?.line?oddsFor(od,'total'):[], 'Üst · Alt'))}
    out.push(market('Karşılıklı gol',[d.b,1-d.b],[], 'Var · Yok'));
  }
  const totalMean=Number(MX.TO?.[m.id]??MX.MTOTAL?.[m.id]);
