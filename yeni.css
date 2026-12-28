@@ -74,12 +74,8 @@ body.cnl_[data-v=tara] #dgr{display:none}
 .mx-ad-slot::before{content:"REKLAM";position:absolute;top:5px;left:9px;font-size:9px;letter-spacing:.12em;color:#8793a5}
 .mx-ad-slot[data-ad-format="rectangle"]{min-height:250px}
 
-/* Ziyaretçi kazanımı: ana sayfadan tek dokunuşla paylaşım ve Telegram'a geçiş */
-#dgr .mx-growth{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
-#dgr .mx-growth button,#dgr .mx-growth a{display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:10px 15px;border:1px solid #4fdcf15c;border-radius:13px;font:700 13.5px/1.2 inherit;text-decoration:none;cursor:pointer}
-#dgr .mx-growth button{background:linear-gradient(110deg,#4fdcf1,#7df3cf);color:#06151a;border:0}
-#dgr .mx-growth a{background:#ffffff0a;color:#dffaff}
-#dgr .mx-trust{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:13px}
-#dgr .mx-trust a{font-size:12.5px;font-weight:600;color:#9eb4c5;text-decoration:underline;text-decoration-color:#4fdcf155;text-underline-offset:3px}
-#dgr .mx-growth button:focus-visible,#dgr .mx-growth a:focus-visible,#dgr .mx-trust a:focus-visible{outline:2px solid #7df3cf;outline-offset:3px}
-@media(max-width:380px){#dgr .mx-growth{gap:7px}#dgr .mx-growth button,#dgr .mx-growth a{flex:1 1 100%}}
+/* Anasayfa hero: sade, düşük kontrastlı yardımcı bağlantılar */
+#dgr .mx-trust{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:10px;font-size:12px}
+#dgr .mx-trust a{color:#91a5b8;text-decoration:none;font-weight:500}
+#dgr .mx-trust a:hover{color:#d8e7f5}
+#dgr .mx-trust span{color:#536273;font-size:11px}
