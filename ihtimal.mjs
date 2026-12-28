@@ -35,6 +35,8 @@ for(const x of Y.mac||[]){const t=+new Date(x.t);if(!x.ki||t<=now)continue;const
 const TK={};for(const k in G){const f=['nb','nf','nh','el',...BASEK,...VOLL].includes(k)?k:'f';for(const q of G[k])(TK[f+q[2]]??=[]).push(q)}
 const AR={};for(const x of Y.mac||[]){if(!x.ki)continue;const m=yakM(x);if(!m)continue;const[h,a]=x.ki,f=['nb','nf','nh','el',...BASEK,...VOLL].includes(x.lg)?x.lg:'f',l=[...(TK[f+h]||[]).filter(q=>q[3]===a),...(TK[f+a]||[]).filter(q=>q[3]===h)].sort((p,q)=>p[1]<q[1]?1:-1).slice(0,8).map(q=>[q[1].slice(0,10),q[2]===h?1:0,q[4],q[5]]);if(l.length)AR[m[0]]=l}
 const ID=new Set(V.M.map(m=>m[0]));let eskiAR={};try{eskiAR=JSON.parse(readFileSync('ara.json','utf8'))}catch(e){}for(const i in eskiAR)if(ID.has(i))AR[i]??=eskiAR[i];writeFileSync('ara.json',J(AR));for(const k of['HZ','PZ','TO','TG'])for(const i in V[k])if(!ID.has(i))delete V[k][i];
+// ESPN'den gelen gerçek ondalık oranları model verisinden ayrı sakla.
+V.ORAN={};for(const x of Y.mac||[]){const m=yakM(x);if(m&&x.oo)V.ORAN[m[0]]=x.oo}
 V.NT={};for(const k of V.KUP)V.NT[k]='Alt lig takımlarında tahmin daha kabadır.';V.NT.hz='Hazırlık maçında kadrolar karışır, tahmin çok kabadır.';for(const k of KABA)if(!V.KUP.includes(k)&&V.LG[k])V.NT[k]='Bu ligin geçmiş verisi az, tahmin daha kabadır.';
 for(const m of V.M)if(!(m[5].length===3&&m[5].every(v=>v>=0&&v<=100)&&Math.abs(m[5][0]+m[5][1]+m[5][2]-100)<.4)){console.error('bozuk ihtimal',J(m));process.exit(1)}
 V.AZ=V.M.filter(m=>AZ.has(m[0]));V.M=V.M.filter(m=>!AZ.has(m[0]));for(const m of V.AZ)if(!V.R[m[0]])m[5]=[34,33,33];console.log('::notice::Veri az: '+V.AZ.length+' maç, '+V.AZ.map(m=>m[0]).join(' ').slice(0,1500));
