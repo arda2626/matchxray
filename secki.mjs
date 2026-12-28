@@ -6,7 +6,7 @@ import {readFileSync,writeFileSync,existsSync} from 'node:fs';
 import {oku,maclar,ihtimal,tuttu} from './hesap.mjs';
 import {BILINEN} from './secim.mjs';
 import {iyBul} from './iy.mjs';
-const V=oku(),F='secki.json',J=(f,b)=>existsSync(f)?JSON.parse(readFileSync(f,'utf8').replace(/^window\.\w+=/,'').replace(/;\s*$/,'')):b,E=J(F,{G:{}}),IST=J('ist.js',{P:{},S:{},T:{}}),TKM=J('takim.json',{}).S||{},NOT=J('zincir-not.json',{}),SH=J('saha.js',{M:{}}).M||{},now=Date.now(),GUN=864e5,gun=t=>new Date(+t).toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'}),bu=gun(now);
+const V=oku(),F='secki.json',J=(f,b)=>existsSync(f)?JSON.parse(readFileSync(f,'utf8').replace(/^window\.\w+=/,'').replace(/;\s*$/,'')):b,E=J(F,{G:{}}),KG=J('kupon.json',{G:{}}).G||{},IST=J('ist.js',{P:{},S:{},T:{}}),TKM=J('takim.json',{}).S||{},NOT=J('zincir-not.json',{}),SH=J('saha.js',{M:{}}).M||{},now=Date.now(),GUN=864e5,gun=t=>new Date(+t).toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'}),bu=gun(now);
 // lig ortalaması: bu sonuç 3.465 maçın kaçında çıktı
 const ORT={0:.431,2:.316,d0:.684,d2:.569,ust:.562,a2:.438,o3:.326,a3:.674,kg:.561,m0:.226,m2:.143,t0:.463,t2:.374,i0:.611,i1:.389,h0:.354,h2:.264,f0:.284,f2:.189,KU8:.628,KA8:.372,KU9:.516,KA9:.484,KU10:.406,KA10:.594,SU3:.571,SA3:.429,SU4:.402,SA4:.598};
 export const FARK=.12,ENCOK=4,ALT=1/2.85,UST=1/1.55,AILE={w:2,g:2,i:1,k:1,c:1},aile=k=>k[0]==='K'?'k':k[0]==='S'?'c':/^[ihf]/.test(k)?'i':/^[oauk]/.test(k)?'g':'w';
@@ -61,7 +61,7 @@ function kur(L){const X=[];for(const m of L){const P=IST.P?.[m.id];for(const[k,p
   // 3,00 üstü: günde en çok bir tane, uyarıyla. Denemede 145 seçimin %32'si tuttu
   const r=X.find(x=>x.p<1/3&&x.p>=.2&&x.f>=.06&&!u.has(x.m.id));if(r&&O.length)koy(r,1);return O.sort((a,b)=>(a.r||0)-(b.r||0)||a.t-b.t)}
 if(process.argv[1]?.endsWith('secki.mjs')){
-  const M=maclar(V).filter(m=>m.s==='fut'&&BILINEN.has(m.lg)&&V.PZ?.[m.id]&&!V.R[m.id]&&m.t>now+30*6e4&&!(NOT[m.id]?.o==='riskli'&&now-NOT[m.id].at<48*36e5));let yeni=0,son=0;
+  const ALL=maclar(V),M=ALL.filter(m=>m.s==='fut'&&BILINEN.has(m.lg)&&V.PZ?.[m.id]&&!V.R[m.id]&&m.t>now+30*6e4&&!(NOT[m.id]?.o==='riskli'&&now-NOT[m.id].at<48*36e5));let yeni=0,son=0;
   // günü başlayan seçki bir daha değişmez, silinmez
   for(let i=0;i<4;i++){const g=gun(now+i*GUN);
     // Geçmiş günler değişmez. Bugün yalnızca gerçekten doluysa kilitlenir;
@@ -79,6 +79,18 @@ if(process.argv[1]?.endsWith('secki.mjs')){
         .map(x=>({id:x.m.id,lg:x.m.lg,t:x.m.t,h:V.T[x.m.h][0],a:V.T[x.m.a][0],k:x.k,ad:ad(x.m,x.k),p:+x.p.toFixed(3),n:neden(x.m,x.k,x.p,IST.P?.[x.m.id]),model:1}));
       for(const x of model)if(!var_.has(x.id)){o.push(x);var_.add(x.id)}
     }
+    // Günün xRay seçkisi boş kalmasın: diğer sporlar da kupon motorunun gerçek model seçimlerinden alınır.
+    // Her ayak tek maç olasılığıyla gösterilir; kombinasyon olasılığı tek maç yüzdesi gibi sunulmaz.
+    const varO=new Set(o.map(x=>x.id)),ek=[];
+    for(const grup of (KG[g]||[]))for(const ayak of (grup.l||[])){
+      const m=ALL.find(x=>x.id===ayak.id),p=Number(ayak.p),k=String(ayak.k||'');
+      if(!m||varO.has(m.id)||V.R[m.id]||!(p>0&&p<1)||m.t<=now+30*6e4)continue;
+      const h=V.T[m.h]?.[0]||m.h,a=V.T[m.a]?.[0]||m.a,spor=m.s==='fut'?'gol':m.s==='bas'||m.s==='ame'||m.s==='hok'?'sayı':'maç';
+      let ad=k==='0'?h+' kazanır':k==='2'?a+' kazanır':k==='d0'?h+' yenilmez':k==='d2'?a+' yenilmez':k==='kg'?'Karşılıklı gol var':k==='ust'?'2,5 gol üstü':/^o\\d$/.test(k)?(+k[1]+.5).toLocaleString('tr-TR')+' '+spor+' üstü':/^a\\d$/.test(k)?(+k[1]+.5).toLocaleString('tr-TR')+' '+spor+' altı':/^[UA]\\d/.test(k)?k.slice(1)+' '+spor+' '+(k[0]==='U'?'altı':'üstü'):/^[HA][+-]\\d/.test(k)?h+' '+k.slice(1)+' handikap':h+' - '+a+' maç tahmini';
+      ek.push({id:m.id,lg:m.lg,t:m.t,h,a,k,ad,p:+p.toFixed(3),n:'Maç öncesi model verileri ve günlük seçim filtresi.',...Number.isFinite(+ayak.oran)?{oran:+ayak.oran}:{model:1}});
+    }
+    ek.sort((a,b)=>(a.lg==='fut'?1:0)-(b.lg==='fut'?1:0)||b.p-a.p);
+    for(const x of ek){if(o.length>=6)break;if(!varO.has(x.id)){o.push(x);varO.add(x.id)}}
     if(o.length){E.G[g]=o;yeni+=o.length}else if(g>bu)delete E.G[g];else E.G[g]=[]
   }
   for(const g in E.G)for(const o of E.G[g]){if(o.s!=null||o.t>now-100*6e4)continue;const R=V.R[o.id],m=V.M.find(m=>m[0]===o.id);if(!R){if(now-o.t>6*GUN)o.s=-1;continue}let iy=null;if(/^[ihf]/.test(o.k)&&m)iy=await iyBul(V,m,SH[o.id]?.e);const s=sonuc(o.k,R,iy,IST.S?.[o.id]);if(s==null){if(now-o.t>6*GUN)o.s=-1;continue}o.s=s?1:0;o.R=R.slice(0,2);son++}
