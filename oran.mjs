@@ -6,7 +6,10 @@ for(let i=0;i<W.length;i+=8)await Promise.all(W.slice(i,i+8).map(async m=>{try{c
   for(const x of(await r.json()).items||[]){if(!/draft|espn/i.test(x.provider?.name||'')||/live/i.test(x.provider.name))continue;const q=[x.homeTeamOdds?.moneyLine,iki?null:x.drawOdds?.moneyLine,x.awayTeamOdds?.moneyLine];if(q[0]==null||q[2]==null||!iki&&q[1]==null)continue;
     // Ham bookmaker fiyatları ayrı saklanır; m.o ise marjdan arındırılmış piyasa olasılığıdır.
     m.oo={provider:x.provider?.name||'ESPN',updatedAt:Date.now(),moneyline:q.map(decimal)};
-    if(x.overUnder&&x.overOdds!=null&&x.underOdds!=null)m.oo.total={line:+x.overUnder,over:decimal(x.overOdds),under:decimal(x.underOdds)};
+    // ESPN bazı basketbol ve Amerikan futbolu maçlarında handikap fiyatı da döndürür.
+    const spread=Number(x.spread??x.pointSpread??x.homeTeamOdds?.spread),evSpread=decimal(x.homeTeamOdds?.spreadOdds),depSpread=decimal(x.awayTeamOdds?.spreadOdds);
+    if(Number.isFinite(spread)&&evSpread!=null&&depSpread!=null)m.oo.spread={line:spread,home:evSpread,away:depSpread};
+    if(x.overUnder!=null&&x.overOdds!=null&&x.underOdds!=null)m.oo.total={line:+x.overUnder,over:decimal(x.overOdds),under:decimal(x.underOdds)};
     const p=q.map(v=>v==null?0:am(v)),t=p[0]+p[1]+p[2];if(!(t>=1&&t<1.25))continue;
     // piyasa payı favoride daha azdır: üs düzeltmesi geçmiş maçlarda düz bölmeden daha isabetli çıktı
     let a0=1,b0=1.6,k=1;for(let j=0;j<30;j++){k=(a0+b0)/2;p.reduce((s,v)=>s+(v?v**k:0),0)>1?a0=k:b0=k}m.o=p.map(v=>v?+(v**k).toFixed(4):0);
