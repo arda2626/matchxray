@@ -50,3 +50,21 @@ main.in{padding-top:5px!important}
  #tl .gsw>.gsc .cc{min-width:60px!important}
 }
 @media(prefers-reduced-motion:reduce){#tl .gsw *{scroll-behavior:auto!important;transition:none!important}}
+
+/* Daily picks: exactly three top-level cards; odds bands stay inside one card */
+#tl .bol{margin:12px 0!important;padding:13px!important;border-radius:17px!important}
+#tl .bol>header{display:flex;align-items:center;gap:8px;min-height:30px;margin:0 0 9px!important}
+#tl .bol>header h3{margin:0!important;font-size:16px!important;line-height:1.2!important}
+#tl .bol>header small{margin-left:auto!important;font-size:11px!important;white-space:nowrap}
+#tl .bol>p{margin:5px 0 10px!important;font-size:12px!important;line-height:1.4!important}
+#tl .bol .kgr{display:grid;grid-template-columns:minmax(0,1fr);gap:7px!important}
+#tl .mx-odds>.mx-tier{padding:9px 0;border-top:1px solid rgba(180,215,245,.12)}
+#tl .mx-odds>.mx-tier:first-of-type{border-top:0;padding-top:2px}
+#tl .mx-tier-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 1px 7px}
+#tl .mx-tier-head b{font-size:13px;font-weight:800;color:#dce8f5}
+#tl .mx-tier-head small{font-size:11px;color:#9eb2c8}
+#tl .mx-tier-empty{margin:0!important;padding:7px 9px;border-radius:9px;background:rgba(255,255,255,.025);color:#91a7bf;font-size:11px!important}
+#tl .mx-odds .kgr{gap:6px!important}
+#tl .bol .kt_{min-height:62px!important;margin:0!important;padding:9px 11px!important;border-radius:12px!important}
+#tl .bol .kac{margin:5px 0 2px!important}
+@media(min-width:600px){#tl .bol .kgr{grid-template-columns:repeat(2,minmax(0,1fr))}}
