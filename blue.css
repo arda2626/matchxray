@@ -233,3 +233,42 @@ body{
 .skb a{background:rgba(83,139,220,.14)!important;box-shadow:inset 0 0 0 1px rgba(117,169,255,.3)!important;color:#b9d4ff!important}
 #dgr{border-color:rgba(112,163,239,.28)!important;background:radial-gradient(110% 130% at 100% 0,rgba(67,127,211,.2),transparent 58%),linear-gradient(145deg,#14243a,#0b1524 72%)!important}
 #nav button:focus-visible,#tl button:focus-visible,#tl a:focus-visible{outline-color:#76aaff!important}
+
+
+/* 2026-12-28: alt gezinme çubuğu — kenarları ve aktif sekmeyi belirginleştir */
+#nav{
+  box-sizing:border-box!important;
+  border:1px solid rgba(118,170,255,.34)!important;
+  border-radius:24px!important;
+  background:linear-gradient(180deg,rgba(19,39,66,.97),rgba(7,17,32,.98))!important;
+  box-shadow:0 10px 34px rgba(0,0,0,.48),0 0 0 1px rgba(118,170,255,.07),inset 0 1px 0 rgba(255,255,255,.13)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(1.5)!important;
+  backdrop-filter:blur(22px) saturate(1.5)!important;
+  padding:6px!important;
+  overflow:hidden!important;
+}
+#nav button{
+  min-width:0!important;
+  border:1px solid transparent!important;
+  border-radius:17px!important;
+  color:#9aaec9!important;
+  transition:background .18s ease,border-color .18s ease,color .18s ease!important;
+}
+#nav button svg{
+  border-radius:11px!important;
+  padding:3px!important;
+  color:currentColor!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+#nav button[aria-pressed=true]{
+  color:#eaf3ff!important;
+  border-color:rgba(118,170,255,.34)!important;
+  background:linear-gradient(145deg,rgba(69,129,211,.34),rgba(34,75,132,.24))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 3px 12px rgba(25,75,145,.16)!important;
+}
+#nav button[aria-pressed=true] svg{
+  color:#a9ccff!important;
+  background:rgba(118,170,255,.16)!important;
+}
+#nav button:active{transform:scale(.97)}
