@@ -22,6 +22,7 @@ on:
       - 'app.js'
       - 'pazar.js'
       - 'ui.css'
+      - 'blue.css'
       - 'gizlilik/index.html'
       - 'index.html'
       - 'sporlar.mjs'
