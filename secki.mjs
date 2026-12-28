@@ -6,7 +6,8 @@ import {readFileSync,writeFileSync,existsSync} from 'node:fs';
 import {oku,maclar,ihtimal,tuttu} from './hesap.mjs';
 import {BILINEN} from './secim.mjs';
 import {iyBul} from './iy.mjs';
-const V=oku(),F='secki.json',J=(f,b)=>existsSync(f)?JSON.parse(readFileSync(f,'utf8').replace(/^window\.\w+=/,'').replace(/;\s*$/,'')):b,E=J(F,{G:{}}),KG=J('kupon.json',{G:{}}).G||{},IST=J('ist.js',{P:{},S:{},T:{}}),TKM=J('takim.json',{}).S||{},NOT=J('zincir-not.json',{}),SH=J('saha.js',{M:{}}).M||{},now=Date.now(),GUN=864e5,gun=t=>new Date(+t).toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'}),bu=gun(now);
+import {arsivKontrol} from './secim-arsiv.mjs';
+const V=oku(),F='secki.json',J=(f,b)=>existsSync(f)?JSON.parse(readFileSync(f,'utf8').replace(/^window\.\w+=/,'').replace(/;\s*$/,'')):b,E=J(F,{G:{}}),ARS=J('arsiv.json',null),KG=J('kupon.json',{G:{}}).G||{},IST=J('ist.js',{P:{},S:{},T:{}}),TKM=J('takim.json',{}).S||{},NOT=J('zincir-not.json',{}),SH=J('saha.js',{M:{}}).M||{},now=Date.now(),GUN=864e5,gun=t=>new Date(+t).toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'}),bu=gun(now);
 // lig ortalaması: bu sonuç 3.465 maçın kaçında çıktı
 const ORT={0:.431,2:.316,d0:.684,d2:.569,ust:.562,a2:.438,o3:.326,a3:.674,kg:.561,m0:.226,m2:.143,t0:.463,t2:.374,i0:.611,i1:.389,h0:.354,h2:.264,f0:.284,f2:.189,KU8:.628,KA8:.372,KU9:.516,KA9:.484,KU10:.406,KA10:.594,SU3:.571,SA3:.429,SU4:.402,SA4:.598};
 export const FARK=.12,ENCOK=4,ALT=1/2.85,UST=1/1.55,AILE={w:2,g:2,i:1,k:1,c:1},aile=k=>k[0]==='K'?'k':k[0]==='S'?'c':/^[ihf]/.test(k)?'i':/^[oauk]/.test(k)?'g':'w';
@@ -49,13 +50,14 @@ const fiyat=(m,k)=>{const o=V.ORAN?.[m.id];if(!o||!Number.isFinite(o.updatedAt)|
     }}
   return best>1?best:null;
 };
+const arsivReddet=(m,k,oran)=>{const q=V.ORAN?.[m.id],at=+q?.updatedAt;if(m.s!=='fut'||!Number.isFinite(+oran)||!q||!Number.isFinite(at)||now-at>3*36e5||now-at< -5000)return false;return arsivKontrol(q.moneyline,k,+oran,ARS)?.reject===true};
 const z10=t=>{const z=TKM[t]?.z||[],l=[];for(let i=0;i+2<z.length&&l.length<10;i+=3)l.push([z[i+1],z[i+2]]);return l},yz=v=>'%'+Math.round(v*100),vr=v=>v.toFixed(1).replace('.',',');
 function neden(m,k,p,P){const h=V.T[m.h][0],a=V.T[m.a][0],ust=`Bu sonuç ortalama bir maçta ${yz(ORT[k])} çıkar, burada ${yz(p)} bekliyoruz.`;
   if(k[0]==='K')return`İki takımın ortalamalarına göre maçta yaklaşık ${vr(P[0]+P[1])} korner bekleniyor. ${ust}`;if(k[0]==='S')return`İki takımın ortalamalarına göre maçta yaklaşık ${vr(P[5]+P[6])} kart bekleniyor. ${ust}`;
   if(/^[ih]/.test(k)&&k[0]==='i')return`İlk yarıda yaklaşık ${vr((m.l[0]+m.l[1])*.45)} gol bekleniyor. ${ust}`;
   const A=z10(m.h),B=z10(m.a);if(aile(k)==='g'){const L=[...A,...B],f=x=>sonuc(k,x);return(L.length>=12?`İki takımın son ${L.length} maçının ${L.filter(f).length} tanesinde böyle oldu. `:'')+ust}
   const d=/2$/.test(k),L=d?B:A,t=d?a:h,q=x=>k[0]==='t'?x[0]>1:k[0]==='d'?x[0]>=x[1]:k[0]==='m'?x[0]-x[1]>1:x[0]>x[1],n=L.filter(q).length;return(L.length>=6?`${t} son ${L.length} maçının ${n} tanesinde ${k[0]==='t'?'en az 2 gol attı':k[0]==='d'?'yenilmedi':k[0]==='m'?'en az 2 farkla kazandı':'kazandı'}. `:'')+ust}
-function kur(L){const X=[];for(const m of L){const P=IST.P?.[m.id];for(const[k,p]of Object.entries(hepsi(m,P)))if(ORT[k]&&Number.isFinite(p)){const oran=fiyat(m,k),deger=oran==null?null:p*oran-1;if(oran!=null&&oran>=1.30&&deger>=.025)X.push({m,k,p,oran,deger,f:p-ORT[k],P})}}X.sort((a,b)=>b.deger-a.deger||b.f-a.f);
+function kur(L){const X=[];for(const m of L){const P=IST.P?.[m.id];for(const[k,p]of Object.entries(hepsi(m,P)))if(ORT[k]&&Number.isFinite(p)){const oran=fiyat(m,k),deger=oran==null?null:p*oran-1;if(oran!=null&&oran>=1.30&&deger>=.025&&!arsivReddet(m,k,oran))X.push({m,k,p,oran,deger,f:p-ORT[k],P})}}X.sort((a,b)=>b.deger-a.deger||b.f-a.f);
   const u=new Set,t={},O=[],koy=(x,r)=>{u.add(x.m.id);O.push({id:x.m.id,lg:x.m.lg,t:x.m.t,h:V.T[x.m.h][0],a:V.T[x.m.a][0],k:x.k,ad:ad(x.m,x.k),p:+x.p.toFixed(3),oran:x.oran,deger:+(x.deger*100).toFixed(2),n:neden(x.m,x.k,x.p,x.P),...(r?{r:1}:{})})};
   for(const x of X){if(O.length>=ENCOK)break;const q=aile(x.k);if(x.f<FARK||x.p<ALT||x.p>UST||u.has(x.m.id)||(t[q]||0)>=AILE[q])continue;t[q]=(t[q]||0)+1;koy(x)}
   // 3,00 üstü: günde en çok bir tane, uyarıyla. Denemede 145 seçimin %32'si tuttu
@@ -73,7 +75,7 @@ if(process.argv[1]?.endsWith('secki.mjs')){
     if(o.length<3){
       const var_=new Set(o.map(x=>x.id));
       const model=gunM.flatMap(m=>['0','2'].map(k=>({m,k,p:ihtimal(m,k),f:ihtimal(m,k)-ORT[k]})))
-        .filter(x=>!var_.has(x.m.id)&&Number.isFinite(x.p)&&x.p>=.60&&x.p<=.92&&x.f>=.10)
+        .filter(x=>!var_.has(x.m.id)&&Number.isFinite(x.p)&&x.p>=.60&&x.p<=.92&&x.f>=.10&&!arsivReddet(x.m,x.k,fiyat(x.m,x.k)))
         .sort((a,b)=>b.p-a.p||b.f-a.f)
         .slice(0,3-o.length)
         .map(x=>({id:x.m.id,lg:x.m.lg,t:x.m.t,h:V.T[x.m.h][0],a:V.T[x.m.a][0],k:x.k,ad:ad(x.m,x.k),p:+x.p.toFixed(3),n:neden(x.m,x.k,x.p,IST.P?.[x.m.id]),model:1}));
@@ -84,7 +86,7 @@ if(process.argv[1]?.endsWith('secki.mjs')){
     const varO=new Set(o.map(x=>x.id)),ek=[];
     for(const grup of (KG[g]||[]))for(const ayak of (grup.l||[])){
       const m=ALL.find(x=>x.id===ayak.id),p=Number(ayak.p),k=String(ayak.k||'');
-      if(!m||varO.has(m.id)||V.R[m.id]||!(p>0&&p<1)||m.t<=now+30*6e4)continue;
+      if(!m||varO.has(m.id)||V.R[m.id]||!(p>0&&p<1)||m.t<=now+30*6e4||m.s==='fut'&&arsivReddet(m,k,Number.isFinite(+ayak.oran)?+ayak.oran:fiyat(m,k)))continue;
       const h=V.T[m.h]?.[0]||m.h,a=V.T[m.a]?.[0]||m.a,spor=m.s==='fut'?'gol':m.s==='bas'||m.s==='ame'||m.s==='hok'?'sayı':'maç';
       let ad=k==='0'?h+' kazanır':k==='2'?a+' kazanır':k==='d0'?h+' yenilmez':k==='d2'?a+' yenilmez':k==='kg'?'Karşılıklı gol var':k==='ust'?'2,5 gol üstü':/^o\d$/.test(k)?(+k[1]+.5).toLocaleString('tr-TR')+' '+spor+' üstü':/^a\d$/.test(k)?(+k[1]+.5).toLocaleString('tr-TR')+' '+spor+' altı':/^[UA]\d/.test(k)?k.slice(1)+' '+spor+' '+(k[0]==='U'?'altı':'üstü'):/^[HA][+-]\d/.test(k)?h+' '+k.slice(1)+' handikap':h+' - '+a+' maç tahmini';
       ek.push({id:m.id,lg:m.lg,t:m.t,h,a,k,ad,p:+p.toFixed(3),n:'Maç öncesi model verileri ve günlük seçim filtresi.',...Number.isFinite(+ayak.oran)?{oran:+ayak.oran}:{model:1}});
