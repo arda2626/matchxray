@@ -18,7 +18,7 @@ const fiyat=(m,k)=>{const o=V.ORAN?.[m.id];if(!o||!Number.isFinite(o.updatedAt)|
   let line,side;if(k==='ust'){line=2.5;side='over'}else if(/^o\d$/.test(k)){line=+k[1]+.5;side='over'}else if(/^a\d$/.test(k)){line=+k[1]+.5;side='under'}else if(/^[UA]\d+(?:\.\d+)?$/.test(k)){line=+k.slice(1);side=k[0]==='A'?'over':'under'}else return null;
   if(o.total&&Math.abs(+o.total.line-line)<.01&&Number.isFinite(o.total[side]))return o.total[side];
   const names=(o.markets||[]).flatMap(b=>Object.entries(b.bets||{}).filter(([name])=>m.s==='fut'?/goal.*over|over.*goal|total.*goal|over.?under/i.test(name):/over.?under|total points|total/i.test(name)).flatMap(([,values])=>values||[]));
-  const target=side+' '+line.toFixed(1);return names.filter(v=>String(v.value||'').toLowerCase().replace(/\\s+/g,' ').trim()===target&&Number(v.oran)>1).reduce((best,v)=>Math.max(best,Number(v.oran)),0)||null;
+  const target=side+' '+line.toFixed(1);return names.filter(v=>String(v.value||'').toLowerCase().replace(/\s+/g,' ').trim()===target&&Number(v.oran)>1).reduce((best,v)=>Math.max(best,Number(v.oran)),0)||null;
 };
 function kur(L){L=L.filter(m=>(BILINEN.has(m.lg)||ALT_.has(m.lg)&&(m.s!=='fut'||V.PZ?.[m.id]))&&taze(m)?.o!=='riskli');const kul={},O=[],fut=m=>m.s==='fut',w2=['0','2'],hep=m=>fut(m)?['0','2','d0','d2','o1','a3']:w2,
     // sıralama ölçüsü: ihtimal, büyük lig, son maçların tahmini desteklemesi, haber araştırması
