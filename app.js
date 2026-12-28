@@ -560,9 +560,31 @@ const RSK=p=>p>=.75?['g4','İdeal']:p>=.58?['g3','Dengeli']:p>=.4?['g2','Riskli'
             sd=(({bas:18,ame:14,hok:2.8,hen:5.5,rug:13,bey:9,afl:24})[m.s]||Math.max(1,(S2[m.s]?.sig||4)*1.5))*Math.sqrt(1-elapsed),
             low=Math.floor(mean-.4*sd)+.5,mid=Math.floor(mean)+.5,high=Math.ceil(mean+.4*sd)-.5;
           for(const line of new Set([low,mid,high])){
-            const over=1-Fi((line+.5-mean)/sd);
-            add(String(line).replace('.',',')+' toplam üst',over,'toplam');
-            add(String(line).replace('.',',')+' toplam alt',1-over,'toplam');
+            const over=1-Fi((line+.5-mean)/sd),q=String(line).replace('.',',');
+            add('Maç toplam '+q+' '+(S2[m.s].u==='gol'?'gol':'sayı')+' üst',over,'toplam');
+            add('Maç toplam '+q+' '+(S2[m.s].u==='gol'?'gol':'sayı')+' alt',1-over,'toplam');
+          }
+          // Takım toplamları: yalnızca maç toplam beklentisi ve takım güç farkı mevcutsa.
+          // Set bazlı sporlarda sayı/gol çizgisi üretilmez.
+          if(!['ten','vol','mma'].includes(m.s)){
+            const strength=mu(m),teamMeans=[
+              Math.max(score[0],mean/2+strength*k/2),
+              Math.max(score[1],mean/2-strength*k/2)
+            ];
+            for(let i=0;i<2;i++){
+              const remain=Math.max(0,teamMeans[i]-score[i]),
+                pace=score[i]/elapsed*(1-elapsed),
+                tm=score[i]+.65*remain+.35*pace,
+                ts=Math.max(.5,sd/Math.SQRT2),
+                lines=new Set([Math.floor(tm-.4*ts)+.5,Math.floor(tm)+.5,Math.ceil(tm+.4*ts)-.5]),
+                team=n(i),unit=S2[m.s].u==='gol'?'gol':'sayı',group=i===0?'takim-toplam-ev':'takim-toplam-dep';
+              for(const line of lines){
+                if(line<score[i]-.5)continue;
+                const q=String(line).replace('.',','),over=1-Fi((line+.5-tm)/ts);
+                add(team+' toplam '+q+' '+unit+' üst',over,group);
+                add(team+' toplam '+q+' '+unit+' alt',1-over,group);
+              }
+            }
           }
         }
       }
