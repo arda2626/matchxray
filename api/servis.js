@@ -109,7 +109,7 @@ export class Kayit{
   async fetch(r){const c=await this.fetch_(r);this.olc();return c}
   async fetch_(r){const y=new URL(r.url).pathname,x=JSON.parse(await r.text()||'{}'),C=(o,s=200)=>new Response(JSON.stringify(o),{status:s});
     try{if(y==='/apisport/schema'){
-      const rows=this.q('SELECT payload,at FROM apisport_hook ORDER BY at DESC LIMIT 100'),fields={},types={},events={},samples=[],matched=0;
+      const rows=this.q('SELECT payload,at FROM apisport_hook ORDER BY at DESC LIMIT 100'),fields={},types={},events={},samples=[];let matched=0;
       const walk=(v,p,d=0)=>{if(d>5)return;const key=p||'root';const t=Array.isArray(v)?'array':v===null?'null':typeof v;types[key]=types[key]||new Set();types[key].add(t);if(v&&typeof v==='object'&&!Array.isArray(v)){for(const k of Object.keys(v))walk(v[k],p?p+'.'+k:k,d+1)}else if(Array.isArray(v)&&v.length){walk(v[0],p+'[]',d+1)}};
       for(const row of rows){try{const v=JSON.parse(row.payload),d=v.data||{};walk(v,'');const e=v.event||v.type||v.topic||v.name;if(e)events[e]=(events[e]||0)+1;const id=String(d.sofascoreId||'');const hit=id?this.q('SELECT m FROM asm WHERE a=? LIMIT 1',id):[];if(hit.length)matched++;if(samples.length<5)samples.push({fixtureId:d.fixtureId??null,sofascoreId:id||null,status:d.status??null,minute:d.minute??null,homeScore:d.homeScore??null,awayScore:d.awayScore??null,matchXrayId:hit[0]?.m||null,at:row.at})}catch{}}
       for(const k of Object.keys(types))fields[k]=Array.from(types[k]);
