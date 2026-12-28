@@ -1,0 +1,86 @@
+/* MatchXray: midnight-blue visual system and compact day navigation */
+:root{
+  color-scheme:dark;
+  --bg:#08111f;
+  --card:rgba(24,39,61,.72);
+  --up:rgba(43,65,96,.72);
+  --ink:#f5f8ff;
+  --soft:#a9bad1;
+  --mx-bg:#08111f;
+  --mx-panel:#14243a;
+  --mx-line:rgba(135,174,230,.18);
+  --mx-muted:#a9bad1;
+  --mx-cyan:#76aaff;
+  --mx-mint:#a9c8ff;
+  --mx-nav-line:rgba(125,168,231,.2);
+  --iyi:#8eb8ff;
+}
+html,body{background:#08111f!important}
+#hd .top{border-bottom-color:rgba(125,168,231,.18)!important}
+#dgr{
+ border-color:rgba(112,163,239,.2)!important;
+ background:radial-gradient(110% 130% at 100% 0,rgba(67,127,211,.2),transparent 58%),linear-gradient(145deg,#14243a,#0b1524 72%)!important
+}
+#dgr .mx-trust a{color:#a9bdd9!important}
+#dgr .mx-trust a:hover{color:#e5efff!important}
+
+/* Dün / Bugün / Yarın + Canlı: short, thumb-friendly segmented strip */
+#tl .gsw{
+ display:flex!important;align-items:stretch!important;gap:7px!important;
+ width:100%!important;margin:9px 0 14px!important;padding:6px!important;
+ border:1px solid rgba(135,174,230,.2)!important;border-radius:16px!important;
+ background:linear-gradient(145deg,rgba(20,36,58,.96),rgba(10,20,34,.96))!important;
+ box-shadow:inset 0 1px rgba(255,255,255,.045)!important;
+ overflow:hidden!important
+}
+#tl .gsw>.gs{display:flex!important;align-items:stretch!important;gap:5px!important;
+ min-width:0!important;margin:0!important;padding:0!important;overflow-x:auto!important;
+ overflow-y:hidden!important;scrollbar-width:none!important;overscroll-behavior-x:contain;
+ -webkit-overflow-scrolling:touch}
+#tl .gsw>.gs::-webkit-scrollbar{display:none}
+#tl .gsw>.gsc{flex:0 0 auto!important}
+#tl .gsw>.gsl{flex:1 1 auto!important}
+#tl .gsw .gs button{
+ flex:1 0 66px!important;min-width:66px!important;min-height:46px!important;height:46px!important;
+ padding:5px 7px!important;border:1px solid transparent!important;border-radius:11px!important;
+ background:rgba(255,255,255,.035)!important;color:#c7d5e9!important;
+ box-shadow:none!important;font-size:12.5px!important;font-weight:750!important;line-height:1.15!important;
+ white-space:nowrap!important
+}
+#tl .gsw .gs button small{display:block!important;margin-top:3px!important;color:#8fa6c5!important;font-size:10.5px!important;font-weight:600!important}
+#tl .gsw .gs button[aria-pressed=true]{
+ border-color:rgba(117,169,255,.55)!important;
+ background:linear-gradient(145deg,rgba(54,103,174,.72),rgba(34,68,119,.78))!important;
+ color:#fff!important;box-shadow:inset 0 1px rgba(255,255,255,.12),0 3px 10px rgba(0,0,0,.16)!important
+}
+#tl .gsw .gs button[aria-pressed=true] small{color:#d4e4ff!important}
+#tl .gsw .gs .cc,#tl .gsw>.gsc .cc{
+ flex:0 0 auto!important;min-width:62px!important;
+ background:rgba(54,103,174,.16)!important;border-color:rgba(117,169,255,.24)!important;color:#a9caff!important
+}
+#tl .gsw .gs .cc[aria-pressed=true]{
+ background:linear-gradient(145deg,#315f9f,#244777)!important;border-color:#76aaff!important;color:#fff!important
+}
+#tl .gsw .gs .cc small{color:#c5dcff!important}
+#tl .lgh{color:#a9bdd7!important}
+#tl .hd h3{color:#e6efff!important}
+
+/* Replace turquoise accents with a consistent cool blue */
+.bs_{--r:#76aaff!important}
+.xr{background:rgba(67,112,177,.12)!important}
+.xr>b i,.xr>.xa span{background:rgba(112,166,245,.18)!important;color:#a9caff!important}
+.xr.s3{background:linear-gradient(110deg,rgba(75,132,211,.2),rgba(75,132,211,.08))!important;box-shadow:inset 0 0 0 1px rgba(117,169,255,.25)!important}
+.sck.s3,.sck.s2{--c:#76aaff!important}
+.sck .yz,.str .yz{background:rgba(93,145,221,.2)!important;color:#b9d4ff!important}
+.skb .main,.bl .main,.bl .pay,.bl .ekle,.hkup{background:#477fc8!important;color:#fff!important}
+.skb a{background:rgba(83,139,220,.14)!important;box-shadow:inset 0 0 0 1px rgba(117,169,255,.3)!important;color:#b9d4ff!important}
+#nav [aria-pressed=true]{color:#9fc3ff!important}
+#nav [aria-pressed=true] svg{stroke:#9fc3ff!important}
+.tabs [aria-pressed=true]{box-shadow:inset 0 -2.5px #76aaff!important}
+.seg [aria-pressed=true],.chips [aria-pressed=true]{background:#477fc8!important;color:#fff!important}
+button:focus-visible,a:focus-visible{outline-color:#76aaff!important}
+@media(max-width:420px){
+ #tl .gsw{gap:5px!important;padding:5px!important}
+ #tl .gsw .gs button{flex-basis:61px!important;min-width:61px!important;height:44px!important;min-height:44px!important;font-size:12px!important}
+ #tl .gsw>.gsc .cc{min-width:57px!important}
+}
