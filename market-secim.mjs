@@ -107,9 +107,9 @@ export function oranGruplari(adaylar, {
   minGetiri = 0.025,
   maxMacKullanim = 4,
   bands = [
-    {key:'dusuk', single:[1.30,1.70], combo:[1.50,1.80], minP:.58, minAyakP:.48},
-    {key:'orta', single:[1.70,2.30], combo:[1.80,3.00], minP:.42, minAyakP:.40},
-    {key:'yuksek', single:[2.30,5.01], combo:[2.30,6.00], minP:.28, minAyakP:.30}
+    {key:'dusuk', single:[1.30,1.70], combo:[1.30,1.70], minP:.58, minAyakP:.48},
+    {key:'orta', single:[1.70,2.30], combo:[1.70,2.30], minP:.42, minAyakP:.40},
+    {key:'yuksek', single:[2.30,5.01], combo:[2.30,5.01], minP:.28, minAyakP:.30}
   ]
 } = {}) {
   const uniq = new Map();
