@@ -431,7 +431,7 @@ const riskC=(p,b)=>{const R=Math.max(1,Math.round((1-p)*100)),c=p>=.82?'#35d07f'
 // SEÇENEKLER: canlıda mevcut skor/süre/istatistiklerden tüm hesaplanabilir pazarları karşılaştır.
 const RSK=p=>p>=.75?['g4','İdeal']:p>=.58?['g3','Dengeli']:p>=.4?['g2','Riskli']:['g1','Çok riskli'],
   canliSecenek=(m,L)=>{
-    const C=[],add=(t,p,grup,aciklama='')=>{if(Number.isFinite(p)&&p>=.55&&p<=.95)C.push({t,p,grup,a:aciklama})},
+    const C=[],add=(t,p,grup,aciklama='')=>{if(Number.isFinite(p)&&p>=.55&&p<=.82)C.push({t,p,grup,a:aciklama})},
       n=i=>T[i?m.a:m.h][0],score=L.s||[0,0];
     if(m.s==='fut'){
       if(!liveGoalRates(m,L))return[];const d=liveDist(m);if(!d)return[];
@@ -522,7 +522,7 @@ const RSK=p=>p>=.75?['g4','İdeal']:p>=.58?['g3','Dengeli']:p>=.4?['g2','Riskli'
     }
     // Gerçek bahis oranı bağlı değilse seçim model olasılığına göre yapılır; farklı pazar ailelerinden en yüksek olasılıklılar alınır.
     const chosen=[],groups=new Set();
-    C.sort((a,b)=>b.p-a.p);
+    C.sort((a,b)=>Math.abs(a.p-.72)-Math.abs(b.p-.72)||b.p-a.p);
     for(const o of C){if(groups.has(o.grup))continue;chosen.push({...o,b:chosen.length?'Canlı alternatif':'Canlı xRay seçimi'});groups.add(o.grup);if(chosen.length===4)break}
     return chosen;
   },
@@ -582,9 +582,7 @@ const CNK={kaz:.8,yen:.8,alt:.58,ust:.8},cnPiy=(m,L)=>{const n=LEN(m),k=Math.max
   if(Math.abs(F_-1.5)<=1)ek(T[m.h][0]+' 2+ farkla kazanır',p.h2,b.h2,'han');if(Math.abs(F_+1.5)<=1)ek(T[m.a][0]+' 2+ farkla kazanır',p.a2,b.a2,'han');
   if(L.min<40&&!/arası/.test(L.d||'')){const q=(45-L.min)/45*.45,i=(m.l[0]*c[0]+m.l[1]*c[1])*q,j=2.65*q;for(const x of[0,1])if(g<=x){const u=1-psn(i,x-g),w=1-psn(j,x-g);ek(`İlk yarı ${x},5 gol üstü`,u,w,'iy');ek(`İlk yarı ${x},5 gol altı`,1-u,1-w,'iy')}}
   return O.sort((a,b)=>b.s-a.s)};
-window.CNTAH=m=>{const L=lv(m)&&CN[m.id];if(!L?.p||m.az||L.min==null)return null;const p=L.p.map(v=>v/100),i=p[0]>=p[2]?0:2,A=cnPiy(m,L),tk=T[i?m.a:m.h][0];let o=null;
-  if(p[i]>=CNK.kaz&&p[i]<=CNK.ust)o={t:tk+' kazanır',p:p[i]};else if(!m.w2&&p[i]>p[1]&&p[i]+p[1]>=CNK.yen&&p[i]+p[1]<=CNK.ust)o={t:tk+' yenilmez',p:p[i]+p[1]};
-  if(o)return A[0]?{...o,alt:A[0]}:o;return A[0]?{t:A[0].t,p:A[0].p,alt:A.find(x=>x.g!==A[0].g)}:null};
+window.CNTAH=m=>{const L=lv(m)&&CN[m.id];if(!L||m.az||L.min==null)return null;const A=canliSecenek(m,L);if(!A.length)return null;const[o,q]=A;return{t:o.t,p:o.p,...(q?{alt:{t:q.t,p:q.p}}:{})}};
 // ARAYÜZ: yüzde kademesi. s3 dolu, s2 renkli, s1 gri, s0 kehribar. Canlıda dolu rozet yalnızca %85 ve üstünde
 const sev=(p,c)=>p>=(c?.85:.75)?'s3':p>=(c?.65:.5)?'s2':p>=.25?'s1':'s0',
   // canlı kartta gösterilecek tahmin: {t,p,alt:{t,p}} ya da null (hiç gösterme). Seçim kuralı burada değil, window.CNTAH'ta; tanımlı değilse bugünkü mantık aynen çalışır
