@@ -58,12 +58,12 @@ let msgT;const say=(t,stay)=>{$('msg').textContent=t;$('msg').hidden=!t;clearTim
 let fetching=false;const ended=m=>Date.now()>+m.t+(m.w2?S2[m.s].end:125)*6e4;
 const started=m=>Date.now()>=m.t,best=m=>m.p.indexOf(Math.max(...m.p)),lab=(m,i)=>i===0?T[m.h][0]:i===1?'Beraberlik':T[m.a][0];
 const liveArchiveBlend=(p,a)=>{if(!a||a.n<25||!Array.isArray(a.p)||a.p.length!==3)return p;const w=Math.min(.35,.35*a.n/(a.n+100)),q=p.map((v,i)=>v*(1-w)+a.p[i]*w),z=q.reduce((u,v)=>u+v,0);return z?q.map(v=>v/z):p};
-const liveArchiveSent={};
+const liveArchiveSent={},liveArchiveFinal={};
 function liveArchivePush(m,L){
   if(m.s!=='fut'||!window.AYAR?.api||!L)return;
   const now=Date.now(),old=liveArchiveSent[m.id]||0;
-  if(L.st==='post'&&Array.isArray(L.s)&&now-old>3600000){
-    liveArchiveSent[m.id]=now;const r=L.s[0]>L.s[1]?0:L.s[0]===L.s[1]?1:2;
+  if(L.st==='post'&&Array.isArray(L.s)&&!liveArchiveFinal[m.id]){
+    liveArchiveFinal[m.id]=1;const r=L.s[0]>L.s[1]?0:L.s[0]===L.s[1]?1:2;
     fetch(window.AYAR.api+'/livearchive',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({m:m.id,lg:m.lg,s:'fut',r})}).catch(()=>{});return;
   }
   if(L.st!=='in'||!Number.isFinite(L.min)||!Array.isArray(L.s)||now-old<150000)return;
