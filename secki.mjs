@@ -20,20 +20,32 @@ const ad=(m,k)=>{const h=V.T[m.h][0],a=V.T[m.a][0],t=/2$/.test(k)?a:h;if(/^[KS][
 export const sonuc=(k,R,iy,S)=>{if(k[0]==='K'||k[0]==='S'){if(!S)return null;const v=k[0]==='K'?S[0]+S[1]:S[2]+S[3]+S[4]+S[5];return(v>+k.slice(2))===(k[1]==='U')}if(/^[ihf]/.test(k)){if(!iy)return null;const s=iy[0]+iy[1],e=iy[0]>iy[1],d=iy[1]>iy[0];return k==='i0'?s<2:k==='i1'?s>1:k==='h0'?e:k==='h2'?d:k==='f0'?e&&R[0]>R[1]:d&&R[1]>R[0]}return k==='m0'?R[0]-R[1]>1:k==='m2'?R[1]-R[0]>1:k==='t0'?R[0]>1:k==='t2'?R[1]>1:tuttu(R,k)};
 const fiyat=(m,k)=>{const o=V.ORAN?.[m.id];if(!o||!Number.isFinite(o.updatedAt)||now-o.updatedAt>3*36e5||now-o.updatedAt< -5000)return null;
   if(/^[02]$/.test(k)){const v=o.moneyline?.[+k];return Number.isFinite(v)?v:null}
-  let aile='',line=0,side='';
+  let aile='',line=0,side='',team='';
   if(k==='ust'||k==='a2'){aile='goal';line=2.5;side=k==='ust'?'over':'under'}
   else if(k==='o3'||k==='a3'){aile='goal';line=3.5;side=k==='o3'?'over':'under'}
-  else if(/^[KS][UA]\d+$/.test(k)){aile=k[0]==='K'?'corner':'card';line=+k.slice(2)+.5;side=k[1]==='U'?'over':'under'}
+  else if(/^[KS][UA]\\d+$/.test(k)){aile=k[0]==='K'?'corner':'card';line=+k.slice(2)+.5;side=k[1]==='U'?'over':'under'}
   else if(k==='d0'||k==='d2'){aile='double';side=k==='d0'?'home/draw':'draw/away'}
+  else if(k==='i0'||k==='i1'){aile='halfGoal';line=1.5;side=k==='i1'?'over':'under'}
+  else if(k==='t0'||k==='t2'){aile='teamGoal';line=1.5;side='over';team=k==='t0'?'home':'away'}
+  else if(k==='h0'||k==='h2'){aile='halfResult';side=k==='h0'?'home':'away'}
+  else if(k==='f0'||k==='f2'){aile='halfFull';side=k==='f0'?'home/home':'away/away'}
+  else if(k==='m0'||k==='m2'){aile='margin';side=k==='m0'?'home':'away'}
   else return null;
-  if(aile==='goal'&&o.total&&Math.abs(+o.total.line-line)<.01){const v=o.total[side];if(Number.isFinite(v))return v}
+  if(aile==='goal'&&o.total&&Math.abs(+o.total.line-line)<.01&&Number.isFinite(o.total[side]))return o.total[side];
   const all=(o.markets||[]).flatMap(book=>Object.entries(book.bets||{}).map(([name,values])=>({name,values})));
-  const rx=aile==='corner'?/corner/i:aile==='card'?/card|booking/i:aile==='goal'?/goal.*over|over.*goal|total.*goal|over.?under/i:/double.?chance/i;
-  for(const market of all){if(!rx.test(market.name))continue;for(const v of market.values||[]){const value=String(v.value||'').toLowerCase().replace(/\s+/g,' ').trim(),n=Number(v.oran);if(!Number.isFinite(n)||n<=1)continue;
-      if(aile==='double'){if(value===side||side==='home/draw'&&(value==='1x'||value==='home or draw')||side==='draw/away'&&(value==='x2'||value==='draw or away'))return n}
-      else if(value===side+' '+line.toFixed(1))return n;
+  const rx=aile==='corner'?/corner/i:aile==='card'?/card|booking/i:aile==='goal'?/goal.*over|over.*goal|total.*goal|over.?under/i:aile==='halfGoal'?/half.*goal|goal.*half|1st half.*total|first half.*total/i:aile==='teamGoal'?/team.*goal|goal.*team/i:aile==='halfResult'?/half.?time.*result|1st half result|first half result/i:aile==='halfFull'?/half.?time.*full.?time|half.?full|ht.?ft/i:aile==='margin'?/winning margin|win by/i:/double.?chance/i;
+  let best=0;
+  for(const market of all){if(!rx.test(market.name))continue;for(const v of market.values||[]){const value=String(v.value||'').toLowerCase().replace(/\\s+/g,' ').trim(),n=Number(v.oran);if(!Number.isFinite(n)||n<=1)continue;
+      let ok=false;
+      if(aile==='double')ok=value===side||side==='home/draw'&&(value==='1x'||value==='home or draw')||side==='draw/away'&&(value==='x2'||value==='draw or away');
+      else if(aile==='margin')ok=value.includes(side)&&(/2\+|2 or more|by 2|2 goals/i.test(value));
+      else if(aile==='halfResult')ok=value===side||side==='home'&&value==='1'||side==='away'&&value==='2';
+      else if(aile==='halfFull')ok=value===side||value===side.replace('/',' / ');
+      else if(aile==='teamGoal')ok=(value===side+' '+line.toFixed(1)||value===team+' '+side+' '+line.toFixed(1)||value===team+' team '+side+' '+line.toFixed(1));
+      else ok=value===side+' '+line.toFixed(1);
+      if(ok)best=Math.max(best,n);
     }}
-  return null;
+  return best>1?best:null;
 };
 const z10=t=>{const z=TKM[t]?.z||[],l=[];for(let i=0;i+2<z.length&&l.length<10;i+=3)l.push([z[i+1],z[i+2]]);return l},yz=v=>'%'+Math.round(v*100),vr=v=>v.toFixed(1).replace('.',',');
 function neden(m,k,p,P){const h=V.T[m.h][0],a=V.T[m.a][0],ust=`Bu sonuç ortalama bir maçta ${yz(ORT[k])} çıkar, burada ${yz(p)} bekliyoruz.`;
