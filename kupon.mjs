@@ -6,7 +6,7 @@ import {KABA,DK,SPO} from './ligler.mjs';
 import {kupYaz} from './iy.mjs';
 import {riskKur} from './risk.mjs';
 import {sec,SINIR,BUYUK,BILINEN,ALT_,ALT_P,ALT_F,ORANLI,oranSec} from './secim.mjs';
-const V=oku(),F='kupon.json',E=existsSync(F)?JSON.parse(readFileSync(F,'utf8')):{G:{}},now=Date.now(),GUN=864e5,gun=t=>new Date(+t-3*36e5).toISOString().slice(0,10),bu=gun(now),M=maclar(V).filter(m=>!SPO[m.lg]&&(!(V.KUP||[]).includes(m.lg)||DK.has(m.lg)&&V.PZ?.[m.id])&&(!KABA.includes(m.lg)||V.PZ?.[m.id])&&!V.R[m.id]&&m.t>now+10*6e4);
+const V=oku(),F='kupon.json',E=existsSync(F)?JSON.parse(readFileSync(F,'utf8')):{G:{}},now=Date.now(),GUN=864e5,gun=t=>new Date(+t).toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'}),bu=gun(now),M=maclar(V).filter(m=>!SPO[m.lg]&&(!(V.KUP||[]).includes(m.lg)||DK.has(m.lg)&&V.PZ?.[m.id])&&(!KABA.includes(m.lg)||V.PZ?.[m.id])&&!V.R[m.id]&&m.t>now+10*6e4);
 // KURAL (kullanıcı, 25 Aralık 2026): 2 maçlık kupon en az 1,50; 3 ve daha çok maçlık en az 2,00 denk oran. Bilinen ligler ve geçmişi güvenilir çıkan alt ligler (secim.mjs); haber araştırmasında riskli çıkan maç alınmaz.
 // Bir yıllık deneme (246 gün): 2 maçlıklar %67, 3 maçlıklar %50 tuttu; yazılan ihtimalle aynı. NBA ve EuroLeague oynanan her gün o ligin kuponu olur
 const js=f=>existsSync(f)?JSON.parse(readFileSync(f,'utf8')):{},NOT=js('zincir-not.json'),risk=riskKur(V,js('takim.json').S||{},js('ara.json')),taze=m=>{const n=NOT[m.id];return n&&now-n.at<48*36e5?n:null};
