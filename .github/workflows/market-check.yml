@@ -8,6 +8,7 @@ on:
       - 'kupon.mjs'
       - 'paylas.mjs'
       - 'secki.mjs'
+      - 'secki.js'
       - 'sporlar.mjs'
       - 'dunya.mjs'
       - 'market-secim.mjs'
@@ -31,6 +32,7 @@ jobs:
           node --check kupon.mjs
           node --check paylas.mjs
           node --check secki.mjs
+          node --check secki.js
           node --check sporlar.mjs
           node --check dunya.mjs
           node --check market-secim.mjs
