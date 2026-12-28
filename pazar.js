@@ -11,9 +11,9 @@ const label=m=>({fut:'Futbol',bas:'Basketbol',ame:'NFL',hok:'NHL',vol:'Voleybol'
 const market=(name,p,odds,meta='')=>({name,p,odds,meta});
 function build(m,MX){
  const out=[],live=!!MX.lv?.(m),L=live?MX.skor?.(m):null,od=MX.ORAN?.[m.id]||{},names=[MX.T?.[m.h]?.[0]||'Ev sahibi',MX.T?.[m.a]?.[0]||'Deplasman'];
- let p=(live&&Array.isArray(L?.p)?L.p:m.p||[]).map(v=>Number(v)/100);
+ let p=(live?(Array.isArray(L?.p)?L.p:[]):(m.p||[])).map(v=>Number(v)/100);
  if(p.length===3&&p.every(Number.isFinite)){const twoWay=['bas','ame','hok','vol','ten'].includes(m.s),oo=oddsFor(od,'win');out.push(market('Maç kazananı',twoWay?[p[0],p[2]]:p,twoWay&&oo.length===3?[oo[0],oo[2]]:oo,twoWay?names.join(' · '):names.join(' – ')));if(m.s==='fut'){out.push(market('Çifte şans',[p[0]+p[1],p[1]+p[2],p[0]+p[2]],[], '1X · X2 · 12'))}}
- if(m.s==='fut'&&Array.isArray(m.l)&&m.l.length===2){
+ if(m.s==='fut'&&Array.isArray(m.l)&&m.l.length===2&&(!live||Number.isFinite(+L?.min))){
    let lh=Math.max(.02,+m.l[0]||0),la=Math.max(.02,+m.l[1]||0),sh=0,sa=0;
    if(live&&Array.isArray(L?.s)&&L.s.length===2){sh=+L.s[0]||0;sa=+L.s[1]||0;const mins=Number(L.min);if(Number.isFinite(mins)){const remain=Math.max(.01,(90-mins)/90);lh*=remain;la*=remain}}
    const d=goalDist(lh,la,sh,sa);
@@ -22,13 +22,13 @@ function build(m,MX){
  }
  const totalMean=Number(MX.TO?.[m.id]??MX.MTOTAL?.[m.id]);
  const margin=Number(MX.MU?.[m.id]),sig=Number(MX.MSIG?.[m.id]);
- if(['bas','ame','hok'].includes(m.s)&&Number.isFinite(totalMean)&&totalMean>0){
+ if(['bas','ame','hok'].includes(m.s)&&Number.isFinite(totalMean)&&totalMean>0&&(!live||Number.isFinite(+L?.min))){
    let mean=totalMean,elapsed=0,score=0;
    if(live&&Array.isArray(L?.s)){score=(+L.s[0]||0)+(+L.s[1]||0);elapsed=Math.max(0,Math.min(.98,(+L.min||0)/({bas:48,ame:60,hok:60}[m.s])));mean=score+Math.max(0,totalMean*(1-elapsed))}
    const line=od.total?.line;
    if(Number.isFinite(+line)){const sd={bas:18,ame:14,hok:2.8}[m.s],over=1-cdf((+line+.5-mean)/sd);out.push(market('Maç toplamı '+line+' üst/alt',[over,1-over],oddsFor(od,'total'),'Model toplamı '+mean.toFixed(1)))}
  }
- if(['bas','ame','hok'].includes(m.s)&&Number.isFinite(margin)&&Number.isFinite(sig)&&sig>0&&od.spread){
+ if(['bas','ame','hok'].includes(m.s)&&Number.isFinite(margin)&&Number.isFinite(sig)&&sig>0&&od.spread&&(!live||Number.isFinite(+L?.min))){
    let mu=margin;if(live&&Array.isArray(L?.s))mu=(+L.s[0]||0)-(+L.s[1]||0)+margin*Math.max(0,1-(+L.min||0)/({bas:48,ame:60,hok:60}[m.s]));
    const line=+od.spread.line,home=1-cdf((line+.5-mu)/sig);out.push(market('Handikap '+line,[home,1-home],oddsFor(od,'spread'),'Ev · Dep'));
  }
