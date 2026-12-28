@@ -44,6 +44,14 @@
     });
     document.body.appendChild(panel);
   }
+  document.addEventListener('click', event => {
+    if (!window.gtag) return;
+    const el = event.target && event.target.closest('button,a');
+    if (!el) return;
+    if (el.hasAttribute('data-m')) window.gtag('event', 'match_open');
+    else if (el.hasAttribute('data-n5') || el.hasAttribute('data-ht') || el.id === 'shb') window.gtag('event', 'share_click');
+    else if (el.hasAttribute('data-sp')) window.gtag('event', 'sport_filter');
+  });
   window.mxCookieSettings = openSettings;
   document.addEventListener('click', event => {
     if (event.target && event.target.closest('[data-mx-cookie-settings]')) openSettings();
