@@ -93,7 +93,7 @@ const oranYaz=o=>{const books=o.bookmakers||[],B=books[0]?.bets||[],b=n=>Object.
   // Aynı kaynaktan ham ondalık fiyatları ve mevcut bütün market adlarını sakla.
   D.oo??={};const markets=books.map(book=>({provider:book.name||'API-Sports',bets:Object.fromEntries((book.bets||[]).map(z=>[String(z.name||z.id),(z.values||[]).map(v=>({value:String(v.value),oran:+v.odd})).filter(v=>Number.isFinite(v.oran)&&v.oran>1)]))}));
   D.oo[o.fixture.id]={provider:books[0]?.name||'API-Sports',updatedAt:now,...(varMi?{moneyline:[m.Home,m.Draw,m.Away]}:{}),...(q?{total:{line:2.5,over:u['Over 2.5'],under:u['Under 2.5']}}:{}),markets};
-  if(p)D.oran[o.fixture.id]=[now,p,q?q[0]:null];return!!p||markets.some(b=>Object.keys(b.bets||{}).length>0)};
+  if(p)D.oran[o.fixture.id]=[now,p,q?q[0]:null];return!!p};
 const bekK=new Set(yak.map(x=>x.fixture.id));for(const id in D.oran)if(now-D.oran[id][0]>3*GUN)delete D.oran[id];D.oo??={};for(const id in D.oo)if(now-(D.oo[id].updatedAt||0)>3*GUN)delete D.oo[id];D.og??={};
 for(const g of gunler.slice(1)){if(now-(D.og[g]||0)<3*36e5||!yak.some(x=>x.fixture.date.startsWith(g)))continue;let s=1,son=1;while(s<=Math.min(3,son)&&kal>30){const j=await al(`odds?date=${g}&bookmaker=8&page=${s}`);if(!j)break;son=j.paging?.total||1;for(const o of j.response||[]){if(bekK.has(o.fixture.id))oranYaz(o)}s++}if(s>1)D.og[g]=now}
 // 3) GEÇMİŞ: 2024 sezonu, lig başına bir sorgu
