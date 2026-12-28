@@ -23,13 +23,13 @@ const fiyat=(m,k)=>{const o=V.ORAN?.[m.id];if(!o||!Number.isFinite(o.updatedAt)|
   let aile='',line=0,side='';
   if(k==='ust'||k==='a2'){aile='goal';line=2.5;side=k==='ust'?'over':'under'}
   else if(k==='o3'||k==='a3'){aile='goal';line=3.5;side=k==='o3'?'over':'under'}
-  else if(/^[KS][UA]\\d+$/.test(k)){aile=k[0]==='K'?'corner':'card';line=+k.slice(2)+.5;side=k[1]==='U'?'over':'under'}
+  else if(/^[KS][UA]\d+$/.test(k)){aile=k[0]==='K'?'corner':'card';line=+k.slice(2)+.5;side=k[1]==='U'?'over':'under'}
   else if(k==='d0'||k==='d2'){aile='double';side=k==='d0'?'home/draw':'draw/away'}
   else return null;
   if(aile==='goal'&&o.total&&Math.abs(+o.total.line-line)<.01){const v=o.total[side];if(Number.isFinite(v))return v}
   const all=(o.markets||[]).flatMap(book=>Object.entries(book.bets||{}).map(([name,values])=>({name,values})));
   const rx=aile==='corner'?/corner/i:aile==='card'?/card|booking/i:aile==='goal'?/goal.*over|over.*goal|total.*goal|over.?under/i:/double.?chance/i;
-  for(const market of all){if(!rx.test(market.name))continue;for(const v of market.values||[]){const value=String(v.value||'').toLowerCase().replace(/\\s+/g,' ').trim(),n=Number(v.oran);if(!Number.isFinite(n)||n<=1)continue;
+  for(const market of all){if(!rx.test(market.name))continue;for(const v of market.values||[]){const value=String(v.value||'').toLowerCase().replace(/\s+/g,' ').trim(),n=Number(v.oran);if(!Number.isFinite(n)||n<=1)continue;
       if(aile==='double'){if(value===side||side==='home/draw'&&(value==='1x'||value==='home or draw')||side==='draw/away'&&(value==='x2'||value==='draw or away'))return n}
       else if(value===side+' '+line.toFixed(1))return n;
     }}
