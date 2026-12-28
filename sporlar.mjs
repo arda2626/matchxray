@@ -1,6 +1,6 @@
 // Basketbol, buz hokeyi ve voleybolun öbür ligleri: node sporlar.mjs yeni.json (dunya.mjs'ten sonra). Kaynak API-Sports; her sporun ayrı günlük 100 sorgusu var.
 // Ücretsiz planda yalnızca dün, bugün ve yarın açıktır. Her çalışmada üç gün birden istenir: yaklaşan maçlar da biten maçların sonucu da buradan gelir.
-// Lig kodları spor-lig.json'da {"voleybol:151":[kod,ad,bayrak,etiket,spor]}, beklentiler ve bekleyenler spor.json'da tutulur. Beklenti yalnızca hesaba katılır, sayfada gösterilmez.
+// Lig kodları spor-lig.json'da; piyasa olasılığı ve ham bookmaker fiyatları spor.json'da saklanır.
 import {readFileSync,writeFileSync,existsSync} from 'node:fs';
 import {oku} from './hesap.mjs';
 import {EK,VOL,SPDL} from './ligler.mjs';
