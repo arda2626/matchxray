@@ -1,4 +1,4 @@
-// Yaklaşan 8 günün maçları için piyasanın beklediği ihtimal. Yalnızca hesaba katılır; oran olarak hiçbir yerde gösterilmez.
+// Yaklaşan 8 günün maçları için ESPN piyasa olasılığı ve ham ondalık fiyatları alınır.
 import {readFileSync,writeFileSync} from 'node:fs';
 const f=process.argv[2],Y=JSON.parse(readFileSync(f,'utf8')),am=v=>v>0?100/(v+100):-v/(100-v),decimal=v=>v==null?null:v>0?1+v/100:1+100/Math.abs(v);
 const W=(Y.mac||[]).filter(m=>m.yol&&+new Date(m.t)<Date.now()+8*864e5);let n=0;
