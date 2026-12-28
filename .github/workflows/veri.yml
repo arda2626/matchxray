@@ -86,6 +86,13 @@ jobs:
         continue-on-error: true
       - run: node oran.mjs "$RUNNER_TEMP/yeni.json"
         continue-on-error: true
+      # Gerçek bookmaker oranları; anahtarlar yalnızca Actions ortamında bulunur.
+      - run: node oran-api.mjs "$RUNNER_TEMP/yeni.json"
+        continue-on-error: true
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}
+          GOAL_API_KEY: ${{ secrets.GOAL_API_KEY }}
       - run: |
           set -o pipefail
           node guncelle.mjs "$RUNNER_TEMP/yeni.json" 2>&1 | tee "$RUNNER_TEMP/ozet.txt" || { echo "::error::$(tr '\n' '|' < "$RUNNER_TEMP/ozet.txt" | cut -c1-3000)"; exit 1; }
