@@ -27,13 +27,24 @@ if(oddsKey){
  const groups=[...new Set(candidates.map(m=>sports[m.lg]))].sort(),slot=groups.length?Math.floor(now/(3*H))%groups.length:0,sport=groups[slot],chosen=candidates.find(m=>sports[m.lg]===sport);
  if(!sport)status.oddsApi='no_matching_fixture_in_24h';
  else try{
-  const url='https://api.the-odds-api.com/v4/sports/'+encodeURIComponent(sport)+'/odds/?regions=eu&markets=h2h,totals&oddsFormat=decimal';
+  // The Odds API v4 anahtarı query parametresiyle ister. URL hiçbir zaman loglanmaz.
+  const url=new URL('https://api.the-odds-api.com/v4/sports/'+encodeURIComponent(sport)+'/odds/');
+  url.search=new URLSearchParams({apiKey:oddsKey,regions:'eu',markets:'h2h,totals',oddsFormat:'decimal'}).toString();
   const r=await fetch(url,{signal:AbortSignal.timeout(20000)}),remaining=r.headers.get('x-requests-remaining');
   if(!r.ok){status.oddsApi='http_'+r.status;console.log('::warning::The Odds API HTTP '+r.status+'; remaining='+remaining)}
   else{
-   const rows=await r.json();let found=null;
-   for(const e of rows||[]){const hm=close(e.home_team,team(chosen.h)),am=close(e.away_team,team(chosen.a));if(hm&&am&&Math.abs(+new Date(e.commence_time)-+new Date(chosen.t))<18*H){found=e;break}}
-   if(found){const q=parseOdds(found,chosen);if(q){chosen.oo={...(chosen.oo||{}),...q};status.mapped=1;status.markets=(q.moneyline?1:0)+(q.total?1:0);}}
+   const rows=await r.json();const used=new Set();
+   // Tek API çağrısının döndürdüğü bütün etkinlikler yerel fikstürle eşleştirilir.
+   // Böylece aynı kota ile tek maç yerine aynı ligdeki tüm maçların oranı alınır.
+   for(const e of rows||[]){
+    const match=candidates.filter(m=>sports[m.lg]===sport&&!used.has(m.id))
+     .map(m=>({m,d:Math.abs(+new Date(e.commence_time)-+new Date(m.t))}))
+     .filter(x=>x.d<18*H&&close(e.home_team,team(x.m.h))&&close(e.away_team,team(x.m.a)))
+     .sort((a,b)=>a.d-b.d)[0]?.m;
+    if(!match)continue;
+    const q=parseOdds(e,match);
+    if(q){match.oo={...(match.oo||{}),...q};used.add(match.id);status.mapped++;status.markets+=(q.moneyline?1:0)+(q.total?1:0);}
+   }
    status.oddsApi='http_'+r.status+'; remaining='+remaining+'; events='+rows.length+'; mapped='+status.mapped;
   }
  }catch(e){status.oddsApi='request_failed_'+(e.name||'error')}
