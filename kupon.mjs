@@ -61,9 +61,9 @@ function kur(L){L=L.filter(m=>(BILINEN.has(m.lg)||ALT_.has(m.lg)&&(m.s!=='fut'||
   const SR=['tek','gun','gun2','gun3','gun4','nba','elk','o2','o3','o5'],si=c=>c.startsWith('dusuk')?0:c.startsWith('orta')?1:c.startsWith('yuksek')?2:SR.includes(c)?3+SR.indexOf(c):10+ +(c.match(/\d+$/)?.[0]||0);return O.sort((a,b)=>si(a.c)-si(b.c)).map(({i,...x})=>x)}
 const anh=l=>l.map(o=>o.id+o.k).sort().join(),PAY=new Set(existsSync('gonderilen.json')?JSON.parse(readFileSync('gonderilen.json','utf8')).map(x=>anh(x.l||[])):[]);
 const gunler=[...new Set(M.map(m=>gun(m.t)))].sort().filter(g=>+new Date(g)<+new Date(bu)+8*GUN);let n=0;
-const istSaat=Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Istanbul',hour:'2-digit',hourCycle:'h23'}).format(now));
-for(const g of gunler){if(E.G[g]?.length&&(g<bu||g===bu&&istSaat>=6))continue;// Günün kayıtları Türkiye saatiyle 06.00'da kilitlenir; öncesinde yeni veri geldikçe yenilenebilir
-  const pay=(E.G[g]||[]).filter(x=>PAY.has(anh(x.l))),k=[...pay,...kur(M.filter(m=>gun(m.t)===g)).filter(x=>!pay.some(q=>q.c===x.c))];if(k.length){for(const x of k)if(!pay.includes(x)&&x.l.reduce((a,o)=>a*o.p,1)>(x.l.length>1?SINIR(x.l.length)+.002:TEKU))throw Error('kupon oranı düşük: '+g+' '+x.c);E.G[g]=k;n+=k.length}else delete E.G[g]}
+const istSaat=Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Istanbul',hour:'2-digit',hourCycle:'h23'}).format(now)),tierSurum=1,gecis=Number(E.TIER_VERSION||0)<tierSurum;
+for(const g of gunler){if(E.G[g]?.length&&(g<bu||g===bu&&istSaat>=6&&!gecis))continue;// Eski tahminleri yalnızca bir kez yeni oran gruplarına geçir; sonraki günlerde 06.00 kilidi korunur.
+  const pay=(E.G[g]||[]).filter(x=>PAY.has(anh(x.l))||(g===bu&&gecis)),k=[...pay,...kur(M.filter(m=>gun(m.t)===g)).filter(x=>!pay.some(q=>q.c===x.c))];if(k.length){for(const x of k)if(!pay.includes(x)&&x.l.reduce((a,o)=>a*o.p,1)>(x.l.length>1?SINIR(x.l.length)+.002:TEKU))throw Error('kupon oranı düşük: '+g+' '+x.c);E.G[g]=k;n+=k.length}else delete E.G[g]}
 // maçı listeden çıkan ya da 42 günden eski kupon silinir
 const ID=new Set(V.M.map(m=>m[0]));for(const g in E.G){if(+new Date(g)<now-42*GUN){delete E.G[g];continue}if(g>bu){E.G[g]=E.G[g].filter(x=>x.l.every(o=>ID.has(o.id)));if(!E.G[g].length)delete E.G[g]}}
-kupYaz(E);console.log(`Kupon: ${Object.keys(E.G).length} gün, ${n} kupon yazıldı`);
+E.TIER_VERSION=tierSurum;kupYaz(E);console.log(`Kupon: ${Object.keys(E.G).length} gün, ${n} kupon yazıldı`);
