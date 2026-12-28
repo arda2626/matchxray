@@ -23,7 +23,7 @@ const fiyat=(m,k)=>{const o=V.ORAN?.[m.id];if(!o||!Number.isFinite(o.updatedAt)|
   let aile='',line=0,side='',team='';
   if(k==='ust'||k==='a2'){aile='goal';line=2.5;side=k==='ust'?'over':'under'}
   else if(k==='o3'||k==='a3'){aile='goal';line=3.5;side=k==='o3'?'over':'under'}
-  else if(/^[KS][UA]\\d+$/.test(k)){aile=k[0]==='K'?'corner':'card';line=+k.slice(2)+.5;side=k[1]==='U'?'over':'under'}
+  else if(/^[KS][UA]\d+$/.test(k)){aile=k[0]==='K'?'corner':'card';line=+k.slice(2)+.5;side=k[1]==='U'?'over':'under'}
   else if(k==='d0'||k==='d2'){aile='double';side=k==='d0'?'home/draw':'draw/away'}
   else if(k==='i0'||k==='i1'){aile='halfGoal';line=1.5;side=k==='i1'?'over':'under'}
   else if(k==='t0'||k==='t2'){aile='teamGoal';line=1.5;side='over';team=k==='t0'?'home':'away'}
@@ -35,7 +35,7 @@ const fiyat=(m,k)=>{const o=V.ORAN?.[m.id];if(!o||!Number.isFinite(o.updatedAt)|
   const all=(o.markets||[]).flatMap(book=>Object.entries(book.bets||{}).map(([name,values])=>({name,values})));
   const rx=aile==='corner'?/corner/i:aile==='card'?/card|booking/i:aile==='goal'?/goal.*over|over.*goal|total.*goal|over.?under/i:aile==='halfGoal'?/half.*goal|goal.*half|1st half.*total|first half.*total/i:aile==='teamGoal'?/team.*goal|goal.*team/i:aile==='halfResult'?/half.?time.*result|1st half result|first half result/i:aile==='halfFull'?/half.?time.*full.?time|half.?full|ht.?ft/i:aile==='margin'?/winning margin|win by/i:/double.?chance/i;
   let best=0;
-  for(const market of all){if(!rx.test(market.name))continue;for(const v of market.values||[]){const value=String(v.value||'').toLowerCase().replace(/\\s+/g,' ').trim(),n=Number(v.oran);if(!Number.isFinite(n)||n<=1)continue;
+  for(const market of all){if(!rx.test(market.name))continue;for(const v of market.values||[]){const value=String(v.value||'').toLowerCase().replace(/\s+/g,' ').trim(),n=Number(v.oran);if(!Number.isFinite(n)||n<=1)continue;
       let ok=false;
       if(aile==='double')ok=value===side||side==='home/draw'&&(value==='1x'||value==='home or draw')||side==='draw/away'&&(value==='x2'||value==='draw or away');
       else if(aile==='margin')ok=value.includes(side)&&(/2\+|2 or more|by 2|2 goals/i.test(value));
