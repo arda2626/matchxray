@@ -5,7 +5,7 @@ const W=(Y.mac||[]).filter(m=>m.yol&&+new Date(m.t)<Date.now()+8*864e5);let n=0;
 for(let i=0;i<W.length;i+=8)await Promise.all(W.slice(i,i+8).map(async m=>{try{const[s,l]=m.yol.split('/'),r=await fetch(`https://sports.core.api.espn.com/v2/sports/${s}/leagues/${l}/events/${m.e}/competitions/${m.e}/odds`,{signal:AbortSignal.timeout(15000)});if(!r.ok)return;const iki=s!=='soccer';
   for(const x of(await r.json()).items||[]){if(!/draft|espn/i.test(x.provider?.name||'')||/live/i.test(x.provider.name))continue;const q=[x.homeTeamOdds?.moneyLine,iki?null:x.drawOdds?.moneyLine,x.awayTeamOdds?.moneyLine],hasMoneyline=q[0]!=null&&q[2]!=null&&(iki||q[1]!=null);
     // Ham fiyatlar 1X2 bulunmasa bile saklanır; m.o yalnızca tam para çizgisinden hesaplanır.
-    m.oo={...(m.oo||{}),provider:x.provider?.name||'ESPN',updatedAt:Date.now(),...(q.some(v=>v!=null)?{moneyline:q.map(decimal)}:{})};
+    m.oo={provider:x.provider?.name||'ESPN',updatedAt:Date.now(),...(q.some(v=>v!=null)?{moneyline:q.map(decimal)}:{})};
     // ESPN bazı basketbol ve Amerikan futbolu maçlarında handikap fiyatı da döndürür.
     const spread=Number(x.spread??x.pointSpread??x.homeTeamOdds?.spread),evSpread=decimal(x.homeTeamOdds?.spreadOdds),depSpread=decimal(x.awayTeamOdds?.spreadOdds);
     if(Number.isFinite(spread)&&evSpread!=null&&depSpread!=null)m.oo.spread={line:spread,home:evSpread,away:depSpread};
