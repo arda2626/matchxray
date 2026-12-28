@@ -7,7 +7,7 @@ import {oku,maclar,ihtimal,tuttu} from './hesap.mjs';
 import {BILINEN} from './secim.mjs';
 import {iyBul} from './iy.mjs';
 import {arsivKontrol} from './secim-arsiv.mjs';
-const V=oku(),F='secki.json',J=(f,b)=>existsSync(f)?JSON.parse(readFileSync(f,'utf8').replace(/^window\.\w+=/,'').replace(/;\s*$/,'')):b,E=J(F,{G:{}}),ARS=J('arsiv.json',null),KG=J('kupon.json',{G:{}}).G||{},IST=J('ist.js',{P:{},S:{},T:{}}),TKM=J('takim.json',{}).S||{},NOT=J('zincir-not.json',{}),SH=J('saha.js',{M:{}}).M||{},now=Date.now(),GUN=864e5,gun=t=>new Date(+t).toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'}),bu=gun(now);
+const V=oku(),F='secki.json',J=(f,b)=>existsSync(f)?JSON.parse(readFileSync(f,'utf8').replace(/^window\\.\\w+=/,'').replace(/;\\s*$/,'')):b,E=J(F,{G:{}}),ARS=J('arsiv.json',null),KG=J('kupon.json',{G:{}}).G||{},TEN=J('tenis.js',{M:[],T:{},R:{}}),ARA=J('ara.json',{}),IST=J('ist.js',{P:{},S:{},T:{}}),TKM=J('takim.json',{}).S||{},NOT=J('zincir-not.json',{}),SH=J('saha.js',{M:{}}).M||{},now=Date.now(),GUN=864e5,gun=t=>new Date(+t).toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'}),bu=gun(now);
 // lig ortalaması: bu sonuç 3.465 maçın kaçında çıktı
 const ORT={0:.431,2:.316,d0:.684,d2:.569,ust:.562,a2:.438,o3:.326,a3:.674,kg:.561,m0:.226,m2:.143,t0:.463,t2:.374,i0:.611,i1:.389,h0:.354,h2:.264,f0:.284,f2:.189,KU8:.628,KA8:.372,KU9:.516,KA9:.484,KU10:.406,KA10:.594,SU3:.571,SA3:.429,SU4:.402,SA4:.598};
 export const FARK=.12,ENCOK=4,ALT=1/2.85,UST=1/1.55,AILE={w:2,g:2,i:1,k:1,c:1},aile=k=>k[0]==='K'?'k':k[0]==='S'?'c':/^[ihf]/.test(k)?'i':/^[oauk]/.test(k)?'g':'w';
@@ -57,13 +57,37 @@ function neden(m,k,p,P){const h=V.T[m.h][0],a=V.T[m.a][0],ust=`Bu sonuç ortalam
   if(/^[ih]/.test(k)&&k[0]==='i')return`İlk yarıda yaklaşık ${vr((m.l[0]+m.l[1])*.45)} gol bekleniyor. ${ust}`;
   const A=z10(m.h),B=z10(m.a);if(aile(k)==='g'){const L=[...A,...B],f=x=>sonuc(k,x);return(L.length>=12?`İki takımın son ${L.length} maçının ${L.filter(f).length} tanesinde böyle oldu. `:'')+ust}
   const d=/2$/.test(k),L=d?B:A,t=d?a:h,q=x=>k[0]==='t'?x[0]>1:k[0]==='d'?x[0]>=x[1]:k[0]==='m'?x[0]-x[1]>1:x[0]>x[1],n=L.filter(q).length;return(L.length>=6?`${t} son ${L.length} maçının ${n} tanesinde ${k[0]==='t'?'en az 2 gol attı':k[0]==='d'?'yenilmedi':k[0]==='m'?'en az 2 farkla kazandı':'kazandı'}. `:'')+ust}
+// Diğer sporlar: model olasılığı, son maç arşivi ve varsa ikili rekabet birlikte kontrol edilir.
+function arsivDestegi(m,k){
+  const ev=k==='0',secilen=ev?m.h:m.a,diger=ev?m.a:m.h;
+  const oranla=(t,lg,venue)=>{
+    let L=(TKM[t]?.r||[]).filter(x=>x[1]===lg);
+    const split=L.filter(x=>x[3]===venue);if(split.length>=3)L=split;
+    L=L.slice(0,10);if(L.length<5)return null;
+    const w=L.filter(x=>x[4]>x[5]).length;return{n:L.length,w,rate:w/L.length};
+  };
+  if(m.s==='ten'){
+    const oranlaTen=t=>{const L=TEN.T[t]?.[8]||[];if(L.length<3)return null;const w=L.filter(x=>x[0]===1).length;return{n:L.length,w,rate:w/L.length}};
+    const a=oranlaTen(secilen),b=oranlaTen(diger);
+    if(!a||!b||a.rate<.60||b.rate>.50)return null;
+    return `Elo modeli; oyuncunun son ${a.n} maçında ${a.w} galibiyet, rakibinin son ${b.n} maçında ${b.w} galibiyet.`;
+  }
+  const a=oranla(secilen,m.lg,ev?1:0),b=oranla(diger,m.lg,ev?0:1);
+  if(!a||!b||a.rate<.60||b.rate>.50)return null;
+  const H=ARA[m.id]||[];
+  if(H.length>=3){
+    const w=H.filter(x=>{const h=x[1]?x[2]:x[3],d=x[1]?x[3]:x[2];return ev?h>d:d>h}).length;
+    if(w/H.length<.50)return null;
+  }
+  return `Arşiv formu: seçilen taraf son ${a.n} maçının ${a.w} tanesini kazandı; rakibi son ${b.n} maçının ${b.w} tanesini kazandı.`;
+}
 function kur(L){const X=[];for(const m of L){const P=IST.P?.[m.id];for(const[k,p]of Object.entries(hepsi(m,P)))if(ORT[k]&&Number.isFinite(p)){const oran=fiyat(m,k),deger=oran==null?null:p*oran-1;if(oran!=null&&oran>=1.30&&deger>=.025&&!arsivReddet(m,k,oran))X.push({m,k,p,oran,deger,f:p-ORT[k],P})}}X.sort((a,b)=>b.deger-a.deger||b.f-a.f);
   const u=new Set,t={},O=[],koy=(x,r)=>{u.add(x.m.id);O.push({id:x.m.id,lg:x.m.lg,t:x.m.t,h:V.T[x.m.h][0],a:V.T[x.m.a][0],k:x.k,ad:ad(x.m,x.k),p:+x.p.toFixed(3),oran:x.oran,deger:+(x.deger*100).toFixed(2),n:neden(x.m,x.k,x.p,x.P),...(r?{r:1}:{})})};
   for(const x of X){if(O.length>=ENCOK)break;const q=aile(x.k);if(x.f<FARK||x.p<ALT||x.p>UST||u.has(x.m.id)||(t[q]||0)>=AILE[q])continue;t[q]=(t[q]||0)+1;koy(x)}
   // 3,00 üstü: günde en çok bir tane, uyarıyla. Denemede 145 seçimin %32'si tuttu
   const r=X.find(x=>x.p<1/3&&x.p>=.2&&x.f>=.06&&!u.has(x.m.id));if(r&&O.length)koy(r,1);return O.sort((a,b)=>(a.r||0)-(b.r||0)||a.t-b.t)}
 if(process.argv[1]?.endsWith('secki.mjs')){
-  const ALL=maclar(V),M=ALL.filter(m=>m.s==='fut'&&BILINEN.has(m.lg)&&V.PZ?.[m.id]&&!V.R[m.id]&&m.t>now+30*6e4&&!(NOT[m.id]?.o==='riskli'&&now-NOT[m.id].at<48*36e5));let yeni=0,son=0;
+  const ALL=[...maclar(V),...(TEN.M||[]).map(m=>({id:m[0],lg:m[1],h:m[2],a:m[3],t:+new Date(m[4]),p:m[5],l:0,s:'ten',z:0}))],M=ALL.filter(m=>m.s==='fut'&&BILINEN.has(m.lg)&&V.PZ?.[m.id]&&!V.R[m.id]&&m.t>now+30*6e4&&!(NOT[m.id]?.o==='riskli'&&now-NOT[m.id].at<48*36e5));let yeni=0,son=0;
   // günü başlayan seçki bir daha değişmez, silinmez
   for(let i=0;i<4;i++){const g=gun(now+i*GUN);
     // Geçmiş günler değişmez. Bugün yalnızca gerçekten doluysa kilitlenir;
@@ -93,7 +117,17 @@ if(process.argv[1]?.endsWith('secki.mjs')){
     }
     ek.sort((a,b)=>(a.lg==='fut'?1:0)-(b.lg==='fut'?1:0)||b.p-a.p);
     for(const x of ek){if(o.length>=6)break;if(!varO.has(x.id)){o.push(x);varO.add(x.id)}}
+    // NFL, NHL, basketbol, voleybol ve ATP/WTA: oran olmasa da yalnız arşivin desteklediği model seçimleri.
+    const aday=ALL.filter(m=>m.s!=='fut'&&(m.s==='ten'?['ta','tw'].includes(m.lg):BILINEN.has(m.lg))&&gun(m.t)===g&&m.t>now+30*6e4&&!V.R[m.id]&&!(m.s==='ten'&&TEN.R?.[m.id]))
+      .flatMap(m=>['0','2'].map(k=>{const p=ihtimal(m,k),n=arsivDestegi(m,k);return n&&Number.isFinite(p)&&p>=.75&&p<=.92?{m,k,p,n,oran:fiyat(m,k)}:null}).filter(Boolean))
+      .sort((a,b)=>b.p-a.p);
+    for(const x of aday){
+      if(o.length>=6)break;if(varO.has(x.m.id))continue;
+      const m=x.m,h=m.s==='ten'?(TEN.T[m.h]?.[0]||m.h):(V.T[m.h]?.[0]||m.h),a=m.s==='ten'?(TEN.T[m.a]?.[0]||m.a):(V.T[m.a]?.[0]||m.a),ad=x.k==='0'?h+' kazanır':a+' kazanır';
+      o.push({id:m.id,lg:m.lg,t:m.t,h,a,k:x.k,ad,p:+x.p.toFixed(3),n:x.n,...Number.isFinite(x.oran)?{oran:x.oran}:{model:1}});
+      varO.add(m.id);
+    }
     if(o.length){E.G[g]=o;yeni+=o.length}else if(g>bu)delete E.G[g];else E.G[g]=[]
   }
-  for(const g in E.G)for(const o of E.G[g]){if(o.s!=null||o.t>now-100*6e4)continue;const R=V.R[o.id],m=V.M.find(m=>m[0]===o.id);if(!R){if(now-o.t>6*GUN)o.s=-1;continue}let iy=null;if(/^[ihf]/.test(o.k)&&m)iy=await iyBul(V,m,SH[o.id]?.e);const s=sonuc(o.k,R,iy,IST.S?.[o.id]);if(s==null){if(now-o.t>6*GUN)o.s=-1;continue}o.s=s?1:0;o.R=R.slice(0,2);son++}
+  for(const g in E.G)for(const o of E.G[g]){if(o.s!=null||o.t>now-100*6e4)continue;if(o.lg==='ta'||o.lg==='tw'){const R=TEN.R?.[o.id];if(!R){if(now-o.t>6*GUN)o.s=-1;continue}o.s=(o.k==='0'?R[0]>R[1]:R[1]>R[0])?1:0;o.R=R.slice(0,2);son++;continue}const R=V.R[o.id],m=V.M.find(m=>m[0]===o.id);if(!R){if(now-o.t>6*GUN)o.s=-1;continue}let iy=null;if(/^[ihf]/.test(o.k)&&m)iy=await iyBul(V,m,SH[o.id]?.e);const s=sonuc(o.k,R,iy,IST.S?.[o.id]);if(s==null){if(now-o.t>6*GUN)o.s=-1;continue}o.s=s?1:0;o.R=R.slice(0,2);son++}
   writeFileSync(F,'{"G":{\n'+Object.keys(E.G).sort().map(g=>JSON.stringify(g)+':'+JSON.stringify(E.G[g])).join(',\n')+'\n}}\n');console.log(`seçki: ${yeni} yeni, ${son} sonuç`)}
