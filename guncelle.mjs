@@ -72,7 +72,8 @@ V.at=new Date().toISOString().slice(0,16)+'Z';const J=JSON.stringify,sat=v=>Obje
 writeFileSync('veri.js','window.VERI={\n'+Object.entries(V).map(([k,v])=>J(k)+':'+(['T','G','R','CLS','UES'].includes(k)?sat(v):k==='M'||k==='AZ'?'[\n'+v.map(x=>J(x)).join(',\n')+'\n]':J(v))).join(',\n')+'\n};\n');
 const veriHash=createHash('sha256').update(readFileSync('veri.js')).digest('hex').slice(0,12);
 let ana=readFileSync('index.html','utf8');
-ana=ana.replace(/src="veri\\.js(?:\\?v=[^"]*)?"/, 'src="veri.js?v='+veriHash+'"');
+const veriSrc=ana.indexOf('src="veri.js');
+if(veriSrc>=0){const veriSrcEnd=ana.indexOf('"',veriSrc+5);ana=ana.slice(0,veriSrc)+'src="veri.js?v='+veriHash+'"'+ana.slice(veriSrcEnd+1)}
 const onizle='<link rel="preload" href="/veri.js?v='+veriHash+'" as="script">';
 const onizleBas=ana.indexOf('<link rel="preload" href="/veri.js');
 if(onizleBas>=0){const onizleSon=ana.indexOf('>',onizleBas);ana=ana.slice(0,onizleBas)+onizle+ana.slice(onizleSon+1)}
