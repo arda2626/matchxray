@@ -33,9 +33,12 @@ jobs:
           node --check paylas.mjs
           node --check secki.mjs
           node --check secki.js
+          node --check check-html.mjs
           node --check sporlar.mjs
           node --check dunya.mjs
           node --check market-secim.mjs
+      - name: Validate inline UI scripts
+        run: node check-html.mjs
       - name: Market selector tests
         run: node --test market-secim.test.mjs
       - name: Build odds-gated coupons on repository snapshot
