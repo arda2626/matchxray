@@ -18,8 +18,8 @@ function parseOdds(event,match){
  const totals=all.filter(x=>x.market==='totals'),totalLines={};for(const b of totals)for(const o of b.outcomes||[]){const p=+o.point;if(!Number.isFinite(p)||!Number.isFinite(+o.price))continue;const k=String(p);(totalLines[k]??={line:p});if(/^over$/i.test(o.name))totalLines[k].over=+o.price;if(/^under$/i.test(o.name))totalLines[k].under=+o.price}
  const total=Object.values(totalLines).filter(x=>x.over&&x.under).sort((a,b)=>Math.abs(a.line-2.5)-Math.abs(b.line-2.5))[0]||null;
  if(!best.some(Boolean)&&!total)return null;
- const updatedAt=books.map(b=>b.last_update).filter(Boolean).sort().at(-1)||new Date().toISOString();
- return {provider:'The Odds API',updatedAt,moneyline:best.every(Boolean)?best.map(x=>x.price):undefined,total:total||undefined,bookmakers:[...new Set(all.map(x=>x.bookmaker))].slice(0,12),sources:all.slice(0,40)};
+ const updatedAt=books.map(b=>Date.parse(b.last_update||'')).filter(Number.isFinite).sort((a,b)=>b-a)[0]||Date.now();
+ return {provider:'The Odds API',updatedAt,moneyline:best[0]&&best[2]?best.map(x=>x?.price??null):undefined,total:total||undefined,bookmakers:[...new Set(all.map(x=>x.bookmaker))].slice(0,12),sources:all.slice(0,40)};
 }
 if(oddsKey){
  const candidates=local.filter(m=>sports[m.lg]).sort((a,b)=>Math.abs(+new Date(a.t)-now)-Math.abs(+new Date(b.t)-now));
