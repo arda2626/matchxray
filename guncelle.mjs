@@ -74,7 +74,9 @@ const veriHash=createHash('sha256').update(readFileSync('veri.js')).digest('hex'
 let ana=readFileSync('index.html','utf8');
 ana=ana.replace(/src="veri\\.js(?:\\?v=[^"]*)?"/, 'src="veri.js?v='+veriHash+'"');
 const onizle='<link rel="preload" href="/veri.js?v='+veriHash+'" as="script">';
-ana=ana.includes('rel="preload" href="/veri.js')?ana.replace(/<link rel="preload" href="\\/veri\\.js[^"]*" as="script">/,onizle):ana.replace('</head>',onizle+'</head>');
+const onizleBas=ana.indexOf('<link rel="preload" href="/veri.js');
+if(onizleBas>=0){const onizleSon=ana.indexOf('>',onizleBas);ana=ana.slice(0,onizleBas)+onizle+ana.slice(onizleSon+1)}
+else ana=ana.replace('</head>',onizle+'</head>');
 writeFileSync('index.html',ana);
 
 console.log(`${ek} yeni maç, ${gun} güncellenen maç, ${Object.keys(Y.sonuc||{}).length} sonuç. Toplam ${V.M.length} maç.`);
