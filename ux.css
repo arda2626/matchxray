@@ -34,7 +34,7 @@ main.in{padding-top:5px!important}
  white-space:nowrap!important;box-shadow:none!important
 }
 #tl .gsw .gs button small{margin-top:2px!important;font-size:10.5px!important;line-height:1.1!important}
-#tl .gsw .gs button[aria-pressed=true]{border-color:rgba(84,228,242,.48)!important;background:linear-gradient(145deg,rgba(40,119,145,.36),rgba(25,65,86,.46))!important;color:#fff!important}
+#tl .gsw .gs button[aria-pressed=true]{border-color:rgba(117,169,255,.48)!important;background:linear-gradient(145deg,rgba(48,103,166,.36),rgba(25,65,86,.46))!important;color:#fff!important}
 #tl .gsw .gs .cc{min-width:66px!important;background:rgba(255,120,98,.10)!important;border-color:rgba(255,140,120,.28)!important}
 #tl .gsw .gs .cc[aria-pressed=true]{background:rgba(255,120,98,.18)!important;color:#ffb09f!important}
 #tl .lgh{margin:17px 3px 7px!important;font-size:12px!important;letter-spacing:.045em}
