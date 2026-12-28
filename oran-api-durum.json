@@ -1,0 +1,7 @@
+{
+  "checkedAt": "2026-12-28T13:43:41.647Z",
+  "oddsApi": "http_401",
+  "goalApi": "fixtures_http_200; fixtures=100; odds_http_403; odds_records=0; paid_plan_required",
+  "mapped": 0,
+  "markets": 0
+}
