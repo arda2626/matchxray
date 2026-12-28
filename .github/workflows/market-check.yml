@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - 'oran.mjs'
+      - 'oran-api.mjs'
       - 'ihtimal.mjs'
       - 'hesap.mjs'
       - 'guc.mjs'
@@ -49,6 +50,7 @@ jobs:
       - name: JavaScript syntax
         run: |
           node --check oran.mjs
+          node --check oran-api.mjs
           node --check ihtimal.mjs
           node --check hesap.mjs
           node --check guc.mjs
