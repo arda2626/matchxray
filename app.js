@@ -441,6 +441,45 @@ const RSK=p=>p>=.75?['g4','İdeal']:p>=.58?['g3','Dengeli']:p>=.4?['g2','Riskli'
       add(n(1)+' +1,5 handikap',P((h,a)=>a-h>=-1),'handikap');
       add(n(1)+' -1,5 handikap',P((h,a)=>a-h>1),'handikap');
       add(n(0)+' +1,5 handikap',P((h,a)=>h-a>=-1),'handikap');
+      // Korner/kart yalnızca canlı sayaç ve iki takımın sezon verisi birlikte varsa modellenir.
+      const pairStat=re=>[0,1].map(i=>{
+        const o=L.stats?.[i]||{};
+        if(Array.isArray(o)){const q=o.find(x=>re.test(String(x.name||x.label||x.key||'')));if(q){const v=q.value??q.displayValue??q.home??q.away;const z=Number(String(v??'').replace(',','.').match(/-?\d+(?:\.\d+)?/)?.[0]);if(Number.isFinite(z))return z}}
+        else for(const[k,v]of Object.entries(o)){if(re.test(k)){const z=Number(String(v??'').replace(',','.').match(/-?\d+(?:\.\d+)?/)?.[0]);if(Number.isFinite(z))return z}}
+        for(const q of L.stats||[]){const name=String(q.name||q.label||q.key||'');if(re.test(name)){const v=q.values||q,z=Number(String(v[i===0?'home':'away']??v[i===0?'homeValue':'awayValue']??v[i===0?'h':'a']??'').replace(',','.').match(/-?\d+(?:\.\d+)?/)?.[0]);if(Number.isFinite(z))return z}}
+        return null;
+      }),
+      overCount=(current,remaining,line)=>{let p=Math.exp(-Math.max(0,remaining)),sum=0;for(let k=0;k<=32;k++){if(current+k>line)sum+=p;p*=Math.max(0,remaining)/(k+1)}return Math.min(1,Math.max(0,sum))},
+      elapsed=Math.max(.05,Math.min(.98,L.min/90)),hTeam=IST.T?.[m.h],aTeam=IST.T?.[m.a];
+      if(hTeam?.n>=5&&aTeam?.n>=5){
+        const hc=pairStat(/corner/i);
+        if(hc.every(v=>v!=null)){
+          const baseH=((hTeam.kf/hTeam.n)+(aTeam.ka/aTeam.n))/2,
+            baseA=((aTeam.kf/aTeam.n)+(hTeam.ka/hTeam.n))/2,
+            current=hc[0]+hc[1],priorRemain=Math.max(0,baseH+baseA-current)*(1-elapsed),
+            paceRemain=current/elapsed*(1-elapsed),
+            remain=Math.max(.05,.65*priorRemain+.35*paceRemain);
+          for(const line of [7.5,8.5,9.5,10.5,11.5,12.5]){
+            const over=overCount(current,remain,line);
+            add(line+' korner üst',over,'korner');
+            add(line+' korner alt',1-over,'korner');
+          }
+        }
+        const yc=pairStat(/yellow.?card|yellowCards/i);
+        if(yc.every(v=>v!=null)){
+          const baseH=((hTeam.sa+hTeam.ki)/hTeam.n+aTeam.rk/aTeam.n)/2,
+            baseA=((aTeam.sa+aTeam.ki)/aTeam.n+hTeam.rk/hTeam.n)/2,
+            current=yc[0]+yc[1]+(L.k||[0,0]).reduce((a,b)=>a+(+b||0),0),
+            priorRemain=Math.max(0,baseH+baseA-current)*(1-elapsed),
+            paceRemain=current/elapsed*(1-elapsed),
+            remain=Math.max(.03,.65*priorRemain+.35*paceRemain);
+          for(const line of [2.5,3.5,4.5,5.5,6.5]){
+            const over=overCount(current,remain,line);
+            add(line+' kart üst',over,'kart');
+            add(line+' kart alt',1-over,'kart');
+          }
+        }
+      }
     }else{
       const p=lpr(m,L);if(!p)return[];
       if(m.w3){add(n(0)+' kazanır',p[0]/100,'sonuc');add('Beraberlik',p[1]/100,'sonuc');add(n(1)+' kazanır',p[2]/100,'sonuc')}
