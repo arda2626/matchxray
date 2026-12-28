@@ -7,6 +7,7 @@
 //  "mac":[{"lg":"nb","h":"nbBOS","a":"nbMIA","t":"2026-12-25T19:30Z","p":[ev,beraberlik,dep]}]}
 // p yoksa ihtimal takım karnelerinden hesaplanır (kaba); iki sonuçlu sporlarda beraberlik 0 yazılır.
 import {readFileSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {oku,dist,Fi} from './hesap.mjs';
 import {EK,KUPEK,VOL,DK,SPO} from './ligler.mjs';
 const V=oku();V.M.push(...V.AZ||[]);const AZ0=new Set((V.AZ||[]).map(m=>m[0]));V.AZ=[];const Y=JSON.parse(readFileSync(process.argv[2],'utf8')),hata=[],int=v=>Number.isInteger(v)&&v>=0,by=()=>Object.fromEntries(V.M.map(m=>[m[0],m]));
@@ -69,4 +70,11 @@ V.M=V.M.filter(m=>+new Date(m[4])>Date.now()-(SPO[m[1]]?3:DK.has(m[1])?8:45)*864
 V.AZ=V.M.filter(m=>AZ0.has(m[0]));V.M=V.M.filter(m=>!AZ0.has(m[0]));
 V.at=new Date().toISOString().slice(0,16)+'Z';const J=JSON.stringify,sat=v=>Object.keys(v).length?'{\n'+Object.entries(v).map(([k,x])=>J(k)+':'+J(x)).join(',\n')+'\n}':'{}';
 writeFileSync('veri.js','window.VERI={\n'+Object.entries(V).map(([k,v])=>J(k)+':'+(['T','G','R','CLS','UES'].includes(k)?sat(v):k==='M'||k==='AZ'?'[\n'+v.map(x=>J(x)).join(',\n')+'\n]':J(v))).join(',\n')+'\n};\n');
+const veriHash=createHash('sha256').update(readFileSync('veri.js')).digest('hex').slice(0,12);
+let ana=readFileSync('index.html','utf8');
+ana=ana.replace(/src="veri\\.js(?:\\?v=[^"]*)?"/, 'src="veri.js?v='+veriHash+'"');
+const onizle='<link rel="preload" href="/veri.js?v='+veriHash+'" as="script">';
+ana=ana.includes('rel="preload" href="/veri.js')?ana.replace(/<link rel="preload" href="\\/veri\\.js[^"]*" as="script">/,onizle):ana.replace('</head>',onizle+'</head>');
+writeFileSync('index.html',ana);
+
 console.log(`${ek} yeni maç, ${gun} güncellenen maç, ${Object.keys(Y.sonuc||{}).length} sonuç. Toplam ${V.M.length} maç.`);
