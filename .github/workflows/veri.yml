@@ -1,5 +1,18 @@
 name: Günlük maç verisi
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'oran.mjs'
+      - 'ihtimal.mjs'
+      - 'kupon.mjs'
+      - 'paylas.mjs'
+      - 'secki.mjs'
+      - 'secki.js'
+      - 'dunya.mjs'
+      - 'sporlar.mjs'
+      - 'index.html'
+      - '.github/workflows/veri.yml'
   schedule:
     # GitHub zamanlı işleri sık sık atlıyor ya da geciktiriyor. Bu yüzden yarım saatte bir denenir;
     # son veri 2 saat 50 dakikadan yeniyse 'bak' işi güncellemeyi başlatmaz.
