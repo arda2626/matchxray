@@ -32,6 +32,8 @@ on:
       - 'risk.mjs'
       - 'market-secim.mjs'
       - 'market-secim.test.mjs'
+      - 'secim-arsiv.mjs'
+      - 'secim-arsiv.test.mjs'
       - '.github/workflows/market-check.yml'
   workflow_dispatch:
 permissions:
@@ -68,10 +70,11 @@ jobs:
           node --check zincir.js
           node --check risk.mjs
           node --check market-secim.mjs
+          node --check secim-arsiv.mjs
       - name: Validate inline UI scripts
         run: node check-html.mjs
       - name: Market selector tests
-        run: node --test market-secim.test.mjs
+        run: node --test market-secim.test.mjs secim-arsiv.test.mjs
       - name: Build odds-gated coupons on repository snapshot
         run: |
           node kupon.mjs
