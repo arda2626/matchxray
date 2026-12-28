@@ -13,6 +13,10 @@ on:
       - 'secki.js'
       - 'check-html.mjs'
       - 'site.mjs'
+      - 'guncelle.mjs'
+      - 'ga-consent.js'
+      - 'ui.css'
+      - 'gizlilik/index.html'
       - 'index.html'
       - 'sporlar.mjs'
       - 'dunya.mjs'
@@ -45,6 +49,8 @@ jobs:
           node --check secki.js
           node --check check-html.mjs
           node --check site.mjs
+          node --check guncelle.mjs
+          node --check ga-consent.js
           node --check sporlar.mjs
           node --check dunya.mjs
           node --check zincir.mjs
