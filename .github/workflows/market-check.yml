@@ -26,6 +26,8 @@ on:
       - 'blue.css'
       - 'gizlilik/index.html'
       - 'index.html'
+      - 'api/servis.js'
+      - 'api/canli.js'
       - 'sporlar.mjs'
       - 'dunya.mjs'
       - 'zincir.mjs'
@@ -65,6 +67,8 @@ jobs:
           node --check canli-loader.js
           node --check sw.js
           node --check app.js
+          node --check api/servis.js
+          node --check api/canli.js
           node --check pazar.js
           node --check sporlar.mjs
           node --check dunya.mjs
