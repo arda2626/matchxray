@@ -89,11 +89,11 @@ const SS={};Y.ss=[];{const UA={'user-agent':'matchxray.app'},sor=async y=>{for(l
   let pn=0;for(const x of F)for(const k of['home','away']){const p=D.pu[x.league.id]?.[2]?.[D.sl[x.teams[k].id]];if(p){D.ist[takim('',x.teams[k],L[x.league.id][5])[1]]=[now,...p];pn++}}console.log(`puan durumu: ${al_} istek, ${Object.keys(D.pu).length} lig, ${pn} takım`)}
 // 2) PİYASA BEKLENTİSİ: her günün listesi 9 saatte bir
 const mak=ks=>{const p=ks.map(o=>1/o),t=p.reduce((a,b)=>a+b);if(!(t>=.98&&t<1.35))return null;let a0=1,b0=1.6,k=1;for(let j=0;j<30;j++){k=(a0+b0)/2;p.reduce((s,v)=>s+v**k,0)>1?a0=k:b0=k}const q=p.map(v=>v**k),z=q.reduce((a,b)=>a+b);return q.map(v=>+(v/z).toFixed(4))};
-const oranYaz=o=>{const books=o.bookmakers||[],B=books[0]?.bets||[],b=n=>Object.fromEntries((B.find(x=>x.id===n)?.values||[]).map(v=>[String(v.value),+v.odd])),m=b(1),u=b(5);if(!(m.Home>1&&m.Draw>1&&m.Away>1))return false;const p=mak([m.Home,m.Draw,m.Away]),q=u['Over 2.5']>1&&u['Under 2.5']>1?mak([u['Over 2.5'],u['Under 2.5']]):null;
+const oranYaz=o=>{const books=o.bookmakers||[],B=books[0]?.bets||[],b=n=>Object.fromEntries((B.find(x=>x.id===n)?.values||[]).map(v=>[String(v.value),+v.odd])),m=b(1),u=b(5),varMi=m.Home>1&&m.Draw>1&&m.Away>1,p=varMi?mak([m.Home,m.Draw,m.Away]):null,q=u['Over 2.5']>1&&u['Under 2.5']>1?mak([u['Over 2.5'],u['Under 2.5']]):null;
   // Aynı kaynaktan ham ondalık fiyatları ve mevcut bütün market adlarını sakla.
   D.oo??={};const markets=books.map(book=>({provider:book.name||'API-Sports',bets:Object.fromEntries((book.bets||[]).map(z=>[String(z.name||z.id),(z.values||[]).map(v=>({value:String(v.value),oran:+v.odd})).filter(v=>Number.isFinite(v.oran)&&v.oran>1)]))}));
-  D.oo[o.fixture.id]={provider:books[0]?.name||'API-Sports',updatedAt:now,moneyline:[m.Home,m.Draw,m.Away],...(q?{total:{line:2.5,over:u['Over 2.5'],under:u['Under 2.5']}}:{}),markets};
-  if(p)D.oran[o.fixture.id]=[now,p,q?q[0]:null];return!!p};
+  D.oo[o.fixture.id]={provider:books[0]?.name||'API-Sports',updatedAt:now,...(varMi?{moneyline:[m.Home,m.Draw,m.Away]}:{}),...(q?{total:{line:2.5,over:u['Over 2.5'],under:u['Under 2.5']}}:{}),markets};
+  if(p)D.oran[o.fixture.id]=[now,p,q?q[0]:null];return!!p||markets.some(b=>Object.keys(b.bets||{}).length>0)};
 const bekK=new Set(yak.map(x=>x.fixture.id));for(const id in D.oran)if(now-D.oran[id][0]>3*GUN)delete D.oran[id];D.oo??={};for(const id in D.oo)if(now-(D.oo[id].updatedAt||0)>3*GUN)delete D.oo[id];D.og??={};
 for(const g of gunler.slice(1)){if(now-(D.og[g]||0)<3*36e5||!yak.some(x=>x.fixture.date.startsWith(g)))continue;let s=1,son=1;while(s<=Math.min(3,son)&&kal>30){const j=await al(`odds?date=${g}&bookmaker=8&page=${s}`);if(!j)break;son=j.paging?.total||1;for(const o of j.response||[]){if(bekK.has(o.fixture.id))oranYaz(o)}s++}if(s>1)D.og[g]=now}
 // 3) GEÇMİŞ: 2024 sezonu, lig başına bir sorgu
