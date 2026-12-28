@@ -86,7 +86,7 @@ if(process.argv[1]?.endsWith('secki.mjs')){
       const m=ALL.find(x=>x.id===ayak.id),p=Number(ayak.p),k=String(ayak.k||'');
       if(!m||varO.has(m.id)||V.R[m.id]||!(p>0&&p<1)||m.t<=now+30*6e4)continue;
       const h=V.T[m.h]?.[0]||m.h,a=V.T[m.a]?.[0]||m.a,spor=m.s==='fut'?'gol':m.s==='bas'||m.s==='ame'||m.s==='hok'?'sayı':'maç';
-      let ad=k==='0'?h+' kazanır':k==='2'?a+' kazanır':k==='d0'?h+' yenilmez':k==='d2'?a+' yenilmez':k==='kg'?'Karşılıklı gol var':k==='ust'?'2,5 gol üstü':/^o\\d$/.test(k)?(+k[1]+.5).toLocaleString('tr-TR')+' '+spor+' üstü':/^a\\d$/.test(k)?(+k[1]+.5).toLocaleString('tr-TR')+' '+spor+' altı':/^[UA]\\d/.test(k)?k.slice(1)+' '+spor+' '+(k[0]==='U'?'altı':'üstü'):/^[HA][+-]\\d/.test(k)?h+' '+k.slice(1)+' handikap':h+' - '+a+' maç tahmini';
+      let ad=k==='0'?h+' kazanır':k==='2'?a+' kazanır':k==='d0'?h+' yenilmez':k==='d2'?a+' yenilmez':k==='kg'?'Karşılıklı gol var':k==='ust'?'2,5 gol üstü':/^o\d$/.test(k)?(+k[1]+.5).toLocaleString('tr-TR')+' '+spor+' üstü':/^a\d$/.test(k)?(+k[1]+.5).toLocaleString('tr-TR')+' '+spor+' altı':/^[UA]\d/.test(k)?k.slice(1)+' '+spor+' '+(k[0]==='U'?'altı':'üstü'):/^[HA][+-]\d/.test(k)?h+' '+k.slice(1)+' handikap':h+' - '+a+' maç tahmini';
       ek.push({id:m.id,lg:m.lg,t:m.t,h,a,k,ad,p:+p.toFixed(3),n:'Maç öncesi model verileri ve günlük seçim filtresi.',...Number.isFinite(+ayak.oran)?{oran:+ayak.oran}:{model:1}});
     }
     ek.sort((a,b)=>(a.lg==='fut'?1:0)-(b.lg==='fut'?1:0)||b.p-a.p);
