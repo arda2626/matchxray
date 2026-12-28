@@ -17,7 +17,7 @@
     script.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
     document.head.appendChild(script);
   }
-  function close() {
+  function clearAnalyticsCookies() {\n    document.cookie.split(';').forEach(part => {\n      const name = part.split('=')[0].trim();\n      if (name === '_ga' || name.indexOf('_ga_') === 0) {\n        document.cookie = name + '=; Max-Age=0; path=/; SameSite=Lax';\n      }\n    });\n  }\n  function close() {
     if (panel) panel.remove();
     panel = null;
   }
@@ -32,7 +32,7 @@
     panel.addEventListener('click', event => {
       const choice = event.target && event.target.getAttribute('data-choice');
       if (choice === 'accept') { write('accepted'); loadAnalytics(); close(); }
-      if (choice === 'reject') { write('rejected'); close(); }
+      if (choice === 'reject') { if (window.gtag) window.gtag('consent', 'update', { analytics_storage: 'denied' }); clearAnalyticsCookies(); write('rejected'); close(); }
     });
     document.body.appendChild(panel);
   }
