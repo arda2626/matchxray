@@ -75,3 +75,7 @@ main{padding-top:12px}
 .mx-consent--app{bottom:calc(82px + env(safe-area-inset-bottom))}
 .mx-consent-settings{display:inline-block;margin:12px 0 0;padding:7px 11px;border:1px solid #ffffff30;border-radius:10px;background:#17202c;color:#d8edf1;font:600 13px system-ui;cursor:pointer}
 @media(max-width:480px){.mx-consent{padding:13px;border-radius:15px}.mx-consent__actions button{flex:1}}
+
+/* Keep the daily confidence heading at the correct semantic level. */
+.nth .mx-subheading{font-size:20px!important;line-height:1.25;font-weight:700!important;letter-spacing:-.022em;color:#fff!important;margin:0}
+main.in .ab p a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;font-weight:600}
