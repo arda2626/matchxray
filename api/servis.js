@@ -113,9 +113,9 @@ export class Kayit{
       this.cn??=new Canli(this);
       const rows=this.q('SELECT payload,at FROM apisport_hook ORDER BY at DESC LIMIT 100'),fields={},types={},events={},samples=[];let matched=0;
       const walk=(v,p,d=0)=>{if(d>5)return;const key=p||'root';const t=Array.isArray(v)?'array':v===null?'null':typeof v;types[key]=types[key]||new Set();types[key].add(t);if(v&&typeof v==='object'&&!Array.isArray(v)){for(const k of Object.keys(v))walk(v[k],p?p+'.'+k:k,d+1)}else if(Array.isArray(v)&&v.length){walk(v[0],p+'[]',d+1)}};
-      for(const row of rows){try{const v=JSON.parse(row.payload),d=v.data||{};walk(v,'');const e=v.event||v.type||v.topic||v.name;if(e)events[e]=(events[e]||0)+1;const id=String(d.sofascoreId||'');const hit=id?this.q('SELECT m FROM asm WHERE a=? LIMIT 1',id):[];if(hit.length)matched++;if(samples.length<5)samples.push({fixtureId:d.fixtureId??null,sofascoreId:id||null,status:d.status??null,minute:d.minute??null,homeScore:d.homeScore??null,awayScore:d.awayScore??null,matchXrayId:hit[0]?.m||null,at:row.at})}catch{}}
+      const sampleErrors=[];for(const row of rows){try{const v=JSON.parse(row.payload),d=v.data||{};walk(v,'');const e=v.event||v.type||v.topic||v.name;if(e)events[e]=(events[e]||0)+1;const id=String(d.sofascoreId||'');let hit=[];if(id){try{hit=this.q('SELECT m FROM asm WHERE a=? LIMIT 1',id)}catch(err){if(sampleErrors.length<3)sampleErrors.push(String(err?.message||err))}}if(hit.length)matched++;if(samples.length<5)samples.push({fixtureId:d.fixtureId??null,sofascoreId:id||null,status:d.status??null,minute:d.minute??null,homeScore:d.homeScore??null,awayScore:d.awayScore??null,matchXrayId:hit[0]?.m||null,at:row.at})}catch(err){if(sampleErrors.length<3)sampleErrors.push('payload: '+String(err?.message||err))}}
       for(const k of Object.keys(types))fields[k]=Array.from(types[k]);
-      return C({count:rows.length,events,fields,matched,samples,latestAt:rows.length?rows[0].at:null});
+      return C({count:rows.length,events,fields,matched,samples,sampleErrors,latestAt:rows.length?rows[0].at:null});
     }if(y==='/apisport/webhook'){
       const raw=JSON.stringify(x),id=hex(await crypto.subtle.digest('SHA-256',te.encode(raw))),now=Date.now();
       this.q('INSERT OR REPLACE INTO apisport_hook(id,payload,at) VALUES(?,?,?)',id,raw,now);
