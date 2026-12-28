@@ -13,6 +13,7 @@ on:
       - 'dunya.mjs'
       - 'sporlar.mjs'
       - 'index.html'
+      - 'guncelle.mjs'
       - 'site.mjs'
       - 'acilis.mjs'
       - '.github/workflows/veri.yml'
