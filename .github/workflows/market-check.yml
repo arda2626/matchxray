@@ -21,6 +21,32 @@ on:
       - 'canli-loader.js'
       - 'sw.js'
       - 'app.js'
+      - 'forma.js'
+      - 'ayar.js'
+      - 'yayin.js'
+      - 'ist.js'
+      - 'tenis.js'
+      - 'ekmac.js'
+      - 'asmac.js'
+      - 'yarisma.js'
+      - 'saha.js'
+      - 'eksik.js'
+      - 'f1.js'
+      - 'f1gor.js'
+      - 'puan.js'
+      - 'arac.js'
+      - 'takim.js'
+      - 'oyuncu.js'
+      - 'kadro.js'
+      - 'skor.js'
+      - 'grafik.js'
+      - 'as.js'
+      - 'canli.js'
+      - 'sahne.js'
+      - 'ayr.js'
+      - 'arsiv.js'
+      - 'lig.js'
+      - 'pc.js'
       - 'pazar.js'
       - 'ui.css'
       - 'blue.css'
@@ -67,6 +93,32 @@ jobs:
           node --check canli-loader.js
           node --check sw.js
           node --check app.js
+          node --check forma.js
+          node --check ayar.js
+          node --check yayin.js
+          node --check ist.js
+          node --check tenis.js
+          node --check ekmac.js
+          node --check asmac.js
+          node --check yarisma.js
+          node --check saha.js
+          node --check eksik.js
+          node --check f1.js
+          node --check f1gor.js
+          node --check puan.js
+          node --check arac.js
+          node --check takim.js
+          node --check oyuncu.js
+          node --check kadro.js
+          node --check skor.js
+          node --check grafik.js
+          node --check as.js
+          node --check canli.js
+          node --check sahne.js
+          node --check ayr.js
+          node --check arsiv.js
+          node --check lig.js
+          node --check pc.js
           node --check api/servis.js
           node --check api/canli.js
           node --check pazar.js
