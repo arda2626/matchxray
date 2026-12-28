@@ -19,7 +19,7 @@ on:
       - 'ga-consent.js'
       - 'canli-loader.js'
       - 'sw.js'
-      - 'app.js'
+      - 'app.js'\n      - 'pazar.js'
       - 'ui.css'
       - 'blue.css'
       - 'gizlilik/index.html'
@@ -59,7 +59,7 @@ jobs:
           node --check ga-consent.js
           node --check canli-loader.js
           node --check sw.js
-          node --check app.js
+          node --check app.js\n          node --check pazar.js
           node --check sporlar.mjs
           node --check dunya.mjs
           node --check zincir.mjs
