@@ -259,7 +259,7 @@ const lv=m=>CN[m.id]?.st==='in',lps=m=>lv(m)&&CN[m.id].p||m.p,
   lpr=(m,L)=>{if(m.az||m.s==='ten'||L.min==null)return null;const n=LEN(m),k=Math.max(.008,(n-L.min)/n);if(!m.w2){const r=liveGoalRates(m,L),c=kirK(m,L.k);return dist(r?.[0]??m.l[0]*k*c[0],r?.[1]??m.l[1]*k*c[1],...L.s).p.map(v=>v*98.5+.5)}const v=Math.min(99,Math.max(1,100*Fi((mu(m)*k+L.s[0]-L.s[1])/(S2[m.s].sig*Math.sqrt(k)*(m.s==='bas'?1+.24*Math.min(1,(1-k)*4):1)))));return[v,0,100-v]};
 // ilk yarı skoru: futbolda gollerin dakikasından (goller skoru tutmuyorsa yazılmaz), basketbolda ilk iki çeyrekten
 // Canlı futbol tahmini: yalnızca yeterli ve sayısal maç istatistiği varsa gol beklentisi güncellenir.
-const sayi=v=>{const q=String(v??'').replace(',','.').match(/-?\\d+(?:\\.\\d+)?/);return q?+q[0]:null},
+const sayi=v=>{const q=String(v??'').replace(',','.').match(/-?\d+(?:\.\d+)?/);return q?+q[0]:null},
   liveGoalRates=(m,L)=>{if(m.s!=='fut'||!L||L.st!=='in'||L.min==null||!Array.isArray(L.stats))return null;const z=L.stats;
     const val=(i,re)=>{const q=z[i]||{};for(const[k,v]of Object.entries(q))if(re.test(k)){const n=sayi(Array.isArray(v)?v[i]:v);if(n!=null)return n}return null},
     get=(i,re)=>{for(const q of z){const name=String(q.name||q.label||q.key||'');if(re.test(name)){const v=q.values||q;const n=sayi(v[i===0?'home':'away']??v[i===0?'homeValue':'awayValue']??v[i===0?'h':'a']);if(n!=null)return n}}return val(i,re)},
