@@ -6,6 +6,7 @@ on:
       - 'oran.mjs'
       - 'ihtimal.mjs'
       - 'kupon.mjs'
+      - 'paylas.mjs'
       - 'market-secim.mjs'
       - 'market-secim.test.mjs'
       - '.github/workflows/market-check.yml'
@@ -25,6 +26,7 @@ jobs:
           node --check oran.mjs
           node --check ihtimal.mjs
           node --check kupon.mjs
+          node --check paylas.mjs
           node --check market-secim.mjs
       - name: Market selector tests
         run: node --test market-secim.test.mjs
