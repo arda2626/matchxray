@@ -98,3 +98,77 @@ export function kombinSec(adaylar, {
 }
 
 export const MARKET_KATEGORILERI = Object.freeze([...KATEGORILER]);
+
+
+// Günlük oran grupları: yalnızca güncel fiyatı ve pozitif model beklentisi olan adayları kullanır.
+// Hedef grup başına 10'dur; veri yetmiyorsa eksik kalanlar bilerek boş bırakılır.
+export function oranGruplari(adaylar, {
+  limit = 10,
+  minGetiri = 0.025,
+  maxMacKullanim = 4,
+  bands = [
+    {key:'dusuk', single:[1.30,1.70], combo:[1.50,1.80], minP:.58, minAyakP:.48},
+    {key:'orta', single:[1.70,2.30], combo:[1.80,3.00], minP:.42, minAyakP:.40},
+    {key:'yuksek', single:[2.30,5.01], combo:[2.30,6.00], minP:.28, minAyakP:.30}
+  ]
+} = {}) {
+  const uniq = new Map();
+  for (const o of adaylar || []) {
+    const macId = String(o?.macId ?? o?.id ?? '');
+    const secim = String(o?.secim ?? o?.k ?? '');
+    const p = sayi(o?.p), oran = sayi(o?.oran);
+    if (!macId || !secim || !(p > 0 && p < 1) || !(oran >= 1.25)) continue;
+    if (p * oran - 1 < minGetiri) continue;
+    const key = macId + '|' + secim;
+    if (!uniq.has(key)) uniq.set(key, {...o, macId, secim, p, oran, edge:p*oran-1});
+  }
+  const A = [...uniq.values()].sort((a,b) =>
+    (b.p + Math.min(b.edge,.2)*.2) - (a.p + Math.min(a.edge,.2)*.2)
+  );
+  const globalUse = new Map(), globalSig = new Set(), out = [];
+  for (const band of bands) {
+    const picks = [], used = new Map(), sigs = new Set();
+    const add = (legs, type) => {
+      if (picks.length >= limit || !legs.length) return false;
+      const ids = legs.map(x=>x.macId);
+      if (new Set(ids).size !== ids.length) return false;
+      if (ids.some(id => (used.get(id)||0) >= 2 || (globalUse.get(id)||0) >= maxMacKullanim)) return false;
+      const oran = legs.reduce((v,x)=>v*x.oran,1);
+      const p = legs.reduce((v,x)=>v*x.p,1);
+      const edge = p*oran-1;
+      const range = type === 'single' ? band.single : band.combo;
+      if (!range || oran < range[0] || oran >= range[1] || edge < minGetiri) return false;
+      const sig = legs.map(x=>x.macId+'|'+x.secim).sort().join('||');
+      if (sigs.has(sig) || globalSig.has(sig)) return false;
+      if (type === 'single' && used.has(ids[0])) return false;
+      picks.push({legs:[...legs], p, oran, edge, score:p+Math.min(edge,.2)*.2, type});
+      sigs.add(sig); globalSig.add(sig);
+      for (const id of ids) {
+        used.set(id,(used.get(id)||0)+1);
+        globalUse.set(id,(globalUse.get(id)||0)+1);
+      }
+      return true;
+    };
+    for (const o of A.filter(o=>o.p>=band.minP && o.oran>=band.single[0] && o.oran<band.single[1])) {
+      add([o],'single');
+      if (picks.length>=limit) break;
+    }
+    const pairs=[];
+    for (let i=0;i<A.length;i++) for(let j=i+1;j<A.length;j++) {
+      const x=A[i],y=A[j];
+      if(x.p<band.minAyakP || y.p<band.minAyakP || x.macId===y.macId) continue;
+      const oran=x.oran*y.oran;
+      if(oran<band.combo[0] || oran>=band.combo[1]) continue;
+      const p=x.p*y.p,edge=p*oran-1;
+      if(edge<minGetiri) continue;
+      pairs.push({legs:[x,y],p,oran,edge,score:p+Math.min(edge,.2)*.2});
+    }
+    pairs.sort((a,b)=>b.score-a.score || b.edge-a.edge);
+    for(const pair of pairs) {
+      add(pair.legs,'combo');
+      if(picks.length>=limit) break;
+    }
+    out.push({key:band.key,picks});
+  }
+  return out;
+}
