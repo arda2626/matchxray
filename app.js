@@ -576,7 +576,7 @@ const CNK={kaz:.8,yen:.8,alt:.58,ust:.8},cnPiy=(m,L)=>{const n=LEN(m),k=Math.max
       if(h>1)ek(`${T[f>0?m.h:m.a][0]} -${vir(h)} handikap`,Fi((Math.abs(f)-h)/sg),.5,'han')}
     return O.sort((a,b)=>b.s-a.s)}
   // b: sıradan bir maçta aynı dakika ve skorda beklenen; seçim, sıradandan en çok ayrılan piyasaya gider
-  const c=kirK(m,L.k),[h,a]=L.s,g=h+a,live=liveGoalRates(m,L);if(!live)return O;const l=live,hep=q=>{const r={},t=q[0]+q[1],d=dist(...q,h,a);for(const x of[1,2,3])if(g<=x)r[x]=1-psn(t,x-g);r.kg=d.both;r.h2=d.s.reduce((s,[H,A,v])=>s+(H-A>1?v:0),0);r.a2=d.s.reduce((s,[H,A,v])=>s+(A-H>1?v:0),0);return r},p=hep(l),b=hep([1.45*k,1.2*k]);
+  const c=kirK(m,L.k),[h,a]=L.s,g=h+a,live=liveGoalRates(m,L);if(!live)return O;const l=live,hep=q=>{const r={},t=q[0]+q[1],d=dist(...q,h,a);for(const x of[0,1,2,3,4])if(g<=x)r[x]=1-psn(t,x-g);r.kg=d.both;r.h2=d.s.reduce((s,[H,A,v])=>s+(H-A>1?v:0),0);r.a2=d.s.reduce((s,[H,A,v])=>s+(A-H>1?v:0),0);return r},p=hep(l),b=hep([1.45*k,1.2*k]);
   const E_=g+l[0]+l[1],F_=h-a+l[0]-l[1];for(const x of[0,1,2,3,4])if(p[x]!=null&&Math.abs(x+.5-E_)<=2.5){ek(x+',5 gol üstü',p[x],b[x],'gol');ek(x+',5 gol altı',1-p[x],1-b[x],'gol')}
   if(!(h&&a)){ek('İki takım da gol atar',p.kg,b.kg,'kg');ek('En az bir takım gol atamaz',1-p.kg,1-b.kg,'kg')}
   if(Math.abs(F_-1.5)<=1)ek(T[m.h][0]+' 2+ farkla kazanır',p.h2,b.h2,'han');if(Math.abs(F_+1.5)<=1)ek(T[m.a][0]+' 2+ farkla kazanır',p.a2,b.a2,'han');
