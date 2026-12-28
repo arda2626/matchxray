@@ -499,24 +499,44 @@ const RSK=p=>p>=.75?['g4','İdeal']:p>=.58?['g3','Dengeli']:p>=.4?['g2','Riskli'
       const p=lpr(m,L);if(!p)return[];
       if(m.w3){add(n(0)+' kazanır',p[0]/100,'sonuc');add('Beraberlik',p[1]/100,'sonuc');add(n(1)+' kazanır',p[2]/100,'sonuc')}
       else{add(n(0)+' kazanır',p[0]/100,'sonuc');add(n(1)+' kazanır',p[2]/100,'sonuc')}
-      if(!['ten','vol','mma'].includes(m.s)&&L.min!=null){
+      // Tenis ve voleybolda canlı set skorundan set handikabı; diğer sporlarda sayı/gol farkı.
+      if(['ten','vol'].includes(m.s)&&Array.isArray(score)){
+        const best=m.s==='vol'?5:(m.x?.b?5:3),done=Math.min(best,score[0]+score[1]),
+          k=Math.max(.06,(best-done)/best),edge=(score[0]-score[1])+mu(m)*k,
+          sig=Math.max(.25,S2[m.s].sig*Math.sqrt(k));
+        for(const line of [.5,1.5,2.5]){
+          add(n(0)+' -'+String(line).replace('.',',')+' set handikap',1-Fi((line-edge)/sig),'handikap');
+          add(n(1)+' +'+String(line).replace('.',',')+' set handikap',1-Fi((-line-edge)/sig),'handikap');
+          add(n(1)+' -'+String(line).replace('.',',')+' set handikap',Fi((-line-edge)/sig),'handikap');
+          add(n(0)+' +'+String(line).replace('.',',')+' set handikap',Fi((line-edge)/sig),'handikap');
+        }
+      }else if(m.s!=='mma'&&L.min!=null&&S2[m.s]){
         const k=Math.max(.008,(LEN(m)-L.min)/LEN(m)),adj=liveSportEdge(m,L),
           edge=mu(m)*k+(score[0]-score[1])+adj,
           sig=S2[m.s].sig*Math.sqrt(k)*(m.s==='bas'?1+.24*Math.min(1,(1-k)*4):1);
         if(Number.isFinite(sig)&&sig>0){
-          add(n(0)+' -1,5 handikap',1-Fi((1.5-edge)/sig),'handikap');
-          add(n(0)+' +1,5 handikap',1-Fi((-1.5-edge)/sig),'handikap');
-          add(n(1)+' -1,5 handikap',Fi((-1.5-edge)/sig),'handikap');
-          add(n(1)+' +1,5 handikap',Fi((1.5-edge)/sig),'handikap');
+          for(const line of [.5,1.5,2.5,3.5]){
+            const q=String(line).replace('.',',');
+            add(n(0)+' -'+q+' handikap',1-Fi((line-edge)/sig),'handikap');
+            add(n(0)+' +'+q+' handikap',1-Fi((-line-edge)/sig),'handikap');
+            add(n(1)+' -'+q+' handikap',Fi((-line-edge)/sig),'handikap');
+            add(n(1)+' +'+q+' handikap',Fi((line-edge)/sig),'handikap');
+          }
         }
+        // Toplam pazarı yalnızca maç için sezon/model toplamı mevcutsa açılır.
         const base=top_?.(m),totalMean=Number(base?.t??V.TG?.[m.id]);
         if(Number.isFinite(totalMean)&&totalMean>0){
-          const current=score[0]+score[1],elapsed=Math.max(0,Math.min(.98,L.min/LEN(m))),
-            mean=current+Math.max(0,totalMean*(1-elapsed)),
-            sd=m.s==='bas'?18:m.s==='ame'?14:m.s==='hok'?2.8:Math.max(1,S2[m.s]?.sig||4);
-          const low=Math.floor(mean-.4*sd)+.5,high=Math.ceil(mean+.4*sd)-.5;
-          add(low+' toplam üst',1-Fi((low+.5-mean)/sd),'toplam');
-          add(high+' toplam alt',Fi((high+.5-mean)/sd),'toplam');
+          const current=score[0]+score[1],elapsed=Math.max(.02,Math.min(.98,L.min/LEN(m))),
+            baselineRemain=Math.max(0,totalMean*(1-elapsed)),
+            paceRemain=current/elapsed*(1-elapsed),
+            mean=current+.65*baselineRemain+.35*paceRemain,
+            sd=({bas:18,ame:14,hok:2.8,hen:5.5,rug:13,bey:9,afl:24})[m.s]||Math.max(1,(S2[m.s]?.sig||4)*1.5),
+            low=Math.floor(mean-.4*sd)+.5,mid=Math.floor(mean)+.5,high=Math.ceil(mean+.4*sd)-.5;
+          for(const line of new Set([low,mid,high])){
+            const over=1-Fi((line+.5-mean)/sd);
+            add(String(line).replace('.',',')+' toplam üst',over,'toplam');
+            add(String(line).replace('.',',')+' toplam alt',1-over,'toplam');
+          }
         }
       }
     }
@@ -582,7 +602,7 @@ const CNK={kaz:.8,yen:.8,alt:.58,ust:.8},cnPiy=(m,L)=>{const n=LEN(m),k=Math.max
   if(Math.abs(F_-1.5)<=1)ek(T[m.h][0]+' 2+ farkla kazanır',p.h2,b.h2,'han');if(Math.abs(F_+1.5)<=1)ek(T[m.a][0]+' 2+ farkla kazanır',p.a2,b.a2,'han');
   if(L.min<40&&!/arası/.test(L.d||'')){const q=(45-L.min)/45*.45,i=(m.l[0]*c[0]+m.l[1]*c[1])*q,j=2.65*q;for(const x of[0,1])if(g<=x){const u=1-psn(i,x-g),w=1-psn(j,x-g);ek(`İlk yarı ${x},5 gol üstü`,u,w,'iy');ek(`İlk yarı ${x},5 gol altı`,1-u,1-w,'iy')}}
   return O.sort((a,b)=>b.s-a.s)};
-window.CNTAH=m=>{const L=lv(m)&&CN[m.id];if(!L||m.az||L.min==null)return null;const A=canliSecenek(m,L);if(!A.length)return null;const[o,q]=A;return{t:o.t,p:o.p,...(q?{alt:{t:q.t,p:q.p}}:{})}};
+window.CNTAH=m=>{const L=lv(m)&&CN[m.id];if(!L||m.az||L.min==null&&!['ten','vol'].includes(m.s))return null;const A=canliSecenek(m,L);if(!A.length)return null;const[o,q]=A;return{t:o.t,p:o.p,...(q?{alt:{t:q.t,p:q.p}}:{})}};
 // ARAYÜZ: yüzde kademesi. s3 dolu, s2 renkli, s1 gri, s0 kehribar. Canlıda dolu rozet yalnızca %85 ve üstünde
 const sev=(p,c)=>p>=(c?.85:.75)?'s3':p>=(c?.65:.5)?'s2':p>=.25?'s1':'s0',
   // canlı kartta gösterilecek tahmin: {t,p,alt:{t,p}} ya da null (hiç gösterme). Seçim kuralı burada değil, window.CNTAH'ta; tanımlı değilse bugünkü mantık aynen çalışır
