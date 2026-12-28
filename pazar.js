@@ -1,4 +1,4 @@
-/* MatchXray: model-backed market panel. Only show markets supported by current model/data. */
+/* MatchXray: model-backed market panel. Only show markets supported by current model/data. Live-only values require live timing and live probability. */
 (()=>{'use strict';
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cdf=z=>{const t=1/(1+.2316419*Math.abs(z)),d=.3989423*Math.exp(-z*z/2)*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>=0?1-d:d};
