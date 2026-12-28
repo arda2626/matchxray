@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'oran.mjs'
+      - 'oran-api.mjs'
       - 'ihtimal.mjs'
       - 'hesap.mjs'
       - 'kupon.mjs'
