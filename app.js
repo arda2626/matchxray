@@ -439,7 +439,9 @@ const RSK=p=>p>=.75?['g4','İdeal']:p>=.58?['g3','Dengeli']:p>=.4?['g2','Riskli'
         total=n=>P((h,a)=>h+a>n),homeGoal=P((h)=>h>0),awayGoal=P((h,a)=>a>0);
       add('Karşılıklı gol VAR',d.b,'kg');
       add('Karşılıklı gol YOK',1-d.b,'kg');
-      for(const line of [.5,1.5,2.5,3.5]){
+      // Canlı toplam gol çizgisi sabit değildir: skor, dakika ve kalan gol dağılımına göre
+      // 0,5–5,5 arasındaki tüm çizgiler yarışır; seçici en uygun üst/alt tarafını yeniden seçer.
+      for(const line of [.5,1.5,2.5,3.5,4.5,5.5]){
         const over=total(line);
         add(line+' gol üst',over,'toplam');
         add(line+' gol alt',1-over,'toplam');
