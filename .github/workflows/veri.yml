@@ -12,7 +12,6 @@ on:
       - 'secki.js'
       - 'dunya.mjs'
       - 'sporlar.mjs'
-      - 'index.html'
       - 'guncelle.mjs'
       - 'site.mjs'
       - 'acilis.mjs'
