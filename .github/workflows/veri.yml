@@ -102,6 +102,7 @@ jobs:
       # öbür kaynaklarda olmayan maçlar ve basketbolun canlı skor adresleri
       - run: node ekmac.mjs && mkdir -p "$RUNNER_TEMP/ekmac" && cp ekmac.js ekmac.json "$RUNNER_TEMP/ekmac/"
         continue-on-error: true
+        timeout-minutes: 5
       # öbür kaynaklarda olmayan maçlar ve yeni sporlar (e-spor, kriket, futsal, dart...)
       - run: node asmac.mjs && [ -f asmac.js ] && mkdir -p "$RUNNER_TEMP/asmac" && cp asmac.js asmac.json asid.json aslist.json "$RUNNER_TEMP/asmac/"
         continue-on-error: true
@@ -112,6 +113,7 @@ jobs:
       - run: |
           node saha.mjs "$RUNNER_TEMP/yeni.json" && mkdir -p "$RUNNER_TEMP/saha" && cp saha.js yer.json "$RUNNER_TEMP/saha/"
         continue-on-error: true
+        timeout-minutes: 5
       # gol ve asist krallığı
       - run: |
           node kral.mjs && mkdir -p "$RUNNER_TEMP/kral" && cp kral.json "$RUNNER_TEMP/kral/"
