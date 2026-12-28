@@ -585,7 +585,7 @@ function drawTara(){if(ACL)return;if(sp==='f1'&&(lg!=='home'||!window.F1G))sp='h
     const altS=Date.now()-6*864e5,ustS=Date.now()+(sp==='mma'?45:15)*864e5;for(const m of l){if(m.t<altS||m.t>ustS)continue;const k=gk(m);G.has(k)||G.set(k,[]);G.get(k).push(m)}
     if(gun==='canli'&&!cl.length||gun&&gun!=='canli'&&!G.has(gun))gun='';
     const ilkG=[...G].find(([,x])=>x.some(m=>!fin(m)))?.[0]||[...G.keys()][0],s=gun||(G.has(bg)?bg:ilkG),D=s==='canli'?cl:G.get(s)||[],u=D.filter(m=>!fin(m)),o=D.filter(fin).reverse(),dun=gk({t:new Date(Date.now()-864e5)}),dn=k=>k===bg?'Bugün':k===yr?'Yarın':k===dun?'Dün':dt(G.get(k).find(m=>gk(m)===k).t,{weekday:'short'}),
-      gs=k=>`<button${k===bg?' class="bgn"':''} data-gn="${k}" aria-pressed="${s===k}">${dn(k)}<small>${k===bg?dt(new Date,{day:'numeric',month:'short'}):sd(G.get(k).find(m=>gk(m)===k))}</small></button>`;
+      gs=k=>`<button data-gn="${k}" aria-pressed="${s===k}">${dn(k)}<small>${k===bg?dt(new Date,{day:'numeric',month:'short'}):sd(G.get(k).find(m=>gk(m)===k))}</small></button>`;
     let ilkM=false;try{ilkM=!favs().length&&!localStorage.getItem('mxilk')}catch(x){}
     // Canlı hep en solda sabit; günler onun yanında kayar ve Bugün'den başlar
     if(G.size){const A=[...G.keys()].sort((a,b)=>a===bg?-1:b===bg?1:a>bg&&b>bg?a.localeCompare(b):a<bg&&b<bg?b.localeCompare(a):a>bg?-1:1),n=0,cn=cl.length?`<button class="cc" data-gn="canli" aria-pressed="${s==='canli'}">Canlı<small>${cl.length} maç</small></button>`:'';h+=`<div class="gsw" role="group" aria-label="Gün seç">${cn?`<div class="gs gsc">${cn}</div>`:''}<div class="gs gsl" data-n="${n}">${A.map(gs).join('')}</div></div>`}
