@@ -9,7 +9,7 @@ const aday = (macId, oran, p, extra={}) => ({
 });
 
 test('tekli secim 1.30 altini ve negatif degeri eler', () => {
-  const r=tekliSec([aday('a',1.29,.9),aday('b',1.8,.5),aday('c',1.7,.4)],{simdi});
+  const r=tekliSec([aday('a',1.29,.9),aday('b',1.8,.65),aday('c',1.7,.4)],{simdi});
   assert.equal(r.length,1);
   assert.equal(r[0].macId,'b');
 });
