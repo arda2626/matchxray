@@ -159,6 +159,7 @@ jobs:
             node net.mjs || true
             node oyuncu.mjs || true
             node iy.mjs || true
+            node sistem-opt.mjs || true
             node secki.mjs || true
             node karne.mjs
             CHROME=$(command -v google-chrome || command -v chromium) timeout 180 node kart.mjs || echo "::warning::paylaşım resimleri çizilemedi"

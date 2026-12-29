@@ -10,4 +10,4 @@
   bir=(l,k)=>({k,n:l.length,l,kolon:kombin(l.map((_,i)=>i),k).map(i=>({i,p:i.reduce((v,j)=>v*l[j].p,1)})),p:enAz(l.map(x=>x.p),k)}),
   // 3 seçimle 2/3 (3 kolon), 4 seçimle ayrıca 3/4 (4 kolon). Azsa hiç sistem yok
   kur=a=>a.length<3?[]:[bir(a.slice(0,3),2),...(a.length>3?[bir(a.slice(0,4),3)]:[])];
-g.SISTEM={ALT,kombin,enAz,sec,kur}})(typeof window==='undefined'?globalThis:window);
+g.SISTEM={ALT,kombin,enAz,sec,kur,bir}})(typeof window==='undefined'?globalThis:window);
