@@ -10,5 +10,6 @@
 {"i":"gl-NOBMCC","s":"bas","lg":"gl","z":1798571294372,"d":4,"sk":[5,4],"t":["Noblesville Boom","Motor City Cruise"],"o":[["Noblesville Boom +1,5 handikap",0.7312,"handikap",null],["Noblesville Boom kazanır",0.6915,"sonuc",null]]},
 {"i":"by-1L81HV","s":"bas","lg":"by","z":1798571294372,"d":6,"sk":[5,0],"t":["Oklahoma State Cowboys","Houston Baptist"],"o":[["Oklahoma State Cowboys -3,5 handikap",0.7603,"handikap",null],["Oklahoma State Cowboys kazanır",0.8351,"sonuc",null]]},
 {"i":"by-1GB4IY","s":"bas","lg":"by","z":1798571294372,"d":6,"sk":[4,3],"t":["Dartmouth Big Green","Stonehill"],"o":[["Dartmouth Big Green kazanır",0.726,"sonuc",null],["Dartmouth Big Green -0,5 handikap",0.7132,"handikap",null]]},
-{"i":"by-1F757","s":"bas","lg":"by","z":1798571294372,"d":6,"sk":[3,5],"t":["Bryant University","Harvard Crimson"],"o":[["Bryant University +3,5 handikap",0.6066,"handikap",null],["Bryant University kazanır",0.5012,"sonuc",null]]}
+{"i":"by-1F757","s":"bas","lg":"by","z":1798571294372,"d":6,"sk":[3,5],"t":["Bryant University","Harvard Crimson"],"o":[["Bryant University +3,5 handikap",0.6066,"handikap",null],["Bryant University kazanır",0.5012,"sonuc",null]]},
+{"i":"af-MCAJSS","s":"fut","lg":"af","z":1798572246202,"d":23,"sk":[0,0],"t":["MC Alger","JS Saoura"],"o":[["JS Saoura +1,5 handikap",0.7045,"handikap",null],["MC Alger 0,5 gol üstü",0.7367,"takim",null]]}
 ]
