@@ -878,5 +878,7 @@
 "Tek maç ya da kombin. Piyasa beklentisi %59-77 arası.":"Match seul ou combiné. Attente du marché de 59% à 77%.",
 "Tek maç ya da kombin. Piyasa beklentisi %43-59 arası.":"Match seul ou combiné. Attente du marché de 43% à 59%.",
 "Tek maç ya da kombin. Piyasa beklentisi %20-43 arası.":"Match seul ou combiné. Attente du marché de 20% à 43%.",
-"Piyasa {0}":"Marché {0}"
+"Piyasa {0}":"Marché {0}",
+"2 oran":"Cote 2",
+"2 oran, 10 gün":"Cote 2, 10 jours"
 }
