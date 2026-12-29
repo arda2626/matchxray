@@ -1,6 +1,4 @@
 {
-"florida-panthers-tampa-bay-lightning-2026-12-27":[[51,0,49],1798326000000,3],
-"brooklyn-nets-new-orleans-pelicans-2026-12-27":[[57,0,43],1798326000000,3],
 "buffalo-sabres-new-jersey-devils-2026-12-27":[[44,0,56],1798329600000,3],
 "montreal-canadiens-toronto-maple-leafs-2026-12-27":[[59,0,41],1798329600000,3],
 "carolina-hurricanes-pittsburgh-penguins-2026-12-27":[[75,0,25],1798329600000,3],
@@ -195,7 +193,7 @@
 "westchester-knicks-long-island-nets-2026-12-30":[[41,0,59],1798588800000,3],
 "cleveland-charge-grand-rapids-gold-2026-12-30":[[55,0,45],1798588800000,3],
 "dallas-mavericks-miami-heat-2026-12-30":[[50,0,50],1798592400000,3],
-"memphis-grizzlies-san-antonio-spurs-2026-12-30":[[41,0,59],1798592400000,3],
+"memphis-grizzlies-san-antonio-spurs-2026-12-30":[[38,0,62],1798592400000,3],
 "oklahoma-city-thunder-milwaukee-bucks-2026-12-30":[[84,0,16],1798592400000,3],
 "chicago-blackhawks-vegas-golden-knights-2026-12-30":[[38,0,62],1798592400000,3],
 "calgary-flames-san-jose-sharks-2026-12-30":[[55,0,45],1798592400000,3],
@@ -204,10 +202,10 @@
 "seattle-kraken-philadelphia-flyers-2026-12-30":[[47,0,53],1798598400000,3],
 "portland-trail-blazers-brooklyn-nets-2026-12-30":[[74,0,26],1798599600000,3],
 "sacramento-kings-philadelphia-76ers-2026-12-30":[[23,0,77],1798599600000,3],
-"anaheim-ducks-toronto-maple-leafs-2026-12-30":[[54,0,46],1798599600000,3],
+"anaheim-ducks-toronto-maple-leafs-2026-12-30":[[51,0,49],1798599600000,3],
 "warriors-vipers-2026-12-30":[[48,0,52],1798599600000,3],
 "san-diego-clippers-austin-spurs-2026-12-30":[[33,0,67],1798599600000,3],
-"los-angeles-lakers-houston-rockets-2026-12-30":[[48,0,52],1798601400000,3],
+"los-angeles-lakers-houston-rockets-2026-12-30":[[45,0,55],1798601400000,3],
 "tijuana-puebla-2026-12-28":[[49,25,26],1798448400000,3],
 "necaxa-morelia-2026-12-28":[[56,24,20],1798473600000,3],
 "brisbane-roar-perth-glory-2026-12-30":[[25,26,49],1798609800000,3],
@@ -270,5 +268,7 @@
 "indiana-pacers-orlando-magic-2026-12-31":[[58,0,42],1798747200000,3],
 "vegas-golden-knights-st-louis-blues-2026-12-31":[[57,0,43],1798747200000,3],
 "rip-city-remix-skyforce-2026-12-31":[[37,0,63],1798747200000,3],
-"minnesota-timberwolves-denver-nuggets-2027-01-01":[[59,0,41],1798750800000,3]
+"minnesota-timberwolves-denver-nuggets-2027-01-01":[[59,0,41],1798750800000,3],
+"sacramento-kings-brooklyn-nets-2027-01-01":[[37,0,63],1798758000000,3],
+"utah-mammoth-colorado-avalanche-2027-01-01":[[46,0,54],1798758000000,3]
 }
