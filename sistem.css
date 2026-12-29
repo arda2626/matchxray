@@ -34,3 +34,7 @@
 .sys-empty{display:grid;gap:6px;font-size:13px}
 .sys-empty b{color:#eef5ff}
 @media(min-width:700px){.sys-columns{grid-template-columns:repeat(2,minmax(0,1fr))}.sys-head h2{font-size:25px}}
+
+.sys-legs{list-style:none;counter-reset:s;margin:0;padding:0}.sys-legs li{counter-increment:s;display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 0;border-top:1px solid #ffffff12}.sys-legs li:before{content:counter(s);display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:#1b3851;color:#aee8f2;font-size:12px;font-weight:800}.sys-legs b{display:block;font-size:14px;line-height:1.35}.sys-legs small{display:block;margin-top:3px;color:#a8b6c8;font-size:12px}.sys-legs strong{color:#8ce3c1;font-size:15px;font-variant-numeric:tabular-nums}
+.sys-kols{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.sys-kols span{padding:7px 11px;border-radius:10px;background:#ffffff0d;color:#aebdd0;font-size:13px}.sys-kols b{color:#eef5ff;font-variant-numeric:tabular-nums}
+.sys-pick button{min-height:44px!important}.sys-pick button[aria-pressed=false]{background:none!important;color:#aebdd0!important}
