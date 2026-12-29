@@ -7,6 +7,7 @@ import {kupYaz} from './iy.mjs';
 import {riskKur} from './risk.mjs';
 import {sec,SINIR,BUYUK,BILINEN,ALT_,ALT_P,ALT_F,ORANLI,oranSec} from './secim.mjs';
 import {oranGruplari} from './market-secim.mjs';
+import {buildSystemPool} from './sistem-havuzu.mjs';
 const V=oku(),F='kupon.json',E=existsSync(F)?JSON.parse(readFileSync(F,'utf8')):{G:{}},now=Date.now(),GUN=864e5,gun=t=>new Date(+t).toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'}),bu=gun(now),M=maclar(V).filter(m=>!SPO[m.lg]&&(!(V.KUP||[]).includes(m.lg)||DK.has(m.lg)&&V.PZ?.[m.id])&&(!KABA.includes(m.lg)||V.PZ?.[m.id])&&!V.R[m.id]&&m.t>now+10*6e4);
 // KURAL (kullanıcı, 25 Aralık 2026): 2 maçlık kupon en az 1,50; 3 ve daha çok maçlık en az 2,00 denk oran. Bilinen ligler ve geçmişi güvenilir çıkan alt ligler (secim.mjs); haber araştırmasında riskli çıkan maç alınmaz.
 // Bir yıllık deneme (246 gün): 2 maçlıklar %67, 3 maçlıklar %50 tuttu; yazılan ihtimalle aynı. NBA ve EuroLeague oynanan her gün o ligin kuponu olur
@@ -86,4 +87,8 @@ for(const g of gunler){
 }
 // maçı listeden çıkan ya da 42 günden eski kupon silinir
 const ID=new Set(V.M.map(m=>m[0]));for(const g in E.G){if(+new Date(g)<now-42*GUN){delete E.G[g];continue}if(g>bu){E.G[g]=E.G[g].filter(x=>x.l.every(o=>ID.has(o.id)));if(!E.G[g].length)delete E.G[g]}}
+// Sistem havuzu, normal kupon motorundan ayrı özel market katmanıdır.
+E.SYS??={};
+for(const g of gunler){if(+new Date(g)<+new Date(bu))continue;E.SYS[g]=buildSystemPool(M.filter(m=>gun(m.t)===g),{now});}
+for(const g of Object.keys(E.SYS))if(+new Date(g)<now-42*GUN)delete E.SYS[g];
 E.TIER_VERSION=tierSurum;kupYaz(E);console.log(`Kupon: ${Object.keys(E.G).length} gün, ${n} kupon yazıldı`);
