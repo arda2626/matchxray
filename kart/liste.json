@@ -1,6 +1,4 @@
 {
-"denver-broncos-buffalo-bills-2026-12-26":[[38,0,62],1798234200000,3],
-"los-angeles-lakers-philadelphia-76ers-2026-12-26":[[52,0,48],1798236000000,3],
 "minnesota-timberwolves-oklahoma-city-thunder-2026-12-26":[[63,0,37],1798246800000,3],
 "seattle-seahawks-los-angeles-rams-2026-12-26":[[66,0,34],1798247700000,3],
 "golden-state-warriors-denver-nuggets-2026-12-26":[[41,0,59],1798255800000,3],
@@ -251,7 +249,7 @@
 "millwall-portsmouth-2026-12-29":[[46,28,26],1798573500000,3],
 "norwich-city-charlton-athletic-2026-12-29":[[65,20,15],1798573500000,3],
 "swansea-city-qpr-2026-12-29":[[46,26,28],1798573500000,3],
-"watford-wolves-2026-12-29":[[16,20,64],1798573500000,3],
+"watford-wolves-2026-12-29":[[17,22,61],1798573500000,3],
 "west-brom-preston-north-end-2026-12-29":[[68,20,12],1798573500000,3],
 "afc-wimbledon-luton-town-2026-12-29":[[17,20,63],1798573500000,3],
 "barnsley-burton-albion-2026-12-29":[[56,21,23],1798573500000,3],
@@ -288,7 +286,7 @@
 "blue-coats-wisconsin-herd-2026-12-30":[[65,0,35],1798585200000,3],
 "capitanes-valley-suns-2026-12-30":[[53,0,47],1798585200000,3],
 "rip-city-remix-skyforce-2026-12-30":[[37,0,63],1798585200000,3],
-"atlanta-hawks-chicago-bulls-2026-12-30":[[58,0,42],1798588800000,3],
+"atlanta-hawks-chicago-bulls-2026-12-30":[[63,0,37],1798588800000,3],
 "charlotte-hornets-orlando-magic-2026-12-30":[[50,0,50],1798588800000,3],
 "indiana-pacers-la-clippers-2026-12-30":[[77,0,23],1798588800000,3],
 "montreal-canadiens-columbus-blue-jackets-2026-12-30":[[58,0,42],1798588800000,3],
@@ -298,7 +296,7 @@
 "pittsburgh-penguins-carolina-hurricanes-2026-12-30":[[35,0,65],1798588800000,3],
 "westchester-knicks-long-island-nets-2026-12-30":[[41,0,59],1798588800000,3],
 "cleveland-charge-grand-rapids-gold-2026-12-30":[[55,0,45],1798588800000,3],
-"dallas-mavericks-miami-heat-2026-12-30":[[67,0,33],1798592400000,3],
+"dallas-mavericks-miami-heat-2026-12-30":[[50,0,50],1798592400000,3],
 "memphis-grizzlies-san-antonio-spurs-2026-12-30":[[48,0,52],1798592400000,3],
 "oklahoma-city-thunder-milwaukee-bucks-2026-12-30":[[84,0,16],1798592400000,3],
 "chicago-blackhawks-vegas-golden-knights-2026-12-30":[[38,0,62],1798592400000,3],
@@ -338,5 +336,9 @@
 "estoril-alverca-2026-12-30":[[37,28,35],1798661700000,3],
 "aston-villa-liverpool-2026-12-30":[[38,24,38],1798661700000,3],
 "ipswich-town-chelsea-2026-12-30":[[19,21,60],1798661700000,3],
-"new-york-islanders-washington-capitals-2026-12-31":[[52,0,48],1798664400000,3]
+"new-york-islanders-washington-capitals-2026-12-31":[[52,0,48],1798664400000,3],
+"detroit-pistons-new-orleans-pelicans-2026-12-31":[[76,0,24],1798675200000,3],
+"florida-panthers-buffalo-sabres-2026-12-31":[[56,0,44],1798675200000,3],
+"greensboro-swarm-windy-city-bulls-2026-12-31":[[61,0,39],1798675200000,3],
+"skyhawks-capital-city-go-go-2026-12-31":[[70,0,30],1798675200000,3]
 }
