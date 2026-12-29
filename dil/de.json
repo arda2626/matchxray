@@ -176,7 +176,6 @@
 "Neden MatchXray?":"Warum MatchXray?",
 "MatchXray, futbol, basketbol, voleybol ve diğer sporlarda maç tahminlerini yüzdeyle verir. Yüzdeleri xRay adlı hesap çıkarır: takımların son maçlarına, rakiplerinin gücüne ve sahaya bakar. Maç bitince tahminin tutup tutmadığı":"MatchXray liefert Spielprognosen in Prozent für Fußball, Basketball, Volleyball und mehr. Eine Berechnung namens xRay ermittelt sie aus den letzten Spielen der Teams, der Gegnerstärke und dem Spielort. Nach Spielende wird in der",
 "açık karneye":"offenen Bilanz",
-"yazılır, hiçbiri silinmez.":"vermerkt, ob die Prognose richtig war; nichts wird gelöscht.",
 "“Kazanır” demek yerine “%{0} kazanır” deriz. Kalan %{1} da gerçekten yaşanır; bunu saklamak yerine gösteririz. Yöntemin tamamı":"Statt „gewinnt“ sagen wir „gewinnt zu {0} %“. Die restlichen {1} % treten auch wirklich ein; wir zeigen sie, statt sie zu verstecken. Die ganze Methode wird auf der Seite",
 "xRay nasıl çalışır?":"Wie funktioniert xRay?",
 "sayfasında.":"erklärt.",
@@ -875,5 +874,6 @@
 "Telegram grubuna ekle":"Zur Telegram-Gruppe hinzufügen",
 "Listeden bir maça tıkla, ayrıntısı burada açılsın. Esc ile kapat, / ile takım ara.":"Klicke ein Spiel an, um hier Details zu sehen. Esc schließt, / sucht Teams.",
 "xRay’i geçebilir misin?":"Schlägst du xRay?",
-"{0} büyük maç, {1} saniye, üyelik yok":"{0} große Spiele, {1} Sekunden, ohne Anmeldung"
+"{0} büyük maç, {1} saniye, üyelik yok":"{0} große Spiele, {1} Sekunden, ohne Anmeldung",
+"yazılır, tutmayanlar da görünür.":"auch die falschen sind zu sehen."
 }

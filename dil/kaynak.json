@@ -176,7 +176,7 @@
 "Neden MatchXray?",
 "MatchXray, futbol, basketbol, voleybol ve diğer sporlarda maç tahminlerini yüzdeyle verir. Yüzdeleri xRay adlı hesap çıkarır: takımların son maçlarına, rakiplerinin gücüne ve sahaya bakar. Maç bitince tahminin tutup tutmadığı",
 "açık karneye",
-"yazılır, hiçbiri silinmez.",
+"yazılır, tutmayanlar da görünür.",
 "“Kazanır” demek yerine “%{0} kazanır” deriz. Kalan %{1} da gerçekten yaşanır; bunu saklamak yerine gösteririz. Yöntemin tamamı",
 "xRay nasıl çalışır?",
 "sayfasında.",
