@@ -1,0 +1,16 @@
+name: Geçici canlı çizgi kontrolü
+on:
+  push:
+    branches: [gecici-canli-cizgi]
+permissions:
+  contents: read
+jobs:
+  k:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: node gecici.mjs
+      - run: |
+          pip install -q playwright && playwright install --with-deps chromium > /dev/null
+          python3 gecici.py
