@@ -34,7 +34,7 @@ const kac=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),
   gez=r=>{if(r.nodeType===3){metin(r);return}if(r.nodeType!==1)return;ozel(r);const w=document.createTreeWalker(r,5);let n;while(n=w.nextNode())n.nodeType===3?metin(n):ozel(n)};
 let G=null;const izle=()=>{if(G||!D)return;G=new MutationObserver(l=>{for(const m of l)if(m.type==='characterData')metin(m.target);else if(m.type==='attributes')ozel(m.target);else for(const n of m.addedNodes)gez(n)});G.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:AT})},
   yaz=()=>{const h=document.documentElement;h.lang=k;h.dir=k==='ar'?'rtl':'ltr';window.DIL.k=k;window.DIL.loc=L[k][2];if(document.body){gez(document.body);izle()}},
-  sec=async(y,kay=1)=>{if(!L[y])return;if(y!=='tr'){const r=await fetch(`/dil/${y}.json?v=3`);if(!r.ok)throw Error('dil '+r.status);const j=await r.json();k=y;hazir(j)}else{k='tr';D=null;P=[]}if(kay)try{localStorage.setItem('mxdil',y)}catch(e){}B.clear();yaz();window.MX?.ciz?.()};
+  sec=async(y,kay=1)=>{if(!L[y])return;if(y!=='tr'){const r=await fetch(`/dil/${y}.json?v=4`);if(!r.ok)throw Error('dil '+r.status);const j=await r.json();k=y;hazir(j)}else{k='tr';D=null;P=[]}if(kay)try{localStorage.setItem('mxdil',y)}catch(e){}B.clear();yaz();window.MX?.ciz?.()};
 window.DIL={L,k,loc:'tr-TR',sec,t:s=>cev(s)};
 const bas=async()=>{let y=oku()||(bot?'tr':tara());if(!y)try{const r=await fetch((window.AYAR?.api||'')+'/ulke',{signal:AbortSignal.timeout(1500)}),j=await r.json();y=UL[j.u]||'en'}catch(e){y='en'}if(y!=='tr')await sec(y,0).catch(e=>console.warn('dil yüklenemedi',e))};
 bas()})();
