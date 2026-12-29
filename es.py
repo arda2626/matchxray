@@ -1,14 +1,10 @@
-import urllib.request,csv,io,base64,zlib
-D={'en':'E0','ch':'E1','sc':'SC0','de':'D1','it':'I1','es':'SP1','fr':'F1','nl':'N1','be':'B1','pt':'P1','tr':'T1','gr':'G1'}
-C='Date HomeTeam AwayTeam FTHG FTAG HTHG HTAG HC AC HY AY HR AR'.split()
-o=[]
-for l,d in D.items():
-  for s in('2526','2627'):
+import urllib.request,json,re
+def al(u):
     try:
-      t=urllib.request.urlopen(urllib.request.Request(f'https://www.football-data.co.uk/mmz4281/{s}/{d}.csv',headers={'User-Agent':'Mozilla/5.0'}),timeout=40).read().decode('utf-8-sig','replace')
-      for r in csv.DictReader(io.StringIO(t)):
-        if r.get('FTHG'):o.append(','.join([l]+[(r.get(c)or'').replace(',',' ') for c in C]))
-    except Exception as e:print('MAC HATA',l,s,e)
-b=base64.b64encode(zlib.compress('\n'.join(o).encode(),9)).decode()
-print('MAC N',len(o))
-for i in range(0,len(b),3000):print('MAC Z',b[i:i+3000])
+        r=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=30);return r.status,dict(r.headers),r.read().decode('utf8','replace')
+    except urllib.error.HTTPError as e:return e.code,dict(e.headers),e.read().decode('utf8','replace')
+s,h,t=al('https://matchxray.app/');print('MAC ana',s,h.get('server') or h.get('Server'),re.findall(r'/(?:sistem|app)\.(?:js|css)\?v=\d+',t))
+for y in('sistem.js?v=1','app.js?v=13','sistem.css?v=2','kupon.json','karne/','istatistik/','nasil-calisir/','veri.js','secki.json'):
+    s,h,t=al('https://matchxray.app/'+y);print('MAC',y,s,len(t),'Sistem Havuzu' in t)
+for y in('','sayi','canli','olcum'):
+    s,h,t=al('https://matchxray-api.ardarn26.workers.dev/'+y);print('MAC api /'+y,s,t[:220])
