@@ -70,7 +70,7 @@ function arsivDestegi(m,k){
     const oranlaTen=t=>{const L=TEN.T[t]?.[8]||[];if(L.length<3)return null;const w=L.filter(x=>x[0]===1).length;return{n:L.length,w,rate:w/L.length}};
     const a=oranlaTen(secilen),b=oranlaTen(diger);
     if(!a||!b||a.rate<.60||b.rate>.50)return null;
-    return `Elo modeli; oyuncunun son ${a.n} maçında ${a.w} galibiyet, rakibinin son ${b.n} maçında ${b.w} galibiyet.`;
+    return `Güç puanına göre; oyuncunun son ${a.n} maçında ${a.w} galibiyet, rakibinin son ${b.n} maçında ${b.w} galibiyet.`;
   }
   const a=oranla(secilen,m.lg,ev?1:0),b=oranla(diger,m.lg,ev?0:1);
   if(!a||!b||a.rate<.60||b.rate>.50)return null;
@@ -93,7 +93,7 @@ if(process.argv[1]?.endsWith('secki.mjs')){
     // Geçmiş günler değişmez. Bugün yalnızca gerçekten doluysa kilitlenir;
     // boş kayıt, veri/odds sonradan geldiğinde yeniden denenebilmelidir.
     if(g<bu&&E.G[g]||g===bu&&(E.G[g]?.length||0)>=6)continue;
-    const gunM=M.filter(m=>gun(m.t)===g),o=kur(gunM);
+    const dur=g===bu?(E.G[g]||[]).filter(x=>x.s!=null||x.t<=now+30*6e4):[],DR=new Set(dur.map(x=>x.id)),/* başlamış seçim listeden düşmez */gunM=M.filter(m=>gun(m.t)===g&&!DR.has(m.id)),o=[...dur,...kur(gunM)].slice(0,Math.max(6,dur.length));
     // Gerçek oranlarda yeterli değer bulunmazsa gün boş kalmasın: yalnızca modelin
     // açıkça öne çıkardığı 1X2 seçimleri ekle. Gerçek oran/değer uydurulmaz.
     if(o.length<3){
@@ -112,8 +112,8 @@ if(process.argv[1]?.endsWith('secki.mjs')){
       const m=ALL.find(x=>x.id===ayak.id),p=Number(ayak.p),k=String(ayak.k||'');
       if(!m||varO.has(m.id)||V.R[m.id]||!(p>0&&p<1)||m.t<=now+30*6e4||m.s==='fut'&&arsivReddet(m,k,Number.isFinite(+ayak.oran)?+ayak.oran:fiyat(m,k)))continue;
       const h=V.T[m.h]?.[0]||m.h,a=V.T[m.a]?.[0]||m.a,spor=m.s==='fut'?'gol':m.s==='bas'||m.s==='ame'||m.s==='hok'?'sayı':'maç';
-      let ad=k==='0'?h+' kazanır':k==='2'?a+' kazanır':k==='d0'?h+' yenilmez':k==='d2'?a+' yenilmez':k==='kg'?'Karşılıklı gol var':k==='ust'?'2,5 gol üstü':/^o\d$/.test(k)?(+k[1]+.5).toLocaleString('tr-TR')+' '+spor+' üstü':/^a\d$/.test(k)?(+k[1]+.5).toLocaleString('tr-TR')+' '+spor+' altı':/^[UA]\d/.test(k)?k.slice(1)+' '+spor+' '+(k[0]==='U'?'altı':'üstü'):/^[HA][+-]\d/.test(k)?h+' '+k.slice(1)+' handikap':h+' - '+a+' maç tahmini';
-      ek.push({id:m.id,lg:m.lg,t:m.t,h,a,k,ad,p:+p.toFixed(3),n:'Maç öncesi model verileri ve günlük seçim filtresi.',...Number.isFinite(+ayak.oran)?{oran:+ayak.oran}:{model:1}});
+      let ad=k==='0'?h+' kazanır':k==='2'?a+' kazanır':k==='d0'?h+' yenilmez':k==='d2'?a+' yenilmez':k==='kg'?'Karşılıklı gol var':k==='ust'?'2,5 gol üstü':/^o\d$/.test(k)?(+k[1]+.5).toLocaleString('tr-TR')+' '+spor+' üstü':/^a\d$/.test(k)?(+k[1]+.5).toLocaleString('tr-TR')+' '+spor+' altı':/^[UA]\d/.test(k)?k.slice(1).replace('.',',')+' '+spor+' '+(k[0]==='U'?'üstü':'altı'):/^[HA][+-]\d/.test(k)?(k[0]==='H'?h:a)+' '+k.slice(1).replace('.',',')+' handikap':h+' - '+a+' maç tahmini';
+      ek.push({id:m.id,lg:m.lg,t:m.t,h,a,k,ad,p:+p.toFixed(3),n:'Maç öncesi verilere göre seçildi.',...Number.isFinite(+ayak.oran)?{oran:+ayak.oran}:{model:1}});
     }
     ek.sort((a,b)=>(a.lg==='fut'?1:0)-(b.lg==='fut'?1:0)||b.p-a.p);
     for(const x of ek){if(o.length>=6)break;if(!varO.has(x.id)){o.push(x);varO.add(x.id)}}
