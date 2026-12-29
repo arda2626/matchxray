@@ -1,5 +1,4 @@
 {
-"be-STAUSG":{"k":"d2","o":"uygun","n":"Union bu sezon ligde yenilmedi, yedi deplasmanın yedisini kazandı. Standard'ın savunması ve hücumu eksik.","kaynak":["pensebet.com","fotmob.com"],"at":1798215916170},
 "sc-HEAHIB":{"k":"o1","o":"uygun","n":"Hearts bu sezon her lig maçında gol attı ve 50 golle ligin en golcü takımı. Hibernian son 12 maçının 10'unda gol buldu.","kaynak":["sportsmole.co.uk","squawka.com","aol.ca"],"at":1798357385165},
 "COVCFC":{"k":"o1","o":"uygun","n":"Coventry evindeki sekiz lig maçında 12 gol attı, 17 gol yedi. Chelsea'de Colwill cezalı, James ve Hato yok; Palmer'ın oynaması bekleniyor.","kaynak":["aol.co.uk","thefalse9.com"],"at":1798375395481},
 "CRYARS":{"k":"o1","o":"uygun","n":"Palace 16 lig maçında 38 gol yedi ve kadrosunda çok eksik var. Arsenal son altı lig maçının hepsinde gol yedi. Mateta ve Saka yok.","kaynak":["espn.com","cpfc.co.uk","sportsmole.co.uk"],"at":1798375395481},
@@ -15,5 +14,7 @@
 "CRYBOU":{"k":"o1","o":"uygun","n":"Palace 38 golle ligin en çok gol yiyen takımı. Bournemouth'ta bir savunmacı cezalı.","kaynak":["footballdream.in","sportsmole.co.uk"],"at":1798573454049},
 "AVLLFC":{"k":"o1","o":"riskli","n":"Liverpool'da Ekitike yok, Gakpo ve Barcola şüpheli. Van Dijk'ın da oynaması zor.","kaynak":["britbrief.co.uk","squawka.com"],"at":1798573454049},
 "nb-INDLAC":{"k":"0","o":"riskli","n":"Pacers'ta Haliburton yok. Eksikler çok, maç günü kadrosu net değil.","kaynak":["nba.com","roundtable.io"],"at":1798573454049},
-"IPSCFC":{"k":"o1","o":"uygun","n":"Chelsea'nin son beş maçının hepsinde en az iki gol vardı. Ipswich bu sezon 35 gol yedi, son dört maçında kazanamadı.","kaynak":["squawka.com","ontourfootball.com"],"at":1798573478781}
+"IPSCFC":{"k":"o1","o":"uygun","n":"Chelsea'nin son beş maçının hepsinde en az iki gol vardı. Ipswich bu sezon 35 gol yedi, son dört maçında kazanamadı.","kaynak":["squawka.com","ontourfootball.com"],"at":1798573478781},
+"sc-STJHEA":{"k":"d2","o":"uygun","n":"Hearts derbiyi 1-0 kazandı, ligde ikinci ve sakat oyuncuları dönüyor. St Johnstone son maçında evinde 3 gol yedi.","kaynak":["britbrief.co.uk","allfootballapp.com"],"at":1798574183131},
+"MUNSUN":{"k":"d0","o":"riskli","n":"United'da Yoro, Baleba, Ugarte ve Sesko yok. Son beş maçının dördünü kaybetti.","kaynak":["footballdream.in","squawka.com"],"at":1798574183131}
 }

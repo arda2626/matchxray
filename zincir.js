@@ -82,6 +82,7 @@ async function ciz2(k){if(!KD||Date.now()-kt_>12e4){try{KD=await(await fetch('on
   <h3>Maçlar neye göre seçiliyor?</h3><details class="kr_" open><summary>Seçim kuralları</summary><ol>
   <li><b>Yalnız bilinen ligler</b>Büyük futbol ligleri ve Avrupa kupaları, NBA, EuroLeague, NFL, NHL ve Türkiye voleybol ligleri.</li>
   <li><b>Her maç %75 ile %85 arası</b>Tek tek zayıf maç listeye giremez.</li>
+  <li><b>1,5 gol üstü yok</b>Çizgi çoğu maçta 2 ya da 2,5 golden başladığı için 29 Aralık’tan sonra verilmez. 1000 → 1M’de bekleyen maç da bu listeye girmez.</li>
   <li><b>Son maçlar desteklemeli</b>Tahmin, iki takımın son maçlarında, evinde ve deplasmanda ortalama en az %75 tutmuş olmalı. Dördünden biri bile %60’ın altındaysa maç elenir.</li>
   <li><b>Yorgun takım yok</b>İki takım da en az 3 gün dinlenmiş olmalı.</li>
   <li><b>Haber araştırması</b>Sakat, ceza, dinlendirme ve son haberlere internetten bakılır. Şüpheli maç, ihtimali yüksek olsa da elenir.</li>
@@ -111,6 +112,7 @@ async function ciz(k){if(!k)return;OY=window.ZOY==='kat'?'kat':'zin';if(OY==='ka
   <details class="kr_"${ACK.has('kural')?' open':''} data-rk="kural"><summary>Seçim kuralları</summary><ol>
   <li><b>Yalnız bilinen ligler</b>Büyük futbol ligleri ve Avrupa kupaları, NBA, EuroLeague, NFL, NHL ve Türkiye voleybol ligleri. Az bilinen lig alınmaz.</li>
   <li><b>Denk oran en az 1,20</b>İhtimal %76 ile %83 arasında olmalı. Daha düşük ihtimalli maç hiç aday olmaz. Bu kural 26 Aralık’taki Celtic maçından sonraki adımlar için geçerli.</li>
+  <li><b>1,5 gol üstü yok</b>Çizgi çoğu maçta 2 ya da 2,5 golden başladığı için 29 Aralık’tan sonra verilmez.</li>
   <li><b>Son maçlar da desteklemeli</b>Tahmin, iki takımın son maçlarında, evinde ve deplasmanda ortalama en az %70 tutmuş olmalı.</li>
   <li><b>Haber araştırması</b>Sakat, cezalı, dinlendirme ve son haberlere internetten bakılır. Şüpheli maç, ihtimali yüksek olsa da elenir.</li>
   <li><b>Maç öncesi son kontrol</b>Durum kötüleşirse maç başlamadan vazgeçilir ve bu burada açıkça yazılır.</li>
