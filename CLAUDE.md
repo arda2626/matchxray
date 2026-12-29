@@ -4,7 +4,7 @@
 
 ## Canlı tahmin
 Kod: `app.js` içinde `canliSecenek` (seçim), `window.CNTAH` (karta giden iki tahmin), `cizG`/`cizS` (açık canlı çizgi). `CNK` ve `cnPiy` eski kuraldır, kullanılmıyor.
-- Adaylar modelden gelir, yüzdesi %35 ile %95 arasında olanlar yarışır. %72'ye en yakın olan öne geçer; her piyasa türünden en çok bir tahmin alınır, kartta ilk ikisi görünür. Bu kural kullanıcının tercihidir, eski eşiklere (%72, %85, %90) geri çevrilmez.
+- Adaylar modelden gelir, yüzdesi %35 ile %95 arasında olanlar yarışır. %72'ye en yakın olan ana tahmindir. Alternatif tahmin orta oranlıdır: denk oranı 1,70 ile 2,30 arası, ana tahminle çelişmez; yoksa yazılmaz (kullanıcı kuralı, 29 Aralık 2026). Bu kural kullanıcının tercihidir, eski eşiklere (%72, %85, %90) geri çevrilmez.
 - Futbolda canlı istatistik (şut, isabet, korner ya da xG) yoksa tahmin gösterilmez. Zorlama tahmin yok.
 - Çizgiler canlı skora ve kalan süreye göre kayar. Futbolda açık canlı çizgi varsa ve tazeyse toplam gol ve handikap yalnızca o çizgiden yazılır, yüzdeyi yine model hesaplar.
 - Oran ve bahis sitesi adı ekranda gösterilmez.

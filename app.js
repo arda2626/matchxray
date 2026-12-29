@@ -551,14 +551,15 @@ const RSK=p=>p>=.75?['g4','İdeal']:p>=.58?['g3','Dengeli']:p>=.4?['g2','Riskli'
       else{add(n(0)+' kazanır',p[0]/100,'sonuc');add(n(1)+' kazanır',p[2]/100,'sonuc')}
       // Tenis ve voleybolda canlı set skorundan set handikabı; diğer sporlarda sayı/gol farkı.
       if(['ten','vol'].includes(m.s)&&Array.isArray(score)){
-        const best=m.s==='vol'?5:(m.x?.b?5:3),done=Math.min(best,score[0]+score[1]),
-          k=Math.max(.06,(best-done)/best),edge=(score[0]-score[1])+mu(m)*k,
-          sig=Math.max(.25,S2[m.s].sig*Math.sqrt(k));
-        for(const line of [.5,1.5,2.5]){
-          add(n(0)+' -'+String(line).replace('.',',')+' set handikap',1-Fi((line-edge)/sig),'handikap');
-          add(n(1)+' +'+String(line).replace('.',',')+' set handikap',Fi((line-edge)/sig),'handikap');
-          add(n(1)+' -'+String(line).replace('.',',')+' set handikap',Fi((-line-edge)/sig),'handikap');
-          add(n(0)+' +'+String(line).replace('.',',')+' set handikap',1-Fi((-line-edge)/sig),'handikap');
+        /* set handikabı, kazanma yüzdesiyle aynı hesaptan çıkar: kalan setler tek tek oynatılır. ±0,5 "kazanır" ile aynı şey olduğu için yazılmaz */
+        const best=m.s==='vol'?5:(m.x?.b?5:3),ger=(best+1)/2,W=p[0]/100;
+        if(score[0]<ger&&score[1]<ger&&W>0&&W<1){
+          const dag=q=>{const r={},f=(x,y,v)=>{if(x===ger||y===ger){r[x-y]=(r[x-y]||0)+v;return}f(x+1,y,v*q);f(x,y+1,v*(1-q))};f(score[0],score[1],1);return r},
+            kz=r=>Object.entries(r).reduce((s,[d,v])=>s+(+d>0?v:0),0);
+          let lo=.001,hi=.999;for(let z=0;z<30;z++){const o=(lo+hi)/2;kz(dag(o))<W?lo=o:hi=o}
+          const R=dag((lo+hi)/2),P=f=>Object.entries(R).reduce((s,[d,v])=>s+(f(+d)?v:0),0);
+          for(const line of best===5?[1.5,2.5]:[1.5]){const s=String(line).replace('.',',')+' set handikap',e=P(d=>d>line),t=P(d=>d<-line);
+            add(n(0)+' -'+s,e,'handikap');add(n(1)+' +'+s,1-e,'handikap');add(n(1)+' -'+s,t,'handikap');add(n(0)+' +'+s,1-t,'handikap')}
         }
       }else if(m.s!=='mma'&&L.min!=null&&S2[m.s]){
         const k=Math.max(.008,(LEN(m)-L.min)/LEN(m)),adj=liveSportEdge(m,L),
@@ -615,7 +616,13 @@ const RSK=p=>p>=.75?['g4','İdeal']:p>=.58?['g3','Dengeli']:p>=.4?['g2','Riskli'
     // Gerçek bahis oranı bağlı değilse seçim model olasılığına göre yapılır; farklı pazar ailelerinden en yüksek olasılıklılar alınır.
     const chosen=[],groups=new Set();
     C.sort((a,b)=>Math.abs(a.p-.72)-Math.abs(b.p-.72)||b.p-a.p);
-    for(const o of C){if(groups.has(o.grup))continue;chosen.push({...o,b:chosen.length?'Canlı alternatif':'Canlı xRay seçimi'});groups.add(o.grup);if(chosen.length===4)break}
+    /* 29 Aralık 2026 kullanıcı kuralı: ikinci (alternatif) tahmin orta oranlı olur, denk oranı 1,70-2,30 arası. Ana tahminle çelişen taraf alınmaz; uygun seçenek yoksa alternatif yazılmaz */
+    if(C.length){const a=C[0],tk=[n(0),n(1)],yer=t=>tk.findIndex(x=>t.startsWith(x+' ')),guc=t=>/kazanır| [-−]\d/.test(t),yon=t=>/üst[üı]?$/.test(t)?1:/alt[ıi]?$/.test(t)?-1:0,
+      ayni=t=>/ kazanır$| [+\-−]0,5 handikap$/.test(t),ters=o=>{const i=yer(a.t),j=yer(o.t);return i>=0&&i===j&&ayni(a.t)&&ayni(o.t)||i>=0&&j>=0&&i!==j&&guc(o.t)&&(guc(a.t)||/yenilmez/.test(a.t))||o.grup===a.grup&&(i!==j||yon(o.t)!==yon(a.t))||yon(a.t)&&yon(o.t)&&yon(a.t)!==yon(o.t)},
+      q=C.filter(o=>o!==a&&o.t!==a.t&&o.p>=1/2.3&&o.p<=1/1.7&&!ters(o)).sort((x,y)=>(x.grup===a.grup)-(y.grup===a.grup)||Math.abs(x.p-.52)-Math.abs(y.p-.52))[0];
+      chosen.push({...a,b:'Canlı xRay seçimi'});groups.add(a.grup);
+      if(q){chosen.push({...q,b:'Canlı alternatif',alt:1});groups.add(q.grup)}
+      for(const o of C){if(chosen.length>=4)break;if(groups.has(o.grup))continue;chosen.push({...o,b:'Canlı seçenek'});groups.add(o.grup)}}
     return chosen;
   },
   secenek=(m,preMatch=false)=>{
@@ -674,7 +681,7 @@ const CNK={kaz:.8,yen:.8,alt:.58,ust:.8},cnPiy=(m,L)=>{const n=LEN(m),k=Math.max
   if(Math.abs(F_-1.5)<=1)ek(T[m.h][0]+' 2+ farkla kazanır',p.h2,b.h2,'han');if(Math.abs(F_+1.5)<=1)ek(T[m.a][0]+' 2+ farkla kazanır',p.a2,b.a2,'han');
   if(L.min<40&&!/arası/.test(L.d||'')){const q=(45-L.min)/45*.45,i=(m.l[0]*c[0]+m.l[1]*c[1])*q,j=2.65*q;for(const x of[0,1])if(g<=x){const u=1-psn(i,x-g),w=1-psn(j,x-g);ek(`İlk yarı ${x},5 gol üstü`,u,w,'iy');ek(`İlk yarı ${x},5 gol altı`,1-u,1-w,'iy')}}
   return O.sort((a,b)=>b.s-a.s)};
-window.CNTAH=m=>{const L=lv(m)&&CN[m.id];if(!L||m.az||L.min==null&&!['ten','vol'].includes(m.s))return null;const A=canliSecenek(m,L);if(!A.length)return null;const[o,q]=A;return{t:o.t,p:o.p,...(q?{alt:{t:q.t,p:q.p}}:{})}};
+window.CNTAH=m=>{const L=lv(m)&&CN[m.id];if(!L||m.az||L.min==null&&!['ten','vol'].includes(m.s))return null;const A=canliSecenek(m,L);if(!A.length)return null;const o=A[0],q=A.find(x=>x.alt);return{t:o.t,p:o.p,...(q?{alt:{t:q.t,p:q.p}}:{})}};
 // ARAYÜZ: yüzde kademesi. s3 dolu, s2 renkli, s1 gri, s0 kehribar. Canlıda dolu rozet yalnızca %85 ve üstünde
 const sev=(p,c)=>p>=(c?.85:.75)?'s3':p>=(c?.65:.5)?'s2':p>=.25?'s1':'s0',
   // canlı kartta gösterilecek tahmin: {t,p,alt:{t,p}} ya da null (hiç gösterme). Seçim kuralı burada değil, window.CNTAH'ta; tanımlı değilse bugünkü mantık aynen çalışır
