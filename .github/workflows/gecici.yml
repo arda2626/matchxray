@@ -7,10 +7,7 @@ permissions:
 jobs:
   k:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 115
     steps:
       - uses: actions/checkout@v4
       - run: node gecici.mjs
-      - run: |
-          pip install -q playwright && playwright install --with-deps chromium > /dev/null
-          python3 gecici.py
