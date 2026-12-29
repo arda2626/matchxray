@@ -158,7 +158,10 @@ let kzG=0;document.addEventListener('click',e=>{const b=e.target.closest?.('[dat
 const tekS=o=>`<${o.kid?`button data-ka="${o.kid}"`:kmv(o.id)?`button data-m="${o.id}"`:'div'} class="kst kts ${o.s==='t'?'kt':o.s==='y'?'ky':''}"><i>${o.s==='t'?'✓':o.s==='y'?'✗':o.s==='i'?'–':'•'}</i><span><b>${esc(o.ad)}</b><small>${esc(o.h)} ${o.R?`<b class="num">${o.R.join('-')}</b>`:'-'} ${esc(o.a)}</small></span><em>${o.s==='t'?'Tuttu':o.s==='y'?'Tutmadı':o.s==='i'?'İptal':'Bekliyor'}<small>%${y9(o.p)}${Number.isFinite(o.oran)?` · ${o.oran.toFixed(2).replace('.',',')}`:''}</small></em></${o.kid||kmv(o.id)?'button':'div'}>`;
 const karA=new Map,kpgT=t=>new Date(+t).toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'});document.addEventListener('click',e=>{const b=e.target.closest?.('[data-kg]');if(b){karA.set(b.dataset.kg,b.getAttribute('aria-expanded')!=='true');drawKarne()}});
 const kst=l=>{const R=l.map(o=>tutO(o));return R.includes(false)?'y':R.every(x=>x)?'t':''};
-function drawKarne(){if(sp==='f1')sp='hep';const bkS=new Set(bek());
+// canlı tahminlerin ölçümü (canliolc.mjs): en az 100 maç sonuçlanınca Karne'de görünür
+let COZ=null,cozY=0;const cozC=()=>{const o=COZ,e=$('coz');if(!e||!(o?.n>=100)||!o.ana)return;const y=x=>'%'+Math.round(x),P=Object.entries(o.piyasa||{}).filter(([,v])=>v.n>=20);e.hidden=false;e.innerHTML=`<h3>Canlı tahminler</h3><p class="soft"><b>${y(o.ana.gercek)}</b> tuttu, beklenen ${y(o.ana.beklenen)} (${o.n} maç)</p>${P.map(([k,v])=>`<p class="soft">${esc(k)}: <b>${y(v.gercek)}</b>, beklenen ${y(v.beklenen)}</p>`).join('')}`},
+  cozAl=()=>{if(cozY)return;cozY=1;fetch('canli-ozet.json?z='+Math.floor(Date.now()/36e5)).then(r=>r.ok?r.json():null).then(j=>{COZ=j;cozC()}).catch(()=>{cozY=0})};
+function drawKarne(){if(sp==='f1')sp='hep';if(view==='karne')cozAl();const bkS=new Set(bek());
   if(view==='karne')$('sps').hidden=true;klAl();kgAl();
   const var_=l=>l.every(o=>M.some(m=>m.id===o.id)),ben=Object.entries(saved).filter(([k,v])=>k.startsWith('kp-')&&KP[v.kc]&&v.l&&var_(v.l)).map(([id,v])=>({id,c:v.kc,l:v.l,at:v.at,s:kst(v.l),b:1})),biz=(KL||[]).map((x,i)=>({id:'mx'+i,ad:x.ad,l:x.l,at:x.at,s:var_(x.l)?kst(x.l):x.b||'',g:var_(x.l),tg:1})).concat(Object.entries(KG||{}).filter(([g])=>g<=kpg(Date.now())).flatMap(([g,L])=>L.filter(x=>KP[x.c]&&!x.tg&&var_(x.l)).map(x=>({id:'kg'+g+x.c,ad:KP[x.c][0],l:x.l,at:+new Date(g+'T09:00Z'),s:kst(x.l),g:1})))),
     // Karne sonuç yeridir: MatchXray tahmini ilk maçı başlayınca buraya geçer, öncesinde Tahminler'da durur. Kişinin kendi tahmini hep görünür; aynısı iki kez yazılmaz
@@ -372,7 +375,17 @@ async function canli(){clearTimeout(cnT);if(document.hidden||cnB)return;cnB=true
     cnSS(W.filter(m=>!SH.M[m.id]?.e&&ssn(m)&&!rz(m.id)&&!(view==='mac'&&m.id===cnHi&&Date.now()-cnHz<4e4)),al,koy,yn),...W.filter(m=>m.lg==='el').map(async m=>{const z=m.t.getUTCMonth()>6?m.t.getUTCFullYear():m.t.getUTCFullYear()-1;koy(m,cnL(await al(`https://live.euroleague.net/api/Header?gamecode=${SH.M[m.id].e}&seasoncode=E${z}`)))})]);
   if(YDL.length)await cnYd(YDL,al,koy).catch(()=>{});
   try{localStorage.setItem('mxcanli',JSON.stringify(Object.entries(CN).filter(([,L])=>L.st==='in').slice(0,120)))}catch(e){}
-  cnB=false;{const ilk=!cnOk;cnOk=true;if(yn.length)cnC(yn);else if(ilk&&tlV()&&!sopen){const y=scrollY;drawTara();scrollTo(0,y)}const gk=Object.keys(GEC).join();if(gk!==gecK){gecK=gk;if(krV())drawKarne();else if(tlV()&&!sopen&&!/SELECT|INPUT/.test(document.activeElement?.tagName)){const y=scrollY;drawTara();scrollTo(0,y)}}}const s=MZ.filter(m=>m.t>Date.now()).reduce((a,m)=>Math.min(a,m.t-Date.now()-12e4),36e5);cnT=setTimeout(canli,cnW().length||cnKp().some(m=>Date.now()-m.t<4*36e5)?3e4:Math.max(3e4,s))}
+  cizS().catch(()=>{});cnB=false;{const ilk=!cnOk;cnOk=true;if(yn.length)cnC(yn);else if(ilk&&tlV()&&!sopen){const y=scrollY;drawTara();scrollTo(0,y)}const gk=Object.keys(GEC).join();if(gk!==gecK){gecK=gk;if(krV())drawKarne();else if(tlV()&&!sopen&&!/SELECT|INPUT/.test(document.activeElement?.tagName)){const y=scrollY;drawTara();scrollTo(0,y)}}}const s=MZ.filter(m=>m.t>Date.now()).reduce((a,m)=>Math.min(a,m.t-Date.now()-12e4),36e5);cnT=setTimeout(canli,cnW().length||cnKp().some(m=>Date.now()-m.t<4*36e5)?3e4:Math.max(3e4,s))}
+// AÇIK CANLI ÇİZGİ: ESPN'in canlı kaydındaki toplam gol ve handikap çizgisi. Yalnızca futbol; basketbolda bu kayıt skor değişirken donuk kalıyor (29 Aralık 2026).
+// Yalnızca ekranda görünen ya da açık olan maç sorulur: en çok 6 maç, maç başına en sık 90 saniyede bir. Kaydı olmayan maç 10 dakika sorulmaz. Oran ve site adı saklanmaz
+const CIZ={},cizK=(j,s,o,n=Date.now())=>{const x=(j?.items||[]).find(x=>/live/i.test(x.provider?.name||'')),y=v=>v!=null&&Math.abs(+v)%1===.5?+v:null;if(!x)return{z:n,yok:1};
+    const g=[x.overUnder,x.overOdds,x.underOdds,x.spread,x.homeTeamOdds?.moneyLine,x.drawOdds?.moneyLine,x.awayTeamOdds?.moneyLine].join(),d=!o||o.yok||o.g!==g;return{z:n,g,dz:d?n:o.dz,sk:d?s.join():o.sk,t:y(x.overUnder),h:y(x.spread)}},
+  // çizgi ancak tazeyse, son 8 dakikada oynadıysa ve şu anki skorda görüldüyse geçerlidir; değilse null: bugünkü kural sürer
+  cizG=(m,L,n=Date.now())=>{const c=CIZ[m.id];if(!c||c.yok||n-c.z>2e5||n-c.dz>48e4||c.sk!==(L.s||[]).join())return null;const t=c.t!=null&&c.t>L.s[0]+L.s[1]?c.t:null;return t==null&&c.h==null?null:{t,h:c.h}},
+  cizS=async()=>{const n=Date.now(),gor=m=>view==='mac'&&cur===m||tlV()&&[...$('tl').querySelectorAll(`.m[data-m="${m.id}"]`)].some(b=>{const r=b.getBoundingClientRect();return r.height&&r.bottom>0&&r.top<innerHeight}),
+      l=MZ.filter(m=>m.s==='fut'&&!m.az&&lv(m)&&SH.M[m.id]?.e&&YOL[m.lg]&&n-(CIZ[m.id]?.z||0)>(CIZ[m.id]?.yok?6e5:85e3)&&gor(m)).slice(0,6),D=[];
+    await Promise.allSettled(l.map(async m=>{const e=SH.M[m.id].e,s=[...CN[m.id].s],o=CIZ[m.id],es=JSON.stringify(cizG(m,CN[m.id]));let j=null;try{const r=await fetch(`https://sports.core.api.espn.com/v2/sports/soccer/leagues/${YOL[m.lg]}/events/${e}/competitions/${e}/odds`,{cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(1e4)});if(r.ok)j=await r.json()}catch(h){}
+      if(j)CIZ[m.id]=cizK(j,s,o);else if(!o||o.yok)CIZ[m.id]={z:Date.now(),yok:1};if(lv(m)&&JSON.stringify(cizG(m,CN[m.id]))!==es)D.push(m)}));if(D.length&&!document.hidden)cnC(D)};
 // yalnızca değişen kartlar yenilenir; kaydırma yeri bozulmaz
 function cnC(l){if(PC)window.PCD?.();if(PC&&view==='mac'&&l.includes(cur)){if(tab!=='sim'){min=lead=0;sc=[0,0]}cnU();draw();window.CS?.ac(cur)}if(tlV()){if(l.some(m=>CN[m.id].y)||lg==='kup'){if(!/SELECT|INPUT/.test(document.activeElement?.tagName))drawTara()}else for(const m of l)for(const b of $('tl').querySelectorAll(`[data-m="${m.id}"]`))if(b.classList.contains('m'))b.outerHTML=card(m,b.querySelector('.hr small')?1:b.querySelector('.lgx')?2:0);else if(b.classList.contains('gm'))b.outerHTML=gmc(m)}
   else if(krV())drawKarne();else if(l.includes(cur)&&!PC){if(tab!=='sim'){min=lead=0;sc=[0,0]}cnU();draw();window.CS?.ac(cur)}}
@@ -460,7 +473,9 @@ const RSK=p=>p>=.75?['g4','İdeal']:p>=.58?['g3','Dengeli']:p>=.4?['g2','Riskli'
       add('Karşılıklı gol YOK',1-d.b,'kg');
       // Canlı toplam gol çizgisi sabit değildir: skor, dakika ve kalan gol dağılımına göre
       // 0,5–5,5 arasındaki tüm çizgiler yarışır; seçici en uygun üst/alt tarafını yeniden seçer.
-      for(const line of [.5,1.5,2.5,3.5,4.5,5.5]){
+      // Açık canlı çizgi biliniyorsa yalnızca o çizgi yazılır (cizG); yüzde yine modelden gelir.
+      const acik=cizG(m,L);
+      for(const line of acik?.t!=null?[acik.t]:[.5,1.5,2.5,3.5,4.5,5.5]){
         const over=total(line);
         add(line+' gol üst',over,'toplam');
         add(line+' gol alt',1-over,'toplam');
@@ -483,10 +498,11 @@ const RSK=p=>p>=.75?['g4','İdeal']:p>=.58?['g3','Dengeli']:p>=.4?['g2','Riskli'
       add(n(0)+' kaybetmez (1X: ev sahibi kazanır veya beraberlik)','cifte-sans');
       add(n(1)+' kaybetmez (X2: deplasman kazanır veya beraberlik)','cifte-sans');
       add('Beraberlik olmaz (12: ev sahibi veya deplasman kazanır)','cifte-sans');
+      if(acik?.h!=null){const y=x=>(x>0?' +':' -')+String(Math.abs(x)).replace('.',',')+' handikap';add(n(0)+y(acik.h),P((h,a)=>h-a+acik.h>0),'handikap');add(n(1)+y(-acik.h),P((h,a)=>a-h-acik.h>0),'handikap')}else{
       add(n(0)+' -1,5 handikap',P((h,a)=>h-a>1),'handikap');
       add(n(1)+' +1,5 handikap',P((h,a)=>a-h>=-1),'handikap');
       add(n(1)+' -1,5 handikap',P((h,a)=>a-h>1),'handikap');
-      add(n(0)+' +1,5 handikap',P((h,a)=>h-a>=-1),'handikap');
+      add(n(0)+' +1,5 handikap',P((h,a)=>h-a>=-1),'handikap');}
       // Korner/kart yalnızca canlı sayaç ve iki takımın sezon verisi birlikte varsa modellenir.
       const pairStat=re=>[0,1].map(i=>{
         const o=L.stats?.[i]||{};
