@@ -17,6 +17,11 @@ def tur():
         except Exception as x:H.append(f'açılmadı: /{y} {x}')
     try:json.loads(oku('https://matchxray-api.ardarn26.workers.dev/sonuc',{'origin':U[:-1]}))
     except Exception as x:H.append(f'canlı servis cevap vermiyor: {x}')
+    # günlük ücretsiz okuma/yazma hakkı: %80'i geçince uyarı yazılır, dolmadan haber olsun
+    try:
+        o=json.loads(oku('https://matchxray-api.ardarn26.workers.dev/olcum',{'origin':U[:-1]}));g=time.strftime('%Y-%m-%d',time.gmtime());L=[x for x in o.values() if x.get('gun')==g];ok=sum(x['gok'] for x in L);yz=sum(x['gyz'] for x in L);print(f'günlük hak: okuma %{ok/5e4:.0f}, yazma %{yz/1e3:.0f}')
+        if ok>4e6 or yz>8e4:print(f'::warning::günlük ücretsiz hak azaldı: okuma %{ok/5e4:.0f}, yazma %{yz/1e3:.0f} (03.00te yenilenir)')
+    except Exception as x:print('kullanım ölçülemedi:',x)
     with sync_playwright() as p:
         for ad,mt,vw in(('telefon',p.webkit,{'viewport':{'width':390,'height':844},'has_touch':True,'is_mobile':True,'user_agent':'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1'}),('bilgisayar',p.chromium,{'viewport':{'width':1440,'height':900}})):
             b=mt.launch();g=b.new_context(timezone_id='Europe/Istanbul',locale='tr-TR',**vw).new_page();e=[];g.on('pageerror',lambda x:e.append(str(x)[:200]))
