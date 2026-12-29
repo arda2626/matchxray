@@ -549,9 +549,9 @@ const RSK=p=>p>=.75?['g4','İdeal']:p>=.58?['g3','Dengeli']:p>=.4?['g2','Riskli'
           sig=Math.max(.25,S2[m.s].sig*Math.sqrt(k));
         for(const line of [.5,1.5,2.5]){
           add(n(0)+' -'+String(line).replace('.',',')+' set handikap',1-Fi((line-edge)/sig),'handikap');
-          add(n(1)+' +'+String(line).replace('.',',')+' set handikap',1-Fi((-line-edge)/sig),'handikap');
+          add(n(1)+' +'+String(line).replace('.',',')+' set handikap',Fi((line-edge)/sig),'handikap');
           add(n(1)+' -'+String(line).replace('.',',')+' set handikap',Fi((-line-edge)/sig),'handikap');
-          add(n(0)+' +'+String(line).replace('.',',')+' set handikap',Fi((line-edge)/sig),'handikap');
+          add(n(0)+' +'+String(line).replace('.',',')+' set handikap',1-Fi((-line-edge)/sig),'handikap');
         }
       }else if(m.s!=='mma'&&L.min!=null&&S2[m.s]){
         const k=Math.max(.008,(LEN(m)-L.min)/LEN(m)),adj=liveSportEdge(m,L),
