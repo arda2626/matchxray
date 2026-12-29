@@ -11,6 +11,8 @@ Kod: `index.html` içinde `CNK`, `cnPiy`, `window.CNTAH`.
 - Korner ve kart yalnızca canlı verisi olduğunda eklenir. Yüzde uydurulmaz.
 
 ## Arayüz
+2027 tasarımı: renk, köşe ve boşluk yalnız `tema.css` değişkenlerinden (en son yüklenir). Kabuk, yan menü, İstatistikler, Ayarlar, Hakkında: `kabuk.js`. Çeviri: `dil.js` + `dil/*.json` (anahtar Türkçe metnin kendisi; yeni ekran metni `dil/kaynak.json` ve 7 dile eklenir, `node --test dil.test.mjs`).
+Sistem Tahminleri `sistem-opt.mjs` (kupon.json OPT), Sistem Havuzu `sistem-havuzu.mjs` (kupon.json SYS), ortak analiz havuzu `analiz.mjs` (analiz.json).
 Kod: `yeni.css` (`duzen.css`'ten sonra, `pc.css`'ten önce yüklenir), `index.html`, `secki.js`.
 - Koyu tema, mobil öncelik, dokunma alanı en az 44 px.
 - Kartlar kısa kalır: açıklama cümlesi ve tekrar eden bilgi eklenmez.
