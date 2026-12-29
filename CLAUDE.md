@@ -12,6 +12,8 @@ Kod: `app.js` içinde `canliSecenek` (seçim), `window.CNTAH` (karta giden iki t
 - Ölçüm: `canliolc.mjs` görünen tahminleri `canli-kayit.json` dosyasına yazar, özeti `canli-ozet.json`. Bu iki dosya elle değiştirilmez.
 
 ## Arayüz
+2027 tasarımı: renk, köşe ve boşluk yalnız `tema.css` değişkenlerinden (en son yüklenir). Kabuk, yan menü, İstatistikler, Ayarlar, Hakkında: `kabuk.js`. Çeviri: `dil.js` + `dil/*.json` (anahtar Türkçe metnin kendisi; yeni ekran metni `dil/kaynak.json` ve 7 dile eklenir, `node --test dil.test.mjs`).
+Sistem Tahminleri `sistem-opt.mjs` (kupon.json OPT), Sistem Havuzu `sistem-havuzu.mjs` (kupon.json SYS), ortak analiz havuzu `analiz.mjs` (analiz.json).
 Kod: `yeni.css` (`duzen.css`'ten sonra, `pc.css`'ten önce yüklenir), `index.html`, `secki.js`.
 - Koyu tema, mobil öncelik, dokunma alanı en az 44 px.
 - Kartlar kısa kalır: açıklama cümlesi ve tekrar eden bilgi eklenmez.

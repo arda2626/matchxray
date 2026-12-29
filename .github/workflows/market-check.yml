@@ -66,6 +66,15 @@ on:
       - 'sistem.js'
       - 'sistem.css'
       - 'sistem.test.mjs'
+      - 'sistem-opt.mjs'
+      - 'sistem-opt.test.mjs'
+      - 'analiz.mjs'
+      - 'analiz.test.mjs'
+      - 'kabuk.js'
+      - 'dil.js'
+      - 'dil/**'
+      - 'dil.test.mjs'
+      - 'tema.css'
       - 'kontrol.mjs'
       - 'api/push.js'
       - 'secim-arsiv.mjs'
@@ -144,10 +153,11 @@ jobs:
       - name: Load API worker modules
         run: node kontrol.mjs
       - name: Market selector tests
-        run: node --test market-secim.test.mjs secim-arsiv.test.mjs sistem-havuzu.test.mjs sistem.test.mjs
+        run: node --test market-secim.test.mjs secim-arsiv.test.mjs sistem-havuzu.test.mjs sistem.test.mjs sistem-opt.test.mjs dil.test.mjs analiz.test.mjs
       - name: Build odds-gated coupons on repository snapshot
         run: |
           node kupon.mjs
+          node sistem-opt.mjs --yeni
           node secki.mjs
           node zincir.mjs --aday 30
           node paylas.mjs --dene

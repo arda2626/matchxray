@@ -21,6 +21,8 @@ export default{
   async fetch(r,env){try{return await this.cevapla(r,env)}catch(h){const m=String(h?.message||h);console.log('hata '+m);return yaz({hata:'Şu an cevap veremiyorum, birazdan yeniden dene.',neden:/exceeded|limit|free/i.test(m)?m.slice(0,120):'iç hata'},503,r.headers.get('origin'))}},
   async cevapla(r,env){const o=r.headers.get('origin');if(r.method==='OPTIONS')return yaz({},200,o);const u=new URL(r.url);
     if(u.pathname==='/')return yaz({ad:'MatchXray',hazir:!!env.BOT_TOKEN,apisport:!!env.APISPORT_KEY},200,o);
+    // ziyaretçinin ülkesi: yalnızca iki harfli kod, hiçbir yere kaydedilmez (dil.js, tarayıcı dili desteklenmiyorsa sorar)
+    if(u.pathname==='/ulke')return yaz({u:/^[A-Z]{2}$/.test(r.cf?.country||'')?r.cf.country:''},200,o);
     // APISport webhook: sağlayıcının POST bildirimlerini alır ve kayıt nesnesine güvenli boyut sınırıyla iletir.
     if(u.pathname==='/apisport/schema'){
       if(r.method!=='GET')return yaz({hata:'yalnızca GET'},405,o);
