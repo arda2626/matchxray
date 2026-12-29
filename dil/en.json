@@ -892,5 +892,9 @@
 "{0}. set":"Set {0}",
 "{0}. set {1}":"Set {0} {1}",
 "{0}. set {1}, oyun {2}":"Set {0} {1}, game {2}",
-"Modeller farklı takımları gösteriyor, maç ortada.":"The models point to different teams, the match is open."
+"Modeller farklı takımları gösteriyor, maç ortada.":"The models point to different teams, the match is open.",
+"Günün seçkisindeki maçlar başladı. Sonuçları Karne’de.":"Today’s picks have started. Results are in Record.",
+"Yarıda kaldı":"Abandoned",
+"Toplam denk oran {0}":"Total fair odds {0}",
+"Toplam denk oran":"Total fair odds"
 }

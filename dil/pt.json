@@ -749,7 +749,7 @@
 "Burada henüz tahmin yok.":"Ainda não há palpites aqui.",
 "Henüz biten maç yok.":"Ainda não há jogos encerrados.",
 "Burada maç yok.":"Não há jogos aqui.",
-"Oynanmadı":"Não disputado",
+"Oynanmadı":"Não jogado",
 "Set":"Set",
 "Periyot":"Período",
 "Çeyrek":"Quarto",
@@ -892,5 +892,9 @@
 "{0}. set":"Set {0}",
 "{0}. set {1}":"Set {0} {1}",
 "{0}. set {1}, oyun {2}":"Set {0} {1}, game {2}",
-"Modeller farklı takımları gösteriyor, maç ortada.":"Os modelos apontam equipes diferentes, jogo aberto."
+"Modeller farklı takımları gösteriyor, maç ortada.":"Os modelos apontam equipes diferentes, jogo aberto.",
+"Günün seçkisindeki maçlar başladı. Sonuçları Karne’de.":"Os jogos da seleção já começaram. Resultados no Histórico.",
+"Yarıda kaldı":"Interrompido",
+"Toplam denk oran {0}":"Odd justa total {0}",
+"Toplam denk oran":"Odd justa total"
 }

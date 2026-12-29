@@ -45,8 +45,11 @@ function tahmin(m){const s=spor[m.lg];
   if(s==='bas'&&V.G[m.h]&&V.G[m.a]){const f=k=>(V.G[k][1]-V.G[k][2])/(V.G[k][0]+5),v=+(100*Fi((f(m.h)-f(m.a)+(m.lg==='el'?3.5:2.2))/12.5)).toFixed(1);return[[v,0,+(100-v).toFixed(1)],0]}
   const[k,ev]={nb:[8,1.3],el:[5,1.6],gl:[8,1.2],bl:[5,1.2],nf:[4,1.2],nh:[18,1.17]}[m.lg]||[6,1.2],w=t=>{const[, , ,g,b,l]=V.T[t],y=m.lg==='nh'?l+b:l;return(g+k)/(g+y+2*k)},o=w(m.h)/(1-w(m.h))*(1-w(m.a))/w(m.a)*ev,v=+(100*o/(1+o)).toFixed(1);return[[v,0,+(100-v).toFixed(1)],0]}
 // ek liglerde kaynaktan çıkan (ertelenen ya da takımı değişen) gelecek maçlar silinir
+const onceM=new Map(V.M.map(m=>[m[0],m]));
 {const tam=new Set(Y.tam||[]);V.M=V.M.filter(m=>!tam.has(m[1])||V.R[m[0]]||+new Date(m[4])<Date.now()+36e5||(Y.mac||[]).some(x=>x.lg===m[1]&&x.h===m[2]&&x.a===m[3]&&Math.abs(new Date(x.t)-new Date(m[4]))<3*864e5))}
 if(Y.iptal?.length){const s=new Set(Y.iptal);V.M=V.M.filter(m=>!s.has(m[0]))}
+// yayınlanmış bir tahminin maçı ertelenir ya da iptal edilirse kaydı kaybolmaz: V.IP'ye geçer, karnede "Oynanmadı" yazar, tuttu ya da tutmadı sayılmaz
+{const oku_=f=>{try{return JSON.parse(readFileSync(f,'utf8'))}catch(e){return null}},yay=new Set([...Object.values(oku_('kupon.json')?.G||{}).flat(),...(oku_('gonderilen.json')||[])].flatMap(x=>(x.l||[]).map(o=>o.id))),simdi=new Set(V.M.map(m=>m[0]));V.IP??={};for(const[id,m]of onceM)if(!simdi.has(id)&&yay.has(id)&&!V.R[id])V.IP[id]=m;for(const id in V.IP)if(simdi.has(id)||V.R[id]||!yay.has(id)&&Date.now()-new Date(V.IP[id][4])>60*864e5)delete V.IP[id]}
 // aynı iki takım art arda iki gün oynayabilir: kayıtlı maç, kaynaktaki en yakın saatli maçla eşlenir
 const SA_={};for(const m of Y.mac||[])(SA_[m.lg+m.h+m.a]??=[]).push(+new Date(m.t));const enY=(x,t)=>SA_[x[1]+x[2]+x[3]].every(q=>Math.abs(new Date(x[4])-q)>=Math.abs(new Date(x[4])-t));
 let ek=0,gun=0;

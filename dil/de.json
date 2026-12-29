@@ -892,5 +892,9 @@
 "{0}. set":"{0}. Satz",
 "{0}. set {1}":"{0}. Satz {1}",
 "{0}. set {1}, oyun {2}":"{0}. Satz {1}, Spiel {2}",
-"Modeller farklı takımları gösteriyor, maç ortada.":"Die Modelle sehen verschiedene Teams vorn, das Spiel ist offen."
+"Modeller farklı takımları gösteriyor, maç ortada.":"Die Modelle sehen verschiedene Teams vorn, das Spiel ist offen.",
+"Günün seçkisindeki maçlar başladı. Sonuçları Karne’de.":"Die Spiele der Tagesauswahl laufen. Ergebnisse in der Bilanz.",
+"Yarıda kaldı":"Abgebrochen",
+"Toplam denk oran {0}":"Faire Gesamtquote {0}",
+"Toplam denk oran":"Faire Gesamtquote"
 }

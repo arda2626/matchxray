@@ -892,5 +892,9 @@
 "{0}. set":"Set {0}",
 "{0}. set {1}":"Set {0} {1}",
 "{0}. set {1}, oyun {2}":"Set {0} {1}, juego {2}",
-"Modeller farklı takımları gösteriyor, maç ortada.":"Los modelos señalan equipos distintos, partido abierto."
+"Modeller farklı takımları gösteriyor, maç ortada.":"Los modelos señalan equipos distintos, partido abierto.",
+"Günün seçkisindeki maçlar başladı. Sonuçları Karne’de.":"Los partidos de la selección ya empezaron. Resultados en el Historial.",
+"Yarıda kaldı":"Interrumpido",
+"Toplam denk oran {0}":"Cuota justa total {0}",
+"Toplam denk oran":"Cuota justa total"
 }

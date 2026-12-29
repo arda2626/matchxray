@@ -892,5 +892,9 @@
 "{0}. set":"المجموعة {0}",
 "{0}. set {1}":"المجموعة {0} {1}",
 "{0}. set {1}, oyun {2}":"المجموعة {0} {1}، الشوط {2}",
-"Modeller farklı takımları gösteriyor, maç ortada.":"تشير النماذج إلى فريقين مختلفين، المباراة مفتوحة."
+"Modeller farklı takımları gösteriyor, maç ortada.":"تشير النماذج إلى فريقين مختلفين، المباراة مفتوحة.",
+"Günün seçkisindeki maçlar başladı. Sonuçları Karne’de.":"بدأت مباريات اختيارات اليوم. النتائج في السجل.",
+"Yarıda kaldı":"توقفت",
+"Toplam denk oran {0}":"إجمالي السعر العادل {0}",
+"Toplam denk oran":"إجمالي السعر العادل"
 }

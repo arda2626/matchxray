@@ -130,3 +130,7 @@ html.pc body #nav .ncn[aria-pressed=true] svg{background:none!important;color:va
 #mac#mac .oyv .pick{margin-top:12px}.oyv .pick button{font-size:13px;padding:8px 6px;line-height:1.25;overflow-wrap:normal!important;word-break:normal!important;hyphens:none}
 .snt p{min-width:0}.shs strong,#syo{font-size:34px!important}.snt span b{overflow-wrap:break-word;max-width:100%}
 @media(max-width:400px){.sns:has(#sys) #syo{font-size:31px!important;letter-spacing:-.04em}}
+/* karne kaydı */
+.kst,.kst.kt,.kst.ky,.kst.kts{display:grid!important;grid-template-columns:30px minmax(0,1fr) auto!important;gap:12px!important;align-items:start!important;padding:14px!important;margin:0 0 10px!important}.kst.esk_{align-items:center!important}.kst>em{padding-top:5px;font-weight:600;white-space:nowrap}.kst>span>b{line-height:1.3;padding-top:4px}
+.kof{display:flex!important;flex-wrap:wrap;gap:2px 14px;margin-top:8px}.kof b,.kst .kmc b{display:inline!important;font-size:inherit!important;color:var(--y1)}
+.kst .kmc{display:flex!important;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid #ffffff12}.kst .kmc>i{flex:none;width:16px;height:18px;border-radius:0;background:none!important;font-size:13px;color:var(--y3)!important}.kst .kmc.t>i{color:var(--ok)!important}.kst .kmc.y>i{color:var(--ht)!important}.kmc>span{display:grid;gap:1px;min-width:0}.kmc s{text-decoration:none;color:var(--uy)}
