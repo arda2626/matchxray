@@ -1,0 +1,32 @@
+name: Canlı tahmin ölçümü
+# maç verisi her yenilendiğinde siteyi bir kez açar: canlıda görünen tahminleri kaydeder, biten maçları işaretler (canliolc.mjs)
+on:
+  workflow_run:
+    workflows: [Günlük maç verisi]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: canliolc
+jobs:
+  olc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm i --no-save --silent --no-package-lock playwright-core@1
+      - run: node --test canliolc.test.mjs
+      - run: CHROME=$(command -v google-chrome || command -v chromium) node canliolc.mjs
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add canli-kayit.json canli-ozet.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "Canlı tahmin ölçümü"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 5; done
+          exit 1
