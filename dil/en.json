@@ -880,5 +880,17 @@
 "Tek maç ya da kombin. Piyasa beklentisi %20-43 arası.":"Single match or combo. Market expectation 20% to 43%.",
 "Piyasa {0}":"Market {0}",
 "2 oran":"2 Odds",
-"2 oran, 10 gün":"2 odds, 10 days"
+"2 oran, 10 gün":"2 odds, 10 days",
+"{0} kazanırsa {1}.":"If {0} win: {1}.",
+"{0} gol":"{0} goals",
+"{0} sayı":"{0} points",
+"{0} sayı fark":"{0} point margin",
+"Oyun":"Game",
+"Beraberlik olmaz":"No draw",
+"Toplam gol":"Total goals",
+"Set skorları":"Set scores",
+"{0}. set":"Set {0}",
+"{0}. set {1}":"Set {0} {1}",
+"{0}. set {1}, oyun {2}":"Set {0} {1}, game {2}",
+"Modeller farklı takımları gösteriyor, maç ortada.":"The models point to different teams, the match is open."
 }

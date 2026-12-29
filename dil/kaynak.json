@@ -880,5 +880,17 @@
 "Tek maç ya da kombin. Piyasa beklentisi %20-43 arası.",
 "Piyasa {0}",
 "2 oran",
-"2 oran, 10 gün"
+"2 oran, 10 gün",
+"{0} kazanırsa {1}.",
+"{0} gol",
+"{0} sayı",
+"{0} sayı fark",
+"Oyun",
+"Beraberlik olmaz",
+"Toplam gol",
+"Set skorları",
+"{0}. set",
+"{0}. set {1}",
+"{0}. set {1}, oyun {2}",
+"Modeller farklı takımları gösteriyor, maç ortada."
 ]

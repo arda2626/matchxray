@@ -880,5 +880,17 @@
 "Tek maç ya da kombin. Piyasa beklentisi %20-43 arası.":"Partido único o combinado. Expectativa del mercado de 20% a 43%.",
 "Piyasa {0}":"Mercado {0}",
 "2 oran":"Cuota 2",
-"2 oran, 10 gün":"Cuota 2, 10 días"
+"2 oran, 10 gün":"Cuota 2, 10 días",
+"{0} kazanırsa {1}.":"Si gana {0}: {1}.",
+"{0} gol":"{0} goles",
+"{0} sayı":"{0} puntos",
+"{0} sayı fark":"{0} puntos de diferencia",
+"Oyun":"Juego",
+"Beraberlik olmaz":"Sin empate",
+"Toplam gol":"Total de goles",
+"Set skorları":"Marcador por sets",
+"{0}. set":"Set {0}",
+"{0}. set {1}":"Set {0} {1}",
+"{0}. set {1}, oyun {2}":"Set {0} {1}, juego {2}",
+"Modeller farklı takımları gösteriyor, maç ortada.":"Los modelos señalan equipos distintos, partido abierto."
 }
