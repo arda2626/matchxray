@@ -1,0 +1,7 @@
+[
+{"i":"by-501OT","s":"bas","lg":"by","z":1798569840580,"d":18,"sk":[61,58],"t":["Clemson Tigers","Virginia"],"o":[["Virginia +3,5 handikap",0.6662,"handikap",null],["Virginia kazanır",0.5572,"sonuc",null]]},
+{"i":"el-FENPAO","s":"bas","lg":"el","z":1798569840580,"d":20,"sk":[34,27],"t":["Fenerbahçe Tarfin","Panathinaikos"],"o":[["Fenerbahçe Tarfin -2,5 handikap",0.7307,"handikap",null],["Panathinaikos toplam 65,5 sayı alt",0.6856,"takim",null]]},
+{"i":"ch-WXMBLK","s":"fut","lg":"ch","z":1798569840580,"d":44,"sk":[0,0],"t":["Wrexham","Blackburn Rovers"],"o":[["0.5 gol üst",0.7115,"toplam",null],["Blackburn Rovers 0,5 gol altı",0.7032,"takim",null]]},
+{"i":"eg-MASSMO","s":"fut","lg":"eg","z":1798569840581,"d":40,"sk":[0,0],"t":["Masr","Smouha SC"],"o":[["1.5 gol alt",0.719,"toplam",null],["Masr 0,5 gol altı",0.6213,"takim",null]]},
+{"i":"eg-FUTMASR","s":"fut","lg":"eg","z":1798569840581,"d":41,"sk":[0,0],"t":["Future FC","Al Masry"],"o":[["0.5 gol üst",0.744,"toplam",null],["Al Masry 1,5 gol altı",0.769,"takim",null]]}
+]
