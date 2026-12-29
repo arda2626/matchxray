@@ -13,7 +13,7 @@
     if (started) return;
     started = true;
     try {
-      if (!window.CS) await add('/canli.js?v=28');
+      if (!window.CS) await add('/canli.js?v=29');
       if (!window.SAYI) await add('/sahne.js?v=15');
     } catch (error) {
       started = false;

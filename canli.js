@@ -4,7 +4,7 @@ const al=async u=>{const r=await fetch(u,{cache:'no-store',referrerPolicy:'no-re
 // CANLI SAHA düğmesi: basınca saha, üstteki skorun yerine açılır; Kapat'a basınca skor geri gelir. Kapalıyken çizim ve çerçeve çalışmaz
 const UST=window.UST={acik:false,k:'',h:'',yap:null,sf(){this.ac(false);this.k='';this.h='';$('ust').innerHTML='';$('shb').hidden=true},
   koy(y,h,cer){this.k=y.id;this.h=cer?h:'';if(!cer)$('ust').innerHTML=h;const b=$('shb');b.hidden=false;{const y_=b.querySelector('b');if(y_)y_.textContent=cer&&y.s==='bas'?'Canlı saha ve süre':'Canlı saha'}b.onclick=()=>this.ac(true);if(window.USTAC===y.id){window.USTAC='';setTimeout(()=>{if(this.k===y.id)this.ac(true)})}},
-  ac(a){if(a===this.acik)return;this.acik=a;$('hero').classList.toggle('sac',a);$('mac').classList.toggle('sacs',a&&!!this.h);$('usk').hidden=!a;$('shb').setAttribute('aria-expanded',a);if(this.h)$('ust').innerHTML=a?this.h:'';if(a){scrollTo({top:0});if(S){S.oyn=false;S.sr='';if($('cvz0')&&!S.k.length&&S.o.length)m.s==='bas'?bekle():F3.dinlen();serit();don()}}}};
+  ac(a){if(a===this.acik)return;this.acik=a;setTimeout(()=>window.GECMIS?.());$('hero').classList.toggle('sac',a);$('mac').classList.toggle('sacs',a&&!!this.h);$('usk').hidden=!a;$('shb').setAttribute('aria-expanded',a);if(this.h)$('ust').innerHTML=a?this.h:'';if(a){scrollTo({top:0});if(S){S.oyn=false;S.sr='';if($('cvz0')&&!S.k.length&&S.o.length)m.s==='bas'?bekle():F3.dinlen();serit();don()}}}};
 $('usk').onclick=()=>UST.ac(false);
 let m=null,S=null,sa=0,an=0,tur=0;
 const kisa=n=>{const p=String(n||'').trim().split(/\s+/);return p.length>1?p[0][0]+'. '+p.slice(1).join(' '):p[0]||''},kis=(v,a,b)=>Math.max(a,Math.min(b,v)),
