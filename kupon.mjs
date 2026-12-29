@@ -63,6 +63,8 @@ function kur(L){L=L.filter(m=>(BILINEN.has(m.lg)||ALT_.has(m.lg)&&(m.s!=='fut'||
 const anh=l=>l.map(o=>o.id+o.k).sort().join(),PAY=new Set(existsSync('gonderilen.json')?JSON.parse(readFileSync('gonderilen.json','utf8')).map(x=>anh(x.l||[])):[]);
 const gunler=[...new Set(M.map(m=>gun(m.t)))].sort().filter(g=>+new Date(g)<+new Date(bu)+8*GUN);let n=0;
 const istSaat=Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Istanbul',hour:'2-digit',hourCycle:'h23'}).format(now)),tierSurum=1,gecis=Number(E.TIER_VERSION||0)<tierSurum;
+// oranı sınırın altında kalan tek bir tahmin bütün veri güncellemesini durdurmaz: o tahmin atlanır, uyarı yazılır
+const dusukO=(x,g)=>{const b=x.l.reduce((a,o)=>a*o.p,1)>(x.l.length>1?SINIR(x.l.length)+.002:TEKU);if(b)console.log('::warning::oranı düşük tahmin atlandı: '+g+' '+x.c);return b};
 for(const g of gunler){
   const mevcut=E.G[g]||[];
   if(mevcut.length&&g<bu)continue;
@@ -75,15 +77,15 @@ for(const g of gunler){
       if(!grup)continue;
       if(k.filter(q=>q.c.startsWith(grup)).length>=10)continue;
       if(k.some(q=>anh(q.l)===anh(x.l)))continue;
-      if(x.l.reduce((a,o)=>a*o.p,1)>(x.l.length>1?SINIR(x.l.length)+.002:TEKU))throw Error('kupon oranı düşük: '+g+' '+x.c);
+      if(dusukO(x,g))continue;
       k.push(x);n++;
     }
     E.G[g]=k;continue;
   }
   const pay=mevcut.filter(x=>PAY.has(anh(x.l))||(g===bu&&gecis));
   const aday=kur(M.filter(m=>gun(m.t)===g));
-  const k=[...pay,...aday.filter(x=>!pay.some(q=>anh(q.l)===anh(x.l)))];
-  if(k.length){for(const x of k)if(!pay.includes(x)&&x.l.reduce((a,o)=>a*o.p,1)>(x.l.length>1?SINIR(x.l.length)+.002:TEKU))throw Error('kupon oranı düşük: '+g+' '+x.c);E.G[g]=k;n+=k.length}else delete E.G[g]
+  const k=[...pay,...aday.filter(x=>!pay.some(q=>anh(q.l)===anh(x.l))&&!dusukO(x,g))];
+  if(k.length){E.G[g]=k;n+=k.length}else delete E.G[g]
 }
 // maçı listeden çıkan ya da 42 günden eski kupon silinir
 const ID=new Set(V.M.map(m=>m[0]));for(const g in E.G){if(+new Date(g)<now-42*GUN){delete E.G[g];continue}if(g>bu){E.G[g]=E.G[g].filter(x=>x.l.every(o=>ID.has(o.id)));if(!E.G[g].length)delete E.G[g]}}

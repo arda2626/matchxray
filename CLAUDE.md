@@ -20,6 +20,12 @@ Kod: `yeni.css` (`duzen.css`'ten sonra, `pc.css`'ten önce yüklenir), `index.ht
 - Dolu rozet yalnızca yüksek yüzdede. Seçki camgöbeği, Yüksek ihtimal yeşil, Zor denemeler kehribar.
 - Hareketler hafif olur, `prefers-reduced-motion` ayarına uyar.
 
+## Seriler ve ajanlar
+- 1000 → 1M (`zincir.mjs`): denk oran en az 1,40 (yalnız bu seri). 2 oran, 10 gün (`onkat.mjs`, `secim.mjs` `listeKur`): toplam 2,00-2,35, maç sayısı serbest, günde en fazla bir liste. İkisinde de 1,5 gol üstü yok, aynı maç iki seriye girmez, haber onayı şart. Kurallar `seri.test.mjs`.
+- Futbolda bütün yüzdeler ortak skor dağılımından okunur (`app.js` `oda`, `hesap.mjs` `ortak`; `tutarlilik.test.mjs`).
+- Uzman ajanlar `ajan.mjs` + `uzman.mjs` (plan: `docs/ajan-plani.md`), panel `/yonetim/`. `ajan.json`, `ajan-gunluk.json` elle değiştirilmez. Yapay zekâ çağırmazlar.
+- Haber notu yazıldıysa (`not.mjs`) aynı commit'ten önce `node ceviri.mjs --bekleyen` çalıştırılır; metin çıkarsa istenen dillere çevrilip `node ceviri.mjs /tmp/ceviri.json` ile yazılır (takım adları ve sayılar aynen), `ceviri.json` da eklenir.
+
 ## Çalışma düzeni
 - Görünüm ve mantık değişikliği yayından önce kullanıcıya gösterilir.
 - Yayından önce `node kontrol.mjs` çalıştırılır, 390 px ekranda bakılır.

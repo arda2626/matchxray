@@ -896,5 +896,11 @@
 "Günün seçkisindeki maçlar başladı. Sonuçları Karne’de.":"Today’s picks have started. Results are in Record.",
 "Yarıda kaldı":"Abandoned",
 "Toplam denk oran {0}":"Total fair odds {0}",
-"Toplam denk oran":"Total fair odds"
+"Toplam denk oran":"Total fair odds",
+"Sistem durumu":"System status",
+"Uzman kontrolü":"Expert check",
+"Çelişki yok":"No conflict",
+"Çelişki var":"Conflict found",
+"Hesaplar birbirinden uzak, güven düşürüldü.":"The estimates disagree, confidence lowered.",
+"Uzman kontrolü çelişki buldu, güven düşürüldü.":"The expert check found a conflict, confidence lowered."
 }

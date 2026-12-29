@@ -896,5 +896,11 @@
 "Günün seçkisindeki maçlar başladı. Sonuçları Karne’de.",
 "Yarıda kaldı",
 "Toplam denk oran {0}",
-"Toplam denk oran"
+"Toplam denk oran",
+"Sistem durumu",
+"Uzman kontrolü",
+"Çelişki yok",
+"Çelişki var",
+"Hesaplar birbirinden uzak, güven düşürüldü.",
+"Uzman kontrolü çelişki buldu, güven düşürüldü."
 ]

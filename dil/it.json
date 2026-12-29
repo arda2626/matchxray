@@ -896,5 +896,11 @@
 "Günün seçkisindeki maçlar başladı. Sonuçları Karne’de.":"Le partite della selezione sono iniziate. risultati nel Bilancio.",
 "Yarıda kaldı":"Interrotta",
 "Toplam denk oran {0}":"Quota equa totale {0}",
-"Toplam denk oran":"Quota equa totale"
+"Toplam denk oran":"Quota equa totale",
+"Sistem durumu":"Stato del sistema",
+"Uzman kontrolü":"Controllo esperto",
+"Çelişki yok":"Nessuna contraddizione",
+"Çelişki var":"Contraddizione trovata",
+"Hesaplar birbirinden uzak, güven düşürüldü.":"I calcoli divergono, fiducia ridotta.",
+"Uzman kontrolü çelişki buldu, güven düşürüldü.":"Il controllo ha trovato una contraddizione, fiducia ridotta."
 }

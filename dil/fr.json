@@ -896,5 +896,11 @@
 "Günün seçkisindeki maçlar başladı. Sonuçları Karne’de.":"Les matchs de la sélection ont commencé. Résultats dans le Bilan.",
 "Yarıda kaldı":"Interrompu",
 "Toplam denk oran {0}":"Cote juste totale {0}",
-"Toplam denk oran":"Cote juste totale"
+"Toplam denk oran":"Cote juste totale",
+"Sistem durumu":"État du système",
+"Uzman kontrolü":"Contrôle expert",
+"Çelişki yok":"Aucune contradiction",
+"Çelişki var":"Contradiction trouvée",
+"Hesaplar birbirinden uzak, güven düşürüldü.":"Les calculs divergent, confiance réduite.",
+"Uzman kontrolü çelişki buldu, güven düşürüldü.":"Le contrôle a trouvé une contradiction, confiance réduite."
 }

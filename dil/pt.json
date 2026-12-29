@@ -896,5 +896,11 @@
 "Günün seçkisindeki maçlar başladı. Sonuçları Karne’de.":"Os jogos da seleção já começaram. Resultados no Histórico.",
 "Yarıda kaldı":"Interrompido",
 "Toplam denk oran {0}":"Odd justa total {0}",
-"Toplam denk oran":"Odd justa total"
+"Toplam denk oran":"Odd justa total",
+"Sistem durumu":"Status do sistema",
+"Uzman kontrolü":"Verificação especializada",
+"Çelişki yok":"Sem contradição",
+"Çelişki var":"Há contradição",
+"Hesaplar birbirinden uzak, güven düşürüldü.":"Os cálculos divergem, confiança reduzida.",
+"Uzman kontrolü çelişki buldu, güven düşürüldü.":"A verificação achou uma contradição, confiança reduzida."
 }

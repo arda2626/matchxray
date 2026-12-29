@@ -896,5 +896,11 @@
 "Günün seçkisindeki maçlar başladı. Sonuçları Karne’de.":"بدأت مباريات اختيارات اليوم. النتائج في السجل.",
 "Yarıda kaldı":"توقفت",
 "Toplam denk oran {0}":"إجمالي السعر العادل {0}",
-"Toplam denk oran":"إجمالي السعر العادل"
+"Toplam denk oran":"إجمالي السعر العادل",
+"Sistem durumu":"حالة النظام",
+"Uzman kontrolü":"فحص الخبير",
+"Çelişki yok":"لا تعارض",
+"Çelişki var":"يوجد تعارض",
+"Hesaplar birbirinden uzak, güven düşürüldü.":"الحسابات متباعدة، خُفّضت الثقة.",
+"Uzman kontrolü çelişki buldu, güven düşürüldü.":"وجد الفحص تعارضًا، خُفّضت الثقة."
 }

@@ -896,5 +896,11 @@
 "Günün seçkisindeki maçlar başladı. Sonuçları Karne’de.":"Die Spiele der Tagesauswahl laufen. Ergebnisse in der Bilanz.",
 "Yarıda kaldı":"Abgebrochen",
 "Toplam denk oran {0}":"Faire Gesamtquote {0}",
-"Toplam denk oran":"Faire Gesamtquote"
+"Toplam denk oran":"Faire Gesamtquote",
+"Sistem durumu":"Systemstatus",
+"Uzman kontrolü":"Expertenprüfung",
+"Çelişki yok":"Kein Widerspruch",
+"Çelişki var":"Widerspruch gefunden",
+"Hesaplar birbirinden uzak, güven düşürüldü.":"Die Berechnungen weichen ab, Vertrauen gesenkt.",
+"Uzman kontrolü çelişki buldu, güven düşürüldü.":"Die Prüfung fand einen Widerspruch, Vertrauen gesenkt."
 }
