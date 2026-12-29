@@ -83,3 +83,11 @@ html body #tl .gsw .gs button{flex:0 0 auto!important;padding-inline:11px!import
 @media(max-width:374px){html:not(.pc) #nav button{font-size:11px!important;letter-spacing:-.02em}.tk_ b{font-size:12.5px}.skt{gap:4px}}
 /* sağdan sola yazılan dilde bilgisayar düzeni soldan sağa kalır, yalnız metin çevrilir */
 html.pc[dir=rtl] #hd{margin-inline:calc(var(--pay) + var(--sag)) calc(var(--pay) + var(--sol))!important}
+
+/* gün şeridi: köşeler kesilmez */
+#tl .gsw{border-radius:0!important;margin:9px 0 14px!important}
+/* alt menüde Canlı: sayı rozeti taşabilir */
+html:not(.pc) #nav .ncn{overflow:visible}html:not(.pc) #nav #cns{top:1px;left:calc(50% + 7px);min-width:17px;height:17px;line-height:17px;font-size:11px;padding:0 4px;box-shadow:0 0 0 2px #071224}
+html:not(.pc) body #nav .ncn[aria-pressed=true] svg{background:none!important;color:var(--m2)!important;box-shadow:none!important}
+html:not(.pc) #tl .kgs{margin:0 -16px!important;padding:12px 16px 14px!important}
+@media(max-width:389px){html:not(.pc) #nav button{font-size:11px!important;padding-inline:0!important}}
