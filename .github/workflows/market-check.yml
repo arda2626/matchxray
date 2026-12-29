@@ -61,6 +61,13 @@ on:
       - 'risk.mjs'
       - 'market-secim.mjs'
       - 'market-secim.test.mjs'
+      - 'sistem-havuzu.mjs'
+      - 'sistem-havuzu.test.mjs'
+      - 'sistem.js'
+      - 'sistem.css'
+      - 'sistem.test.mjs'
+      - 'kontrol.mjs'
+      - 'api/push.js'
       - 'secim-arsiv.mjs'
       - 'secim-arsiv.test.mjs'
       - '.github/workflows/market-check.yml'
@@ -127,12 +134,17 @@ jobs:
           node --check zincir.mjs
           node --check zincir.js
           node --check risk.mjs
+          node --check sistem-havuzu.mjs
+          node --check sistem.js
           node --check market-secim.mjs
           node --check secim-arsiv.mjs
       - name: Validate inline UI scripts
         run: node check-html.mjs
+      # node --check, modül olan api dosyalarındaki yazım hatasını görmüyor; kontrol.mjs onları gerçekten yükler
+      - name: Load API worker modules
+        run: node kontrol.mjs
       - name: Market selector tests
-        run: node --test market-secim.test.mjs secim-arsiv.test.mjs
+        run: node --test market-secim.test.mjs secim-arsiv.test.mjs sistem-havuzu.test.mjs sistem.test.mjs
       - name: Build odds-gated coupons on repository snapshot
         run: |
           node kupon.mjs

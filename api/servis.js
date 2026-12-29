@@ -16,6 +16,7 @@ export const gizli=async t=>hex(await hmac(t,'webhook')).slice(0,40);
 // KISA HAFIZA: aynı açık soru birkaç saniye içinde yeniden gelirse kayıt nesnesi uyandırılmaz (ücretsiz günlük süre sınırı var). Kayıt nesnesi cevap veremezse son bilinen cevap verilir
 const HZ=new Map(),HSN={'/canli':2e3,'/detay':5e3,'/ayrinti':5e3,'/sonuc':2e4,'/grafik':15e3,'/sayi':3e4};
 const kisa=async(y,k,al)=>{const n=Date.now(),b=HZ.get(k);if(b&&n-b.t<HSN[y])return b.v;try{const v=await al();HZ.delete(k);HZ.set(k,{t:n,v});if(HZ.size>150)HZ.delete(HZ.keys().next().value);return v}catch(h){if(b&&n-b.t<9e5)return b.v;throw h}};
+let APZ=0;
 export default{
   async fetch(r,env){try{return await this.cevapla(r,env)}catch(h){const m=String(h?.message||h);console.log('hata '+m);return yaz({hata:'Şu an cevap veremiyorum, birazdan yeniden dene.',neden:/exceeded|limit|free/i.test(m)?m.slice(0,120):'iç hata'},503,r.headers.get('origin'))}},
   async cevapla(r,env){const o=r.headers.get('origin');if(r.method==='OPTIONS')return yaz({},200,o);const u=new URL(r.url);
@@ -32,6 +33,8 @@ export default{
       if(r.method!=='POST')return yaz({hata:'yalnızca POST'},405,o);
       const raw=await r.text();if(raw.length>65536)return yaz({hata:'yük çok büyük'},413,o);
       let payload;try{payload=JSON.parse(raw)}catch(e){return yaz({hata:'geçersiz JSON'},400,o)}
+      // her bildirim kayıt nesnesini uyandırıp günlük ücretsiz hakkı bitiriyordu; örnek olarak beş dakikada bir tanesi saklanır
+      if(Date.now()-APZ<3e5)return yaz({ok:true,received:true},200,o);APZ=Date.now();
       const K=env.KAYIT.get(env.KAYIT.idFromName('ana'));
       const q=await K.fetch('https://k/apisport/webhook',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)});
       const result=await q.json().catch(()=>({}));return yaz(result,q.status,o);
@@ -66,7 +69,7 @@ export default{
     const g=r.method==='POST'?await r.text():'';if(g.length>8192)return yaz({hata:'çok büyük'},413,o);let d=null;if(g)try{d=JSON.parse(g)}catch(e){return yaz({hata:'biçim'},400,o)}
     const K=env.KAYIT.get(env.KAYIT.idFromName('ana'));let y;
     if(u.pathname==='/tg'){if(!env.BOT_TOKEN||!esit(r.headers.get('x-telegram-bot-api-secret-token')||'',await gizli(env.BOT_TOKEN)))return new Response('',{status:403});await K.fetch('https://k/tg',{method:'POST',body:g});return new Response('ok')}
-    if(u.pathname==='/sayi')return yaz(await kisa('/sayi','/sayi',async()=>{const q=await K.fetch('https://k/sayi',{method:'POST',headers:{'content-type':'application/json'},body:'{}'});const data=await q.json().catch(()=>({hata:'Sayaç servisi geçersiz yanıt verdi.'}));if(!q.ok)throw new Error(data.neden||data.hata||'Sayaç veritabanı okunamadı');return data}),200,o)if(u.pathname==='/say'){y=await K.fetch('https://k/say',{method:'POST',body:JSON.stringify({y:u.searchParams.get('y'),n:u.searchParams.get('n')==='1',r:u.searchParams.get('r')})});return yaz(await y.json(),y.status,o)}
+    if(u.pathname==='/sayi')return yaz(await kisa('/sayi','/sayi',async()=>{const q=await K.fetch('https://k/sayi',{method:'POST',headers:{'content-type':'application/json'},body:'{}'});const data=await q.json().catch(()=>({hata:'Sayaç servisi geçersiz yanıt verdi.'}));if(!q.ok)throw new Error(data.neden||data.hata||'Sayaç veritabanı okunamadı');return data}),200,o);if(u.pathname==='/say'){y=await K.fetch('https://k/say',{method:'POST',body:JSON.stringify({y:u.searchParams.get('y'),n:u.searchParams.get('n')==='1',r:u.searchParams.get('r')})});return yaz(await y.json(),y.status,o)}
     // kullanım ölçümü: yalnızca toplam satır sayıları
     if(u.pathname==='/olcum')return yaz(await kisa('/sayi','/olcum',async()=>Object.fromEntries(await Promise.all(['ana','grafik','canli'].map(async a=>[a,await(await env.KAYIT.get(env.KAYIT.idFromName(a)).fetch('https://k/olcum',{method:'POST',body:'{}'})).json()])))),200,o);
     // atak grafiği: herkese açık, kişisel bilgi yok
@@ -105,6 +108,8 @@ export class Kayit{
     const VAR=new Set(ham("SELECT name FROM sqlite_master WHERE type='table'",[]).map(x=>x.name));this.kur=s=>{if(!VAR.has(/^\w+/.exec(s)[0]))ham('CREATE TABLE IF NOT EXISTS '+s,[])};
     for(const s of['push(u TEXT PRIMARY KEY,e TEXT,p TEXT,a TEXT,t INTEGER)','takip(u TEXT,k TEXT,PRIMARY KEY(u,k))','lig(kod TEXT PRIMARY KEY,ad TEXT,kuran TEXT,at INTEGER)','uye(kod TEXT,u TEXT,isim TEXT,at INTEGER,PRIMARY KEY(kod,u))','tahmin(u TEXT,h TEXT,m TEXT,v INTEGER,PRIMARY KEY(u,m))','mac(m TEXT PRIMARY KEY,h TEXT,t INTEGER,p INTEGER,r0 INTEGER,r1 INTEGER)','giden(m TEXT,tur TEXT,PRIMARY KEY(m,tur))','kuyruk(i INTEGER PRIMARY KEY AUTOINCREMENT,u TEXT,x TEXT)','ayar(k TEXT PRIMARY KEY,v TEXT)','gun(g TEXT,k TEXT,n INTEGER,PRIMARY KEY(g,k))','yg(kod TEXT,u TEXT,ad TEXT,at INTEGER,PRIMARY KEY(kod,u))','yp(u TEXT,s TEXT,p TEXT,PRIMARY KEY(u,s))','skor(m TEXT PRIMARY KEY,a INTEGER,b INTEGER,t INTEGER)','golsuz(u TEXT PRIMARY KEY)','sessiz(u TEXT PRIMARY KEY)','kupon(u TEXT,i TEXT,ad TEXT,l TEXT,b INTEGER,PRIMARY KEY(u,i))','bitti(m TEXT PRIMARY KEY,a INTEGER,b INTEGER,t INTEGER)','grf(m TEXT,d INTEGER,a INTEGER,b INTEGER,c INTEGER,e INTEGER,PRIMARY KEY(m,d))','grv(m TEXT,d INTEGER,a INTEGER,b INTEGER,c INTEGER,e INTEGER,PRIMARY KEY(m,d)) WITHOUT ROWID','grk(m TEXT,d INTEGER,a INTEGER,b INTEGER,c INTEGER,e INTEGER,PRIMARY KEY(m,d))','bil(m TEXT PRIMARY KEY,v TEXT,t INTEGER)','grm(m TEXT PRIMARY KEY,t INTEGER,z INTEGER,n INTEGER)','bt(m TEXT PRIMARY KEY,a INTEGER,b INTEGER,x INTEGER,y INTEGER,k INTEGER,t INTEGER,n INTEGER,s TEXT)','krt(m TEXT PRIMARY KEY,a INTEGER,b INTEGER,x INTEGER,y INTEGER,t INTEGER)','grp(id INTEGER PRIMARY KEY,s INTEGER,son TEXT)','hcn(m TEXT PRIMARY KEY,a INTEGER,b INTEGER,d TEXT,c INTEGER,o TEXT,t INTEGER)','livearsiv(m TEXT NOT NULL,lg TEXT NOT NULL,s TEXT NOT NULL,d INTEGER NOT NULL,h INTEGER NOT NULL,a INTEGER NOT NULL,p0 REAL NOT NULL,p1 REAL NOT NULL,p2 REAL NOT NULL,r INTEGER,at INTEGER NOT NULL,PRIMARY KEY(m,d))','apisport_hook(id TEXT PRIMARY KEY,payload TEXT NOT NULL,at INTEGER NOT NULL)'])this.kur(s)}
   // günlük okunan ve yazılan satır toplamı
+  // günde bir kez doğru döner
+  gunde(k){const g=new Date().toISOString().slice(0,10);if(this.ayar(k)===g)return false;this.ayar(k,g);return true}
   olc(){const S=this.SY,a=S.ok-(S.o0||0),b=S.yz-(S.y0||0);if(a<300&&b<20)return;try{const g=new Date().toISOString().slice(0,10),[h,x,z]=String(this.ayar('olc')||'').split(':'),k=h===g;S.o0=S.ok;S.y0=S.yz;this.ayar('olc',`${g}:${(k?+x:0)+a}:${(k?+z:0)+b+1}`)}catch(h){}}
   async fetch(r){const c=await this.fetch_(r);this.olc();return c}
   async fetch_(r){const y=new URL(r.url).pathname,x=JSON.parse(await r.text()||'{}'),C=(o,s=200)=>new Response(JSON.stringify(o),{status:s});
@@ -120,8 +125,8 @@ export class Kayit{
     }if(y==='/apisport/webhook'){
       const raw=JSON.stringify(x),id=hex(await crypto.subtle.digest('SHA-256',te.encode(raw))),now=Date.now();
       this.q('INSERT OR REPLACE INTO apisport_hook(id,payload,at) VALUES(?,?,?)',id,raw,now);
-      this.q('DELETE FROM apisport_hook WHERE at<?',now-7*864e5);
-      this.q('DELETE FROM apisport_hook WHERE id NOT IN (SELECT id FROM apisport_hook ORDER BY at DESC LIMIT 5000)');
+      // silme bütün tabloyu okur: günde bir kez
+      if(this.gunde('apS')){this.q('DELETE FROM apisport_hook WHERE at<?',now-7*864e5);this.q('DELETE FROM apisport_hook WHERE id NOT IN (SELECT id FROM apisport_hook ORDER BY at DESC LIMIT 5000)')}
       return C({ok:true,received:true,id});
     }if(y==='/livearchive'){
       const id=String(x.m||''),lg=String(x.lg||''),sp=String(x.s||'fut'),now=Date.now();
@@ -130,9 +135,11 @@ export class Kayit{
       const d=Math.round(+x.d),h=+x.h,a=+x.a,p=x.p;
       if(!Number.isFinite(d)||d<1||d>120||!Number.isInteger(h)||!Number.isInteger(a)||h<0||a<0||h>20||a>20||!Array.isArray(p)||p.length!==3||!p.every(v=>Number.isFinite(v)&&v>=0&&v<=1)||Math.abs(p.reduce((u,v)=>u+v,0)-1)>.02)return C({hata:'veri'},400);
       const bucket=Math.floor(d/5)*5;
-      this.q('INSERT INTO livearsiv(m,lg,s,d,h,a,p0,p1,p2,r,at) VALUES(?,?,?,?,?,?,?,?,?,NULL,?) ON CONFLICT(m,d) DO UPDATE SET h=excluded.h,a=excluded.a,p0=excluded.p0,p1=excluded.p1,p2=excluded.p2,at=excluded.at',id,lg,sp,bucket,h,a,p[0],p[1],p[2],now);
-      this.q('DELETE FROM livearsiv WHERE at<?',now-45*864e5);
-      const rows=this.q('SELECT m,r,p0,p1,p2 FROM livearsiv WHERE lg=? AND s=? AND r IS NOT NULL AND ABS(d-?)<=8 AND ABS(h-?)<=1 AND ABS(a-?)<=1 AND ABS(p0-?)<=0.22 AND ABS(p1-?)<=0.22 AND ABS(p2-?)<=0.22 ORDER BY at DESC LIMIT 800',lg,sp,bucket,h,a,p[0],p[1],p[2]);
+      if(!this.laI){this.laI=1;this.q('CREATE INDEX IF NOT EXISTS livearsiv_l ON livearsiv(lg,d)')}
+      const es=this.q('SELECT h,a FROM livearsiv WHERE m=? AND d=?',id,bucket)[0];
+      if(!es||es.h!==h||es.a!==a)this.q('INSERT INTO livearsiv(m,lg,s,d,h,a,p0,p1,p2,r,at) VALUES(?,?,?,?,?,?,?,?,?,NULL,?) ON CONFLICT(m,d) DO UPDATE SET h=excluded.h,a=excluded.a,p0=excluded.p0,p1=excluded.p1,p2=excluded.p2,at=excluded.at',id,lg,sp,bucket,h,a,p[0],p[1],p[2],now);
+      if(this.gunde('laS'))this.q('DELETE FROM livearsiv WHERE at<?',now-45*864e5);
+      const rows=this.q('SELECT m,r,p0,p1,p2 FROM livearsiv WHERE lg=? AND s=? AND r IS NOT NULL AND d BETWEEN ? AND ? AND ABS(h-?)<=1 AND ABS(a-?)<=1 AND ABS(p0-?)<=0.22 AND ABS(p1-?)<=0.22 AND ABS(p2-?)<=0.22 ORDER BY at DESC LIMIT 800',lg,sp,bucket-8,bucket+8,h,a,p[0],p[1],p[2]);
       const seen=new Set,counts=[0,0,0];let n=0;for(const z of rows){if(seen.has(z.m))continue;seen.add(z.m);if(z.r>=0&&z.r<=2){counts[z.r]++;n++}}
       return C({n,p:n?counts.map(v=>v/n):null,updated:now});
     }if(y==='/olcum'){const[g,a,b]=String(this.ayar('olc')||'').split(':');return C({...this.SY,gun:g,gok:+a||0,gyz:+b||0})}if(y==='/canli')return C(await(this.cn??=new Canli(this)).cevap(x.t,x.is,x.i,x.x));if(y==='/detay')return C(await(this.cn??=new Canli(this)).detay(String(x.m)));if(y==='/ayrinti'){const{_z,...v}=await(this.cn??=new Canli(this)).ayrinti(String(x.m));return C(v)}if(y==='/ask'){(this.cn??=new Canli(this)).anahtar(x.k);return C({})}if(y==='/tg'){await this.tg(x);return C({})}if(y==='/saat'){this.iz=null;await this.saat();return C({iz:this.iz?1:0})}if(y==='/haber'){const h=this.iz;if(!h){await this.saat();return C({iz:this.iz?1:0})}if(h){await this.haber(h.V,h.L,h.koy,h.gitti,h.sim);await this.kuyrukYolla()}return C({iz:h?1:0})}if(y==='/gek'){this.bell();const d=await this.gsaat()?1:0;this.bellYaz();return C({d})}if(y==='/gsaat'){this.bell();const d=await this.gsaat()?1:0;await this.sonuclar();await this.voleybol().catch(h=>console.log('voleybol '+h));await this.kucukCanli().catch(()=>{});this.bellYaz();return C({d})}
