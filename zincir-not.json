@@ -1,9 +1,5 @@
 {
-"sc-CELMOT":{"k":"d0","o":"uygun","n":"McGregor şüpheli, Baur, Johnston ve Osmand yok. Celtic son maçında Aberdeen'i 3-0 yendi; Motherwell, Celtic'le son 39 maçının birini kazandı.","kaynak":["thefalse9.com"],"at":1798289027967},
-"sc-KILRAN":{"k":"d2","o":"uygun","n":"Lider Rangers 19 maçtır yenilmiyor, rakibi Kilmarnock son sırada. Rangers'ın eksikleri uzun süredir oynamayan isimler.","kaynak":["rangersnews.uk","sportskeeda.com"],"at":1798215916170},
-"be-BRUCHA":{"k":"d0","o":"uygun","n":"Club Brugge'de tek eksik var, evinde güçlü. Charleroi son dört lig maçında kazanamadı.","kaynak":["bet-experts.nl","lokaalnieuws.online"],"at":1798215916170},
 "be-STAUSG":{"k":"d2","o":"uygun","n":"Union bu sezon ligde yenilmedi, yedi deplasmanın yedisini kazandı. Standard'ın savunması ve hücumu eksik.","kaynak":["pensebet.com","fotmob.com"],"at":1798215916170},
-"HULLFC":{"k":"d2","o":"riskli","n":"Hull lige döndüğünden beri evinde yenilmedi, Liverpool'da Araujo cezalı, Van Dijk şüpheli.","kaynak":["liverpoolfc.com","express-gazette.com"],"at":1798215916170},
 "sc-HEAHIB":{"k":"o1","o":"uygun","n":"Hearts bu sezon her lig maçında gol attı ve 50 golle ligin en golcü takımı. Hibernian son 12 maçının 10'unda gol buldu.","kaynak":["sportsmole.co.uk","squawka.com","aol.ca"],"at":1798357385165},
 "COVCFC":{"k":"o1","o":"uygun","n":"Coventry evindeki sekiz lig maçında 12 gol attı, 17 gol yedi. Chelsea'de Colwill cezalı, James ve Hato yok; Palmer'ın oynaması bekleniyor.","kaynak":["aol.co.uk","thefalse9.com"],"at":1798375395481},
 "CRYARS":{"k":"o1","o":"uygun","n":"Palace 16 lig maçında 38 gol yedi ve kadrosunda çok eksik var. Arsenal son altı lig maçının hepsinde gol yedi. Mateta ve Saka yok.","kaynak":["espn.com","cpfc.co.uk","sportsmole.co.uk"],"at":1798375395481},
@@ -14,5 +10,10 @@
 "pt-STCEST":{"k":"d0","o":"riskli","n":"Santa Clara evindeki son üç lig maçını kazanamadı. Estrela, iki takımın son üç maçında yenilmedi.","kaynak":["diadejogo.pt"],"at":1798357385165},
 "pt-GILARO":{"k":"d0","o":"riskli","n":"Arouca, Gil Vicente'ye karşı son 19 maçta yenilmedi. Gil Vicente evindeki son altı lig maçının yalnızca birini kazandı.","kaynak":["sportsmole.co.uk"],"at":1798357385165},
 "pt-PORNAC":{"k":"0","o":"uygun","n":"Lider Porto bu sezon ligde evinde yenilmedi. Gimenez'in durumu belirsiz. Nacional ise son altı maçının hepsinde en az iki gol attı.","kaynak":["futebol365.pt","diadejogo.pt"],"at":1798375395481},
-"nf-DETNYG":{"k":"0","o":"riskli","n":"Lions'ta Miller ve Harper yok, St. Brown'ın oynaması belirsiz. Giants grup birinciliği için oynuyor.","kaynak":["sports.yahoo.com","bigblueinteractive.com"],"at":1798375395481}
+"nf-DETNYG":{"k":"0","o":"riskli","n":"Lions'ta Miller ve Harper yok, St. Brown'ın oynaması belirsiz. Giants grup birinciliği için oynuyor.","kaynak":["sports.yahoo.com","bigblueinteractive.com"],"at":1798375395481},
+"COVBRE":{"k":"o1","o":"uygun","n":"Coventry'nin son beş maçının hepsinde en az iki gol vardı, savunması ligin en çok gol yiyenlerinden. Brentford'da kaleci Kelleher dönüyor.","kaynak":["squawka.com","footballdream.in"],"at":1798573454049},
+"CRYBOU":{"k":"o1","o":"uygun","n":"Palace 38 golle ligin en çok gol yiyen takımı. Bournemouth'ta bir savunmacı cezalı.","kaynak":["footballdream.in","sportsmole.co.uk"],"at":1798573454049},
+"AVLLFC":{"k":"o1","o":"riskli","n":"Liverpool'da Ekitike yok, Gakpo ve Barcola şüpheli. Van Dijk'ın da oynaması zor.","kaynak":["britbrief.co.uk","squawka.com"],"at":1798573454049},
+"nb-INDLAC":{"k":"0","o":"riskli","n":"Pacers'ta Haliburton yok. Eksikler çok, maç günü kadrosu net değil.","kaynak":["nba.com","roundtable.io"],"at":1798573454049},
+"IPSCFC":{"k":"o1","o":"uygun","n":"Chelsea'nin son beş maçının hepsinde en az iki gol vardı. Ipswich bu sezon 35 gol yedi, son dört maçında kazanamadı.","kaynak":["squawka.com","ontourfootball.com"],"at":1798573478781}
 }
