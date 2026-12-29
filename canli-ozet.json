@@ -1,10 +1,46 @@
 {
- "at": "2026-12-29T18:44:00.718Z",
- "n": 0,
- "bekleyen": 5,
+ "at": "2026-12-29T19:08:14.444Z",
+ "n": 1,
+ "bekleyen": 11,
  "sonucsuz": 0,
- "ana": null,
- "alternatif": null,
- "dilim": {},
- "piyasa": {}
+ "ana": {
+  "n": 1,
+  "tuttu": 1,
+  "beklenen": 66.6,
+  "gercek": 100
+ },
+ "alternatif": {
+  "n": 1,
+  "tuttu": 1,
+  "beklenen": 55.7,
+  "gercek": 100
+ },
+ "dilim": {
+  "50-60": {
+   "n": 1,
+   "tuttu": 1,
+   "beklenen": 55.7,
+   "gercek": 100
+  },
+  "60-70": {
+   "n": 1,
+   "tuttu": 1,
+   "beklenen": 66.6,
+   "gercek": 100
+  }
+ },
+ "piyasa": {
+  "Maç sonucu": {
+   "n": 1,
+   "tuttu": 1,
+   "beklenen": 55.7,
+   "gercek": 100
+  },
+  "Handikap": {
+   "n": 1,
+   "tuttu": 1,
+   "beklenen": 66.6,
+   "gercek": 100
+  }
+ }
 }
