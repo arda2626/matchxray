@@ -62,5 +62,7 @@
 {"i":"by-1M81GD","s":"bas","lg":"by","z":1798586646824,"d":6,"sk":[29,15],"t":["Rutgers Scarlet Knights","Delaware State Hornets"],"o":[["Rutgers Scarlet Knights -3,5 handikap",0.9451,"handikap",null]]},
 {"i":"by-1H61ND","s":"bas","lg":"by","z":1798586646824,"d":6,"sk":[11,12],"t":["Florida State","Syracuse"],"o":[["Syracuse +3,5 handikap",0.6578,"handikap",null],["Syracuse kazanır",0.5554,"sonuc",null]]},
 {"i":"by-1MS1MT","s":"bas","lg":"by","z":1798586646824,"d":6,"sk":[23,19],"t":["South Carolina Gamecocks","South Carolina State Bu."],"o":[["South Carolina Gamecocks -3,5 handikap",0.8066,"handikap",null]]},
-{"i":"by-5S1IZ","s":"bas","lg":"by","z":1798586646824,"d":6,"sk":[15,13],"t":["Brown Bears","Maine Black Bears"],"o":[["Brown Bears -2,5 handikap",0.7261,"handikap",null]]}
+{"i":"by-5S1IZ","s":"bas","lg":"by","z":1798586646824,"d":6,"sk":[15,13],"t":["Brown Bears","Maine Black Bears"],"o":[["Brown Bears -2,5 handikap",0.7261,"handikap",null]]},
+{"i":"gl-RCITYSXF-1229","s":"bas","lg":"gl","z":1798587290465,"d":12,"sk":[43,42],"t":["Rip City Remix","Skyforce"],"o":[["Rip City Remix toplam 160,5 sayı alt",0.6816,"takim",null],["Rip City Remix +2,5 handikap",0.5194,"handikap",null]]},
+{"i":"by-1J51LZ","s":"bas","lg":"by","z":1798587290465,"d":6,"sk":[2,0],"t":["Maryland Terrapins","Radford"],"o":[["Maryland Terrapins +0,5 handikap",0.7125,"handikap",null]]}
 ]
