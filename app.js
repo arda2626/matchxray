@@ -686,7 +686,7 @@ window.CNTAH=m=>{const L=lv(m)&&CN[m.id];if(!L||m.az||L.min==null&&!['ten','vol'
 const sev=(p,c)=>p>=(c?.85:.75)?'s3':p>=(c?.65:.5)?'s2':p>=.25?'s1':'s0',
   // canlı kartta gösterilecek tahmin: {t,p,alt:{t,p}} ya da null (hiç gösterme). Seçim kuralı burada değil, window.CNTAH'ta; tanımlı değilse bugünkü mantık aynen çalışır
   cnTah=(m,p)=>{if(window.CNTAH)return window.CNTAH(m);const t=Math.max(...p),i=p.indexOf(t);return{t:lab(m,i)+(i===1&&!m.w2?'':' kazanır'),p:t/100}},
-  xrS=(m,p)=>{const o=cnTah(m,p);if(!o)return'';const k=o.alt&&[m.h,m.a].map(x=>T[x][0]+' ').find(x=>o.t.startsWith(x)&&o.alt.t.startsWith(x)&&!/handikap/.test(o.alt.t));return`<div class="xr ${sev(o.p,1)}"><b><i>xRay</i>${o.t}</b><span class="yz">%${y9(o.p)}</span>${o.alt?`<p class="xa"><small>Alternatif tahmin:</small> ${k?o.alt.t.slice(k.length):o.alt.t} <span>%${y9(o.alt.p)}</span></p>`:''}</div>`},
+  xrS=(m,p)=>{const o=cnTah(m,p);if(!o)return'';return`<div class="xr ${sev(o.p,1)}"><b><i>xRay</i>${o.t}</b><span class="yz">%${y9(o.p)}</span>${o.alt?`<p class="xa"><small>Alternatif tahmin:</small> ${o.alt.t} <span>%${y9(o.alt.p)}</span></p>`:''}</div>`},
   // dar süre sütunu: "3. çeyrek, 7 dk kaldı" dört satıra bölünmesin
   dKis=d=>{const x=/^(\d)\. (çeyrek|periyot),? (.+)$/.exec(d);return x?`${x[1]}.${x[2]==='çeyrek'?'Ç':'P'}<small>${x[3]}</small>`:d};
 function card(m,ld,ek=''){const L=lv(m)?CN[m.id]:null,p=r3(lps(m)),R=rz(m.id)||L?.s||CN[m.id]?.st==='post'&&CN[m.id].s,t=Math.max(...p),o=fin(m);
