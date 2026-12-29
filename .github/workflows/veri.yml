@@ -8,6 +8,7 @@ on:
       - 'ihtimal.mjs'
       - 'hesap.mjs'
       - 'kupon.mjs'
+      - 'sistem-havuzu.mjs'
       - 'paylas.mjs'
       - 'secki.mjs'
       - 'secki.js'

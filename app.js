@@ -677,7 +677,7 @@ const karL=l=>M.filter(m=>(m.lg===l||m.s===l)&&!started(m)&&!rz(m.id)).map(m=>['
 // her ligden kaç maç; eski kayıtlarda spor adı varsa o sporun en yakın güçlü maçlarının liglerine çevrilir
 const karN=()=>{const q=saved.kar?.n||{fut:2,bas:1},o={};for(const[k,n]of Object.entries(q)){if(LG[k]){o[k]=(o[k]||0)+n;continue}const z=Date.now()+10*864e5;for(const x of karL(k).filter(x=>+M.find(m=>m.id===x.id).t<z).slice(0,n)){const l=M.find(m=>m.id===x.id).lg;o[l]=(o[l]||0)+1}}return o};
 // günün tahminleri kupon.json'dan gelir: her sabah yenilenir, gün içinde değişmez. kd: seçili gün, kc_: seçili kart
-let KG=null,kgY=0,kac_='',kd='';const ackK=(c,l)=>!!saved[kid(c,l)];const kpg=t=>new Date(+t).toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'}),kgAl=()=>{if(kgY)return;kgY=1;fetch('kupon.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{KG=j.G||{};KIY=j.IY||{}}).catch(()=>{KG={}}).finally(()=>{klKat();if(view==='tara'){if(lg==='kup')drawTara()}else if(view==='karne')drawKarne()})},
+let KG=null,KSYS={},kgY=0,kac_='',kd='';const ackK=(c,l)=>!!saved[kid(c,l)];const kpg=t=>new Date(+t).toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'}),kgAl=()=>{if(kgY)return;kgY=1;fetch('kupon.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{KG=j.G||{};KIY=j.IY||{};KSYS=j.SYS||{}}).catch(()=>{KG={};KSYS={}}).finally(()=>{klKat();if(view==='tara'){if(lg==='kup')drawTara()}else if(view==='karne')drawKarne()})},
   kmv=id=>M.find(m=>m.id===id),kvar=l=>l.length>0&&l.every(o=>kmv(o.id)),kbas=l=>l.some(o=>started(kmv(o.id))||rz(o.id)),kbs=l=>l.some(o=>rz(o.id)||started(kmv(o.id))&&!gec(kmv(o.id))),
   kgunl=()=>[...new Set([...Object.keys(KG||{}).filter(g=>g>=kpg(Date.now())&&KG[g].some(x=>kvar(x.l)&&(g===kpg(Date.now())||!x.l.every(o=>started(kmv(o.id)))))),...(window.SECKI?.gunler()||[]).filter(g=>g>=kpg(Date.now()))])].sort(),skC=()=>({now:Date.now(),mac:kmv,shirt,LG,kanal:KANAL}),skG=()=>{if(view==='tara'&&lg==='kup'){const y=scrollY;drawTara();scrollTo(0,y)}};
 function kupon(c){if(c==='kar')return Object.entries(karN()).flatMap(([k,n])=>karL(k).slice(0,n)).sort((p,q)=>q.p-p.p);const l=KG?.[kd]?.find(x=>x.c===c)?.l||[];return kvar(l)?l:[]}
@@ -692,30 +692,23 @@ let sistemSecimleri=new Set(),sistemGun='';
 function sistemD(){
   const gun=kd||kpg(Date.now());
   if(!KG){kgAl();return '<div class="sys-empty">Günün tahminleri yükleniyor…</div>'}
-  const havuz=new Map;
-  for(const b of (KG[gun]||[]))for(const o of (b.l||[])){
-    const m=kmv(o.id);
-    if(!m||started(m)||rz(m.id)||!Number.isFinite(o.p)||o.p<.52)continue;
-    const once=havuz.get(o.id);
-    if(!once||o.p>once.p)havuz.set(o.id,o);
-  }
-  const tum=[...havuz.values()].sort((a,b)=>b.p-a.p).slice(0,8);
+  const tum=(KSYS[gun]||[]).filter(o=>{const m=kmv(o.id);return m&&!started(m)&&!rz(m.id)&&Number.isFinite(o.p)&&o.p>0&&o.p<1;}).slice(0,12);
   if(sistemGun!==gun){sistemGun=gun;sistemSecimleri=new Set(tum.map(x=>x.id))}
   const secili=tum.filter(x=>sistemSecimleri.has(x.id));
   const comb=(arr,k)=>{const out=[];const go=(at,cur)=>{if(cur.length===k){out.push(cur.slice());return}for(let n=at;n<=arr.length-(k-cur.length);n++){cur.push(arr[n]);go(n+1,cur);cur.pop()}};go(0,[]);return out};
   const chance=(arr,k)=>{let dp=Array(arr.length+1).fill(0);dp[0]=1;let n=0;for(const p of arr){n++;for(let j=n;j>=0;j--)dp[j]=(dp[j]||0)*(1-p)+(j?dp[j-1]*p:0)}return dp.slice(k).reduce((x,y)=>x+y,0)};
   const pct=x=>'%'+Math.round(x*100), fmt=x=>x.toFixed(2);
-  const pickName=o=>{const m=kmv(o.id);return m?'<b>'+esc(T[m.h]?.[0]||'')+' – '+esc(T[m.a]?.[0]||'')+'</b><small>'+esc(legT(m,o.k))+' · '+dt(m.t,{day:'numeric',month:'short'})+' '+hr(m)+'</small>':''};
-  let out='<div class="sys-wrap"><header class="sys-head"><div><span class="sys-kicker">MATCHXRAY · AKILLI KUPON</span><h2>Günün sistem kuponları</h2><p>Yalnızca bugünün hazır tahminlerinden, maç başına tek seçim.</p></div><span class="sys-count">'+secili.length+' / '+tum.length+'</span></header>';
+  const pickName=o=>{const m=kmv(o.id);return m?'<b>'+esc(T[m.h]?.[0]||'')+' – '+esc(T[m.a]?.[0]||'')+'</b><small>'+esc(o.ad||legT(m,o.k))+' · '+dt(m.t,{day:'numeric',month:'short'})+' '+hr(m)+'</small>':''};
+  let out='<div class="sys-wrap"><header class="sys-head"><div><span class="sys-kicker">MATCHXRAY · AKILLI KUPON</span><h2>Günün sistem kuponları</h2><p>Yalnızca özel marketlerden; maç başına tek seçim.</p></div><span class="sys-count">'+secili.length+' / '+tum.length+'</span></header>';
   if(!tum.length)return out+'<div class="sys-empty"><b>Bugün yeterli kaliteli seçim bulunamadı.</b><span>Kupon doldurmak için zayıf tahmin eklemiyoruz. Yeni seçim oluşursa burada görünecek.</span></div></div>';
-  out+='<section class="sys-pool"><div class="sys-section-title"><b>Seçim havuzu</b><span>Model olasılığı en az %52</span></div>'+tum.map(o=>'<div class="sys-pick"><div>'+pickName(o)+'</div><strong>'+pct(o.p)+'</strong><button type="button" data-sys-pick="'+esc(o.id)+'">'+(sistemSecimleri.has(o.id)?'Seçildi':'Ekle')+'</button></div>').join('')+'</section>';
+  out+='<section class="sys-pool"><div class="sys-section-title"><b>Seçim havuzu</b><span>Özel marketler · model olasılığı</span></div>'+tum.map(o=>'<div class="sys-pick"><div>'+pickName(o)+'</div><strong>'+pct(o.p)+'</strong><button type="button" data-sys-pick="'+esc(o.id)+'">'+(sistemSecimleri.has(o.id)?'Seçildi':'Ekle')+'</button></div>').join('')+'</section>';
   if(!secili.length)return out+'<div class="sys-empty">Kupon oluşturmak için en az bir seçim ekle.</div></div>';
   if(secili.length===1){const o=secili[0];out+='<section class="sys-ticket"><div class="sys-ticket-top"><b>Günün tekli seçimi</b><span>Tekli</span></div><div class="sys-column">'+pickName(o)+'</div><div class="sys-metrics"><span>Model olasılığı <b>'+pct(o.p)+'</b></span><span>Model denk oranı <b>'+fmt(1/o.p)+'</b></span></div></section></div>';return out}
   const ks=secili.length===2?[2]:[2,3,4,5,6].filter(k=>k<=secili.length);
   for(const k of ks){
     const cols=comb(secili,k).map(l=>({l,p:l.reduce((v,o)=>v*o.p,1)})).sort((a,b)=>b.p-a.p);
     const hit=chance(secili.map(x=>x.p),k);
-    out+='<section class="sys-ticket"><div class="sys-ticket-top"><b>Sistem '+k+'/'+secili.length+'</b><span>'+cols.length+' kolon</span></div><div class="sys-metrics"><span>En az bir kolonun tutma ihtimali <b>'+pct(hit)+'</b></span><span>Kolon başı model olasılığı değişir</span></div><div class="sys-columns">'+cols.slice(0,3).map((c,n)=>'<article class="sys-column"><div class="sys-column-head"><b>Öne çıkan kolon '+(n+1)+'</b><strong>'+pct(c.p)+'</strong></div>'+c.l.map(pickName).join('')+'<small>Model denk oranı: '+fmt(1/c.p)+'</small></article>').join('')+'</div>'+(cols.length>3?'<details class="sys-more"><summary>'+ (cols.length-3)+' diğer kolonu göster</summary>'+cols.slice(3).map((c,n)=>'<article class="sys-mini"><b>Kolon '+(n+4)+'</b><span>'+c.l.map(o=>esc(T[kmv(o.id)?.h]?.[0]||'')+'–'+esc(T[kmv(o.id)?.a]?.[0]||'')+' '+esc(legT(kmv(o.id),o.k))).join(' + ')+'</span><strong>'+pct(c.p)+'</strong></article>').join('')+'</details>':'')+'</section>';
+    out+='<section class="sys-ticket"><div class="sys-ticket-top"><b>Sistem '+k+'/'+secili.length+'</b><span>'+cols.length+' kolon</span></div><div class="sys-metrics"><span>En az bir kolonun tutma ihtimali <b>'+pct(hit)+'</b></span><span>Kolon başı model olasılığı değişir</span></div><div class="sys-columns">'+cols.slice(0,3).map((c,n)=>'<article class="sys-column"><div class="sys-column-head"><b>Öne çıkan kolon '+(n+1)+'</b><strong>'+pct(c.p)+'</strong></div>'+c.l.map(pickName).join('')+'<small>Model denk oranı: '+fmt(1/c.p)+'</small></article>').join('')+'</div>'+(cols.length>3?'<details class="sys-more"><summary>'+ (cols.length-3)+' diğer kolonu göster</summary>'+cols.slice(3).map((c,n)=>'<article class="sys-mini"><b>Kolon '+(n+4)+'</b><span>'+c.l.map(o=>esc(T[kmv(o.id)?.h]?.[0]||'')+'–'+esc(T[kmv(o.id)?.a]?.[0]||'')+' '+esc(o.ad||legT(kmv(o.id),o.k))).join(' + ')+'</span><strong>'+pct(c.p)+'</strong></article>').join('')+'</details>':'')+'</section>';
   }
   out+='<p class="sys-note">Olasılıklar MatchXray model tahminlerinin çarpımından hesaplanan yaklaşık değerlerdir; seçimlerin bağımsız olduğu varsayılır. Gösterilen denk oran gerçek bahis oranı değildir. Bu ekran kesin sonuç veya bahis tavsiyesi sunmaz.</p></div>';
   return out;

@@ -61,6 +61,8 @@ on:
       - 'risk.mjs'
       - 'market-secim.mjs'
       - 'market-secim.test.mjs'
+      - 'sistem-havuzu.mjs'
+      - 'sistem-havuzu.test.mjs'
       - 'secim-arsiv.mjs'
       - 'secim-arsiv.test.mjs'
       - '.github/workflows/market-check.yml'
@@ -127,12 +129,13 @@ jobs:
           node --check zincir.mjs
           node --check zincir.js
           node --check risk.mjs
+          node --check sistem-havuzu.mjs
           node --check market-secim.mjs
           node --check secim-arsiv.mjs
       - name: Validate inline UI scripts
         run: node check-html.mjs
       - name: Market selector tests
-        run: node --test market-secim.test.mjs secim-arsiv.test.mjs
+        run: node --test market-secim.test.mjs secim-arsiv.test.mjs sistem-havuzu.test.mjs
       - name: Build odds-gated coupons on repository snapshot
         run: |
           node kupon.mjs
