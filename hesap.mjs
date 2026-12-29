@@ -24,3 +24,9 @@ export const ihtimal=(m,k)=>k==='i3'?Math.exp(-(m.l[0]+m.l[1])*.45):k==='i2'?1-i
 // 18.144 futbol maçlık denemede eski seçim %70, bu seçim %80 tuttu. Basketbol, voleybol gibi sporlarda kazananı yazar
 export const TBN={0:.43,2:.3,d0:.7,d2:.57,ust:.52,a2:.48,kg:.52,o1:.76,a3:.71},tekSec=m=>{const L=(m.s==='fut'?Object.keys(TBN):['0','2']).map(k=>({k,p:ihtimal(m,k)})).sort((a,b)=>b.p-a.p);if(m.s!=='fut')return L[0];return L.filter(o=>o.p>=.75&&o.p<=.95).sort((a,b)=>(b.p-TBN[b.k])-(a.p-TBN[a.k]))[0]||L.find(o=>o.p<=.95)};
 export const tuttu=(r,k)=>/^[HA][+-]\d/.test(k)?(k[0]==='H'?r[0]-r[1]+ +k.slice(1):r[1]-r[0]+ +k.slice(1))>0:/^[UA]\d/.test(k)?(r[0]+r[1]>+k.slice(1))===(k[0]==='U'):/^d/.test(k)?(k==='d0'?r[0]>=r[1]:r[1]>=r[0]):/^[oa]\d/.test(k)?(r[0]+r[1]>+k[1])===(k[0]==='o'):k==='ust'?r[0]+r[1]>2:k==='kg'?r[0]>0&&r[1]>0:+k===(r[0]>r[1]?0:r[0]===r[1]?1:2);
+// ORTAK SKOR DAĞILIMI (app.js oda ile aynı): futbolda bütün marketler tek skor tablosundan okunur; maç sonucu, 1,5 / 2,5 / 3,5 gol ve karşılıklı gol yüzdeleriyle aynı anda uyuşur. Dönen: [[ev, dep, olasılık]]
+export function ortak(m){const o1=ihtimal(m,'o1'),o2=ihtimal(m,'ust'),o3=1-ihtimal(m,'a3'),kg=m.d.both,x=poi(m.l[0]),y=poi(m.l[1]),s=[];x.forEach((q,h)=>y.forEach((w,a)=>s.push([h,a,q*w])));
+  const g=[o1>=o2&&o2>=o3?[t=>Math.max(0,Math.min(3,t[0]+t[1]-1)),[1-o1,o1-o2,o2-o3,o3]]:[t=>t[0]+t[1]>2?1:0,[1-o2,o2]],[t=>t[0]&&t[1]?1:0,[1-kg,kg]],[t=>t[0]>t[1]?0:t[0]===t[1]?1:2,m.p.map(v=>v/100)]];
+  for(let n=0;n<40;n++)for(const[f,hd]of g){const T=hd.map(()=>0);for(const t of s)T[f(t)]+=t[2];for(const t of s){const k=f(t);t[2]*=T[k]?Math.max(1e-6,hd[k])/T[k]:0}}
+  const top=s.reduce((v,t)=>v+t[2],0);for(const t of s)t[2]/=top;return s.sort((q,w)=>w[2]-q[2])}
+export const ortakP=(m,f)=>ortak(m).reduce((v,[h,a,q])=>v+(f(h,a)?q:0),0);
