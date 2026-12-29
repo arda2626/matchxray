@@ -3,12 +3,13 @@
 İki ana eksen: canlı tahmin mantığı ve modern arayüz. Her değişiklik bunların üzerine kurulur, birini düzeltirken öbürünü bozmaz.
 
 ## Canlı tahmin
-Kod: `index.html` içinde `CNK`, `cnPiy`, `window.CNTAH`.
-- Çok eminse taraf yazılır: "kazanır" en az %85, "yenilmez" en az %90. Varsa yanına ikinci piyasa eklenir.
-- Emin değilse alternatif piyasa: ilk yarı, gol alt/üst, karşılıklı gol, handikap, toplam sayı (en az %72).
-- Yeterli güven yoksa tahmin gösterilmez. Zorlama tahmin yok, sürekli aynı kalıp yok.
-- Handikap ve toplam sayı çizgisi her sporda canlı skora göre kayar, beklenen sonuca yakın kalır (basketbol 5, NFL 3,5 sayı, hokey 1, futbol 1,5 gol). Bahis sitelerinin canlıda açmayacağı çizgi yazılmaz.
+Kod: `app.js` içinde `canliSecenek` (seçim), `window.CNTAH` (karta giden iki tahmin), `cizG`/`cizS` (açık canlı çizgi). `CNK` ve `cnPiy` eski kuraldır, kullanılmıyor.
+- Adaylar modelden gelir, yüzdesi %35 ile %95 arasında olanlar yarışır. %72'ye en yakın olan öne geçer; her piyasa türünden en çok bir tahmin alınır, kartta ilk ikisi görünür. Bu kural kullanıcının tercihidir, eski eşiklere (%72, %85, %90) geri çevrilmez.
+- Futbolda canlı istatistik (şut, isabet, korner ya da xG) yoksa tahmin gösterilmez. Zorlama tahmin yok.
+- Çizgiler canlı skora ve kalan süreye göre kayar. Futbolda açık canlı çizgi varsa ve tazeyse toplam gol ve handikap yalnızca o çizgiden yazılır, yüzdeyi yine model hesaplar.
+- Oran ve bahis sitesi adı ekranda gösterilmez.
 - Korner ve kart yalnızca canlı verisi olduğunda eklenir. Yüzde uydurulmaz.
+- Ölçüm: `canliolc.mjs` görünen tahminleri `canli-kayit.json` dosyasına yazar, özeti `canli-ozet.json`. Bu iki dosya elle değiştirilmez.
 
 ## Arayüz
 2027 tasarımı: renk, köşe ve boşluk yalnız `tema.css` değişkenlerinden (en son yüklenir). Kabuk, yan menü, İstatistikler, Ayarlar, Hakkında: `kabuk.js`. Çeviri: `dil.js` + `dil/*.json` (anahtar Türkçe metnin kendisi; yeni ekran metni `dil/kaynak.json` ve 7 dile eklenir, `node --test dil.test.mjs`).
