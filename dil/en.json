@@ -995,5 +995,8 @@
 "Bağlantı, reklam ve bahis yönlendirmesi yazılamaz.":"Links, ads and betting referrals are not allowed.",
 "Telefon ya da hesap numarası yazılamaz.":"Phone and account numbers are not allowed.",
 "Bütün mesajı büyük harfle yazma.":"Please do not write everything in capitals.",
-"Şu an susturuldun. Biteceği saat: {0}":"You are muted until {0}"
+"Şu an susturuldun. Biteceği saat: {0}":"You are muted until {0}",
+"Tahminimi kaldır":"Remove my pick",
+"Emin misin? Kaldır":"Are you sure? Remove",
+"Tahmin kaldırıldı.":"Pick removed."
 }

@@ -995,5 +995,8 @@
 "Bağlantı, reklam ve bahis yönlendirmesi yazılamaz.":"الروابط والإعلانات والإحالة إلى المراهنات غير مسموحة.",
 "Telefon ya da hesap numarası yazılamaz.":"أرقام الهواتف والحسابات غير مسموحة.",
 "Bütün mesajı büyük harfle yazma.":"لا تكتب الرسالة كلها بأحرف كبيرة.",
-"Şu an susturuldun. Biteceği saat: {0}":"أنت مكتوم حتى {0}"
+"Şu an susturuldun. Biteceği saat: {0}":"أنت مكتوم حتى {0}",
+"Tahminimi kaldır":"إزالة توقعي",
+"Emin misin? Kaldır":"هل أنت متأكد؟ إزالة",
+"Tahmin kaldırıldı.":"أُزيل التوقع."
 }

@@ -995,5 +995,8 @@
 "Bağlantı, reklam ve bahis yönlendirmesi yazılamaz.":"Liens, publicité et renvois vers des paris interdits.",
 "Telefon ya da hesap numarası yazılamaz.":"Numéros de téléphone et de compte interdits.",
 "Bütün mesajı büyük harfle yazma.":"N’écrivez pas tout en majuscules.",
-"Şu an susturuldun. Biteceği saat: {0}":"En sourdine jusqu’à {0}"
+"Şu an susturuldun. Biteceği saat: {0}":"En sourdine jusqu’à {0}",
+"Tahminimi kaldır":"Retirer mon pronostic",
+"Emin misin? Kaldır":"Sûr ? Retirer",
+"Tahmin kaldırıldı.":"Pronostic retiré."
 }
