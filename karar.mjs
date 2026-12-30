@@ -9,7 +9,8 @@ import {oku,maclar,ortak,Fi,SS,tuttu,tekSec} from './hesap.mjs';import {oynat} f
 const SAAT=36e5,GUN=864e5,yuv=(v,k=4)=>+v.toFixed(k),gunu=t=>new Date(+t).toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'}),vir=x=>String(x).replace('.',',');
 // ---- MERKEZİ AYAR: 30 günlük sabit dönemde (30 Aralık 2026 - 28 Ocak 2027) değişmez ----
 export const AYAR=Object.freeze({surum:'3.0',ufuk:96,analizUfuk:48,enAzOran:{havuz:1.4,secki:1.5,oranGrubu:1.4,guvenli:1.4,orta:1.4,riskli:1.4},
-  enAzEV:.025,seckiEV:.04,seckiTemkin:-.04,enCokAyrisma:.1,enCokFark:12,enAzVeri:65,enAzGuven:60,enAzGecmis:200,enCokSapma:.06,yakin:3,oranYas:3.5,oranEski:7,enAzP:.33,seckiEnCok:4,grup:[1.7,2.3]});
+  enAzEV:.025,seckiEV:.04,seckiTemkin:-.04,enCokAyrisma:.1,enCokFark:12,enAzVeri:65,enAzGuven:60,enAzGecmis:200,enCokSapma:.06,yakin:3,oranYas:3.5,oranEski:7,enAzP:.33,seckiEnCok:4,
+  /* GENİŞ SEÇKİ (kullanıcı kararı, 30 Aralık 2026): yalnız Günün seçkisi. Tekli oran 1,50-2,50; en güçlü sonuç düşük oranlıysa (1,15-1,50) o yazılır, yanına yüksek oranlı alternatif konur */genis:{oran:[1.5,2.5],ev:-.03,dusuk:1.15,dusukP:.68,dusukEV:-.045,altEV:-.06,guven:70,lig:3,enCok:8},grup:[1.7,2.3]});
 const A_=AYAR;
 // ---- market ve olasılık ----
 // anahtar: 0 1 2 | d0 d2 (+0,5 handikap) | U2.5 A2.5 | H-1.5 D+1.5 (H ev, D deplasman)
@@ -37,14 +38,14 @@ const tarafRed=(m,k)=>{const t=taraf(k),f=m.p[0]-m.p[2];return t===null?'':Math.
 export const riskSinif=(q,g,v)=>q>=.6&&g>=72&&v>=75?'guvenli':q>=.46&&g>=62?'orta':q>=.3?'riskli':null;
 export const RAD={guvenli:'Güvenli',orta:'Orta risk',riskli:'Riskli'};
 // ---- bir maçın bütün marketleri: kabul edilenler ve ret nedenleri ----
-export function incele(m,{V,a,C,OY={},NOT={},AJ={},diger=[],now}){const o=V.ORAN?.[m.id],R=[],red=n=>({m,L:[],R:[[null,n]]});
+export function incele(m,{V,a,C,OY={},NOT={},AJ={},diger=[],now,enO=A_.enAzOran.havuz,enEV=A_.enAzEV}){const o=V.ORAN?.[m.id],R=[],red=n=>({m,L:[],R:[[null,n]]});
   if(!o||!Number.isFinite(o.updatedAt))return red('oran yok');const yas=(now-o.updatedAt)/SAAT;if(yas>A_.oranYas||yas<-.1)return red('oran eski');if(!a)return red('analiz kaydı yok');if(a.veri<A_.enAzVeri)return red('veri yetersiz');if((a.fark??0)>A_.enCokFark)return red('modeller ayrışıyor');if(a.guven<A_.enAzGuven)return red('güven düşük');
   if(NOT[m.id]?.o==='riskli'&&now-NOT[m.id].at<48*SAAT)return red('haber araştırması riskli dedi');if(AJ[m.id]?.c?.length)return red('uzman denetimi çelişki buldu');
   const L=[];for(const x of marketler(m,o)){const n=t=>R.push([x.k,t]);if(x.k==='1'){n('beraberlik seçilmez');continue}const t0=tarafRed(m,x.k);if(t0){n(t0);continue}const ham=olasilik(V,m,x.k);if(!(ham>0&&ham<1)){n('olasılık hesaplanamadı');continue}
     const f=aile(x.k),kv=Math.min(9,Math.floor(ham*10+1e-9)),z=C.O[m.s+'|'+f+'|'+kv];if(!z||z[0]<A_.enAzGecmis){n('geçmiş ölçümü az');continue}if(Math.abs(z[2]-z[1])>A_.enCokSapma){n('geçmişte yazıldığı kadar tutmadı');continue}
     const p=Math.min(.95,ham+(z[2]-z[1])*z[0]/(z[0]+300)),e=ev(p,x.o),oy=OY[m.s+'|'+f+'|'+kv]||0,bel=yuv(oy+(a.fark||0)/200+(100-a.veri)/1000),q=p-bel,r=riskSinif(q,a.guven,a.veri);
     const aday={k:x.k,mk:x.mk,f,ad:adi(x.k,m.s,V.T[m.h][0],V.T[m.a][0]),o:x.o,p:yuv(p),ham:yuv(ham),fp:x.f,hp:x.h,ev:yuv(e),bel,evm:yuv(ev(q,x.o)),r,n:z[0],g:yuv(z[2])};
-    if(x.o<A_.enAzOran.havuz){n('oran '+vir(A_.enAzOran.havuz)+' altında');continue}if(p<A_.enAzP||!r){n('olasılık düşük');continue}if(e<A_.enAzEV){n('beklenen değer yetersiz');continue}if(Math.abs(p-x.f)>A_.enCokAyrisma){n('piyasadan aşırı ayrışıyor');continue}
+    if(x.o<enO){n('oran '+vir(enO)+' altında');continue}if(p<A_.enAzP||!r){n('olasılık düşük');continue}if(e<enEV){n('beklenen değer yetersiz');continue}if(Math.abs(p-x.f)>A_.enCokAyrisma){n('piyasadan aşırı ayrışıyor');continue}
     const c=diger.find(([,k])=>!uyumlu(m.s,x.k,k));if(c){n(c[0]+' ile çelişiyor');continue}
     aday.s=yuv(100*e/(x.o-1)*(a.guven/100)*(a.veri/100)-40*bel,3);L.push(aday)}
   return{m,L:L.sort((x,y)=>y.s-x.s||(x.k<y.k?-1:1)),R}}
@@ -73,10 +74,20 @@ const alan=(c,a)=>({ad:c.ad,mk:c.mk,f:c.f,o:c.o,p:c.p,ham:c.ham,fp:c.fp,hp:c.hp,
 const kayit=(m,c,a,V,now,e)=>({v:1,mid:m.id+':'+c.k,sp:m.s,lg:m.lg,h:m.h,a:m.a,t:m.t,k:c.k,...alan(c,a),o1:c.o,o2:c.o,oa:V.ORAN[m.id].updatedAt,mv:'v1',d:'aktif',s:null,c:now,up:V.ORAN[m.id].updatedAt,nd:neden(m,c,a)});
 // ---- KALİTE KATMANI (Günün seçkisi): en az 1,50 oran, belirsizlik düşülünce en çok %4 eksiye inen değer. Aynı lig ve aynı market türünden en çok iki ----
 export function secki(L){const o=[],lg={},f={};for(const x of[...L].filter(x=>x.o>=A_.enAzOran.secki&&x.ev>=A_.seckiEV&&x.evm>=A_.seckiTemkin&&x.g>=70&&x.r!=='riskli').sort((a,b)=>b.puan-a.puan)){if(o.length>=A_.seckiEnCok)break;if((lg[x.lg]||0)>1||(f[x.f]||0)>1)continue;lg[x.lg]=(lg[x.lg]||0)+1;f[x.f]=(f[x.f]||0)+1;o.push(x)}return o}
+// geniş seçki: merkezi kararı olmayan maçlardan. Beklenen değeri eksi olabilir, kartta olduğu gibi yazar. Tutmaya devam eden seçim değişmez
+export function genis({K,S,V,A,C,OY,NOT,AJ,diger,now,eski={}}){const Q=A_.genis,D={},E={};for(const l of Object.values(eski.G||{}))for(const o of l)if(o.x&&o.t>now)E[o.id]=o;
+  for(const m of maclar(V)){if(!['fut','bas'].includes(m.s)||m.t<=now+20*6e4||m.t>now+A_.ufuk*SAAT||V.R[m.id]||V.IP?.[m.id]||K[m.id]?.d==='aktif'||!V.ORAN?.[m.id])continue;const a=A[m.id];if(!a||a.guven<Q.guven)continue;
+    const L=incele(m,{V,a,C,OY,NOT,AJ,diger:diger(m.id,m),now,enO:Q.dusuk,enEV:Q.altEV}).L.filter(x=>x.o<=Q.oran[1]).sort((x,y)=>y.ev-x.ev),e=E[m.id],O=L.filter(x=>x.o>=Q.oran[0]),pay=x=>e&&e.k===kupK(x.k,m.s)?.02:0;
+    let b=O.find(x=>pay(x)&&x.ev>=Q.ev-.02)||O.find(x=>x.ev>=Q.ev),alt=null;if(!b||e?.alt){const d=L.filter(x=>x.o<Q.oran[0]&&x.p>=Q.dusukP&&x.ev>=Q.dusukEV-pay(x)).sort((x,y)=>y.p-x.p)[0],ev_=m.p[0]>m.p[2],y=d&&O.find(x=>uyumlu(m.s,d.k,x.k)&&!(/^[HD]\+/.test(x.k)&&(x.k[0]==='H')!==ev_));if(y){b=d;alt=y}}
+    if(b)(D[gunu(m.t)]??=[]).push({m,b,alt,g:a.guven,s:b.ev+pay(b)+(a.guven-80)/1e3})}
+  for(const[g,l]of Object.entries(D)){const v=S[g]||[],lg={};let n=v.filter(o=>o.t>now).length;for(const o of v)if(o.t>now)lg[o.lg]=(lg[o.lg]||0)+1;
+    for(const{m,b,alt}of l.sort((x,y)=>y.s-x.s||(x.m.id<y.m.id?-1:1))){if(n>=Q.enCok)break;if((lg[m.lg]||0)>=Q.lig||v.some(o=>o.id===m.id))continue;n++;lg[m.lg]=(lg[m.lg]||0)+1;
+      v.push({id:m.id,lg:m.lg,t:m.t,h:V.T[m.h][0],a:V.T[m.a][0],k:kupK(b.k,m.s),ad:b.ad,p:yuv(b.p,3),oran:b.o,deger:yuv(b.ev*100,2),n:neden(m,b,A[m.id]),r3:b.r,up:V.ORAN[m.id].updatedAt,x:1,...(alt?{alt:{k:kupK(alt.k,m.s),ad:alt.ad,p:yuv(alt.p,3),oran:alt.o}}:{})})}
+    if(v.length)S[g]=v}return S}
 // ---- GÖRÜNÜMLER: karar kaydından altı bölümün dosyaları. Başlamış ve geçmiş günlerin kaydına dokunulmaz ----
 export function gorunum({K,V,kupon,seckiE,now}){const ak=Object.entries(K).filter(([,o])=>o.d==='aktif'&&o.t>now).map(([id,o])=>({id,...o})),G={},S={},SYS={},gd=o=>gunu(o.t),bas=id=>{const m=V.M.find(m=>m[0]===id);return!m||+new Date(m[4])<=now||!!V.R[id]};
   for(const[g,l]of Object.entries(kupon.G||{})){const q=l.filter(x=>x.l.some(o=>bas(o.id)));if(q.length)G[g]=q}
-  for(const[g,l]of Object.entries(seckiE.G||{})){const q=l.filter(o=>o.s!=null||o.t<=now);if(q.length||g<=gunu(now))S[g]=q}
+  for(const[g,l]of Object.entries(seckiE.G||{})){const q=l.filter(o=>o.s!=null||o.t<=now).map(o=>{const r=V.R[o.id];return o.s!=null?o:r?{...o,s:+!!sonuc(o.k,r),R:r.slice(0,2)}:V.IP?.[o.id]||now-o.t>6*GUN?{...o,s:-1}:o});if(q.length||g<=gunu(now))S[g]=q}
   for(const[g,l]of Object.entries(kupon.SYS||{})){const q=l.filter(o=>bas(o.id));if(q.length)SYS[g]=q}
   for(const g of[...new Set(ak.map(gd))].sort()){const L=ak.filter(o=>gd(o)===g).sort((a,b)=>b.puan-a.puan),sc=secki(L).filter(o=>!(S[g]||[]).some(x=>x.id===o.id)).slice(0,Math.max(0,A_.seckiEnCok-(S[g]||[]).length));
     if(sc.length)S[g]=[...(S[g]||[]),...sc.map(o=>({id:o.id,lg:o.lg,t:o.t,h:V.T[o.h][0],a:V.T[o.a][0],k:kupK(o.k,o.sp),ad:o.ad,p:yuv(o.p,3),oran:o.o,deger:yuv(o.ev*100,2),n:o.nd,r3:o.r,up:o.up,v3:o.v}))];
@@ -86,9 +97,11 @@ export function gorunum({K,V,kupon,seckiE,now}){const ak=Object.entries(K).filte
   return{G,S,SYS,ML}}
 // ---- DENETİM: yayından önce bütün görünümler birlikte taranır ----
 export function denetle({K,G,S,SYS,ML,V,diger,now}){const H=[],W={},M=new Map(maclar(V).map(m=>[m.id,m])),ek=(y,id,k,x)=>{const m=M.get(id);if(m&&m.t>now&&!V.R[id])(W[id]??=[]).push([y,k,x])};
-  for(const l of Object.values(G))for(const x of l)for(const o of x.l)ek('oran grupları',o.id,o.k,o.oran);for(const l of Object.values(S))for(const o of l)ek('seçki',o.id,o.k,o.oran);for(const l of Object.values(SYS))for(const o of l)ek('havuz',o.id,o.k,o.oran);for(const o of ML)ek('analiz',o.id,kupK(o.k,o.sp),o.o);
+  for(const l of Object.values(G))for(const x of l)for(const o of x.l)ek('oran grupları',o.id,o.k,o.oran);for(const l of Object.values(S))for(const o of l)if(!o.x)ek('seçki',o.id,o.k,o.oran);for(const l of Object.values(SYS))for(const o of l)ek('havuz',o.id,o.k,o.oran);for(const o of ML)ek('analiz',o.id,kupK(o.k,o.sp),o.o);
   for(const[id,L]of Object.entries(W)){const m=M.get(id),c=K[id];if(!c||c.d!=='aktif'){H.push([id,'merkezi kararı olmayan seçim: '+L[0][0]]);continue}const kk=kupK(c.k,c.sp);for(const[y,k,x]of L){if(k!==kk)H.push([id,y+' başka seçim gösteriyor']);if(x!==c.o)H.push([id,y+' eski oranı gösteriyor']);if(!(x>=1.4))H.push([id,y+' oran sınırının altında'])}
     if(new Set(L.map(q=>q[0])).size!==L.length)H.push([id,'aynı bölümde iki kez']);if(m.h!==c.h||m.a!==c.a||m.t!==c.t)H.push([id,'maç kimliği uyuşmuyor']);if(c.ev<A_.enAzEV)H.push([id,'beklenen değer sınırın altında']);for(const[ad,k]of diger(id,m))if(!uyumlu(m.s,c.k,k))H.push([id,ad+' ile çelişki'])}
+  // geniş seçki kendi sınırlarıyla denetlenir; hatalısı yazılmaz (temiz)
+  for(const l of Object.values(S))for(const o of l){const m=o.x&&M.get(o.id);if(!m||m.t<=now||V.R[o.id])continue;const n=n=>H.push([o.id,'geniş seçki: '+n,'x']);if(K[o.id]?.d==='aktif')n('merkezi kararla çakışıyor');if(!(o.oran>=A_.genis.dusuk&&o.oran<=A_.genis.oran[1])||o.oran<A_.genis.oran[0]&&!o.alt)n('oran sınırı');for(const k of[o.k,o.alt?.k])if(k)for(const[ad,q]of diger(o.id,m))if(!uyumlu(m.s,k,q))n(ad+' ile çelişki')}
   return{hata:H,mac:Object.keys(W).length}}
 // ---- STRATEJİ LABORATUVARI: gölge stratejiler aynı maçlarda kendi seçimini kaydeder, ekrana çıkmaz, canlıya kendiliğinden geçmez ----
 export const LAB=[{id:'L1',ad:'Yalnız yüksek değer',amac:'EV sınırını %2,5 yerine %6 yapmak',market:'hepsi',sec:x=>x.L.find(c=>c.ev>=.06)},{id:'L2',ad:'Piyasaya yarı yarıya çekme',amac:'xRay ile piyasa ortalamasını kullanmak',market:'hepsi',sec:x=>x.L.map(c=>({...c,p:yuv((c.p+c.fp)/2),e2:ev((c.p+c.fp)/2,c.o)})).find(c=>c.e2>=0)},{id:'L3',ad:'Yalnız toplamlar',amac:'Taraf riskini hiç almamak',market:'Toplam',sec:x=>x.L.find(c=>c.mk==='Toplam')}];
@@ -101,9 +114,9 @@ if(import.meta.url===pathToFileURL(process.argv[1]||'').href){
   const J=(f,d)=>{try{return existsSync(f)?JSON.parse(readFileSync(f,'utf8')):d}catch(e){if(/karar|kupon|secki|merkez-kayit|golge/.test(f))throw Error(f+' okunamadı, geçmiş korunmak için duruldu');return d}},KURU=process.argv.includes('--kuru'),now=Date.now(),V=oku(),A=J('analiz.json',{M:{}}).M,D=J('ogrenme-deney.json',null),par=D?.par,NOT=J('zincir-not.json',{}),AJ=J('ajan.json',{}).M||{},eski=J('karar.json',{K:{}}),kupon=J('kupon.json',{G:{}}),seckiE=J('secki.json',{G:{}}),mk=J('merkez-kayit.json',{G:{}});
   // değiştirilmeyen bölümlerin aynı maçtaki seçimleri: motor bunlara ters düşmez
   const DG={},dk=(ad,id,k)=>(DG[id]??=[]).push([ad,k]);for(const[f,ad]of[['zincir.json','1.000 → 1M'],['onkat.json','2 oran serisi']])for(const s of J(f,{T:[]}).T.at(-1)?.l||[])if(!s.s)for(const o of s.l||[s])dk(ad,o.id,o.k);for(const x of Object.values(kupon.OPT||{}))for(const s of x.S||[])for(const o of s.l)if(o.s==null)dk('Sistem Tahminleri',o.id,o.k);for(const c of Object.values(J('nba-kombine.json',{G:{}}).G))if(c.d==='aktif'||c.d==='basladi')for(const o of c.L)if(o.s==null)dk('NBA kombinesi',o.id,o.k);
-  const diger=(id,m)=>{const t=tekSec(m);return[...(DG[id]||[]),...(t?[['ana tahmin',t.k]]:[])]},H=oynat(J('gecmis.json',{}),V.SP,now),C=olcum(H,now),OY=par?.oy||{},ort={V,A,C,OY,NOT,AJ,now},r=kararVer({...ort,eski,diger}),gv=gorunum({K:r.K,V,kupon,seckiE,now}),dn=denetle({K:r.K,...gv,V,diger,now});
+  const diger=(id,m)=>{const t=tekSec(m);return[...(DG[id]||[]),...(t?[['ana tahmin',t.k]]:[])]},H=oynat(J('gecmis.json',{}),V.SP,now),C=olcum(H,now),OY=par?.oy||{},ort={V,A,C,OY,NOT,AJ,now},r=kararVer({...ort,eski,diger}),gor=()=>{const q=gorunum({K:r.K,V,kupon,seckiE,now});genis({...ort,K:r.K,S:q.S,diger,eski:seckiE});return q},gv=gor(),dn=denetle({K:r.K,...gv,V,diger,now});
   // çelişen ya da bozuk seçim yayından çıkar; hata yaygınsa yayın durur ve son doğrulanmış dosyalar kalır
-  const kotu=[...new Set(dn.hata.map(h=>h[0]))],dur=kotu.length>Math.max(2,dn.mac*.2);let g2=gv;if(kotu.length&&!dur){for(const id of kotu)if(r.K[id]){const o=r.K[id];(o.gec??=[]).push({v:o.v,z:now,d:'iptal',n:'yayın denetimi: '+dn.hata.find(h=>h[0]===id)[1],k:o.k,o:o.o,p:o.p,ev:o.ev});o.d='iptal';o.v++}g2=gorunum({K:r.K,V,kupon,seckiE,now})}
+  const xK=new Set(dn.hata.filter(h=>h[2]).map(h=>h[0])),kotu=[...new Set(dn.hata.filter(h=>!h[2]).map(h=>h[0]))],dur=kotu.length>Math.max(2,dn.mac*.2);let g2=gv;if(kotu.length&&!dur){for(const id of kotu)if(r.K[id]){const o=r.K[id];(o.gec??=[]).push({v:o.v,z:now,d:'iptal',n:'yayın denetimi: '+dn.hata.find(h=>h[0]===id)[1],k:o.k,o:o.o,p:o.p,ev:o.ev});o.d='iptal';o.v++}g2=gor()}for(const g in g2.S)g2.S[g]=g2.S[g].filter(o=>!(o.x&&o.t>now&&xK.has(o.id)));
   const L=Object.values(r.K),bit=L.filter(o=>o.s===0||o.s===1),lab=laboratuvar({...ort,E:J('golge.json',{G:{}})}),son30=bit.filter(o=>o.t>now-30*GUN),eskiB=bit.filter(o=>o.t<=now-7*GUN),yeniB=bit.filter(o=>o.t>now-7*GUN),oy=Object.values(V.ORAN||{}).map(o=>now-o.updatedAt),uy=[];
   const eksik=L.filter(o=>o.d==='basladi'&&o.s==null&&now-o.t>6*SAAT).length,or=ga(bit),x7=ga(yeniB),x0=ga(eskiB);if(!oy.length||Math.min(...oy)>A_.oranYas*SAAT)uy.push('Güncel oran gelmiyor, yeni seçim yok');if(eksik)uy.push(eksik+' maçın sonucu gecikti');if(x7.n>=50&&x0.n>=50&&x7.brier>x0.brier*1.1)uy.push('Son 7 günde olasılıklar bozuldu');if(or.n>=100&&or.clv<-.02)uy.push('Kapanış oranına göre değer kaybı var');if(or.n>=200&&or.ust<0)uy.push('Getiri anlamlı biçimde ekside');
   const sic=L.filter(o=>o.d==='aktif'&&o.o1&&Math.abs(o.o/o.o1-1)>.2).length;if(sic)uy.push(sic+' seçimde oran olağandışı değişti');

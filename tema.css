@@ -164,3 +164,5 @@ html:not(.pc) #nav{grid-template-columns:repeat(6,minmax(0,1fr))!important}html:
 /* kart içindeki süzgeç satırı kartın zeminini kullanır */
 html body .kk_ .chips.sfl{background:none!important}
 .nbk{margin:0 0 6px}.nbk .aikm{box-shadow:inset 0 0 0 1px var(--ci)}.aikm em i{font-size:18px}
+.dvb{margin:0 0 14px}.dvm small{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:3px;font-size:13px;font-weight:400;color:var(--y2)}.dvm small i{font-style:normal;font-size:14px!important;font-weight:600}.dvm small i:not([class=ok]):not([class=no]){color:var(--y2)!important}.dvm b{font-weight:700}
+.skc .ail_{margin-top:10px}.skc .ail_ em small{display:block;margin-top:4px;font-size:12px;font-weight:400;color:var(--y2)}.skc .ail_ em small b{color:var(--y1)}
