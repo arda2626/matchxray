@@ -22,6 +22,9 @@ Kod: `yeni.css` (`duzen.css`'ten sonra, `pc.css`'ten önce yüklenir), `index.ht
 - Dolu rozet yalnızca yüksek yüzdede. Seçki camgöbeği, Yüksek ihtimal yeşil, Zor denemeler kehribar.
 - Hareketler hafif olur, `prefers-reduced-motion` ayarına uyar.
 
+## Maç öncesi ana tahmin
+- Futbolda ana tahmin orta oranlı (`app.js` `ortaF`/`tekT`, `hesap.mjs` `ORTAF`/`tekSec`; ikisi aynı kalır): %58-%75, denk oran ortalaması 1,50 civarı, 1,5 gol üstü yok (kullanıcı kuralı, 30 Aralık 2026; 31 Aralık'tan başlayan maçlar). Eski maçların tahmini değişmez. Üst özet kutusu `kabuk.js` `anaB`.
+
 ## Seriler ve ajanlar
 - Hazır listeler (`kupon.mjs`): bir maç aynı gün yalnız tek listede geçer; maç yetmezse liste sayısı azalır (kullanıcı kuralı, 30 Aralık 2026).
 - 1000 → 1M (`zincir.mjs`): denk oran en az 1,40 (yalnız bu seri). 2 oran, 10 gün (`onkat.mjs`, `secim.mjs` `listeKur`): toplam 2,00-2,35, maç sayısı serbest, günde en fazla bir liste. İkisinde de 1,5 gol üstü yok, aynı maç iki seriye girmez, haber onayı şart. Kurallar `seri.test.mjs`.
