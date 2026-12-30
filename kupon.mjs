@@ -53,7 +53,9 @@ function kur(L){L=L.filter(m=>(BILINEN.has(m.lg)||ALT_.has(m.lg)&&(m.s!=='fut'||
   const eskiKul={...kul};for(const id in kul)delete kul[id];
   const tierA=[...ada(m=>BILINEN.has(m.lg),hep),...spread_(L.filter(m=>BILINEN.has(m.lg)))];
   Object.assign(kul,eskiKul);
-  for(const g of oranGruplari(tierA,{limit:10}))g.picks.forEach((p,i)=>{
+  // futbol adayı: bilinen lig, güncel fiyat ve iki takımın son maçları tahmini ortalama en az %60 desteklemeli
+  const futA=tierA.filter(o=>o.s==='fut'&&(o.p<.45||risk(o.m,o.k,o.p).ort>=.6));
+  for(const g of oranGruplari(tierA,{limit:10,futbol:futA}))g.picks.forEach((p,i)=>{
     const l=[...p.legs].sort((a,b)=>a.m.t-b.m.t),imza=l.map(o=>o.id+o.k).sort().join();
     if(O.some(x=>x.i===imza))return;
     const sporlar=new Set(l.map(o=>o.s));
@@ -73,7 +75,7 @@ for(const g of gunler){
   if(mevcut.length&&g===bu&&istSaat>=6&&!gecis){
     const aday=kur(M.filter(m=>gun(m.t)===g)),k=[...mevcut];
     for(const x of aday){
-      const grup=/^(dusuk|orta|yuksek)\\d+$/.exec(x.c)?.[1];
+      const grup=/^(dusuk|orta|yuksek)\d+$/.exec(x.c)?.[1];
       if(!grup)continue;
       if(k.filter(q=>q.c.startsWith(grup)).length>=10)continue;
       if(k.some(q=>anh(q.l)===anh(x.l)))continue;

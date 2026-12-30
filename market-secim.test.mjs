@@ -73,3 +73,5 @@ test('oran gruplari kombinde ayni maci iki kez kullanmaz', () => {
   for(const g of r) for(const x of g.picks)
     assert.equal(new Set(x.legs.map(y=>y.macId)).size,x.legs.length);
 });
+
+test('oran grupları: futbol da girer, aynı maçta iki ters taraf çıkmaz',()=>{const o=(id,k,p,oran,s)=>({id,k,p,oran,s}),g=oranGruplari([o('n1','0',.6,1.9,'bas'),o('n2','2',.55,2,'bas')],{futbol:[o('f1','0',.5,1.85,'fut'),o('f1','2',.3,3.1,'fut'),o('f2','a3',.6,1.6,'fut')]});const L=g.flatMap(x=>x.picks.flatMap(p=>p.legs));assert.ok(L.some(x=>x.s==='fut'));const f=L.filter(x=>x.macId==='f1');assert.equal(new Set(f.map(x=>x.secim)).size,1)});

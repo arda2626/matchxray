@@ -106,6 +106,10 @@ export function oranGruplari(adaylar, {
   limit = 10,
   minGetiri = 0.025,
   maxMacKullanim = 4,
+  // futbol ayrı gelir: futbol yüzdesi piyasayla birleşik hesaplandığı için pozitif beklenti şartını hiç geçemiyordu ve gruplarda hiç futbol çıkmıyordu
+  futbol = [],
+  futbolKota = 4,
+  futbolMinGetiri = -0.08,
   bands = [
     {key:'dusuk', single:[1.30,1.70], combo:[1.30,1.70], minP:.58, minAyakP:.48},
     {key:'orta', single:[1.70,2.30], combo:[1.70,2.30], minP:.42, minAyakP:.40},
@@ -125,30 +129,39 @@ export function oranGruplari(adaylar, {
   const A = [...uniq.values()].sort((a,b) =>
     (b.p + Math.min(b.edge,.2)*.2) - (a.p + Math.min(a.edge,.2)*.2)
   );
+  // aynı maçta bir yerde ev sahibi, başka yerde deplasman kazanır denmez; futbolda bir maç yalnız bir kez kullanılır
+  const yon = new Map(), ters = o => /^[02]$/.test(o.secim) && yon.has(o.macId) && yon.get(o.macId)!==o.secim;
   const globalUse = new Map(), globalSig = new Set(), out = [];
   for (const band of bands) {
     const picks = [], used = new Map(), sigs = new Set();
-    const add = (legs, type) => {
+    const add = (legs, type, altGetiri = minGetiri) => {
       if (picks.length >= limit || !legs.length) return false;
       const ids = legs.map(x=>x.macId);
-      if (new Set(ids).size !== ids.length) return false;
+      if (new Set(ids).size !== ids.length || legs.some(ters)) return false;
       if (ids.some(id => (used.get(id)||0) >= 2 || (globalUse.get(id)||0) >= maxMacKullanim)) return false;
       const oran = legs.reduce((v,x)=>v*x.oran,1);
       const p = legs.reduce((v,x)=>v*x.p,1);
       const edge = p*oran-1;
       const range = type === 'single' ? band.single : band.combo;
-      if (!range || oran < range[0] || oran >= range[1] || edge < minGetiri) return false;
+      if (!range || oran < range[0] || oran >= range[1] || edge < altGetiri) return false;
       const sig = legs.map(x=>x.macId+'|'+x.secim).sort().join('||');
       if (sigs.has(sig) || globalSig.has(sig)) return false;
       if (type === 'single' && used.has(ids[0])) return false;
       picks.push({legs:[...legs], p, oran, edge, score:p+Math.min(edge,.2)*.2, type});
       sigs.add(sig); globalSig.add(sig);
+      for (const o of legs) if (/^[02]$/.test(o.secim)) yon.set(o.macId,o.secim);
       for (const id of ids) {
         used.set(id,(used.get(id)||0)+1);
         globalUse.set(id,(globalUse.get(id)||0)+1);
       }
       return true;
     };
+    let fn = 0;
+    for (const o of futbol.map(o=>({...o,macId:String(o.macId??o.id),secim:String(o.secim??o.k)})).filter(o=>o.p>=band.minP-.03 && o.oran>=band.single[0] && o.oran<band.single[1]).sort((a,b)=>b.p*b.oran-a.p*a.oran || b.p-a.p)) {
+      if (fn>=futbolKota) break;
+      if (globalUse.has(o.macId)) continue;
+      if (add([o],'single',futbolMinGetiri)) fn++;
+    }
     for (const o of A.filter(o=>o.p>=band.minP && o.oran>=band.single[0] && o.oran<band.single[1])) {
       add([o],'single');
       if (picks.length>=limit) break;
