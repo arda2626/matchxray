@@ -1,5 +1,5 @@
-// NBA KOMBİNESİ (kullanıcı isteği, 30 Aralık 2026). Her NBA gecesi için en çok iki kupon. Ana kupon (a): 3-5 maç, toplam oran 2,00-3,50, orta risk. Yüksek kupon (y): 4-5 maç, toplam oran 4,00-7,00.
-// Uygun maç azsa ana kupon 2, yüksek kupon 3 maça iner; yine olmuyorsa o gece yazılmaz. İki kuponda aynı maç varsa seçim aynıdır.
+// NBA KOMBİNESİ (kullanıcı isteği, 30 Aralık 2026). Her NBA gecesi için en çok üç kupon. Ana kupon (a): 2 maç, toplam oran 2,00-3,00, orta risk. Çok maçlı (b): 3-5 maç, toplam oran 2,00-3,40. Yüksek (y): 4-5 maç, toplam oran 4,00-7,00.
+// Yüksek kupon maç azsa 3 maça iner; olmuyorsa o kupon yazılmaz. Kuponlarda aynı maç varsa seçim aynıdır.
 // Marketler: maç sonucu, handikap, toplam sayı, takım sayısı. Devre ve çeyrek skoru kaynakta olmadığı için o türler doğrulanamaz ve girmez.
 // Oran: kaynağın verdiği oran varsa odur. Yoksa ihtimalden, bahis payı düşülerek yaklaşık oran hesaplanır ve ekranda "yaklaşık" yazar (y:1).
 // Merkezi karara, serilere, Sistem Tahminleri'ne ve ana tahmine ters seçim alınmaz. İlk maç başlayınca kombine donar. Kayıt: nba-kombine.json (elle değiştirilmez).
@@ -7,7 +7,7 @@
 import {readFileSync,writeFileSync,existsSync} from 'node:fs';import {pathToFileURL} from 'node:url';
 import {oku,maclar,Fi,SS,tekSec} from './hesap.mjs';import {oynat} from './analiz.mjs';import {olcum,tutar,adi,aile} from './havuz.mjs';import {marketler,marjsiz,taraf,uyumlu} from './karar.mjs';
 const SAAT=36e5,yuv=(v,k=4)=>+v.toFixed(k),yarim=x=>Math.floor(x)+.5,carp=a=>a.reduce((x,y)=>x*y,1);
-export const KUR=Object.freeze({tur:{a:{oran:[2,3.5],mac:[[3,5],[2,2]]},y:{oran:[4,7],mac:[[4,5],[3,3]]}},ortak:.02,enCokMac:8,p:[.55,.75],pay:.94,enAzEV:-.05,enAzGuven:70,enAzVeri:65,enCokFark:12,yakin:3,oranYas:3.5,erken:14,kilit:10,dusus:.05,ayniTur:2,enAzGecmis:200,enCokSapma:.06,enCokAyrisma:.1});
+export const KUR=Object.freeze({tur:{a:{oran:[2,3],mac:[[2,2]]},b:{oran:[2,3.4],mac:[[3,5]]},y:{oran:[4,7],mac:[[4,5],[3,3]]}},ortak:.02,enCokMac:8,p:[.55,.75],pay:.94,enAzEV:-.05,enAzGuven:70,enAzVeri:65,enCokFark:12,yakin:3,oranYas:3.5,erken:14,kilit:10,dusus:.05,ayniTur:2,enAzGecmis:200,enCokSapma:.06,enCokAyrisma:.1});
 // NBA gecesi: Türkiye'de gece yarısını geçen maçlar bir önceki günün gecesidir
 export const gece=t=>new Date(+t-12*SAAT).toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'});
 const qn=p=>{let a=-6,b=6;for(let i=0;i<50;i++){const c=(a+b)/2;Fi(c)<p?a=c:b=c}return(a+b)/2};
@@ -44,7 +44,7 @@ export function calis({V,A,C,NOT,AJ,diger=()=>[],E={G:{}},now=Date.now()}){const
   for(const c of Object.values(G)){for(const x of c.L)if(x.s==null&&x.t<=now){const r=V.R[x.id];x.s=r?+!!tutar(r,x.k):V.IP?.[x.id]||now-x.t>6*24*SAAT?-1:null;if(r)x.r=r.slice(0,2)}
     if(c.d==='aktif'&&c.L[0].t<=now+KUR.kilit*6e4)c.d='basladi';if(c.d==='basladi'&&c.s==null){const s=c.L.map(x=>x.s);if(s.includes(0))c.s=0;else if(!s.includes(null)&&!s.includes(undefined))c.s=s.includes(1)?1:-1}}
   for(const m of maclar(V))if(m.lg==='nb'&&m.t>now-24*SAAT&&m.t<now+48*SAAT&&!V.IP?.[m.id])(S[gece(m.t)]??=[]).push(m);
-  for(const[g0,M]of Object.entries(S))for(const tr of['a','y']){const g=tr==='a'?g0:g0+' y',es_=G[tr==='a'?g0+' y':g0],on=es_&&es_.d!=='iptal'?Object.fromEntries(es_.L.map(x=>[x.id,x.k])):{},c=G[g],alt=KUR.tur[tr].oran[0];if(c&&c.d==='basladi'||Math.min(...M.map(m=>m.t))>now+KUR.erken*SAAT)continue;const U=M.filter(m=>m.t>now+KUR.kilit*6e4&&!V.R[m.id]);if(!c&&!U.length)continue;const L=U.flatMap(m=>adaylar(m,{V,a:A[m.id],C,NOT,AJ,diger:diger(m.id,m),now}));let n='';
+  for(const[g0,M]of Object.entries(S))for(const tr of['a','b','y']){const ad_=q=>q==='a'?g0:g0+' '+q,g=ad_(tr),on=Object.fromEntries(['a','b','y'].filter(q=>q!==tr).map(q=>G[ad_(q)]).filter(q=>q&&q.d!=='iptal').flatMap(q=>q.L.map(x=>[x.id,x.k]))),c=G[g],alt=KUR.tur[tr].oran[0];if(c&&c.d==='basladi'||Math.min(...M.map(m=>m.t))>now+KUR.erken*SAAT)continue;const U=M.filter(m=>m.t>now+KUR.kilit*6e4&&!V.R[m.id]);if(!c&&!U.length)continue;const L=U.flatMap(m=>adaylar(m,{V,a:A[m.id],C,NOT,AJ,diger:diger(m.id,m),now}));let n='';
     if(c?.d==='aktif'){for(const x of c.L){const m=M.find(m=>m.id===x.id),q=L.find(q=>q.id===x.id&&q.k===x.k);if(!m){n='maç listeden çıktı';break}
         if(q&&!q.y===!x.y&&q.p>=x.p-KUR.dusus){x.p1??=x.p;x.p=q.p;x.o=q.o;x.t=m.t;continue}
         // güncel oran gelmediyse eldeki kayıt durur; oran gelip şartı bozduysa seçim değişir
@@ -55,5 +55,5 @@ export function calis({V,A,C,NOT,AJ,diger=()=>[],E={G:{}},now=Date.now()}){const
 if(import.meta.url===pathToFileURL(process.argv[1]||'').href){const J=(f,d)=>existsSync(f)?JSON.parse(readFileSync(f,'utf8')):d,now=Date.now(),V=oku(),D={},dk=(id,k)=>(D[id]??=[]).push(['',k]);
   for(const f of['zincir.json','onkat.json'])for(const s of J(f,{T:[]}).T.at(-1)?.l||[])if(!s.s)for(const o of s.l||[s])dk(o.id,o.k);for(const x of Object.values(J('kupon.json',{}).OPT||{}))for(const s of x.S||[])for(const o of s.l)if(o.s==null)dk(o.id,o.k);for(const[i,o]of Object.entries(J('karar.json',{K:{}}).K))if(o.d==='aktif')dk(i,o.k);
   const diger=(id,m)=>{const t=tekSec(m);return[...(D[id]||[]),...(t?[['',t.k]]:[])]},r=calis({V,A:J('analiz.json',{M:{}}).M,C:olcum(oynat(J('gecmis.json',{}),V.SP,now),now),NOT:J('zincir-not.json',{}),AJ:J('ajan.json',{}).M||{},diger,E:J('nba-kombine.json',{G:{}}),now});
-  for(const[g,c]of Object.entries(r.G).sort().slice(-4))console.log('NBA',g,c.d,'oran',c.o,'ihtimal',c.p,c.L.map(x=>`${x.h} - ${x.a}: ${x.ad} ${x.o}${x.y?' yaklaşık':''} %${Math.round(x.p*100)}`).join(' | '));
-  if(!process.argv.includes('--kuru'))writeFileSync('nba-kombine.json',JSON.stringify(r).replace(/("\d{4}-\d\d-\d\d(?: y)?":)/g,'\n$1')+'\n')}
+  for(const[g,c]of Object.entries(r.G).sort().slice(-6))console.log('NBA',g,c.d,'oran',c.o,'ihtimal',c.p,c.L.map(x=>`${x.h} - ${x.a}: ${x.ad} ${x.o}${x.y?' yaklaşık':''} %${Math.round(x.p*100)}`).join(' | '));
+  if(!process.argv.includes('--kuru'))writeFileSync('nba-kombine.json',JSON.stringify(r).replace(/("\d{4}-\d\d-\d\d(?: [by])?":)/g,'\n$1')+'\n')}
