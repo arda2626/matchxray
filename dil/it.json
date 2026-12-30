@@ -1065,5 +1065,7 @@
 "{0} {1} handikap":"{0} {1} handicap",
 "{0} {1} gol üstü":"{0} oltre {1} gol",
 "{0} {1} sayı üstü":"{0} oltre {1} punti",
-"{0} {1} sayı altı":"{0} sotto {1} punti"
+"{0} {1} sayı altı":"{0} sotto {1} punti",
+"{0}. çeyrek {1}, mola":"{0}° quarto {1}, timeout",
+"{0}, mola":"{0}, timeout"
 }

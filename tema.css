@@ -153,3 +153,4 @@ html:not(.pc) #nav{grid-template-columns:repeat(6,minmax(0,1fr))!important}html:
 /* Canlı: spor başlığı dolu mavi şerit, lig adı kutusuz ince satır; ikisi karışmaz */
 .cnk{margin-top:22px!important}html body #tl .cnk .spb button{min-height:54px!important;border:0!important;border-radius:16px!important;background:linear-gradient(100deg,#0143df,#0277fb)!important;box-shadow:none!important;color:#fff!important}.cnk .spb button>span{font-size:19px!important;font-weight:800!important;color:#fff!important}.cnk .spb small,.cnk .spb small .cl{color:#fff!important;font-weight:700}.cnk .spb svg{stroke:#fff!important;color:#fff!important}
 #tl .cnk .cnlg{margin:14px 0 6px!important;min-height:44px;padding:0 4px!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--y1)!important;font-size:14.5px!important;font-weight:700!important;letter-spacing:0!important}
+#tl .cnk .spb{position:static!important}
