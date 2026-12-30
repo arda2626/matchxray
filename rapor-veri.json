@@ -1,6 +1,6 @@
 {
- "at": "2026-12-30T17:42:31.663Z",
- "veri": "2026-12-30T17:42Z",
+ "at": "2026-12-30T20:42:17.461Z",
+ "veri": "2026-12-30T20:41Z",
  "dunG": "2026-12-29",
  "dun": {
   "n": 11,
@@ -15,11 +15,11 @@
   "roiN": 9
  },
  "hafta": {
-  "n": 139,
+  "n": 140,
   "tuttu": 88,
   "tutmadi": 51,
   "iptal": 0,
-  "bekleyen": 0,
+  "bekleyen": 1,
   "yuzde": 63.3,
   "beklenen": 65.8,
   "oran": 2.3,
@@ -27,11 +27,11 @@
   "roiN": 18
  },
  "ay": {
-  "n": 139,
+  "n": 140,
   "tuttu": 88,
   "tutmadi": 51,
   "iptal": 0,
-  "bekleyen": 0,
+  "bekleyen": 1,
   "yuzde": 63.3,
   "beklenen": 65.8,
   "oran": 2.3,
@@ -40,11 +40,11 @@
  },
  "spor": {
   "Futbol": {
-   "n": 90,
+   "n": 91,
    "tuttu": 57,
    "tutmadi": 33,
    "iptal": 0,
-   "bekleyen": 0,
+   "bekleyen": 1,
    "yuzde": 63.3,
    "beklenen": 66.1,
    "oran": 2.15,
@@ -92,11 +92,11 @@
  },
  "tur": {
   "Maç sonucu": {
-   "n": 50,
+   "n": 51,
    "tuttu": 29,
    "tutmadi": 21,
    "iptal": 0,
-   "bekleyen": 0,
+   "bekleyen": 1,
    "yuzde": 58,
    "beklenen": 60.3,
    "oran": 2.98,
@@ -153,6 +153,18 @@
   }
  },
  "guven": {
+  "%60-69": {
+   "n": 41,
+   "tuttu": 27,
+   "tutmadi": 13,
+   "iptal": 0,
+   "bekleyen": 1,
+   "yuzde": 67.5,
+   "beklenen": 65.7,
+   "oran": 1.83,
+   "roi": null,
+   "roiN": 8
+  },
   "%70-79": {
    "n": 40,
    "tuttu": 27,
@@ -164,18 +176,6 @@
    "oran": 1.36,
    "roi": null,
    "roiN": 3
-  },
-  "%60-69": {
-   "n": 40,
-   "tuttu": 27,
-   "tutmadi": 13,
-   "iptal": 0,
-   "bekleyen": 0,
-   "yuzde": 67.5,
-   "beklenen": 65.7,
-   "oran": 1.83,
-   "roi": null,
-   "roiN": 8
   },
   "%80-89": {
    "n": 20,
@@ -227,7 +227,7 @@
    "beklenen": 55.1,
    "gercek": 51.5
   },
-  "at": "2026-12-30T17:30:08.690Z"
+  "at": "2026-12-30T17:44:48.559Z"
  },
  "dil": {
   "en": 16,
@@ -241,5 +241,5 @@
   "metin": 2
  },
  "ajan": null,
- "mac": 160
+ "mac": 194
 }
