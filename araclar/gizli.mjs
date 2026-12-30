@@ -41,7 +41,7 @@ export function tabanDenet(x,m,n=Date.now()){const h=[],y=v=>typeof v==='number'
   if(![x.ev,x.beraberlik,x.deplasman,x.ust,x.kg].every(y))return[...h,'yüzde eksik'];if(Math.abs(x.ev+x.beraberlik+x.deplasman-100)>1.5)h.push('üçlü toplam 100 değil');
   if(x.korner!=null&&!(iki(x.korner)&&x.korner.every(v=>v>=1&&v<=12)))h.push('korner beklentisi hatalı');if(x.kart!=null&&!(iki(x.kart)&&x.kart.every(v=>v>=.3&&v<=6)))h.push('kart beklentisi hatalı');if(x.iypay!=null&&!(x.iypay>=.35&&x.iypay<=.55))h.push('ilk yarı payı 0,35-0,55 dışında');return h}
 // gol yönü tektir: bol gol beklenen maçta gol altı, az gol beklenen maçta 2,5+ gol üstü ve KG var seçilmez
-const golTers=(k,ust)=>ust>=50?/^(a2|a3|gA\d\.5|hyA1\.5)$/.test(k):/^(ust|kg|kgU2\.5|gU[3-9]\.5|hyU1\.5)$/.test(k);
+const golTers=(k,ust)=>ust>=50?/^(a2|a3|gA\d\.5|hyA1\.5|kgy?A\d\.5)$/.test(k):/^(ust|kg|kgy?U\d\.5|gU[3-9]\.5|hyU1\.5)$/.test(k);
 const gecerli=(k,m)=>typeof k==='string'&&(m.s==='bas'?basMi(k):!!alan(k));
 // kilitten önceki denetim. Ana ve alt yüzdesi AI'ın kendi modelinden yeniden yazılır
 export function denetle(x,m,n=Date.now()){const h=tabanDenet(x,m,n);if(!m||x.yok||h.some(y=>/hatalı|eksik/.test(y)))return h;
