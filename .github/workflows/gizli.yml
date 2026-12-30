@@ -6,6 +6,10 @@ on:
   schedule:
     - cron: '7 11 * * *'
     - cron: '53 1,4,7,16,19,22 * * *'
+  # biten maçların sonucu beklemesin: veri işi her bittiğinde yalnız sonuçlar işlenir, yapay zekâ çağrılmaz
+  workflow_run:
+    workflows: [Günlük maç verisi]
+    types: [completed]
   workflow_dispatch:
 permissions:
   contents: write
