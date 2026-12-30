@@ -164,7 +164,6 @@
 "Kimin kazanacağını işaretle.":"حدّد من سيفوز.",
 "Maç bitince burada kimin bildiğini gör.":"بعد انتهاء المباراة اعرف هنا من أصاب.",
 "Maç seç":"اختر مباراة",
-"Maçı başlayan ve biten tahminlerin sonucu burada. Yeni tahmin seçmek için":"هنا نتائج توقعات المباريات التي بدأت وانتهت. لاختيار توقع جديد انتقل إلى",
 "Tahminler":"التوقعات",
 "Biten maçların sonucunu getir":"جلب نتائج المباريات المنتهية",
 "xRay ne kadar biliyor?":"ما مدى دقة xRay؟",
@@ -1141,5 +1140,9 @@
 "Bölüm":"القسم",
 "Bu dönemde başlayan seçim yok.":"لم يبدأ أي اختيار في هذه الفترة.",
 "Son 10 dk":"آخر 10 دقائق",
-"baskılı":"يضغط"
+"baskılı":"يضغط",
+"{0} tutarsa":"إذا أصابت {0}",
+"Gelen oran":"السعر المحقق",
+"Toplam oran, bütün kolonlara yatırılan tutara göredir. 1,00 altındaysa sistem tutsa bile yatırılanın hepsi geri gelmez.":"السعر الإجمالي محسوب على المبلغ الموزع على كل التركيبات. إذا كان أقل من 1.00 فلن يعود المبلغ كاملا حتى لو نجح النظام.",
+"Kalanlar tutarsa":"إذا أصابت البقية"
 }

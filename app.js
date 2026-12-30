@@ -764,15 +764,22 @@ const sysUygun=(o,gun)=>{const m=kmv(o.id);return!!m&&!started(m)&&!rz(m.id)&&!g
 const sysN=s=>s===1?'<i class="ok">Tuttu</i>':s===0?'<i class="no">Tutmadı</i>':s===-1?'<i>Sonuç yok</i>':'';
 // sistemin durumu: 1 tuttu, 0 artık tutamaz, null sürüyor
 const sysS=s=>{const t=s.l.filter(o=>o.s===1).length,b=s.l.filter(o=>o.s==null).length;return t>=s.k?1:t+b<s.k?0:null},
+  // yaklaşık toplam oran: tutan kolonların denk oranları toplamı, bütün kolonlara bölünür. Oynanmayan seçim 1 sayılır, kaybeden seçimin kolonu yanar.
+  // sürerken: sistemin tutmasına yeten en az seçimle (en düşük-en yüksek) ve kalanların hepsi tutarsa; bitince gerçekleşen
+  sysO=s=>{const kb=(l,k)=>k?l.flatMap((x,i)=>kb(l.slice(i+1),k-1).map(y=>[x,...y])):[[]],n=kb(s.l,s.k).length||1,y=v=>v.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2}),h=(t,v)=>`<div><dt>${t}</dt><dd>${v}</dd></div>`,
+      get=l=>kb(l,s.k).reduce((t,c)=>t+c.reduce((q,x)=>q*(x.s===-1?1:1/x.p),1),0)/n,ku=d=>`<div class="sto"><b>Yaklaşık toplam oran</b><dl>${d}</dl></div>`,T=s.l.filter(x=>x.s===1||x.s===-1),B=s.l.filter(x=>x.s==null);
+    if(!B.length)return sysS(s)===1?ku(h('Gelen oran',y(get(T)))):'';if(sysS(s)===0)return'';
+    const e=Math.max(0,s.k-T.length),V=kb(B,e).map(l=>get([...T,...l])),az=y(Math.min(...V)),cok=y(Math.max(...V));
+    return ku((e<B.length?h(T.length+e+' tutarsa',az===cok?az:az+'-'+cok):'')+h(T.length+B.length===s.n?'Hepsi tutarsa':'Kalanlar tutarsa',y(get([...T,...B]))))},
   sysK=s=>{const bt=s.l.filter(o=>o.s===1).length,son=s.l.every(o=>o.s!=null);
-    return`<section class="sys-ticket c-${s.c}"><div class="sys-ticket-top"><b>${s.ad}</b><span>${s.k}/${s.n} sistem</span></div><dl class="sdl"><div><dt>Tutma ihtimali</dt><dd>${sysYz(s.p)}</dd></div><div><dt>Kolon</dt><dd>${s.kol}</dd></div><div><dt>Veri güveni</dt><dd>${s.g}/100</dd></div><div><dt>Risk</dt><dd>${s.r}</dd></div></dl><ol class="sys-legs">${s.l.map(o=>`<li><div>${sysAd(o)}<small class="nd">Ortalama maçta ${sysYz(o.o)}, burada ${sysYz(o.p)}</small></div><strong>${sysN(o.s)||sysYz(o.p)}<small>${o.s===-1?'':denk(o.p)}</small></strong></li>`).join('')}</ol><p class="soft kn">${son?`${s.n} seçimin ${bt} tanesi tuttu, ${bt>=s.k?'sistem tuttu':'sistem tutmadı'}.`:sysS(s)===0?`Sistem tutmadı: kalan maçlar yetmiyor.`:sysS(s)===1?`Sistem tuttu, ${bt} seçim şimdiden tuttu.`:`En az ${s.k} seçim tutarsa sistem tutar.`}</p></section>`};
+    return`<section class="sys-ticket c-${s.c}"><div class="sys-ticket-top"><b>${s.ad}</b><span>${s.k}/${s.n} sistem</span></div><dl class="sdl"><div><dt>Tutma ihtimali</dt><dd>${sysYz(s.p)}</dd></div><div><dt>Kolon</dt><dd>${s.kol}</dd></div><div><dt>Veri güveni</dt><dd>${s.g}/100</dd></div><div><dt>Risk</dt><dd>${s.r}</dd></div></dl>${sysO(s)}<ol class="sys-legs">${s.l.map(o=>`<li><div>${sysAd(o)}<small class="nd">Ortalama maçta ${sysYz(o.o)}, burada ${sysYz(o.p)}</small></div><strong>${sysN(o.s)||sysYz(o.p)}<small>${o.s===-1?'':denk(o.p)}</small></strong></li>`).join('')}</ol><p class="soft kn">${son?`${s.n} seçimin ${bt} tanesi tuttu, ${bt>=s.k?'sistem tuttu':'sistem tutmadı'}.`:sysS(s)===0?`Sistem tutmadı: kalan maçlar yetmiyor.`:sysS(s)===1?`Sistem tuttu, ${bt} seçim şimdiden tuttu.`:`En az ${s.k} seçim tutarsa sistem tutar.`}</p></section>`};
 function sistemD(){
   if(!KG){kgAl();return '<p class="none">Tahminler yükleniyor.</p>'}
   const O=KOPT[kpg(Date.now())]||KOPT[Object.keys(KOPT).sort().at(-1)],L=(O?.S||[]).filter(s=>s.l.every(o=>kmv(o.id)));
   let out='<p class="soft kn">Önümüzdeki 96 saatin maçlarından, birbirinden farklı en çok 3 sistem. Her gün bir kez kurulur.</p>';
   if(!L.length)out+='<p class="none">Şu an sistem kurmaya yetecek güçlü seçim yok. Zayıf tahminle doldurmuyoruz.</p>';
   out+=L.map(sysK).join('');
-  if(L.length)out+='<p class="skw">Bunlar zor tahminlerdir. Tutma ihtimali, seçimlerin birbirinden bağımsız olduğu varsayımıyla hesaplanır. Küçük sayılar denk orandır, bahis oranı değildir.</p>';
+  if(L.length)out+='<p class="skw">Bunlar zor tahminlerdir. Tutma ihtimali, seçimlerin birbirinden bağımsız olduğu varsayımıyla hesaplanır. Küçük sayılar denk orandır, bahis oranı değildir.</p><p class="skw">Toplam oran, bütün kolonlara yatırılan tutara göredir. 1,00 altındaysa sistem tutsa bile yatırılanın hepsi geri gelmez.</p>';
   return out+kendiS()+havuzD();
 }
 // kişinin havuzdan seçtikleriyle kurduğu sistem; seçim günler arasında korunur

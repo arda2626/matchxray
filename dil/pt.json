@@ -164,7 +164,6 @@
 "Kimin kazanacağını işaretle.":"Marque quem vai vencer.",
 "Maç bitince burada kimin bildiğini gör.":"Quando o jogo acabar, veja aqui quem acertou.",
 "Maç seç":"Escolher jogo",
-"Maçı başlayan ve biten tahminlerin sonucu burada. Yeni tahmin seçmek için":"Aqui estão os resultados dos palpites iniciados e encerrados. Para escolher um novo, vá em",
 "Tahminler":"Palpites",
 "Biten maçların sonucunu getir":"Buscar resultados dos jogos encerrados",
 "xRay ne kadar biliyor?":"Quanto o xRay acerta?",
@@ -1141,5 +1140,9 @@
 "Bölüm":"Seção",
 "Bu dönemde başlayan seçim yok.":"Nenhum palpite começou neste período.",
 "Son 10 dk":"Últimos 10 min",
-"baskılı":"domina"
+"baskılı":"domina",
+"{0} tutarsa":"Se {0} acertarem",
+"Gelen oran":"Odd obtida",
+"Toplam oran, bütün kolonlara yatırılan tutara göredir. 1,00 altındaysa sistem tutsa bile yatırılanın hepsi geri gelmez.":"A odd total é relativa ao valor apostado em todas as combinações. Abaixo de 1,00, o valor não volta por completo mesmo que o sistema acerte.",
+"Kalanlar tutarsa":"Se os restantes acertarem"
 }

@@ -165,7 +165,6 @@
 "Kimin kazanacağını işaretle.",
 "Maç bitince burada kimin bildiğini gör.",
 "Maç seç",
-"Maçı başlayan ve biten tahminlerin sonucu burada. Yeni tahmin seçmek için",
 "Tahminler",
 "Biten maçların sonucunu getir",
 "xRay ne kadar biliyor?",
@@ -1141,5 +1140,9 @@
 "Bölüm",
 "Bu dönemde başlayan seçim yok.",
 "Son 10 dk",
-"baskılı"
+"baskılı",
+"{0} tutarsa",
+"Gelen oran",
+"Toplam oran, bütün kolonlara yatırılan tutara göredir. 1,00 altındaysa sistem tutsa bile yatırılanın hepsi geri gelmez.",
+"Kalanlar tutarsa"
 ]

@@ -164,7 +164,6 @@
 "Kimin kazanacağını işaretle.":"Markiere den Sieger.",
 "Maç bitince burada kimin bildiğini gör.":"Nach dem Spiel siehst du hier, wer richtig lag.",
 "Maç seç":"Spiel wählen",
-"Maçı başlayan ve biten tahminlerin sonucu burada. Yeni tahmin seçmek için":"Hier stehen die Ergebnisse zu laufenden und beendeten Spielen. Neue wählst du unter",
 "Tahminler":"Prognosen",
 "Biten maçların sonucunu getir":"Ergebnisse beendeter Spiele laden",
 "xRay ne kadar biliyor?":"Wie viel weiß xRay?",
@@ -1141,5 +1140,9 @@
 "Bölüm":"Bereich",
 "Bu dönemde başlayan seçim yok.":"In diesem Zeitraum hat kein Tipp begonnen.",
 "Son 10 dk":"Letzte 10 Min.",
-"baskılı":"drückt"
+"baskılı":"drückt",
+"{0} tutarsa":"Wenn {0} stimmen",
+"Gelen oran":"Erzielte Quote",
+"Toplam oran, bütün kolonlara yatırılan tutara göredir. 1,00 altındaysa sistem tutsa bile yatırılanın hepsi geri gelmez.":"Die Gesamtquote bezieht sich auf den Einsatz über alle Kombinationen. Unter 1,00 kommt selbst bei gewonnenem System nicht der ganze Einsatz zurück.",
+"Kalanlar tutarsa":"Wenn der Rest stimmt"
 }
