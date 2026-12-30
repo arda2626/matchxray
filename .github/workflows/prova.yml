@@ -1,0 +1,118 @@
+name: Prova 3.0 (yayın yok)
+on:
+  push:
+    branches: [prova-3.0]
+permissions:
+  contents: read
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # uzak depo yerine bu makinede sahte depo: siteye hiçbir şey gidemez
+      - run: |
+          git config --global user.name prova; git config --global user.email prova@example.com
+          git clone -q --bare . "$RUNNER_TEMP/uzak.git" && git -C "$RUNNER_TEMP/uzak.git" branch -f main HEAD
+          git checkout -q -B main && git remote set-url origin "$RUNNER_TEMP/uzak.git" && git fetch -q origin && git branch -q --set-upstream-to=origin/main
+          cp karar.json "$RUNNER_TEMP/karar-0.json"
+      - run: node cek.mjs "$RUNNER_TEMP/yeni.json"
+      - run: node euro.mjs "$RUNNER_TEMP/yeni.json"
+        continue-on-error: true
+      - run: node voleybol.mjs "$RUNNER_TEMP/yeni.json"
+        continue-on-error: true
+      - run: node yaris.mjs "$RUNNER_TEMP/yeni.json" && mkdir -p "$RUNNER_TEMP/spor" && cp f1.js "$RUNNER_TEMP/spor/"
+        continue-on-error: true
+      # forma renkleri: kulüp armalarından
+      - run: |
+          pip install -q --break-system-packages pillow || true
+          node renk.mjs "$RUNNER_TEMP/yeni.json" && mkdir -p "$RUNNER_TEMP/renk" && cp renk.json "$RUNNER_TEMP/renk/"
+        continue-on-error: true
+      # öbür kaynaklarda sonucu gelmeyen maçlar
+      - run: node canlison.mjs "$RUNNER_TEMP/yeni.json"
+        continue-on-error: true
+      - run: node oran.mjs "$RUNNER_TEMP/yeni.json"
+        continue-on-error: true
+      # Gerçek bookmaker oranları; anahtarlar yalnızca Actions ortamında bulunur.
+      - run: |
+          set -o pipefail
+          node guncelle.mjs "$RUNNER_TEMP/yeni.json" 2>&1 | tee "$RUNNER_TEMP/ozet.txt" || { echo "::error::$(tr '\n' '|' < "$RUNNER_TEMP/ozet.txt" | cut -c1-3000)"; exit 1; }
+          echo "::notice::$(cat "$RUNNER_TEMP/ozet.txt")"
+          node ihtimal.mjs "$RUNNER_TEMP/yeni.json"
+          node takim.mjs "$RUNNER_TEMP/yeni.json"
+          node sinav.mjs
+          node karar.mjs --kuru
+          node karne.mjs
+          node ist.mjs "$RUNNER_TEMP/yeni.json"
+          node paylas.mjs --dene > /dev/null
+      # tenis ayrı kaynaktan gelir; hata olursa öbür sporları durdurmaz
+      - run: |
+          node tenis.mjs && mkdir -p "$RUNNER_TEMP/tenis" && cp tenis.js tenis-guc.json "$RUNNER_TEMP/tenis/"
+        continue-on-error: true
+      # öbür kaynaklarda olmayan maçlar ve basketbolun canlı skor adresleri
+      - run: node ekmac.mjs && mkdir -p "$RUNNER_TEMP/ekmac" && cp ekmac.js ekmac.json "$RUNNER_TEMP/ekmac/"
+        continue-on-error: true
+        timeout-minutes: 5
+      # öbür kaynaklarda olmayan maçlar ve yeni sporlar (e-spor, kriket, futsal, dart...)
+      - run: |
+          node saha.mjs "$RUNNER_TEMP/yeni.json" && mkdir -p "$RUNNER_TEMP/saha" && cp saha.js yer.json "$RUNNER_TEMP/saha/"
+        continue-on-error: true
+        timeout-minutes: 5
+      # gol ve asist krallığı
+      - run: |
+          node kral.mjs && mkdir -p "$RUNNER_TEMP/kral" && cp kral.json "$RUNNER_TEMP/kral/"
+        continue-on-error: true
+        timeout-minutes: 5
+      # paylaşım resimlerini çizen tarayıcı sürücüsü; Chrome makinede hazır
+      - run: npm i --no-save --silent --no-package-lock playwright-core@1
+        continue-on-error: true
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          # araya başka bir güncelleme girdiyse en yeni dosyanın üzerine yeniden işlenir
+          for i in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            [ -d "$RUNNER_TEMP/dunya" ] && cp "$RUNNER_TEMP"/dunya/* . || true
+            [ -d "$RUNNER_TEMP/spor" ] && cp "$RUNNER_TEMP"/spor/* . || true
+            [ -d "$RUNNER_TEMP/renk" ] && cp "$RUNNER_TEMP"/renk/* . || true
+            node guncelle.mjs "$RUNNER_TEMP/yeni.json"
+            node ihtimal.mjs "$RUNNER_TEMP/yeni.json"
+            node ist.mjs "$RUNNER_TEMP/yeni.json"
+            node takim.mjs "$RUNNER_TEMP/yeni.json"
+            node sinav.mjs
+            [ -d "$RUNNER_TEMP/tenis" ] && cp "$RUNNER_TEMP"/tenis/* . || true
+            [ -d "$RUNNER_TEMP/ekmac" ] && cp "$RUNNER_TEMP"/ekmac/* . || true
+            [ -d "$RUNNER_TEMP/asmac" ] && cp "$RUNNER_TEMP"/asmac/* . || true
+            [ -d "$RUNNER_TEMP/saha" ] && cp "$RUNNER_TEMP"/saha/* . || true
+            [ -d "$RUNNER_TEMP/kral" ] && cp "$RUNNER_TEMP"/kral/* . || true
+            node analiz.mjs || true
+            node ajan.mjs || true
+            node karar.mjs || echo "::error::karar motoru çalışmadı, son doğrulanmış seçimler korunuyor"
+            node ogren.mjs || true
+            node zincir.mjs || true
+            node onkat.mjs || true
+            node net.mjs || true
+            node oyuncu.mjs || true
+            node iy.mjs || true
+            node sistem-opt.mjs || true
+            node karne.mjs
+            CHROME=$(command -v google-chrome || command -v chromium) timeout 180 node kart.mjs || echo "::warning::paylaşım resimleri çizilemedi"
+            node yarisma.mjs || true
+            node site.mjs
+            node rapor.mjs || true
+            git add en de es fr pt it sitemap-diller.xml index.html 404.html canli-skor $(ls renk.json yarisma.json yarisma.js 2>/dev/null) bugunku-mac-tahminleri super-lig-tahmin nba-tahmin voleybol-tahmin tahmin takim maclar puan-durumu istatistik karne nasil-calisir robots.txt dunya.json dunya-lig.json $(ls spor.json spor-lig.json f1.js 2>/dev/null) kupon.json $(ls karar.json karar-oncesi.json denetci.json golge.json ogrenme.json ogrenme-deney.json model-surum.json merkez.json merkez-kayit.json rapor-veri.json benzer.json ajan.json ajan-gunluk.json ceviri.json modeller.json analiz.json secki.json zincir.json onkat.json net.json oyuncu.json 2>/dev/null) telegram-botu widget sinav.json takim.json kral.json veri.js gecmis.json bildir.json ara.json saha.js yer.json m.css tenis.js tenis-guc.json $(ls ekmac.js ekmac.json asmac.js asmac.json asid.json aslist.json 2>/dev/null) ist.js ist-ham.json m kart sitemap.xml $(ls oran-api-durum.json rss.xml 2>/dev/null) && git commit -qm "Günlük maç verisi"
+            git push && exit 0
+            sleep 5
+          done
+          echo "::error::Güncelleme gönderilemedi"; exit 1
+
+      - run: cp karar.json "$RUNNER_TEMP/karar-1.json"; git log --oneline -3; node karar.mjs; node -e "const f=require('fs'),y=x=>JSON.stringify(JSON.parse(f.readFileSync(x)).K);if(y('karar.json')!==y(process.env.RUNNER_TEMP+'/karar-1.json')){console.log('::error::ikinci çalışma kararı değiştirdi');process.exit(1)}console.log('::notice title=TEKRAR::ikinci çalışma aynı kararları verdi')"
+      - run: node --test *.test.mjs 2>&1 | grep -E '^not ok|^# (pass|fail)' | tr '\n' ' ' | sed 's/^/::notice title=TEST::/'
+        continue-on-error: true
+      - run: node prova-denet.mjs "$RUNNER_TEMP/karar-0.json" "$RUNNER_TEMP/yeni.json"
