@@ -58,7 +58,7 @@
 {"i":"EVEMCI","s":"fut","lg":"en","z":1798576201499,"d":14,"sk":[0,0],"t":["Everton","Manchester City"],"o":[["3.5 gol alt",0.7328,"toplam",1],["Manchester City 1,5 gol altı",0.4653,"takim",1]],"r":[0,0]},
 {"i":"ch-SOUWHU","s":"fut","lg":"ch","z":1798576201500,"d":15,"sk":[0,0],"t":["Southampton","West Ham United"],"o":[["West Ham United 0,5 gol üstü",0.7244,"takim",1],["2.5 gol üst",0.4558,"toplam",1]],"r":[0,3]},
 {"i":"gl-DELWIS","s":"bas","lg":"gl","z":1798586646824,"d":12,"sk":[40,31],"t":["Blue Coats","Wisconsin Herd"],"o":[["Blue Coats -3,5 handikap",0.7649,"handikap",1],["Maç toplam 260,5 sayı alt",0.5219,"toplam",1]],"iy":[75,49],"r":[139,111]},
-{"i":"gl-MXCVAL","s":"bas","lg":"gl","z":1798586646824,"d":11,"sk":[14,20],"t":["Capitanes","Valley Suns"],"o":[["Valley Suns +2,5 handikap",0.7232,"handikap",null],["Valley Suns toplam 93,5 sayı alt",0.5216,"takim",null]],"iy":[54,59]},
+{"i":"gl-MXCVAL","s":"bas","lg":"gl","z":1798586646824,"d":11,"sk":[14,20],"t":["Capitanes","Valley Suns"],"o":[["Valley Suns +2,5 handikap",0.7232,"handikap",0],["Valley Suns toplam 93,5 sayı alt",0.5216,"takim",0]],"iy":[54,59],"r":[114,99]},
 {"i":"by-1M81GD","s":"bas","lg":"by","z":1798586646824,"d":6,"sk":[29,15],"t":["Rutgers Scarlet Knights","Delaware State Hornets"],"o":[["Rutgers Scarlet Knights -3,5 handikap",0.9451,"handikap",1]],"r":[104,51]},
 {"i":"by-1H61ND","s":"bas","lg":"by","z":1798586646824,"d":6,"sk":[11,12],"t":["Florida State","Syracuse"],"o":[["Syracuse +3,5 handikap",0.6578,"handikap",0],["Syracuse kazanır",0.5554,"sonuc",0]],"r":[67,53]},
 {"i":"by-1MS1MT","s":"bas","lg":"by","z":1798586646824,"d":6,"sk":[23,19],"t":["South Carolina Gamecocks","South Carolina State Bu."],"o":[["South Carolina Gamecocks -3,5 handikap",0.8066,"handikap",1]],"r":[99,63]},
@@ -68,7 +68,7 @@
 {"i":"ix-IBHM","s":"hok","lg":"ix","z":1798589925358,"d":50,"sk":[1,2],"t":["Worcester Railers","Adirondack Thunder"],"o":[["Worcester Railers +1,5 handikap",0.691,"handikap",0]],"r":[1,5]},
 {"i":"by-1O71G6","s":"bas","lg":"by","z":1798589925359,"d":16,"sk":[35,44],"t":["UMBC Retrievers","Coppin State Eagles"],"o":[["Coppin State Eagles +1,5 handikap",0.7324,"handikap",1]],"r":[63,75]},
 {"i":"ix-HZI4","s":"hok","lg":"ix","z":1798589925359,"d":20,"sk":[0,2],"t":["Maine Mariners","Reading Royals"],"o":[["Reading Royals -0,5 handikap",0.7352,"handikap",null],["Reading Royals -1,5 handikap",0.5626,"handikap",null]]},
-{"i":"by-5481FZ","s":"bas","lg":"by","z":1798589925359,"d":10,"sk":[38,36],"t":["Albany Great Danes","Columbia Lions"],"o":[["Columbia Lions +3,5 handikap",0.7186,"handikap",null],["Columbia Lions -3,5 handikap",0.5218,"handikap",null]]},
+{"i":"by-5481FZ","s":"bas","lg":"by","z":1798589925359,"d":10,"sk":[38,36],"t":["Albany Great Danes","Columbia Lions"],"o":[["Columbia Lions +3,5 handikap",0.7186,"handikap",1],["Columbia Lions -3,5 handikap",0.5218,"handikap",1]],"r":[75,80]},
 {"i":"by-1KL4S9","s":"bas","lg":"by","z":1798589925359,"d":12,"sk":[55,40],"t":["Nicholls State Colonels","CBS Ambassadors"],"o":[["Nicholls State Colonels -3,5 handikap",0.9246,"handikap",1]],"r":[107,81]},
 {"i":"nb-ATLCHI","s":"bas","lg":"nb","z":1798589925359,"d":3,"sk":[4,10],"t":["Atlanta Hawks","Chicago Bulls"],"o":[["Maç toplam 230,5 sayı alt",0.668,"toplam",null],["Chicago Bulls -0,5 handikap",0.5225,"handikap",null]],"iy":[44,50]},
 {"i":"nb-CHAORL","s":"bas","lg":"nb","z":1798589925359,"d":5,"sk":[13,8],"t":["Charlotte Hornets","Orlando Magic"],"o":[["Charlotte Hornets +2,5 handikap",0.7299,"handikap",null],["Charlotte Hornets toplam 108,5 sayı alt",0.522,"takim",null]]},
@@ -117,5 +117,6 @@
 {"i":"by-1IG1KE","s":"bas","lg":"by","z":1798593076488,"d":4,"sk":[14,11],"t":["Kansas State Wildcats","Nebraska Omaha Mavericks"],"o":[["Kansas State Wildcats -1,5 handikap",0.7089,"handikap",null]]},
 {"i":"um-5KK5B4","s":"bas","lg":"um","z":1798593076488,"d":3,"sk":[3,2],"t":["UIC","Evansville"],"o":[["UIC -3,5 handikap",0.9009,"handikap",null]]},
 {"i":"um-5FK5LM","s":"bas","lg":"um","z":1798593076488,"d":6,"sk":[5,14],"t":["Nebraska Cornhuskers","Washington Huskies"],"o":[["Washington Huskies +2,5 handikap",0.723,"handikap",null],["Washington Huskies -3,5 handikap",0.553,"handikap",null]]},
-{"i":"nh-CGYSJ","s":"hok","lg":"nh","z":1798593725224,"d":6,"sk":[1,0],"t":["Calgary Flames","San Jose Sharks"],"o":[["Calgary Flames kazanır",0.6998,"sonuc",null],["Maç toplam 7,5 gol üst",0.521,"toplam",null]]}
+{"i":"nh-CGYSJ","s":"hok","lg":"nh","z":1798593725224,"d":6,"sk":[1,0],"t":["Calgary Flames","San Jose Sharks"],"o":[["Calgary Flames kazanır",0.6998,"sonuc",null],["Maç toplam 7,5 gol üst",0.521,"toplam",null]]},
+{"i":"by-1EM1K2","s":"bas","lg":"by","z":1798594378410,"d":0,"sk":[0,0],"t":["Auburn Tigers","Morgan State"],"o":[["Auburn Tigers -3,5 handikap",0.8841,"handikap",null]]}
 ]
