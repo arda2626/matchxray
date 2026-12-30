@@ -67,4 +67,4 @@ window.KUTU=(m,L)=>{LX[m.id]=[...L,...(LX[m.id]||[]).filter(x=>!L.some(y=>y[0]==
 async function ist(){const k=$('asd'),m=X.cur();if(!k)return;const ac=X.view()==='mac'&&/^(ozet|ist)$/.test(X.tab())&&m&&X.started(m);if(dk!==(m?.id||'')){dk=m?.id||'';dz=0;k.innerHTML='';k.dataset.k=''}if(!ac||document.hidden||dis)return;
   if(Date.now()-dz>(X.fin(m)?6e5:9e3)){dz=Date.now();dis=true;const te=m.s==='ten'&&!/^a-/.test(m.id)?TE[m.id]:0;if(m.s!=='ten'||te||/^a-/.test(m.id))try{const r=await fetch(A+'/detay?m='+(te?'t'+te[0]:m.id),{cache:'no-store',signal:AbortSignal.timeout(1e4)});if(r.ok){const J=await r.json();if(J.o)OS[m.id]=J;if(J.b?.length)BO[m.id]=J.b;const l=cev(m,J.l||[]);if(l.length)ST[m.id]=l}}catch(x){}dis=false}
   if(X.cur()!==m)return;const h=bolum(m);$('mac').classList.toggle('bl_',!!h);if(k.dataset.k!==h){k.dataset.k=h;k.innerHTML=h}dol();if(st_!==m.id&&window.ASV.var_(m)){st_=m.id;if(!document.querySelector('#tb [data-k=ist]'))X.sekme()}}let st_='';
-setInterval(ist,1500)})();
+setInterval(ist,1500);window.ASIST=ist})();

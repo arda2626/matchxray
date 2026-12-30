@@ -19,5 +19,5 @@ function ciz(){const h=$('trd');if(!h)return;let k=$('mx-market-panel');if(!k){k
   const m=X.view()==='mac'?X.cur():null;let B=[];try{if(m&&!m.az&&!X.fin(m)&&m.s!=='mma')B=bolum(m)}catch(o){B=[]}
   const y=B.length?`<header><h3>Maç pazarları</h3><button data-pzh>Hepsi</button></header>`+B.map(([t,c])=>`<div class="pzb"><h4>${t}</h4>${c}</div>`).join(''):'';if(k.hidden!==!y)k.hidden=!y;if(k._y!==y)k.innerHTML=k._y=y}
 const tik=()=>{if(document.hidden||X.view()!=='mac'){son='';return}const m=X.cur(),a=m?m.id+(X.lv(m)?JSON.stringify([X.skor(m)?.s,X.skor(m)?.min]):m.p+''+m.l):'';if(a!==son){son=a;ciz()}};
-document.addEventListener('click',()=>setTimeout(tik,60));setInterval(tik,1500);window.PAZAR={ciz};tik();
+document.addEventListener('click',()=>setTimeout(tik,0));setInterval(tik,1500);window.PAZAR={ciz,tik};tik();
 })();
