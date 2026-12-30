@@ -1067,5 +1067,10 @@
 "{0} {1} sayı üstü":"{0} über {1} Punkte",
 "{0} {1} sayı altı":"{0} unter {1} Punkte",
 "{0}. çeyrek {1}, mola":"{0}. Viertel {1}, Auszeit",
-"{0}, mola":"{0}, Auszeit"
+"{0}, mola":"{0}, Auszeit",
+"Fikrini paylaş":"Teile deine Meinung",
+"Beğeniyi geri al":"Gefällt mir zurücknehmen",
+"gönderiliyor":"wird gesendet",
+"Kullanıcı tahmini:":"Nutzertipp:",
+"Beğen":"Gefällt mir"
 }

@@ -1067,5 +1067,10 @@
 "{0} {1} sayı üstü":"{0} oltre {1} punti",
 "{0} {1} sayı altı":"{0} sotto {1} punti",
 "{0}. çeyrek {1}, mola":"{0}° quarto {1}, timeout",
-"{0}, mola":"{0}, timeout"
+"{0}, mola":"{0}, timeout",
+"Fikrini paylaş":"Condividi la tua opinione",
+"Beğeniyi geri al":"Togli mi piace",
+"gönderiliyor":"invio in corso",
+"Kullanıcı tahmini:":"Pronostico utente:",
+"Beğen":"Mi piace"
 }

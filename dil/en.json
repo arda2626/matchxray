@@ -1067,5 +1067,10 @@
 "{0} {1} sayı üstü":"{0} over {1} points",
 "{0} {1} sayı altı":"{0} under {1} points",
 "{0}. çeyrek {1}, mola":"Q{0} {1}, timeout",
-"{0}, mola":"{0}, timeout"
+"{0}, mola":"{0}, timeout",
+"Fikrini paylaş":"Share your view",
+"Beğeniyi geri al":"Remove like",
+"gönderiliyor":"sending",
+"Kullanıcı tahmini:":"User prediction:",
+"Beğen":"Like"
 }

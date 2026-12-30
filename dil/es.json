@@ -905,7 +905,7 @@
 "Uzman kontrolü çelişki buldu, güven düşürüldü.":"El control halló una contradicción, confianza reducida.",
 "Sohbet":"Chat",
 "Kurallar":"Normas",
-"Sohbet kuralları":"Normas del chat",
+"Sohbet kuralları":"Reglas del chat",
 "{0} kişi burada":"{0} personas aquí",
 "Şu an yalnız sen buradasın":"Ahora solo estás tú",
 "Mesajlar yükleniyor.":"Cargando mensajes.",
@@ -1067,5 +1067,10 @@
 "{0} {1} sayı üstü":"{0} más de {1} puntos",
 "{0} {1} sayı altı":"{0} menos de {1} puntos",
 "{0}. çeyrek {1}, mola":"{0}.º cuarto {1}, tiempo muerto",
-"{0}, mola":"{0}, tiempo muerto"
+"{0}, mola":"{0}, tiempo muerto",
+"Fikrini paylaş":"Comparte tu opinión",
+"Beğeniyi geri al":"Quitar me gusta",
+"gönderiliyor":"enviando",
+"Kullanıcı tahmini:":"Predicción del usuario:",
+"Beğen":"Me gusta"
 }
