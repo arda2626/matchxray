@@ -1,4 +1,4 @@
-// SON 10 DAKİKA: canlı futbol kartında, servisimizin maç sürerken kaydettiği tehlikeli atak ve korner sayılarının son 10 dakikalık farkı.
+// SON 10 DAKİKA: maç özetindeki Baskı grafiğinin altında, servisimizin maç sürerken kaydettiği tehlikeli atak ve korner sayılarının son 10 dakikalık farkı.
 // Yalnız bilgi satırıdır; tahmin yüzdesine girmez. Kayıt eksik ya da bayatsa hiç görünmez.
 (()=>{
 // g: /grafik cevabı {l:[[dk,atakEv,atakDep,tehlEv,tehlDep]],k:[[dk,kornerEv,kornerDep,..]]}, dk: maçın şimdiki dakikası -> {t:[ev,dep],k:[ev,dep],y:-1|0|1} ya da null
