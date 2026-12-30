@@ -1,19 +1,19 @@
 {
- "at": "2026-12-30T01:39:05.049Z",
- "n": 70,
- "bekleyen": 51,
+ "at": "2026-12-30T02:32:36.429Z",
+ "n": 85,
+ "bekleyen": 42,
  "sonucsuz": 0,
  "ana": {
-  "n": 70,
-  "tuttu": 51,
-  "beklenen": 72.6,
+  "n": 85,
+  "tuttu": 62,
+  "beklenen": 72.4,
   "gercek": 72.9
  },
  "alternatif": {
-  "n": 62,
-  "tuttu": 33,
-  "beklenen": 56.2,
-  "gercek": 53.2
+  "n": 71,
+  "tuttu": 39,
+  "beklenen": 55.8,
+  "gercek": 54.9
  },
  "dilim": {
   "35-50": {
@@ -23,22 +23,22 @@
    "gercek": 66.7
   },
   "50-60": {
-   "n": 36,
-   "tuttu": 18,
+   "n": 45,
+   "tuttu": 24,
    "beklenen": 53.2,
-   "gercek": 50
+   "gercek": 53.3
   },
   "60-70": {
-   "n": 22,
-   "tuttu": 14,
-   "beklenen": 67.9,
-   "gercek": 63.6
+   "n": 26,
+   "tuttu": 17,
+   "beklenen": 67.5,
+   "gercek": 65.4
   },
   "70-80": {
-   "n": 58,
-   "tuttu": 40,
-   "beklenen": 73,
-   "gercek": 69
+   "n": 68,
+   "tuttu": 47,
+   "beklenen": 72.8,
+   "gercek": 69.1
   },
   "80-90": {
    "n": 2,
@@ -47,36 +47,36 @@
    "gercek": 100
   },
   "90-100": {
-   "n": 2,
-   "tuttu": 2,
-   "beklenen": 93.5,
+   "n": 3,
+   "tuttu": 3,
+   "beklenen": 93.4,
    "gercek": 100
   }
  },
  "piyasa": {
   "Maç sonucu": {
-   "n": 12,
-   "tuttu": 6,
-   "beklenen": 66.9,
-   "gercek": 50
+   "n": 16,
+   "tuttu": 9,
+   "beklenen": 65.7,
+   "gercek": 56.3
   },
   "Toplam alt/üst": {
-   "n": 39,
-   "tuttu": 29,
-   "beklenen": 65.1,
-   "gercek": 74.4
+   "n": 40,
+   "tuttu": 30,
+   "beklenen": 65.2,
+   "gercek": 75
   },
   "Takım toplamı": {
-   "n": 46,
-   "tuttu": 24,
-   "beklenen": 61.2,
-   "gercek": 52.2
+   "n": 49,
+   "tuttu": 26,
+   "beklenen": 60.9,
+   "gercek": 53.1
   },
   "Handikap": {
-   "n": 35,
-   "tuttu": 25,
-   "beklenen": 68.8,
-   "gercek": 71.4
+   "n": 51,
+   "tuttu": 36,
+   "beklenen": 68.1,
+   "gercek": 70.6
   }
  }
 }

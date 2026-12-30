@@ -1,5 +1,4 @@
 {
-"cartagines-alajuelense-2026-12-27":[[44,30,26],1798336800000,3],
 "calgary-flames-vancouver-canucks-2026-12-27":[[62,0,38],1798340400000,3],
 "san-jose-sharks-vegas-golden-knights-2026-12-27":[[40,0,60],1798340400000,3],
 "los-angeles-kings-utah-mammoth-2026-12-27":[[46,0,54],1798340400000,3],
@@ -194,7 +193,7 @@
 "anaheim-ducks-toronto-maple-leafs-2026-12-30":[[51,0,49],1798599600000,4],
 "warriors-vipers-2026-12-30":[[48,0,52],1798599600000,4],
 "san-diego-clippers-austin-spurs-2026-12-30":[[33,0,67],1798599600000,4],
-"los-angeles-lakers-houston-rockets-2026-12-30":[[42,0,58],1798601400000,4],
+"los-angeles-lakers-houston-rockets-2026-12-30":[[45,0,55],1798601400000,4],
 "tijuana-puebla-2026-12-28":[[49,25,26],1798448400000,3],
 "necaxa-morelia-2026-12-28":[[56,24,20],1798473600000,3],
 "brisbane-roar-perth-glory-2026-12-30":[[24,27,49],1798609800000,4],
@@ -263,5 +262,8 @@
 "new-orleans-pelicans-los-angeles-lakers-2027-01-01":[[31,0,69],1798765200000,4],
 "oklahoma-city-thunder-miami-heat-2027-01-01":[[69,0,31],1798765200000,4],
 "calgary-flames-winnipeg-jets-2027-01-01":[[47,0,53],1798765200000,4],
-"cincinnati-bengals-baltimore-ravens-2027-01-01":[[82,0,18],1798766100000,4]
+"cincinnati-bengals-baltimore-ravens-2027-01-01":[[82,0,18],1798766100000,4],
+"phoenix-suns-new-york-knicks-2027-01-01":[[53,0,47],1798768800000,4],
+"dallas-stars-new-york-rangers-2027-01-01":[[60,0,40],1798768800000,4],
+"san-diego-clippers-austin-spurs-2027-01-01":[[37,0,63],1798768800000,4]
 }
