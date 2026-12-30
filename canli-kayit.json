@@ -128,6 +128,6 @@
 {"i":"by-1F31OO","s":"bas","lg":"by","z":1798597956363,"d":6,"sk":[14,18],"t":["Bradley Braves","Valparaiso Beacons"],"o":[["Valparaiso Beacons +2,5 handikap",0.7324,"handikap",0],["Valparaiso Beacons -3,5 handikap",0.5644,"handikap",0]],"r":[82,78]},
 {"i":"bl-BRIADL","s":"bas","lg":"bl","z":1798620464623,"d":7,"sk":[18,8],"t":["Brisbane Bullets","Adelaide 36ers"],"o":[["Brisbane Bullets -0,5 handikap",0.7147,"handikap",0],["Adelaide 36ers toplam 73,5 sayı alt",0.517,"takim",0]],"r":[83,93]},
 {"i":"jn-4NMKS","s":"bas","lg":"jn","z":1798630109952,"d":30,"sk":[55,41],"t":["Nagasaki","Akita"],"o":[["Nagasaki -3,5 handikap",0.9351,"handikap",1]],"r":[82,71]},
-{"i":"ae-MCSKOLE","s":"fut","lg":"ae","z":1798636924125,"d":18,"sk":[0,0],"t":["MC Saida","Koléa"],"o":[["Koléa +1,5 handikap",0.7169,"handikap",null],["MC Saida kazanır",0.5773,"sonuc",null]]},
-{"i":"ae-WAMOUSM","s":"fut","lg":"ae","z":1798636924125,"d":21,"sk":[0,2],"t":["WA Mostaganem","Usm El Harrach"],"o":[["Usm El Harrach -1,5 handikap",0.723,"handikap",null],["3.5 gol alt",0.5257,"toplam",null]]}
+{"i":"ae-MCSKOLE","s":"fut","lg":"ae","z":1798636924125,"d":18,"sk":[0,0],"t":["MC Saida","Koléa"],"o":[["Koléa +1,5 handikap",0.7169,"handikap",1],["MC Saida kazanır",0.5773,"sonuc",0]],"r":[1,1]},
+{"i":"ae-WAMOUSM","s":"fut","lg":"ae","z":1798636924125,"d":21,"sk":[0,2],"t":["WA Mostaganem","Usm El Harrach"],"o":[["Usm El Harrach -1,5 handikap",0.723,"handikap",1],["3.5 gol alt",0.5257,"toplam",1]],"r":[0,3]}
 ]
