@@ -10,7 +10,7 @@ const SAAT=36e5,GUN=864e5,yuv=(v,k=4)=>+v.toFixed(k),gunu=t=>new Date(+t).toLoca
 // ---- MERKEZİ AYAR: 30 günlük sabit dönemde (30 Aralık 2026 - 28 Ocak 2027) değişmez ----
 export const AYAR=Object.freeze({surum:'3.0',ufuk:96,analizUfuk:48,enAzOran:{havuz:1.4,secki:1.5,oranGrubu:1.4,guvenli:1.4,orta:1.4,riskli:1.4},
   enAzEV:.025,seckiEV:.04,seckiTemkin:-.04,enCokAyrisma:.1,enCokFark:12,enAzVeri:65,enAzGuven:60,enAzGecmis:200,enCokSapma:.06,yakin:3,oranYas:3.5,oranEski:7,enAzP:.33,seckiEnCok:4,
-  /* GENİŞ SEÇKİ (kullanıcı kararı, 30 Aralık 2026): yalnız Günün seçkisi. Tekli oran 1,50-2,50; en güçlü sonuç düşük oranlıysa (1,15-1,50) o yazılır, yanına yüksek oranlı alternatif konur */genis:{oran:[1.5,2.5],ev:-.03,dusuk:1.15,dusukP:.68,dusukEV:-.045,altEV:-.06,guven:70,lig:3,enCok:8},grup:[1.7,2.3]});
+  /* GENİŞ SEÇKİ (kullanıcı kararı, 30 Aralık 2026): yalnız Günün seçkisi. Tekli oran 1,50-2,50; en güçlü sonuç düşük oranlıysa (1,15-1,50) o yazılır, yanına yüksek oranlı alternatif konur */genis:{enAz:1.3,oran:[1.5,2.5],ev:-.03,dusuk:1.15,dusukP:.68,dusukEV:-.045,altEV:-.06,guven:70,lig:3,enCok:8},grup:[1.7,2.3]});
 const A_=AYAR;
 // ---- market ve olasılık ----
 // anahtar: 0 1 2 | d0 d2 (+0,5 handikap) | U2.5 A2.5 | H-1.5 D+1.5 (H ev, D deplasman)
@@ -77,12 +77,13 @@ export function secki(L){const o=[],lg={},f={};for(const x of[...L].filter(x=>x.
 // geniş seçki: merkezi kararı olmayan maçlardan. Beklenen değeri eksi olabilir, kartta olduğu gibi yazar. Tutmaya devam eden seçim değişmez
 export function genis({K,S,V,A,C,OY,NOT,AJ,diger,now,eski={}}){const Q=A_.genis,D={},E={};for(const l of Object.values(eski.G||{}))for(const o of l)if(o.x&&o.t>now)E[o.id]=o;
   for(const m of maclar(V)){if(!['fut','bas'].includes(m.s)||m.t<=now+20*6e4||m.t>now+A_.ufuk*SAAT||V.R[m.id]||V.IP?.[m.id]||K[m.id]?.d==='aktif'||!V.ORAN?.[m.id])continue;const a=A[m.id];if(!a||a.guven<Q.guven)continue;
-    const L=incele(m,{V,a,C,OY,NOT,AJ,diger:diger(m.id,m),now,enO:Q.dusuk,enEV:Q.altEV}).L.filter(x=>x.o<=Q.oran[1]).sort((x,y)=>y.ev-x.ev),e=E[m.id],O=L.filter(x=>x.o>=Q.oran[0]),pay=x=>e&&e.k===kupK(x.k,m.s)?.02:0;
-    let b=O.find(x=>pay(x)&&x.ev>=Q.ev-.02)||O.find(x=>x.ev>=Q.ev),alt=null;if(!b||e?.alt){const d=L.filter(x=>x.o<Q.oran[0]&&x.p>=Q.dusukP&&x.ev>=Q.dusukEV-pay(x)).sort((x,y)=>y.p-x.p)[0],ev_=m.p[0]>m.p[2],y=d&&O.find(x=>uyumlu(m.s,d.k,x.k)&&!(/^[HD]\+/.test(x.k)&&(x.k[0]==='H')!==ev_));if(y){b=d;alt=y}}
-    if(b)(D[gunu(m.t)]??=[]).push({m,b,alt,g:a.guven,s:b.ev+pay(b)+(a.guven-80)/1e3})}
+    const L=incele(m,{V,a,C,OY,NOT,AJ,diger:diger(m.id,m),now,enO:Q.dusuk,enEV:Q.altEV}).L.filter(x=>x.o<=Q.oran[1]).sort((x,y)=>y.ev-x.ev),e=E[m.id],O=L.filter(x=>x.o>=Q.oran[0]),pay=x=>e&&(e.k===kupK(x.k,m.s)||e.dz&&x.o<Q.enAz)?.02:0;
+    let b=O.find(x=>pay(x)&&x.ev>=Q.ev-.02)||O.find(x=>x.ev>=Q.ev),alt=null;if(!b||e?.alt||e?.dz){const d=L.filter(x=>x.o<Q.oran[0]&&x.p>=Q.dusukP&&x.ev>=Q.dusukEV-pay(x)).sort((x,y)=>y.p-x.p)[0],ev_=m.p[0]>m.p[2],y=d&&O.find(x=>uyumlu(m.s,d.k,x.k)&&!(/^[HD]\+/.test(x.k)&&(x.k[0]==='H')!==ev_));if(y){b=d;alt=y}}
+    const sr=b;/* 1,30 altı yazılmaz: alternatif öne geçer, sıradaki yeri değişmez (kullanıcı kuralı, 31 Aralık 2026) */let dz=0;if(alt&&b.o<Q.enAz){b=alt;alt=null;dz=1}
+    if(b)(D[gunu(m.t)]??=[]).push({m,b,alt,dz,g:a.guven,s:sr.ev+pay(sr)+(a.guven-80)/1e3})}
   for(const[g,l]of Object.entries(D)){const v=S[g]||[],lg={};let n=v.filter(o=>o.t>now).length;for(const o of v)if(o.t>now)lg[o.lg]=(lg[o.lg]||0)+1;
-    for(const{m,b,alt}of l.sort((x,y)=>y.s-x.s||(x.m.id<y.m.id?-1:1))){if(n>=Q.enCok)break;if((lg[m.lg]||0)>=Q.lig||v.some(o=>o.id===m.id))continue;n++;lg[m.lg]=(lg[m.lg]||0)+1;
-      v.push({id:m.id,lg:m.lg,t:m.t,h:V.T[m.h][0],a:V.T[m.a][0],k:kupK(b.k,m.s),ad:b.ad,p:yuv(b.p,3),oran:b.o,deger:yuv(b.ev*100,2),n:neden(m,b,A[m.id]),r3:b.r,up:V.ORAN[m.id].updatedAt,x:1,...(alt?{alt:{k:kupK(alt.k,m.s),ad:alt.ad,p:yuv(alt.p,3),oran:alt.o}}:{})})}
+    for(const{m,b,alt,dz}of l.sort((x,y)=>y.s-x.s||(x.m.id<y.m.id?-1:1))){if(n>=Q.enCok)break;if((lg[m.lg]||0)>=Q.lig||v.some(o=>o.id===m.id))continue;n++;lg[m.lg]=(lg[m.lg]||0)+1;
+      v.push({id:m.id,lg:m.lg,t:m.t,h:V.T[m.h][0],a:V.T[m.a][0],k:kupK(b.k,m.s),ad:b.ad,p:yuv(b.p,3),oran:b.o,deger:yuv(b.ev*100,2),n:neden(m,b,A[m.id]),r3:b.r,up:V.ORAN[m.id].updatedAt,x:1,...(dz?{dz:1}:{}),...(alt?{alt:{k:kupK(alt.k,m.s),ad:alt.ad,p:yuv(alt.p,3),oran:alt.o}}:{})})}
     if(v.length)S[g]=v}return S}
 // ---- GÖRÜNÜMLER: karar kaydından altı bölümün dosyaları. Başlamış ve geçmiş günlerin kaydına dokunulmaz ----
 export function gorunum({K,V,kupon,seckiE,now}){const ak=Object.entries(K).filter(([,o])=>o.d==='aktif'&&o.t>now).map(([id,o])=>({id,...o})),G={},S={},SYS={},gd=o=>gunu(o.t),bas=id=>{const m=V.M.find(m=>m[0]===id);return!m||+new Date(m[4])<=now||!!V.R[id]};
@@ -101,7 +102,7 @@ export function denetle({K,G,S,SYS,ML,V,diger,now}){const H=[],W={},M=new Map(ma
   for(const[id,L]of Object.entries(W)){const m=M.get(id),c=K[id];if(!c||c.d!=='aktif'){H.push([id,'merkezi kararı olmayan seçim: '+L[0][0]]);continue}const kk=kupK(c.k,c.sp);for(const[y,k,x]of L){if(k!==kk)H.push([id,y+' başka seçim gösteriyor']);if(x!==c.o)H.push([id,y+' eski oranı gösteriyor']);if(!(x>=1.4))H.push([id,y+' oran sınırının altında'])}
     if(new Set(L.map(q=>q[0])).size!==L.length)H.push([id,'aynı bölümde iki kez']);if(m.h!==c.h||m.a!==c.a||m.t!==c.t)H.push([id,'maç kimliği uyuşmuyor']);if(c.ev<A_.enAzEV)H.push([id,'beklenen değer sınırın altında']);for(const[ad,k]of diger(id,m))if(!uyumlu(m.s,c.k,k))H.push([id,ad+' ile çelişki'])}
   // geniş seçki kendi sınırlarıyla denetlenir; hatalısı yazılmaz (temiz)
-  for(const l of Object.values(S))for(const o of l){const m=o.x&&M.get(o.id);if(!m||m.t<=now||V.R[o.id])continue;const n=n=>H.push([o.id,'geniş seçki: '+n,'x']);if(K[o.id]?.d==='aktif')n('merkezi kararla çakışıyor');if(!(o.oran>=A_.genis.dusuk&&o.oran<=A_.genis.oran[1])||o.oran<A_.genis.oran[0]&&!o.alt)n('oran sınırı');for(const k of[o.k,o.alt?.k])if(k)for(const[ad,q]of diger(o.id,m))if(!uyumlu(m.s,k,q))n(ad+' ile çelişki')}
+  for(const l of Object.values(S))for(const o of l){const m=o.x&&M.get(o.id);if(!m||m.t<=now||V.R[o.id])continue;const n=n=>H.push([o.id,'geniş seçki: '+n,'x']);if(K[o.id]?.d==='aktif')n('merkezi kararla çakışıyor');if(!(o.oran>=A_.genis.enAz&&o.oran<=A_.genis.oran[1])||o.oran<A_.genis.oran[0]&&!o.alt)n('oran sınırı');for(const k of[o.k,o.alt?.k])if(k)for(const[ad,q]of diger(o.id,m))if(!uyumlu(m.s,k,q))n(ad+' ile çelişki')}
   return{hata:H,mac:Object.keys(W).length}}
 // ---- STRATEJİ LABORATUVARI: gölge stratejiler aynı maçlarda kendi seçimini kaydeder, ekrana çıkmaz, canlıya kendiliğinden geçmez ----
 export const LAB=[{id:'L1',ad:'Yalnız yüksek değer',amac:'EV sınırını %2,5 yerine %6 yapmak',market:'hepsi',sec:x=>x.L.find(c=>c.ev>=.06)},{id:'L2',ad:'Piyasaya yarı yarıya çekme',amac:'xRay ile piyasa ortalamasını kullanmak',market:'hepsi',sec:x=>x.L.map(c=>({...c,p:yuv((c.p+c.fp)/2),e2:ev((c.p+c.fp)/2,c.o)})).find(c=>c.e2>=0)},{id:'L3',ad:'Yalnız toplamlar',amac:'Taraf riskini hiç almamak',market:'Toplam',sec:x=>x.L.find(c=>c.mk==='Toplam')}];
