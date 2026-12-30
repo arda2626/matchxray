@@ -1088,5 +1088,7 @@
 "Analiz seçimleri":"Analysis picks",
 "Sistemler":"Systems",
 "Sistem tutmadı: kalan maçlar yetmiyor.":"System missed: the remaining matches are not enough.",
-"Sistem tuttu, {0} seçim şimdiden tuttu.":"System hit, {0} picks already correct."
+"Sistem tuttu, {0} seçim şimdiden tuttu.":"System hit, {0} picks already correct.",
+"Paylaşım kartı":"Share card",
+"Analiz seçimi":"Analysis pick"
 }
