@@ -29,6 +29,7 @@ Kod: `yeni.css` (`duzen.css`'ten sonra, `pc.css`'ten önce yüklenir), `index.ht
 - Haber notu yazıldıysa (`not.mjs`) aynı commit'ten önce `node ceviri.mjs --bekleyen` çalıştırılır; metin çıkarsa istenen dillere çevrilip `node ceviri.mjs /tmp/ceviri.json` ile yazılır (takım adları ve sayılar aynen), `ceviri.json` da eklenir.
 
 - Analiz merkezi havuzu `havuz.mjs` → `merkez.json`, `merkez-kayit.json` (elle değiştirilmez): hedef %60 orta, %30 güvenli, %10 riskli; market geçmişte en az 200 kez ölçülmüş ve yazıldığı kadar tutmuş olmalı; yetmezse sayı azalır.
+- Öğrenme `ogren.mjs` → `ogrenme.json`, `ogrenme-deney.json` (haftada bir); sürüm `model-surum.json`. Yeni yöntem canlıya yalnız: bağımsız sınamada iyileşme + en az 200 gölge sonucu + kullanıcı onayı ile, elle alınır. Geri dönüş: `aktif` alanı ve git geçmişi. Kayıtlar elle değiştirilmez.
 - Analiz merkezi `merkez.js` (analiz.json, benzer.json). Dil sayfaları `dilsay.mjs`. Günlük rapor `api/rapor.js` + `rapor.mjs` (09.00 TR, servis zamanlayıcısı).
 - **30 günlük dondurma (30 Aralık 2026 - 28 Ocak 2027):** yeni özellik, tasarım, menü, tahmin kuralı, adres değişikliği yok; yalnız site çökmesi, güvenlik, veri kaybı ya da kopan kaynak düzeltilir. Kullanıcı açıkça isterse kural kalkar.
 - Maç sohbeti: ekran `sohbet.js` + `sohbet.css`, sunucu `api/sohbet.js` (test `api-test/sohbet.mjs`, `sohbet-test.yml`). Yönetici yoksa kapalı kalır.

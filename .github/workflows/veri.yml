@@ -156,6 +156,7 @@ jobs:
             node analiz.mjs || true
             node ajan.mjs || true
             node havuz.mjs || true
+            node ogren.mjs || true
             node kupon.mjs
             node zincir.mjs || true
             node onkat.mjs || true
@@ -169,7 +170,7 @@ jobs:
             node yarisma.mjs || true
             node site.mjs
             node rapor.mjs || true
-            git add en de es fr pt sitemap-diller.xml index.html 404.html canli-skor $(ls renk.json yarisma.json yarisma.js 2>/dev/null) bugunku-mac-tahminleri super-lig-tahmin nba-tahmin voleybol-tahmin tahmin takim maclar puan-durumu istatistik karne nasil-calisir robots.txt dunya.json dunya-lig.json $(ls spor.json spor-lig.json f1.js 2>/dev/null) kupon.json $(ls merkez.json merkez-kayit.json rapor-veri.json benzer.json ajan.json ajan-gunluk.json ceviri.json modeller.json analiz.json secki.json zincir.json onkat.json net.json oyuncu.json 2>/dev/null) telegram-botu widget sinav.json takim.json kral.json veri.js gecmis.json bildir.json ara.json saha.js yer.json m.css tenis.js tenis-guc.json $(ls ekmac.js ekmac.json asmac.js asmac.json asid.json aslist.json 2>/dev/null) ist.js ist-ham.json m kart sitemap.xml $(ls oran-api-durum.json rss.xml 2>/dev/null) && git commit -qm "Günlük maç verisi"
+            git add en de es fr pt sitemap-diller.xml index.html 404.html canli-skor $(ls renk.json yarisma.json yarisma.js 2>/dev/null) bugunku-mac-tahminleri super-lig-tahmin nba-tahmin voleybol-tahmin tahmin takim maclar puan-durumu istatistik karne nasil-calisir robots.txt dunya.json dunya-lig.json $(ls spor.json spor-lig.json f1.js 2>/dev/null) kupon.json $(ls ogrenme.json ogrenme-deney.json model-surum.json merkez.json merkez-kayit.json rapor-veri.json benzer.json ajan.json ajan-gunluk.json ceviri.json modeller.json analiz.json secki.json zincir.json onkat.json net.json oyuncu.json 2>/dev/null) telegram-botu widget sinav.json takim.json kral.json veri.js gecmis.json bildir.json ara.json saha.js yer.json m.css tenis.js tenis-guc.json $(ls ekmac.js ekmac.json asmac.js asmac.json asid.json aslist.json 2>/dev/null) ist.js ist-ham.json m kart sitemap.xml $(ls oran-api-durum.json rss.xml 2>/dev/null) && git commit -qm "Günlük maç verisi"
             git push && { sleep 60; node indexnow.mjs || true; exit 0; }
             sleep 5
           done

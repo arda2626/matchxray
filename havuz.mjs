@@ -1,5 +1,6 @@
 // ANALİZ MERKEZİ SEÇİM HAVUZU (kullanıcı isteği, 30 Aralık 2026). Her sporda verisi olan bütün marketler hesaplanır, geçmişte gerçekten tutup tutmadığı ölçülür,
 // maç başına en çok bir seçim alınır. Hedef dağılım: %60 orta risk, %30 güvenli, %10 riskli. Kaliteli seçim yetmezse havuz küçülür; yüzde doldurmak için seçim eklenmez.
+// Yayındaki yöntem v1 (model-surum.json). Yeni yöntem yalnız kanıtla ve elle devreye alınır (ogren.mjs).
 // Mevcut tahmin motoruna, seçim havuzuna ve geçmişe dokunmaz: yalnız okur, merkez.json ve kendi kaydını (merkez-kayit.json) yazar.
 import {readFileSync,writeFileSync,existsSync} from 'node:fs';import {pathToFileURL} from 'node:url';
 import {maclar,oku,ortak} from './hesap.mjs';import {oynat} from './analiz.mjs';import {Fi,SP,dc} from './guc.mjs';
@@ -20,8 +21,11 @@ const farkP=(s,mu,sig,t,st)=>{const o={0:Fi(mu/sig)};o[2]=1-o[0];const y=v=>Math
   if(t>0&&st>0){for(const z of s==='hok'?[-1,0,1]:[-.75,-.4,0,.4,.75]){const x=s==='hok'?y(t)+z:y(t+z*st),p=Fi((t-x)/st);o['U'+x]=p;o['A'+x]=1-p}for(const[q,m]of[['TH',(t+mu)/2],['TD',(t-mu)/2]]){const ss=Math.sqrt(sig*sig+st*st)/2;for(const z of[-.6,0,.6]){const x=y(m+z*ss),p=Fi((m-x)/ss);if(x>0){o[q+'>'+x]=p;o[q+'<'+x]=1-p}}}}return o};
 const kova=p=>Math.min(9,Math.floor(p*10+1e-9));
 // geçmiş ölçüm: spor + market ailesi + yüzde dilimi → [maç, verilen, gerçekleşen]
-export function olcum(H,now){const st={},say={};for(const x of H)if(x.s!=='fut'&&x.tt>0&&x.s!=='vol'){const z=st[x.s]??=[0,0];z[0]++;z[1]+=(x.sk[0]+x.sk[1]-x.tt)**2}for(const s in st)st[s]=st[s][0]>=300?Math.sqrt(st[s][1]/st[s][0]):0;const O={};
-  for(const x of H){if(x.t+3*SAAT>=now||x.t<now-550*GUN)continue;const P=x.s==='fut'?tabP(tablo(x.l.map(v=>Math.min(4.8,Math.max(.2,v))),-.05),FK):x.s==='vol'?tabP(setD(x.p[0]+x.p[1]/2,3),VK):x.s==='hen'||x.s==='rug'||x.s==='afl'||x.s==='bas'||x.s==='hok'||x.s==='ame'||x.s==='bey'?farkP(x.s,x.mu,SP[x.lg].sig,x.tt,st[x.s]):null;if(!P)continue;
+export function sapmalar(H){const st={};for(const x of H)if(x.s!=='fut'&&x.tt>0&&x.s!=='vol'){const z=st[x.s]??=[0,0];z[0]++;z[1]+=(x.sk[0]+x.sk[1]-x.tt)**2}for(const s in st)st[s]=st[s][0]>=300?Math.sqrt(st[s][1]/st[s][0]):0;return st}
+// geçmiş bir maçın bütün market yüzdeleri; x.tut(k) gerçekleşti mi
+export function pazarlar(x,st){x.tut=k=>tutar(x.sk,k);return x.s==='fut'?tabP(tablo(x.l.map(v=>Math.min(4.8,Math.max(.2,v))),-.05),FK):x.s==='vol'?tabP(setD(x.p[0]+x.p[1]/2,3),VK):['hen','rug','afl','bas','hok','ame','bey'].includes(x.s)?farkP(x.s,x.mu,SP[x.lg].sig,x.tt,st[x.s]):null}
+export function olcum(H,now){const st=sapmalar(H),O={};
+  for(const x of H){if(x.t+3*SAAT>=now||x.t<now-550*GUN)continue;const P=pazarlar(x,st);if(!P)continue;
     for(const k in P){const p=P[k];if(!(p>=.4&&p<=.93))continue;const z=O[x.s+'|'+aile(k)+'|'+kova(p)]??=[0,0,0];z[0]++;z[1]+=p;if(tutar(x.sk,k))z[2]++}}
   for(const k in O){const z=O[k];O[k]=[z[0],z[1]/z[0],z[2]/z[0]]}return{O,st}}
 export const risk=(p,guven)=>p>=.75&&guven>=70?'guvenli':p>=.58?'orta':p>=.42?'riskli':null;
@@ -30,8 +34,10 @@ export function adaylar(m,a,{O,st}){const P=m.s==='fut'?tabP(ortak(m),FK):m.s===
   for(const k in P){const p0=P[k],f=aile(k),z=O[m.s+'|'+f+'|'+kova(p0)];if(!z||z[0]<EN_AZ_GECMIS)continue;if(Math.abs(z[2]-z[1])>.06)continue; // geçmişte yazıldığı kadar tutmayan dilim kullanılmaz
     if(y>0&&(/^A|^T.</.test(k)||k==='kgy')||y<0&&(/^U[2-9]/.test(k)||k==='kg'||k[0]==='B'))continue; // tek gol yönü
     if(zay.some(q=>k===q||q.length===2&&q[1]==='-'&&k.startsWith(q)))continue;
-    const p=Math.min(.95,p0+(z[2]-z[1])*z[0]/(z[0]+300)),r=risk(p,a.guven);if(!r)continue;o.push({id:m.id,s:m.s,lg:m.lg,t:m.t,k,f,p:yuv(p),r,guven:a.guven,veri:a.veri,fark:a.fark,n:z[0],g:yuv(z[2])})}
+    const p=Math.min(.95,p0+(z[2]-z[1])*z[0]/(z[0]+300)),r=risk(p,a.guven);if(!r)continue;o.push({id:m.id,s:m.s,lg:m.lg,t:m.t,k,f,p:yuv(p),ham:yuv(p0),r,guven:a.guven,veri:a.veri,fark:a.fark,n:z[0],g:yuv(z[2])})}
   return o}
+// gölge yüzde (v3): tür eğrisi + lig düzeltmesi. Yalnız kayda yazılır, seçime ve ekrana karışmaz
+export const golge=(par,o,ham)=>{const a=par?.v2?.[o.sp+'|'+o.f];if(!a)return null;const p=Math.min(.98,Math.max(.02,ham));return yuv(1/(1+Math.exp(-(a[0]*Math.log(p/(1-p))+a[1]+(par.v3?.[o.sp+'|'+o.f]?.[o.lg]||0)))))};
 const puan=o=>o.guven*.5+o.veri*.2-(o.fark||0)*.8+(o.r==='guvenli'?(o.p<=.88?14:0):o.r==='orta'?14-Math.abs(o.p-.67)*110:14-Math.abs(o.p-.51)*110)+Math.min(8,Math.log10(o.n)*2);
 export function kur(A,BUY=[]){ // maç başına tek seçim; bir market ailesi en çok %20, bir spor en çok %50, 1,5 gol üstü en çok 3, alt seçenekleri toplam en çok %20
   const G={guvenli:[],orta:[],riskli:[]},on=o=>puan(o)+(BUY.includes(o.lg)?18:0);for(const o of A)G[o.r].push(o);for(const r in G)G[r].sort((x,y)=>on(y)-on(x)||(x.id<y.id?-1:1));
@@ -43,8 +49,10 @@ export function havuz({V,A,G,now=Date.now(),kayit={G:{}},BUY=[]}){const H=oynat(
   const T=M.flatMap(m=>adaylar(m,A.M[m.id],C)),L=kur(T,BUY),ad=o=>{const m=M.find(x=>x.id===o.id);return adi(o.k,o.s,V.T[m.h][0],V.T[m.a][0])},kap={};for(const k in C.O){const[s,f,b]=k.split('|'),z=C.O[k];if(z[0]<EN_AZ_GECMIS)continue;const q=(kap[s]??={})[f]??=[0,0,0,0];q[0]+=z[0];q[1]+=z[0]*z[1];q[2]+=z[0]*z[2];if(Math.abs(z[2]-z[1])<=.06)q[3]=1}
   for(const s in kap)for(const f in kap[s]){const q=kap[s][f];kap[s][f]=[q[0],yuv(q[1]/q[0]),yuv(q[2]/q[0]),q[3]]}
   // kendi kaydı: başlamış maçların seçimi sabit kalır, sonucu yazılır; başlamamışlar güncel listeyle değişir
-  const K={};for(const[i,o]of Object.entries(kayit.G||{}))if(o.t<=now)K[i]={...o,s:o.s??(V.R[i]?+tutar(V.R[i],o.k):V.IP?.[i]?-1:null)};for(const o of L)K[o.id]??={k:o.k,p:o.p,r:o.r,t:o.t,sp:o.s,s:null};
+  const K={};for(const[i,o]of Object.entries(kayit.G||{}))if(o.t<=now)K[i]={...o,s:o.s??(V.R[i]?+tutar(V.R[i],o.k):V.IP?.[i]?-1:null)};const pr=kayit.par,oran=(id,k)=>{const q=V.ORAN?.[id],n=+k.slice(1),y=v=>v>1?yuv(v):null;if(!q)return null;if(k==='0'||k==='1'||k==='2')return y(q.moneyline?.[+k]);if(/^[UA]\d/.test(k)&&q.total?.line===n)return y(k[0]==='U'?q.total.over:q.total.under);if(/^[HD][+-]/.test(k)&&q.spread&&(k[0]==='H'?q.spread.line===n:q.spread.line===-n))return y(k[0]==='H'?q.spread.home:q.spread.away);return null};
+  // maç öncesi bilgi: model sürümü, ham yüzde, veri, güven, model ayrılığı, ilk ve son görülen oran (yalnız iç ölçüm). Maç başlayınca bir daha değişmez
+  for(const o of L){const e=kayit.G?.[o.id],ay=e&&e.k===o.k&&e.t>now,w=oran(o.id,o.k),d=A.M[o.id].md||{},tk=A.M[o.id].k===({'U1.5':'o1','U2.5':'ust','A2.5':'a2','A3.5':'a3'}[o.k]||o.k),z={k:o.k,f:o.f,ad:ad(o),p:o.p,ham:o.ham,r:o.r,t:o.t,sp:o.s,lg:o.lg,veri:o.veri,guven:o.guven,fark:o.fark,v:'v1',s:null};if(tk){if(d.model!=null)z.mo=d.model;if(d.piyasa!=null)z.pi=d.piyasa;if(d.benzer)z.ben=d.benzer[0]}const o1=ay&&e.o1||w;if(o1){z.o1=o1;z.o2=w||e.o2}const pg=golge(pr,z,o.ham);if(pg!=null)z.pg=pg;K[o.id]??=z}
   const say=l=>({n:l.length,tuttu:l.filter(o=>o.s===1).length}),B=Object.values(K).filter(o=>o.s===0||o.s===1),sonuc=Object.fromEntries(['orta','guvenli','riskli'].map(r=>[r,say(B.filter(o=>o.r===r))]));
   return{merkez:{at:new Date(now).toISOString().slice(0,16)+'Z',mac:M.length,aday:T.length,dagilim:Object.fromEntries(['orta','guvenli','riskli'].map(r=>[r,L.filter(o=>o.r===r).length])),L:L.sort((x,y)=>['guvenli','orta','riskli'].indexOf(x.r)-['guvenli','orta','riskli'].indexOf(y.r)||puan(y)-puan(x)).map(o=>[o.id,ad(o),o.p,o.r,o.f,o.n,o.g,o.k]),kapsam:kap,yok:YOK,sonuc},kayit:{G:K}}}
-if(import.meta.url===pathToFileURL(process.argv[1]||'').href){const oj=(f,d)=>existsSync(f)?JSON.parse(readFileSync(f,'utf8')):d,r=havuz({V:oku(),A:oj('analiz.json'),G:oj('gecmis.json'),kayit:oj('merkez-kayit.json',{G:{}}),BUY:['tr','cl','ue','en','es','it','de','fr','nb','el','uc','nl','pt','be','sc','sa','ch','nf','nh','va','vb']});
+if(import.meta.url===pathToFileURL(process.argv[1]||'').href){const oj=(f,d)=>existsSync(f)?JSON.parse(readFileSync(f,'utf8')):d,r=havuz({V:oku(),A:oj('analiz.json'),G:oj('gecmis.json'),kayit:{...oj('merkez-kayit.json',{G:{}}),par:oj('ogrenme-deney.json',null)?.par},BUY:['tr','cl','ue','en','es','it','de','fr','nb','el','uc','nl','pt','be','sc','sa','ch','nf','nh','va','vb']});
   writeFileSync('merkez.json',JSON.stringify(r.merkez)+'\n');writeFileSync('merkez-kayit.json',JSON.stringify(r.kayit)+'\n');console.log('Analiz merkezi:',r.merkez.mac,'maç,',r.merkez.aday,'aday,',JSON.stringify(r.merkez.dagilim))}

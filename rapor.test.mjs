@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {metin,karsilastir,donem} from './api/rapor.js';import {ozet,tahminler} from './rapor.mjs';
-const bos={g:'2026-12-30',z:0,sayfa:[['Ana sayfa',200,120],['Karne',500,90]],mac:200,yas:2,rv:null,k:null,ol:null,canli:null,sohbet:null,is:{},isv:false};
+const bos={g:'2026-12-30',z:0,sayfa:[['Ana sayfa',200,120],['Karne',500,90]],mac:200,yas:2,og:null,rv:null,k:null,ol:null,canli:null,sohbet:null,is:{},isv:false};
 test('eksik bilgi uydurulmaz, "Veri yok" yazılır',()=>{const t=metin(bos);assert.match(t,/7\. Kullanıcı: Veri yok/);assert.match(t,/13\. Google gösterim ve tıklama: Veri yok/);assert.match(t,/Açılmayan sayfa: Karne/);assert.ok(!/undefined|NaN|null/.test(t));assert.equal(t.split('\n').filter(x=>/^\d+\. /.test(x)).length,18)});
 test('iptal ve bekleyen yüzdeye girmez; az oran kaydında ROI yazılmaz',()=>{const o=ozet([{s:1,p:.7,o:2},{s:0,p:.6,o:0},{s:-1,p:.7,o:2},{s:null,p:.7,o:2}]);assert.equal(o.yuzde,50);assert.equal(o.iptal,1);assert.equal(o.bekleyen,1);assert.equal(o.roi,null)});
 test('ROI kayıtlı oranla doğru',()=>{const L=Array.from({length:40},(_,i)=>({s:i%2,p:.5,o:1.9}));assert.equal(ozet(L).roi,-5)});
