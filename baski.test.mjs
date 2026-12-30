@@ -10,3 +10,6 @@ test('10 dakika öncesi yoksa yazılmaz',()=>{assert.equal(H({l:g.l.slice(-4)},1
 test('uzun boşlukta yazılmaz',()=>assert.equal(H({l:[[3,0,0,0,0],[30,9,9,9,2]]},30),null));
 test('baskılı takım',()=>assert.equal(H({l:[[10,0,0,2,2],[20,9,9,9,3]]},20).y,0));
 test('sayı geri düşerse yazılmaz',()=>assert.equal(H({l:[[10,0,0,9,2],[20,9,9,7,3]]},20),null));
+// gerçek kayıt: Young Africans - Azam, 79 ve 80. dakikalar bozuk
+const y={l:[[66,62,66,47,44],[68,65,69,47,46],[69,66,69,48,46],[71,66,69,48,46],[72,71,69,53,46],[73,72,70,54,47],[76,73,71,56,49],[77,73,71,56,49],[79,91,79,50,45],[80,91,79,50,45],[81,74,71,56,50],[83,74,71,57,50],[84,77,72,60,50],[85,77,73,60,52],[87,80,75,61,54],[88,81,77,62,56],[90,118,105,63,63]]};
+test('bozuk dakikada yazılmaz, sonrasında ona bakılmaz',()=>{const k=n=>({l:y.l.filter(r=>r[0]<=n)});assert.equal(H(k(79),79),null);assert.equal(H(k(80),80),null);assert.equal(H(k(81),81),null);assert.deepEqual(H(k(83),83).t,[3,3]);assert.deepEqual(H(k(90),90).t,[7,14])});

@@ -1,0 +1,34 @@
+name: Baskı ölçümü
+# Yalnız ölçüm: kayıt "baski-olcum" dalına yazılır, siteye, tahminlere ve Telegram'a gitmez (baski-olcum.mjs). Dakika kayıtları 3 gün saklandığı için günde iki kez çalışır.
+on:
+  schedule:
+    - cron: '37 1,13 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: baski-olcum
+jobs:
+  olc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test baski-olcum.test.mjs
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          D="$RUNNER_TEMP/olcum"
+          if git ls-remote --exit-code --heads origin baski-olcum > /dev/null; then
+            git fetch -q --depth 1 origin baski-olcum && git worktree add -q -B baski-olcum "$D" FETCH_HEAD
+          else
+            git worktree add -q --detach "$D" && git -C "$D" checkout -q --orphan baski-olcum && git -C "$D" rm -rfq .
+          fi
+          node baski-olcum.mjs "$D"
+          cd "$D" && git add baski-olcum.json RAPOR.md
+          git diff --cached --quiet && exit 0
+          git commit -qm "Baskı ölçümü" && git push -q origin baski-olcum:baski-olcum
