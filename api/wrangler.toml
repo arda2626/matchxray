@@ -17,3 +17,16 @@ class_name = "Kayit"
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["Kayit"]
+
+# maç sohbeti (sohbet.js): her maç ayrı oda, hesap ve moderasyon tek merkezde
+[[durable_objects.bindings]]
+name = "ODA"
+class_name = "Oda"
+
+[[durable_objects.bindings]]
+name = "MERKEZ"
+class_name = "Merkez"
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["Oda", "Merkez"]

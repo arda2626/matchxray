@@ -2,6 +2,8 @@
 // Saklanan: Telegram kimliği, takip edilen takımlar, lig adı, takma ad ve tahminler. /sil komutu hepsini siler.
 import {anahtarUret,kayitTamam,gonder,duz} from './push.js';
 import {Canli,sporu} from './canli.js';
+import {sohbet,Oda,Merkez} from './sohbet.js';
+export{Oda,Merkez};
 const SITE='https://matchxray.app',ADRES='https://matchxray-api.ardarn26.workers.dev',BOT='GetMatchXrayBot',IZIN=[SITE,'https://www.matchxray.app'];
 const yaz=(x,s=200,o)=>new Response(JSON.stringify(x),{status:s,headers:{'content-type':'application/json; charset=utf-8','access-control-allow-origin':IZIN.includes(o)?o:SITE,'access-control-allow-headers':'content-type,x-kim','access-control-allow-methods':'GET,POST,OPTIONS','access-control-max-age':'86400','cache-control':'no-store',vary:'origin'}});
 const te=new TextEncoder(),hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
@@ -21,6 +23,7 @@ export default{
   async fetch(r,env){try{return await this.cevapla(r,env)}catch(h){const m=String(h?.message||h);console.log('hata '+m);return yaz({hata:'Şu an cevap veremiyorum, birazdan yeniden dene.',neden:/exceeded|limit|free/i.test(m)?m.slice(0,120):'iç hata'},503,r.headers.get('origin'))}},
   async cevapla(r,env){const o=r.headers.get('origin');if(r.method==='OPTIONS')return yaz({},200,o);const u=new URL(r.url);
     if(u.pathname==='/')return yaz({ad:'MatchXray',hazir:!!env.BOT_TOKEN,apisport:!!env.APISPORT_KEY},200,o);
+    if(u.pathname.startsWith('/s/'))return sohbet(r,env,u,o,yaz,kim,IZIN);
     // ziyaretçinin ülkesi: yalnızca iki harfli kod, hiçbir yere kaydedilmez (dil.js, tarayıcı dili desteklenmiyorsa sorar)
     if(u.pathname==='/ulke')return yaz({u:/^[A-Z]{2}$/.test(r.cf?.country||'')?r.cf.country:''},200,o);
     // APISport webhook: sağlayıcının POST bildirimlerini alır ve kayıt nesnesine güvenli boyut sınırıyla iletir.
@@ -231,7 +234,7 @@ export class Kayit{
     if(y==='/lig/cik'){this.q('DELETE FROM uye WHERE kod=? AND u=?',kod,w.u);if(!this.q('SELECT 1 FROM uye WHERE kod=?',kod).length)this.q('DELETE FROM lig WHERE kod=?',kod);return{}}
     if(y==='/lig/ad'){const l=this.q('SELECT ad FROM lig WHERE kod=?',kod)[0];return{ad:l?.ad||null}}
     if(y==='/tahmin'){const m=this.q('SELECT h,t FROM mac WHERE m=?',String(d.m))[0];if(!m)der('Bu maç bu haftanın listesinde değil.');if(m.t<=Date.now())der('Maç başladı, tahmin kapandı.');if(![0,1,2].includes(d.v))der('Tahmin okunamadı.');this.q('INSERT OR REPLACE INTO tahmin VALUES(?,?,?,?)',w.u,m.h,String(d.m),d.v);return{}}
-    if(y==='/sil'){this.sil(w.u);return{}}
+    if(y==='/sil'){this.sil(w.u);if(w.tg)await this.mrk('/telsil',{tg:w.tg});return{}}
     if(y==='/ben'){const h=V.HF?.[haf(Date.now())]?haf(Date.now()):Object.keys(V.HF||{}).at(-1)||'',mac=this.q('SELECT m,t,p,r0,r1 FROM mac WHERE h=? ORDER BY t',h),L=this.q('SELECT l.kod,l.ad,l.at,l.kuran FROM lig l JOIN uye y ON y.kod=l.kod WHERE y.u=? ORDER BY y.at',w.u);
       const P=(u,z,at)=>this.q(`SELECT COUNT(*) n,COALESCE(SUM(CASE WHEN t.v=(CASE WHEN m.r0>m.r1 THEN 0 WHEN m.r0=m.r1 THEN 1 ELSE 2 END) THEN 1 ELSE 0 END),0) d FROM tahmin t JOIN mac m ON m.m=t.m WHERE t.u=? AND m.r0 IS NOT NULL AND m.t>? ${z?'AND m.h=?':''}`,u,at,...(z?[h]:[]))[0],
         Q=(z,at)=>this.q(`SELECT COUNT(*) n,COALESCE(SUM(CASE WHEN p=(CASE WHEN r0>r1 THEN 0 WHEN r0=r1 THEN 1 ELSE 2 END) THEN 1 ELSE 0 END),0) d FROM mac WHERE r0 IS NOT NULL AND t>? ${z?'AND h=?':''}`,at,...(z?[h]:[]))[0];
@@ -239,6 +242,7 @@ export class Kayit{
     der('Bilinmeyen istek.')}
   sil(u){for(const t of['push','takip','uye','tahmin','kuyruk','golsuz','sessiz','kupon'])this.q(`DELETE FROM ${t} WHERE u=?`,u);this.q('DELETE FROM lig WHERE kod NOT IN (SELECT kod FROM uye)')}
   async anah(){if(this.ak)return this.ak;let v=this.ayar('vapid');if(!v){v=await anahtarUret();const z=this.ayar('vapid');if(z)v=z;else this.ayar('vapid',v)}return this.ak=JSON.parse(v)}
+  mrk(y,x){return this.env.MERKEZ?this.env.MERKEZ.get(this.env.MERKEZ.idFromName('merkez')).fetch('https://m'+y,{method:'POST',body:JSON.stringify(x)}).then(r=>r.json()).catch(()=>null):null}
   async api(m,b){const r=await fetch(`https://api.telegram.org/bot${this.env.BOT_TOKEN}/${m}`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});return r.json()}
   // 403: kişi botu engellemiş; bir daha yazılmaz
   async yolla(id,text,mac,ek){const j=await this.api('sendMessage',{chat_id:id,text,parse_mode:'HTML',link_preview_options:{is_disabled:true},reply_markup:{inline_keyboard:[[{text:'📲 Uygulamada aç',url:`https://t.me/${BOT}?startapp${mac?'='+mac:''}`}],...(ek||[])]}});if(!j.ok&&(j.error_code===403||id<0&&j.error_code===400)){this.q('DELETE FROM takip WHERE u=?','t'+id);this.q('DELETE FROM grp WHERE id=?',id)}return j}
@@ -267,6 +271,9 @@ export class Kayit{
     const L=[...V.M,...(V.AZ||[])].filter(m=>+new Date(m[4])>n).map(m=>{const s=Math.max(...[m[2],m[3]].map(k=>{const t=sd(V.T[k]);return t===q?3:t.startsWith(q)?2:q.length>3&&t.includes(q)?1:0}));return[m,s]}).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]||(a[0][4]<b[0][4]?-1:1)),m=L[0]?.[0];if(!m)return[`“${e(temiz(ad,30))}” için listede yaklaşan maç bulamadım.`];
     const p=m[5],x=p&&p.indexOf(Math.max(...p)),pr=m[1]==='xu'||!V.Y[m[1]]||m[1]==='nh'?'':'\n📺 '+e(V.Y[m[1]]);return[`${SIM[m[1]]||V.SM?.[m[1]]||'⚽'} <b>${e(V.T[m[2]])} - ${e(V.T[m[3]])}</b>\n${e(V.LG[m[1]])}\n🗓 ${new Date(m[4]).toLocaleDateString('tr-TR',{timeZone:'Europe/Istanbul',day:'numeric',month:'long',weekday:'long'})} ${saat(m[4])}${pr}${p?`\n\n🎯 xRay\n${e(V.T[m[2]])} %${p[0]}\n${p[1]?`Beraberlik %${p[1]}\n`:''}${e(V.T[m[3]])} %${p[2]}\n\n🔞 <i>Tahmindir, bahis tavsiyesi değildir.</i>`:'\n\nBu maçta veri az olduğu için tahmin yok.'}${(z=>z.length?'\n\n<b>Sonraki maçlar</b>\n'+z.map(([q])=>`${SIM[q[1]]||V.SM?.[q[1]]||'⚽'} ${new Date(q[4]).toLocaleDateString('tr-TR',{timeZone:'Europe/Istanbul',day:'numeric',month:'short'})} ${saat(q[4])} ${e(V.T[q[2]])} - ${e(V.T[q[3]])}`).join('\n'):'')(L.filter(x=>x[0]!==m&&x[1]===L[0][1]).slice(0,4))}`,'m_'+m[0]]}
   async tg(x){const m=x.message;if(m&&['group','supergroup'].includes(m.chat?.type))return this.grupMesaj(m);if(!m?.text||m.chat?.type!=='private')return;const id=m.chat.id,u='t'+id,[k,p='']=m.text.split(/\s+/);
+    // maç sohbeti: siteye giriş kodu ve yönetici kaydı (sohbet.js)
+    if(k==='/giris'||k==='/start'&&p==='giris'){const j=await this.mrk('/botkod',{tg:m.from?.id||id,ad:m.from?.first_name});return this.api('sendMessage',{chat_id:id,parse_mode:'HTML',text:j?.k?`Maç sohbetine giriş kodun: <code>${j.k}</code>\n\nSiteye dön, bu kodu yaz. 5 dakika geçerli.\n\nKodu kimseyle paylaşma. Bu kodu biri senden istediyse verme.`:'Çok sık denedin. 10 dakika sonra yeniden /giris yaz.'})}
+    if(k==='/yonetici'){const j=await this.mrk('/yonetici',{tg:m.from?.id||id,ad:m.from?.first_name,k:p});return this.api('sendMessage',{chat_id:id,text:j?.tamam?'✅ Maç sohbeti açıldı, yönetici sensin. Panel: matchxray.app/yonetim':'Bu komut kullanılamadı.'})}
     if(k==='/kupon'||k==='/tahmin')return this.yolla(id,await this.mKupon(),'kup');if(k==='/mac'){const[y,i]=await this.mMac(m.text.replace(/^\S+\s*/,''));return this.yolla(id,y,i)}
     if(k==='/dur'){this.q('DELETE FROM grp WHERE id=?',id);this.q('DELETE FROM takip WHERE u=?',u);this.q('INSERT OR IGNORE INTO sessiz VALUES(?)',u);return this.yolla(id,'🔕 Bildirimler kapandı. Yeniden açmak için uygulamada Takımım bölümüne gir.')}
     if(k==='/bugun')return this.yolla(id,await this.mBugun());

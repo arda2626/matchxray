@@ -1,0 +1,26 @@
+name: Sohbet testi
+# Maç sohbetini yerel sunucuda uçtan uca dener; üretime ve gerçek anahtarlara dokunmaz
+on:
+  push:
+    branches: [main, sohbet]
+    paths: ['api/**', 'api-test/**', '.github/workflows/sohbet-test.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm i --no-save --silent --no-package-lock ws@8 wrangler@4
+      - run: |
+          # yerel kopyada deneme kodu kullanılır; depodaki özet değişmez
+          K=denemekodu12345678; H=$(printf %s "$K" | sha256sum | cut -d' ' -f1); sed -i -E "s/YON='[0-9a-f]{64}'/YON='$H'/" api/sohbet.js; grep -c "$H" api/sohbet.js
+          cd api; printf 'BOT_TOKEN=111:deneme\n' > .dev.vars
+          npx wrangler dev --local --port 8787 > /tmp/w.log 2>&1 &
+          for i in $(seq 1 40); do curl -s http://127.0.0.1:8787/s/durum >/dev/null && break; sleep 1; done
+          cd ..; YONKOD=$K node api-test/sohbet.mjs http://127.0.0.1:8787 || { tail -30 /tmp/w.log | while read l; do echo "::warning::$l"; done; exit 1; }
