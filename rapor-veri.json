@@ -1,6 +1,6 @@
 {
- "at": "2026-12-30T00:58:06.664Z",
- "veri": "2026-12-30T00:50Z",
+ "at": "2026-12-30T01:08:40.146Z",
+ "veri": "2026-12-30T01:08Z",
  "dunG": "2026-12-29",
  "dun": {
   "n": 11,
@@ -15,11 +15,11 @@
   "roiN": 9
  },
  "hafta": {
-  "n": 131,
+  "n": 132,
   "tuttu": 85,
   "tutmadi": 45,
   "iptal": 0,
-  "bekleyen": 1,
+  "bekleyen": 2,
   "yuzde": 65.4,
   "beklenen": 66.3,
   "oran": 2.24,
@@ -27,11 +27,11 @@
   "roiN": 9
  },
  "ay": {
-  "n": 131,
+  "n": 132,
   "tuttu": 85,
   "tutmadi": 45,
   "iptal": 0,
-  "bekleyen": 1,
+  "bekleyen": 2,
   "yuzde": 65.4,
   "beklenen": 66.3,
   "oran": 2.24,
@@ -52,11 +52,11 @@
    "roiN": 2
   },
   "Basketbol": {
-   "n": 31,
+   "n": 32,
    "tuttu": 20,
    "tutmadi": 10,
    "iptal": 0,
-   "bekleyen": 1,
+   "bekleyen": 2,
    "yuzde": 66.7,
    "beklenen": 66.7,
    "oran": 2.5,
@@ -66,11 +66,11 @@
  },
  "lig": {
   "NBA": {
-   "n": 30,
+   "n": 31,
    "tuttu": 20,
    "tutmadi": 9,
    "iptal": 0,
-   "bekleyen": 1,
+   "bekleyen": 2,
    "yuzde": 69,
    "beklenen": 66.6,
    "oran": 2.5,
@@ -92,11 +92,11 @@
  },
  "tur": {
   "Maç sonucu": {
-   "n": 47,
+   "n": 48,
    "tuttu": 27,
    "tutmadi": 19,
    "iptal": 0,
-   "bekleyen": 1,
+   "bekleyen": 2,
    "yuzde": 58.7,
    "beklenen": 60.8,
    "oran": 3.14,
@@ -154,11 +154,11 @@
    "roiN": 0
   },
   "%60-69": {
-   "n": 37,
+   "n": 38,
    "tuttu": 26,
    "tutmadi": 11,
    "iptal": 0,
-   "bekleyen": 0,
+   "bekleyen": 1,
    "yuzde": 70.3,
    "beklenen": 65.9,
    "oran": 1.76,
@@ -192,10 +192,10 @@
  },
  "canli": {
   "ana": {
-   "n": 58,
-   "tuttu": 42,
-   "beklenen": 71.9,
-   "gercek": 72.4
+   "n": 60,
+   "tuttu": 43,
+   "beklenen": 72.2,
+   "gercek": 71.7
   },
   "alt": {
    "n": 57,
@@ -203,7 +203,7 @@
    "beklenen": 56.5,
    "gercek": 52.6
   },
-  "at": "2026-12-30T00:18:45.541Z"
+  "at": "2026-12-30T00:53:07.626Z"
  },
  "dil": {
   "en": 16,
@@ -216,5 +216,5 @@
   "metin": 2
  },
  "ajan": null,
- "mac": 193
+ "mac": 184
 }
