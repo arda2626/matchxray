@@ -19,9 +19,3 @@ export function komSec({n,en,cok},A,iki=1){const g={};for(const o of [...A].sort
 export const ORANLI={o2:{en:2,cok:3,K:['uk','ak','ua']},o3:{en:3,cok:5,K:['uak','uuk','uka','ukk']},o5:{en:5,cok:10,K:['uakw','uakk','uuak','uukk']}};
 export function oranSec({en,cok,K},A){const L={};for(const o of [...A].sort((x,y)=>y.q-x.q)){if(o.p<.5||o.p>.85)continue;const l=L[o.t]??=[];if(l.length<14)l.push(o)}let b=null;const U=1/en,D=1/cok;
   for(const s of K){const re=(i,l,p,q)=>{if(p<D)return;if(i===s.length){if(p<=U&&(!b||q>b.q))b={q,l:[...l]};return}for(const o of L[s[i]]||[]){if(l.some(x=>x.id===o.id))continue;l.push(o);re(i+1,l,p*o.p,q*o.q);l.pop()}};re(0,[],1,1)}return b?.l||null}
-
-// 2 ORAN SERİSİ (kullanıcı kuralı, 30 Aralık 2026): hedef toplam denk oran 2,00, maç sayısı serbest. tekO: tek başına hedefi bulan tahmin. Listeden bir maç çıkınca oran hâlâ 2'nin üstündeyse o maç gereksizdir, liste kurulmaz.
-// Birleşimlerden tutma ihtimali yüksek, son maçları daha çok destekleyen ve az maçlı olan seçilir. A: [{id,p,q?,rs:{ort}}]
-export const IKI={en:2,cok:2.35,n:5},tekO=o=>o.p<=1/IKI.en&&o.p>=1/IKI.cok;
-export function listeKur(A,{en,cok,n}=IKI){const U=1/en+1e-9,D=1/cok,puan=l=>l.reduce((s,o)=>s*o.p*((o.q??o.p)/o.p),1)*(.9+.2*l.reduce((s,o)=>s+(o.rs?.ort??0),0)/l.length)*.98**(l.length-1);let b=null;const bak=l=>{const v=puan(l);if(!b||v>b.v)b={v,l:[...l]}};
-  for(const o of A)if(tekO(o))bak([o]);const C=A.filter(o=>!tekO(o)).sort((x,y)=>(y.q??y.p)-(x.q??x.p)).slice(0,26),re=(i,l,p)=>{if(l.length>1&&p<=U){if(l.every(o=>p/o.p>U))bak(l);return}if(l.length===n)return;for(let j=i;j<C.length;j++){const o=C[j];if(p*o.p<D||l.some(x=>x.id===o.id))continue;l.push(o);re(j+1,l,p*o.p);l.pop()}};re(0,[],1);return b?.l||null}

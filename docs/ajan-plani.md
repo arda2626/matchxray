@@ -8,7 +8,8 @@
 | `zincir-not.json` + günlük Claude görevi | Haber araştırması | Haber ajanı (yapay zekâ kullanan tek parça) |
 | `canliolc.mjs` | Canlı tahminleri kaydedip ölçer | Canlı ajan |
 | `dil/*.json`, `dil.js` | Sabit metin çevirisi | Çeviri ajanı (`ceviri.mjs`) aynı sözlüğü kullanır |
-| `sistem-opt.mjs`, `kupon.mjs`, `zincir.mjs`, `onkat.mjs` | Tahmin listeleri ve seriler | Dokunulmaz |
+| `sistem-opt.mjs`, `kupon.mjs` | Tahmin listeleri | Dokunulmaz |
+| `aiseri.mjs` | Yapay zekânın yönettiği iki seri | Seçim yapmaz, yalnız işler |
 
 ## Yeni parçalar
 - `ajan.mjs`: koordinatör. Hangi maçın hangi uzmana gideceğine karar verir, veri sürümü aynıysa önbellekten geçer, sonuçları birleştirir, çelişkide güveni düşürür.

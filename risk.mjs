@@ -1,4 +1,4 @@
-// Bir tahminin gerekçesi, veriden: zincir.mjs ve net.mjs birlikte kullanır
+// Bir tahminin gerekçesi, veriden: net.mjs kullanır
 const SAAT=36e5,/* bir yıllık denemenin sonucu: [tahmin, tutan] */TUTMA={76:[710,558],78:[634,507],85:[311,278],87:[287,260],90:[193,174]};
 // RİSK ANALİZİ: tahmin iki takımın son maçlarında kaç kez tutardı, aralarında nasıldı, kaç gün dinlendiler, hangi sonuç bozar, geçmişte böyle tahminlerin kaçı tuttu
 export const riskKur=(V,TKM,ARA)=>function risk(m,k,p){const tu=(k,ev)=>k==='o1'?(x,y)=>x+y>1:k==='ust'?(x,y)=>x+y>2:k==='kg'?(x,y)=>x>0&&y>0:k==='a3'?(x,y)=>x+y<4:k[0]==='d'?((k==='d0')===ev?(x,y)=>x>=y:(x,y)=>x<=y):(k==='0')===ev?(x,y)=>x>y:(x,y)=>x<y,L=t=>(TKM[t]?.r||[]).filter(q=>+new Date(q[0]+'T12:00Z')<m.t-12*SAAT),Z=t=>{const z=TKM[t]?.z||[],o=[];for(let i=0;i+2<z.length;i+=3)o.push([z[i],z[i+1],z[i+2]]);return o},s_=(t,ev,n,y)=>{const l=Z(t).filter(q=>y==null||q[0]===y).slice(0,n);return[l.filter(q=>tu(k,ev)(q[1],q[2])).length,l.length]};

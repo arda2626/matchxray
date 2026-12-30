@@ -1,11 +1,11 @@
 name: Zincir adımı
-# 1000'den 1 milyona: maç bitince sonucu yazar, sıradaki adımı seçer. Veri hakkı harcamaz
+# 1000 → 1M ve 2 oran, 10 gün: yapay zekânın kilitlediği adımı yazar, maç bitince sonucu işler (aiseri.mjs). Kendisi seçim yapmaz, veri hakkı harcamaz
 on:
   schedule:
     - cron: '4,19,34,49 * * * *'
   # GitHub zamanlı işlerin çoğunu atlıyor; bu yüzden veri işi her bittiğinde de çalışır
   workflow_run:
-    workflows: [Günlük maç verisi]
+    workflows: [Günlük maç verisi, Deneysel AI]
     types: [completed]
   workflow_dispatch:
 permissions:
@@ -45,9 +45,9 @@ jobs:
           git config user.email github-actions@users.noreply.github.com
           # adımın maçı oynanırken iş açık kalıp dört dakikada bir sorar; böylece sonuç ve sıradaki adım gecikmez
           for i in $(seq 1 70); do
-            C=$(node zincir.mjs --hizli); echo "$C"; node net.mjs || true; node onkat.mjs || true
+            C=$(node aiseri.mjs --hizli); echo "$C"; node net.mjs || true
             if ! git diff --quiet zincir.json onkat.json; then
-              git add zincir.json net.json onkat.json && git commit -qm "Zincir adımı"; git pull -q --rebase && git push -q || true
+              git add zincir.json net.json onkat.json $(ls motor-seri.json 2>/dev/null) && git commit -qm "Zincir adımı"; git pull -q --rebase && git push -q || true
             fi
             echo "$C" | grep -q '^BEKLE' || break
             sleep 240; git pull -q --rebase || true

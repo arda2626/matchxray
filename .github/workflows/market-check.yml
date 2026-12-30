@@ -56,7 +56,7 @@ on:
       - 'api/canli.js'
       - 'sporlar.mjs'
       - 'dunya.mjs'
-      - 'zincir.mjs'
+      - 'aiseri.mjs'
       - 'zincir.js'
       - 'risk.mjs'
       - 'market-secim.mjs'
@@ -140,7 +140,7 @@ jobs:
           node --check pazar.js
           node --check sporlar.mjs
           node --check dunya.mjs
-          node --check zincir.mjs
+          node --check aiseri.mjs
           node --check zincir.js
           node --check risk.mjs
           node --check sistem-havuzu.mjs
@@ -158,5 +158,4 @@ jobs:
         run: |
           node karar.mjs
           node sistem-opt.mjs --yeni
-          node zincir.mjs --aday 30
           node paylas.mjs --dene
