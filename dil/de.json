@@ -1052,5 +1052,18 @@
 "{0}, güven {1}/100":"{0}, Vertrauen {1}/100",
 "Ortada":"Ausgeglichen",
 "Yukarıdan spor ya da lig seç, maçların burada sıralansın.":"Wähle oben Sportart oder Liga, dann stehen deine Spiele hier.",
-"Takımlarının son maçları":"Letzte Spiele deiner Teams"
+"Takımlarının son maçları":"Letzte Spiele deiner Teams",
+"Güvenli":"Sicherer",
+"Güvenli {0}":"Sicherer {0}",
+"Orta risk {0}":"Mittleres Risiko {0}",
+"Riskli {0}":"Riskant {0}",
+"Bütün riskler":"Alle Risiken",
+"Önümüzdeki 48 saatin {0} maçında bütün seçeneklere bakıldı, en kalitelileri burada.":"In {0} Spielen der nächsten 48 Stunden wurden alle Optionen geprüft. Hier die besten.",
+"Geçmişte bu tür {0} seçimin {1} kadarı tuttu.":"Von {0} früheren Tipps dieser Art trafen rund {1} zu.",
+"Bu seçimde uygun maç yok.":"Kein Spiel für diesen Filter.",
+"Hangi seçeneklere bakılıyor?":"Welche Optionen werden geprüft?",
+"{0} {1} handikap":"{0} {1} Handicap",
+"{0} {1} gol üstü":"{0} über {1} Tore",
+"{0} {1} sayı üstü":"{0} über {1} Punkte",
+"{0} {1} sayı altı":"{0} unter {1} Punkte"
 }

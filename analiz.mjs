@@ -40,11 +40,11 @@ export function oynat(G,SPR,sinirT){
   const futKur=(ligler,kupl,yaz)=>{const tl={};for(const l of ligler)for(const m of eski(l))for(const t of[m[2],m[3]])tl[t+'|'+sez(zaman(m))]=tl[t]=l;
     const Lg=(t,z,l)=>tl[t+'|'+sez(z)]||tl[t]||kupl[l]||'x-av',F=futbol([],FP);
     for(const x of[...new Set([...ligler,...AVR,...Object.keys(kupl)])].flatMap(l=>eski(l).map(m=>({t:zaman(m),lg:l,h:m[2],a:m[3],Lh:Lg(m[2],zaman(m),l),La:Lg(m[3],zaman(m),l),s:[m[4],m[5]],sut:[m[8],m[9]],is:[m[10],m[11]],n:m[7]}))).sort((a,b)=>a.t-b.t))F.isle(x,yaz)};
-  const futYaz=(sec,T)=>(x,l,n)=>{if(n<5||!sec(x.lg))return;const d=dc(...l.map(v=>Math.min(4.8,Math.max(.2,v))),FP.rho);let p=d.p.map(v=>v**T);const s=p[0]+p[1]+p[2];H.push({s:'fut',lg:x.lg,t:x.t,p:p.map(v=>v/s),sk:x.s})};
+  const futYaz=(sec,T)=>(x,l,n)=>{if(n<5||!sec(x.lg))return;const d=dc(...l.map(v=>Math.min(4.8,Math.max(.2,v))),FP.rho);let p=d.p.map(v=>v**T);const s=p[0]+p[1]+p[2];H.push({s:'fut',lg:x.lg,t:x.t,p:p.map(v=>v/s),sk:x.s,l})};
   futKur(LIG,KUPL,futYaz(l=>ana.includes(l),1.1));
   futKur([...LIG,...LIGEK],{...KUPL,...HAVUZ},futYaz(l=>!ana.includes(l),1));
   for(const l in G){const s=S[l];if(!s||s==='fut'||!SP[l])continue;const U=fark(SP[l]),ham=new Map();
-    for(const m of eski(l)){const x={t:zaman(m),h:m[2],a:m[3],s:marj(l,m),n:m[7]};ham.set(x,[m[4],m[5]]);U.isle(x,(y,z,n)=>{if(n<5)return;H.push({s,lg:l,t:y.t,p:uclu(z.mu,SP[l].sig,SP[l].ber),sk:ham.get(y)})})}}
+    for(const m of eski(l)){const x={t:zaman(m),h:m[2],a:m[3],s:marj(l,m),n:m[7]};ham.set(x,[m[4],m[5]]);U.isle(x,(y,z,n)=>{if(n<5)return;H.push({s,lg:l,t:y.t,p:uclu(z.mu,SP[l].sig,SP[l].ber),sk:ham.get(y),mu:z.mu,tt:z.t})})}}
   return H.sort((a,b)=>a.t-b.t)}
 export const uclu=(mu,sig,ber)=>{const v=Math.min(.97,Math.max(.03,Fi(mu/sig))),b=ber?Fi((.5-mu)/sig)-Fi((-.5-mu)/sig):0;return[v*(1-b),b,(1-v)*(1-b)]};
 const sporlar=SPR=>Object.fromEntries(Object.entries(SPR).flatMap(([k,v])=>v[1].map(l=>[l,k])));

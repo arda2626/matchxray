@@ -349,7 +349,7 @@
 "İY {0}-{1}":"PT {0}-{1}",
 "{0} gol alt":"Under {0} gol",
 "Alternatif tahmin:":"Pronostico alternativo:",
-"{0} {1} gol altı":"{0} under {1} gol",
+"{0} {1} gol altı":"{0} sotto {1} gol",
 "{0} maç daha göster":"Mostra altre {0} partite",
 "Basketbol":"Pallacanestro",
 "Veri az, tahmin yok":"Pochi dati, nessun pronostico",
@@ -1052,5 +1052,18 @@
 "{0}, güven {1}/100":"{0}, fiducia {1}/100",
 "Ortada":"In equilibrio",
 "Yukarıdan spor ya da lig seç, maçların burada sıralansın.":"Scegli sopra uno sport o una lega e qui vedrai le tue partite.",
-"Takımlarının son maçları":"Ultime partite delle tue squadre"
+"Takımlarının son maçları":"Ultime partite delle tue squadre",
+"Güvenli":"Più sicuro",
+"Güvenli {0}":"Più sicuro {0}",
+"Orta risk {0}":"Rischio medio {0}",
+"Riskli {0}":"Rischioso {0}",
+"Bütün riskler":"Tutti i rischi",
+"Önümüzdeki 48 saatin {0} maçında bütün seçeneklere bakıldı, en kalitelileri burada.":"Esaminate tutte le opzioni di {0} partite delle prossime 48 ore. Ecco le migliori.",
+"Geçmişte bu tür {0} seçimin {1} kadarı tuttu.":"Su {0} scelte simili in passato, circa il {1} si è avverato.",
+"Bu seçimde uygun maç yok.":"Nessuna partita per questo filtro.",
+"Hangi seçeneklere bakılıyor?":"Quali opzioni vengono esaminate?",
+"{0} {1} handikap":"{0} {1} handicap",
+"{0} {1} gol üstü":"{0} oltre {1} gol",
+"{0} {1} sayı üstü":"{0} oltre {1} punti",
+"{0} {1} sayı altı":"{0} sotto {1} punti"
 }

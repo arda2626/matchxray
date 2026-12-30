@@ -327,7 +327,7 @@
 "Sürüm":"Version",
 "Günün en net tahminleri":"Clearest predictions of the day",
 "Bugün {0}":"Today {0}",
-"{0} yenilmez":"{0} won't lose",
+"{0} yenilmez":"{0} do not lose",
 "En net {0} tahmini gör":"See the {0} clearest predictions",
 "Sonuçları saklamaz":"Doesn't hide results",
 "Tutmayan tahminler de listede durur.":"Wrong predictions stay on the list too.",
@@ -1052,5 +1052,18 @@
 "{0}, güven {1}/100":"{0}, confidence {1}/100",
 "Ortada":"Even",
 "Yukarıdan spor ya da lig seç, maçların burada sıralansın.":"Pick a sport or league above and your matches will appear here.",
-"Takımlarının son maçları":"Your teams’ latest matches"
+"Takımlarının son maçları":"Your teams’ latest matches",
+"Güvenli":"Safer",
+"Güvenli {0}":"Safer {0}",
+"Orta risk {0}":"Medium risk {0}",
+"Riskli {0}":"Risky {0}",
+"Bütün riskler":"All risks",
+"Önümüzdeki 48 saatin {0} maçında bütün seçeneklere bakıldı, en kalitelileri burada.":"Every option was checked in {0} matches of the next 48 hours. The best ones are here.",
+"Geçmişte bu tür {0} seçimin {1} kadarı tuttu.":"Of {0} past picks of this kind, about {1} came true.",
+"Bu seçimde uygun maç yok.":"No match for this filter.",
+"Hangi seçeneklere bakılıyor?":"Which options are checked?",
+"{0} {1} handikap":"{0} {1} handicap",
+"{0} {1} gol üstü":"{0} over {1} goals",
+"{0} {1} sayı üstü":"{0} over {1} points",
+"{0} {1} sayı altı":"{0} under {1} points"
 }

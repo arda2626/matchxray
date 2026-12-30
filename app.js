@@ -813,7 +813,7 @@ const grup=(l,d)=>{const g={};for(const m of l)(g[m.lg]??=[]).push(m);let sn='';
 const BLN=['tr','cl','ue','en','es','it','de','fr','nb','el','uc','tt','fk','ck','ik','lk','nl','pt','be','sc','gr','sa','br','ar','us','ch','nf','nh','ta','tw','va','vb'],blS=k=>{const i=BLN.indexOf(k);return i<0?KCL.has(k)?9e3:99:i},
   // önce spor başlığı, altında ligler
   canliL=l=>{const G=new Map;for(const m of l){const k=m.lg+(m.x?.e||'');G.has(k)||G.set(k,[]);G.get(k).push(m)}return[...G].sort(([,[x]],[,[y]])=>blS(x.lg)-blS(y.lg)||sirala(x.lg,y.lg)).map(([k,q])=>{const m=q[0],id='cl'+k,o=ac[id]??true;return`<button class="lgh cnlg" data-ac="${id}" aria-expanded="${o}">${byr(m.lg)}<span>${m.x?.e||LG[m.lg]}</span><small><b class="cl">${q.length} canlı</b></small>${OK_}</button>${o?`<div class="day">${q.sort((a,b)=>a.t-b.t).map(m=>card(m)).join('')}</div>`:''}`}).join('')},
-  canliH=l=>SS_.map(s=>{const x=l.filter(m=>m.s===s),id='cs'+s;return x.length?`<section class="spk">${kpB(id,spI(s),SP[s][0],`<b class="cl">${x.length} canlı</b>`)}${kpl.has(id)?'':`<div>${canliL(x)}</div>`}</section>`:''}).join('');
+  canliH=l=>SS_.map(s=>{const x=l.filter(m=>m.s===s),id='cs'+s;return x.length?`<section class="spk cnk">${kpB(id,spI(s),SP[s][0],`<b class="cl">${x.length} canlı</b>`)}${kpl.has(id)?'':`<div>${canliL(x)}</div>`}</section>`:''}).join('');
 // "Hepsi": sporlar ayrı, her sporun maçları lig ayırmadan saat sırasıyla. Bitenler en altta tek başlıkta, yine spor spor
 // ertelenen ya da kaynağın canlı skor vermediği maç
 const skY=m=>!lv(m)&&!fin(m)&&!frO(m)&&(CN[m.id]?.st==='x'||cnOk&&Date.now()-m.t>8*6e4);

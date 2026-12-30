@@ -1052,5 +1052,18 @@
 "{0}, güven {1}/100",
 "Ortada",
 "Yukarıdan spor ya da lig seç, maçların burada sıralansın.",
-"Takımlarının son maçları"
+"Takımlarının son maçları",
+"Güvenli",
+"Güvenli {0}",
+"Orta risk {0}",
+"Riskli {0}",
+"Bütün riskler",
+"Önümüzdeki 48 saatin {0} maçında bütün seçeneklere bakıldı, en kalitelileri burada.",
+"Geçmişte bu tür {0} seçimin {1} kadarı tuttu.",
+"Bu seçimde uygun maç yok.",
+"Hangi seçeneklere bakılıyor?",
+"{0} {1} handikap",
+"{0} {1} gol üstü",
+"{0} {1} sayı üstü",
+"{0} {1} sayı altı"
 ]
