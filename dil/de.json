@@ -1073,7 +1073,6 @@
 "gönderiliyor":"wird gesendet",
 "Kullanıcı tahmini:":"Nutzertipp:",
 "Beğen":"Gefällt mir",
-"AI deneme alanı":"KI-Testbereich",
 "Yönetim paneli":"Verwaltung",
 "AI tahminleri":"KI-Prognosen",
 "Deneysel":"Experimentell",
@@ -1082,5 +1081,6 @@
 "Bugünün AI tahminleri öğlen yayınlanır.":"Die heutigen KI-Prognosen erscheinen gegen Mittag.",
 "Bugünün AI tahminlerindeki maçlar başladı.":"Die Spiele der heutigen KI-Prognosen haben begonnen.",
 "AI kombinesi":"KI-Kombi",
-"Kombine":"Kombi"
+"Kombine":"Kombi",
+"xRay Öğrenme Alanı":"xRay Lernbereich"
 }

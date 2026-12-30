@@ -1073,7 +1073,6 @@
 "gönderiliyor":"sending",
 "Kullanıcı tahmini:":"User prediction:",
 "Beğen":"Like",
-"AI deneme alanı":"AI test area",
 "Yönetim paneli":"Admin panel",
 "AI tahminleri":"AI predictions",
 "Deneysel":"Experimental",
@@ -1082,5 +1081,6 @@
 "Bugünün AI tahminleri öğlen yayınlanır.":"Today’s AI predictions are published around midday.",
 "Bugünün AI tahminlerindeki maçlar başladı.":"The matches in today’s AI predictions have started.",
 "AI kombinesi":"AI combo",
-"Kombine":"Combo"
+"Kombine":"Combo",
+"xRay Öğrenme Alanı":"xRay Learning Area"
 }

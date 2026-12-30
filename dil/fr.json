@@ -1073,7 +1073,6 @@
 "gönderiliyor":"envoi en cours",
 "Kullanıcı tahmini:":"Pronostic utilisateur :",
 "Beğen":"J'aime",
-"AI deneme alanı":"Espace test IA",
 "Yönetim paneli":"Panneau d’administration",
 "AI tahminleri":"Pronostics IA",
 "Deneysel":"Expérimental",
@@ -1082,5 +1081,6 @@
 "Bugünün AI tahminleri öğlen yayınlanır.":"Les pronostics IA du jour sont publiés vers midi.",
 "Bugünün AI tahminlerindeki maçlar başladı.":"Les matchs des pronostics IA du jour ont commencé.",
 "AI kombinesi":"Combiné IA",
-"Kombine":"Combiné"
+"Kombine":"Combiné",
+"xRay Öğrenme Alanı":"Espace d’apprentissage xRay"
 }

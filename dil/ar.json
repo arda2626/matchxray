@@ -1073,7 +1073,6 @@
 "gönderiliyor":"جارٍ الإرسال",
 "Kullanıcı tahmini:":"توقع المستخدم:",
 "Beğen":"إعجاب",
-"AI deneme alanı":"منطقة تجربة الذكاء الاصطناعي",
 "Yönetim paneli":"لوحة الإدارة",
 "AI tahminleri":"توقعات الذكاء الاصطناعي",
 "Deneysel":"تجريبي",
@@ -1082,5 +1081,6 @@
 "Bugünün AI tahminleri öğlen yayınlanır.":"تُنشر توقعات الذكاء الاصطناعي لليوم ظهرًا.",
 "Bugünün AI tahminlerindeki maçlar başladı.":"بدأت مباريات توقعات الذكاء الاصطناعي لليوم.",
 "AI kombinesi":"تركيبة الذكاء الاصطناعي",
-"Kombine":"تركيبة"
+"Kombine":"تركيبة",
+"xRay Öğrenme Alanı":"منطقة تعلّم xRay"
 }
