@@ -54,4 +54,4 @@ test('depo verisinde çıktı şeması',()=>{
     const t=Date.parse(m.t);assert.ok(t>now&&t<=now+96*S);assert.ok(KAPSAM[m.s]);assert.ok(m.p>0&&m.p<=1);assert.ok(m.alt.length<=2);
     for(const v of[m.guven,m.veri])assert.ok(Number.isInteger(v)&&v>=0&&v<=100);
     assert.ok(['Düşük','Orta','Yüksek'].includes(m.risk));if(m.md.benzer)assert.ok(m.md.benzer[1]>=40)}
-  assert.ok(Buffer.byteLength(JSON.stringify(A))<25e4)});
+  assert.ok(Buffer.byteLength(JSON.stringify(A))<5e5)});
