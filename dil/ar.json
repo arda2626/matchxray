@@ -1123,4 +1123,13 @@
 "Maç sonucu, Çifte şans, Handikap, Toplam gol":"نتيجة المباراة، فرصة مزدوجة، هانديكاب، مجموع الأهداف",
 "Maç galibi, Handikap, Toplam sayı":"الفائز، هانديكاب، مجموع النقاط",
 "Yüzde, xRay’in hesapladığı olasılıktır, kazanç garantisi değildir. Oran değişirse seçim güncellenir ya da yayından kalkar.":"النسبة هي الاحتمال الذي يحسبه xRay وليست ضمانًا للربح. إذا تغيّر السعر يُحدَّث الاختيار أو يُسحب.",
-"Tek maç":"مباراة واحدة"}
+"Tek maç":"مباراة واحدة",
+"NBA kombinesi":"تشكيلة NBA",
+"{0} maç, orta risk":"{0} مباريات، مخاطرة متوسطة",
+"Yaklaşık oran":"سعر تقريبي",
+"Toplam oran":"إجمالي السعر",
+"Yaklaşık toplam oran":"إجمالي السعر التقريبي",
+"· Seçim değişti,":"· تم تغيير الاختيار،",
+"Bu gece için uygun NBA kombinesi yok.":"لا توجد تشكيلة NBA مناسبة الليلة.",
+"İki yarıda gol":"هدف في الشوطين",
+"6+ gol":"6+ أهداف"}

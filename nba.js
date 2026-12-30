@@ -1,0 +1,10 @@
+// NBA KOMBİNESİ kartı (Tahminler). Verisi nba-kombine.json, hesabı nba.mjs; burada seçim yapılmaz
+(()=>{let D=null,y=0;const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),st=t=>new Date(t).toLocaleTimeString('tr-TR',{timeZone:'Europe/Istanbul',hour:'2-digit',minute:'2-digit'}),or=x=>x.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2}),
+  sn=s=>s===1?'<i class="ok">Tuttu</i>':s===0?'<i class="no">Tutmadı</i>':s===-1?'<i>Oynanmadı</i>':'';
+// takım adı ayrı yazılır, çeviri iki kelimelik adı bölmez
+  const ad=x=>{for(const t of[x.h,x.a])if(x.ad.startsWith(t+' ')&&/ sayı /.test(x.ad))return`<bdi>${E(t)}</bdi> <span>${E(x.ad.slice(t.length+1))}</span>`;return E(x.ad)};
+window.NBAK={al(c){if(y)return;y=1;fetch('/nba-kombine.json?z='+Math.floor(Date.now()/3e5)).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{D=j.G||{};c()}).catch(()=>{setTimeout(()=>y=0,6e4)})},
+  // açık kombinedeki seçim: AI bölümü aynı anda tutamayacak kartı taşımaz
+  sec(id){for(const c of Object.values(D||{}))if(c.d!=='iptal')for(const x of c.L)if(x.id===id&&x.t>Date.now()-864e5)return x.k.replace(/^D/,'A');return null},
+  ana(g,bugun){if(!D)return'';const c=D[g]?.d==='iptal'?null:D[g];if(!c&&!bugun)return'';const B=Object.values(D).filter(c=>c.s===0||c.s===1),w=B.filter(c=>c.s).length,yk=c?.L.some(x=>x.y);
+    return`<section class="nbk"><div class="cvh"><h2>NBA kombinesi</h2>${B.length?`<span class="soft">${w}/${B.length} tuttu</span>`:''}</div>${c?`<article class="aikm"><header><h3>${c.L.length} maç, orta risk</h3><em>${sn(c.s)||'%'+Math.round(c.p*100)}</em></header>${c.L.map(x=>`<div><span><b>${ad(x)}</b><small>${E(x.h)} ${x.r?x.r.join('-'):'-'} ${E(x.a)}, ${st(x.t)}</small></span><span>${sn(x.s)||'%'+Math.round(x.p*100)}<small>${x.y?'Yaklaşık oran':'Oran'} <b>${or(x.o)}</b></small></span></div>`).join('')}<footer>${yk?'Yaklaşık toplam oran':'Toplam oran'} <b>${or(c.o)}</b>${c.v>1&&c.d==='aktif'?` · Seçim değişti, <b>${st(c.z)}</b>`:''}</footer></article>`:'<p class="none">Bu gece için uygun NBA kombinesi yok.</p>'}</section>`}}})();

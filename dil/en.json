@@ -1123,4 +1123,13 @@
 "Maç sonucu, Çifte şans, Handikap, Toplam gol":"Match result, double chance, handicap, total goals",
 "Maç galibi, Handikap, Toplam sayı":"Match winner, handicap, total points",
 "Yüzde, xRay’in hesapladığı olasılıktır, kazanç garantisi değildir. Oran değişirse seçim güncellenir ya da yayından kalkar.":"The percentage is the probability xRay calculates, not a guarantee of profit. If odds change, a pick is updated or withdrawn.",
-"Tek maç":"Single match"}
+"Tek maç":"Single match",
+"NBA kombinesi":"NBA combo",
+"{0} maç, orta risk":"{0} games, medium risk",
+"Yaklaşık oran":"Approx. odds",
+"Toplam oran":"Total odds",
+"Yaklaşık toplam oran":"Approx. total odds",
+"· Seçim değişti,":"· Pick changed,",
+"Bu gece için uygun NBA kombinesi yok.":"No suitable NBA combo tonight.",
+"İki yarıda gol":"Goal in both halves",
+"6+ gol":"6+ goals"}
