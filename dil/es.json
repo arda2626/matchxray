@@ -463,7 +463,6 @@
 "Yüksek":"Alto",
 "Yüksek oranlı":"Cuota alta",
 "Çok yüksek":"Muy alto",
-"Bunlar zor tahminlerdir. Tutma ihtimali, seçimlerin birbirinden bağımsız olduğu varsayımıyla hesaplanır. Küçük sayılar denk orandır, bahis oranı değildir.":"Son pronósticos difíciles. La probabilidad se calcula suponiendo que las selecciones son independientes. Los números pequeños son cuotas justas, no de apuestas.",
 "Özel tahminler, maç başına tek seçim. Ekleyerek kendi sistemini kur.":"Pronósticos especiales, uno por partido. Añádelos y crea tu sistema.",
 "Ekle":"Añadir",
 "Sporu aç, ligden kaç maç istediğini seç. En çok {0} maç. En güçlü tahminleri xRay seçer.":"Abre el deporte y elige cuántos partidos quieres por liga. Máximo {0}. xRay elige los pronósticos más fuertes.",
@@ -1143,7 +1142,8 @@
 "baskılı":"domina",
 "{0} tutarsa":"Si aciertan {0}",
 "Gelen oran":"Cuota obtenida",
-"Toplam oran, tutan kolonların oranlarının toplamıdır. Her kolona 1 birim yatırılır. Toplam oran yatırılandan küçükse sistem tutsa bile para kaybedilir.":"La cuota total es la suma de las cuotas de las combinaciones acertadas. Se apuesta 1 unidad en cada combinación. Si la cuota total es menor que lo apostado, se pierde dinero aunque el sistema acierte.",
-"Yatırılan":"Apostado",
-"Kalanlar tutarsa":"Si aciertan los restantes"
+"Bunlar zor tahminlerdir. Tutma ihtimali, seçimlerin birbirinden bağımsız olduğu varsayımıyla hesaplanır. Küçük sayılar yaklaşık orandır, gerçek oran farklı olabilir.":"Son pronósticos difíciles. La probabilidad supone que las selecciones son independientes. Los números pequeños son cuotas aproximadas, la cuota real puede variar.",
+"Toplam oran, tutan kolonların oranlarının toplamıdır. Kolonun oranı, içindeki seçimlerin oranlarının çarpımıdır. Her kolona 1 birim yatırılır. Toplam oran yatırılandan küçükse sistem tutsa bile para kaybedilir.":"La cuota total es la suma de las cuotas de las combinaciones acertadas. La cuota de una combinación es el producto de las cuotas de sus selecciones. Se apuesta 1 unidad en cada combinación. Si la cuota total es menor que lo apostado, se pierde dinero aunque el sistema acierte.",
+"Kolon: {0}":"Combinaciones: {0}",
+"Yatırılan {0}":"Apostado {0}"
 }

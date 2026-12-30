@@ -463,7 +463,6 @@
 "Yüksek":"High",
 "Yüksek oranlı":"High-odds",
 "Çok yüksek":"Very high",
-"Bunlar zor tahminlerdir. Tutma ihtimali, seçimlerin birbirinden bağımsız olduğu varsayımıyla hesaplanır. Küçük sayılar denk orandır, bahis oranı değildir.":"These are hard predictions. The chance of being correct assumes the picks are independent. Small numbers are fair odds, not bookmaker odds.",
 "Özel tahminler, maç başına tek seçim. Ekleyerek kendi sistemini kur.":"Special predictions, one pick per match. Add them to build your own system.",
 "Ekle":"Add",
 "Sporu aç, ligden kaç maç istediğini seç. En çok {0} maç. En güçlü tahminleri xRay seçer.":"Open a sport and choose how many matches per league. At most {0} matches. xRay picks the strongest predictions.",
@@ -1143,7 +1142,8 @@
 "baskılı":"on top",
 "{0} tutarsa":"If {0} are correct",
 "Gelen oran":"Resulting odds",
-"Toplam oran, tutan kolonların oranlarının toplamıdır. Her kolona 1 birim yatırılır. Toplam oran yatırılandan küçükse sistem tutsa bile para kaybedilir.":"Total odds are the sum of the odds of the winning combinations. 1 unit is staked on each combination. If the total odds are lower than the amount staked, money is lost even if the system wins.",
-"Yatırılan":"Staked",
-"Kalanlar tutarsa":"If the rest are correct"
+"Bunlar zor tahminlerdir. Tutma ihtimali, seçimlerin birbirinden bağımsız olduğu varsayımıyla hesaplanır. Küçük sayılar yaklaşık orandır, gerçek oran farklı olabilir.":"These are hard predictions. The chance of being correct assumes the picks are independent. Small numbers are approximate odds; real odds may differ.",
+"Toplam oran, tutan kolonların oranlarının toplamıdır. Kolonun oranı, içindeki seçimlerin oranlarının çarpımıdır. Her kolona 1 birim yatırılır. Toplam oran yatırılandan küçükse sistem tutsa bile para kaybedilir.":"Total odds are the sum of the odds of the winning combinations. The odds of a combination are the product of its picks’ odds. 1 unit is staked on each combination. If the total odds are lower than the amount staked, money is lost even if the system wins.",
+"Kolon: {0}":"Combinations: {0}",
+"Yatırılan {0}":"Staked {0}"
 }

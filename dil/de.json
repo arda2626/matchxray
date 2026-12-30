@@ -463,7 +463,6 @@
 "Yüksek":"Hoch",
 "Yüksek oranlı":"Hohe Quoten",
 "Çok yüksek":"Sehr hoch",
-"Bunlar zor tahminlerdir. Tutma ihtimali, seçimlerin birbirinden bağımsız olduğu varsayımıyla hesaplanır. Küçük sayılar denk orandır, bahis oranı değildir.":"Das sind schwere Prognosen. Die Trefferchance setzt voraus, dass die Tipps unabhängig sind. Kleine Zahlen sind faire Quoten, keine Buchmacherquoten.",
 "Özel tahminler, maç başına tek seçim. Ekleyerek kendi sistemini kur.":"Sonderprognosen, ein Tipp pro Spiel. Füge sie hinzu und baue dein System.",
 "Ekle":"Hinzufügen",
 "Sporu aç, ligden kaç maç istediğini seç. En çok {0} maç. En güçlü tahminleri xRay seçer.":"Öffne eine Sportart und wähle die Spielanzahl je Liga. Höchstens {0} Spiele. xRay wählt die stärksten Prognosen.",
@@ -1143,7 +1142,8 @@
 "baskılı":"drückt",
 "{0} tutarsa":"Wenn {0} stimmen",
 "Gelen oran":"Erzielte Quote",
-"Toplam oran, tutan kolonların oranlarının toplamıdır. Her kolona 1 birim yatırılır. Toplam oran yatırılandan küçükse sistem tutsa bile para kaybedilir.":"Die Gesamtquote ist die Summe der Quoten der gewonnenen Kombinationen. Auf jede Kombination wird 1 Einheit gesetzt. Ist die Gesamtquote kleiner als der Einsatz, entsteht selbst bei gewonnenem System ein Verlust.",
-"Yatırılan":"Einsatz",
-"Kalanlar tutarsa":"Wenn der Rest stimmt"
+"Bunlar zor tahminlerdir. Tutma ihtimali, seçimlerin birbirinden bağımsız olduğu varsayımıyla hesaplanır. Küçük sayılar yaklaşık orandır, gerçek oran farklı olabilir.":"Das sind schwierige Tipps. Die Trefferchance setzt voraus, dass die Tipps unabhängig sind. Kleine Zahlen sind ungefähre Quoten, die echte Quote kann abweichen.",
+"Toplam oran, tutan kolonların oranlarının toplamıdır. Kolonun oranı, içindeki seçimlerin oranlarının çarpımıdır. Her kolona 1 birim yatırılır. Toplam oran yatırılandan küçükse sistem tutsa bile para kaybedilir.":"Die Gesamtquote ist die Summe der Quoten der gewonnenen Kombinationen. Die Quote einer Kombination ist das Produkt der Quoten ihrer Tipps. Auf jede Kombination wird 1 Einheit gesetzt. Ist die Gesamtquote kleiner als der Einsatz, entsteht selbst bei gewonnenem System ein Verlust.",
+"Kolon: {0}":"Kombinationen: {0}",
+"Yatırılan {0}":"Einsatz {0}"
 }

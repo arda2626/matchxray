@@ -463,7 +463,6 @@
 "Yüksek":"Élevé",
 "Yüksek oranlı":"Grosse cote",
 "Çok yüksek":"Très élevé",
-"Bunlar zor tahminlerdir. Tutma ihtimali, seçimlerin birbirinden bağımsız olduğu varsayımıyla hesaplanır. Küçük sayılar denk orandır, bahis oranı değildir.":"Ce sont des pronostics difficiles. La probabilité suppose que les choix sont indépendants. Les petits chiffres sont des cotes justes, pas des cotes de paris.",
 "Özel tahminler, maç başına tek seçim. Ekleyerek kendi sistemini kur.":"Pronostics spéciaux, un seul choix par match. Ajoute-les pour créer ton système.",
 "Ekle":"Ajouter",
 "Sporu aç, ligden kaç maç istediğini seç. En çok {0} maç. En güçlü tahminleri xRay seçer.":"Ouvre le sport et choisis combien de matchs tu veux par ligue. {0} maximum. xRay prend les pronostics les plus forts.",
@@ -1143,7 +1142,8 @@
 "baskılı":"domine",
 "{0} tutarsa":"Si {0} sont justes",
 "Gelen oran":"Cote obtenue",
-"Toplam oran, tutan kolonların oranlarının toplamıdır. Her kolona 1 birim yatırılır. Toplam oran yatırılandan küçükse sistem tutsa bile para kaybedilir.":"La cote totale est la somme des cotes des combinaisons gagnantes. 1 unité est misée sur chaque combinaison. Si la cote totale est inférieure à la mise, on perd de l’argent même si le système passe.",
-"Yatırılan":"Mise",
-"Kalanlar tutarsa":"Si le reste est juste"
+"Bunlar zor tahminlerdir. Tutma ihtimali, seçimlerin birbirinden bağımsız olduğu varsayımıyla hesaplanır. Küçük sayılar yaklaşık orandır, gerçek oran farklı olabilir.":"Ce sont des pronostics difficiles. La probabilité suppose que les choix sont indépendants. Les petits chiffres sont des cotes approximatives, la cote réelle peut différer.",
+"Toplam oran, tutan kolonların oranlarının toplamıdır. Kolonun oranı, içindeki seçimlerin oranlarının çarpımıdır. Her kolona 1 birim yatırılır. Toplam oran yatırılandan küçükse sistem tutsa bile para kaybedilir.":"La cote totale est la somme des cotes des combinaisons gagnantes. La cote d’une combinaison est le produit des cotes de ses choix. 1 unité est misée sur chaque combinaison. Si la cote totale est inférieure à la mise, on perd de l’argent même si le système passe.",
+"Kolon: {0}":"Combinaisons : {0}",
+"Yatırılan {0}":"Mise {0}"
 }

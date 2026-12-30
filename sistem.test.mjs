@@ -37,3 +37,12 @@ test('havuz motorunun çıktısıyla uyumlu',()=>{
 test('yayındaki kupon.json yapısı',{skip:!existsSync('kupon.json')},()=>{
   const j=JSON.parse(readFileSync('kupon.json','utf8'));assert.ok(j.G&&j.SYS);for(const l of Object.values(j.SYS)){assert.equal(new Set(l.map(x=>x.id)).size,l.length);for(const x of l)assert.ok(x.id&&x.k&&x.ad&&x.market&&x.p>0&&x.p<1);for(const s of S.kur(S.sec(l)))assert.equal(s.kolon.length,s.n)}
 });
+
+// RESMİ ÖRNEKLER: iddaa.com "Sistem kazanç" ve Bilyoner "Sistemli oyun" sayfaları: 1,50 / 2,00 / 2,50, sistem 2 -> 3 + 3,75 + 5 = 11,75
+{const {kazanc,yakOran}=globalThis.SISTEM,L=(o,s=[])=>o.map((x,i)=>({o:x,s:s[i]??null})),y=x=>+x.toFixed(4);
+test('resmi örnek: hepsi tutarsa 11,75, yatırılan 3 kolon',()=>{const r=kazanc(L([1.5,2,2.5]),2);assert.equal(r.n,3);assert.deepEqual(r.satir,[{t:2,kolon:1,az:3,cok:5},{t:3,kolon:3,az:11.75,cok:11.75}])});
+test('resmi örnek: 6 maçta sistem 4 on beş kolondur',()=>assert.equal(kazanc(L([2,2,2,2,2,2]),4).n,15));
+test('3/5: 3, 4 ve 5 tutarsa 1, 4 ve 10 kolon',()=>assert.deepEqual(kazanc(L([2,2,2,2,2]),3).satir.map(x=>[x.t,x.kolon,x.az]),[[3,1,8],[4,4,32],[5,10,80]]));
+test('sürerken: tutan seçim her satırda sayılır, yatanın kolonları yanar',()=>{assert.deepEqual(kazanc(L([1.5,2,2.5],[1]),2).satir,[{t:2,kolon:1,az:3,cok:3.75},{t:3,kolon:3,az:11.75,cok:11.75}]);assert.deepEqual(kazanc(L([1.5,2,2.5],[0]),2),{n:3,satir:[{t:2,kolon:1,az:5,cok:5}]});assert.deepEqual(kazanc(L([1.5,2,2.5],[0,0]),2).satir,[])});
+test('bitince ve oynanmayan maçta',()=>{assert.equal(kazanc(L([1.5,2,2.5],[1,1,0]),2).satir[0].az,3);assert.equal(y(kazanc(L([1.5,2,2.5],[1,-1,1]),2).satir[0].az),y(1.5+3.75+2.5))});
+test('yaklaşık oran iki haneli ve denk orandan düşük',()=>{assert.equal(yakOran(.5),1.88);assert.equal(yakOran(.99),1.01)})}

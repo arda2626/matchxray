@@ -463,7 +463,6 @@
 "Yüksek":"مرتفع",
 "Yüksek oranlı":"بأسعار مرتفعة",
 "Çok yüksek":"مرتفع جدًا",
-"Bunlar zor tahminlerdir. Tutma ihtimali, seçimlerin birbirinden bağımsız olduğu varsayımıyla hesaplanır. Küçük sayılar denk orandır, bahis oranı değildir.":"هذه توقعات صعبة. يُحسب احتمال الإصابة بافتراض استقلال الاختيارات بعضها عن بعض. الأرقام الصغيرة أسعار عادلة وليست أسعار مراهنة.",
 "Özel tahminler, maç başına tek seçim. Ekleyerek kendi sistemini kur.":"توقعات خاصة، اختيار واحد لكل مباراة. أضفها لتبني نظامك.",
 "Ekle":"إضافة",
 "Sporu aç, ligden kaç maç istediğini seç. En çok {0} maç. En güçlü tahminleri xRay seçer.":"افتح الرياضة وحدّد عدد المباريات من كل دوري. {0} مباراة على الأكثر. ويختار xRay أقوى التوقعات.",
@@ -1143,7 +1142,8 @@
 "baskılı":"يضغط",
 "{0} tutarsa":"إذا أصابت {0}",
 "Gelen oran":"السعر المحقق",
-"Toplam oran, tutan kolonların oranlarının toplamıdır. Her kolona 1 birim yatırılır. Toplam oran yatırılandan küçükse sistem tutsa bile para kaybedilir.":"السعر الإجمالي هو مجموع أسعار التركيبات الفائزة. توضع وحدة واحدة على كل تركيبة. إذا كان السعر الإجمالي أقل من المبلغ المدفوع فهناك خسارة حتى لو نجح النظام.",
-"Yatırılan":"المبلغ المدفوع",
-"Kalanlar tutarsa":"إذا أصابت البقية"
+"Bunlar zor tahminlerdir. Tutma ihtimali, seçimlerin birbirinden bağımsız olduğu varsayımıyla hesaplanır. Küçük sayılar yaklaşık orandır, gerçek oran farklı olabilir.":"هذه توقعات صعبة. تفترض النسبة أن الاختيارات مستقلة عن بعضها. الأرقام الصغيرة أسعار تقريبية وقد يختلف السعر الحقيقي.",
+"Toplam oran, tutan kolonların oranlarının toplamıdır. Kolonun oranı, içindeki seçimlerin oranlarının çarpımıdır. Her kolona 1 birim yatırılır. Toplam oran yatırılandan küçükse sistem tutsa bile para kaybedilir.":"السعر الإجمالي هو مجموع أسعار التركيبات الفائزة. سعر التركيبة هو حاصل ضرب أسعار اختياراتها. توضع وحدة واحدة على كل تركيبة. إذا كان السعر الإجمالي أقل من المبلغ المدفوع فهناك خسارة حتى لو نجح النظام.",
+"Kolon: {0}":"التركيبات: {0}",
+"Yatırılan {0}":"المدفوع {0}"
 }

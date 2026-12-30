@@ -463,7 +463,6 @@
 "Yüksek":"Alto",
 "Yüksek oranlı":"Quote alte",
 "Çok yüksek":"Molto alto",
-"Bunlar zor tahminlerdir. Tutma ihtimali, seçimlerin birbirinden bağımsız olduğu varsayımıyla hesaplanır. Küçük sayılar denk orandır, bahis oranı değildir.":"Sono pronostici difficili. La probabilità presume che le scelte siano indipendenti. I numeri piccoli sono quote eque, non quote di scommessa.",
 "Özel tahminler, maç başına tek seçim. Ekleyerek kendi sistemini kur.":"Pronostici speciali, una scelta per partita. Aggiungili per creare il tuo sistema.",
 "Ekle":"Aggiungi",
 "Sporu aç, ligden kaç maç istediğini seç. En çok {0} maç. En güçlü tahminleri xRay seçer.":"Apri lo sport e scegli quante partite vuoi per campionato. Massimo {0}. xRay sceglie i pronostici più forti.",
@@ -1143,7 +1142,8 @@
 "baskılı":"domina",
 "{0} tutarsa":"Se {0} sono corretti",
 "Gelen oran":"Quota ottenuta",
-"Toplam oran, tutan kolonların oranlarının toplamıdır. Her kolona 1 birim yatırılır. Toplam oran yatırılandan küçükse sistem tutsa bile para kaybedilir.":"La quota totale è la somma delle quote delle combinazioni vincenti. Si punta 1 unità su ogni combinazione. Se la quota totale è inferiore alla puntata, si perde denaro anche se il sistema è vincente.",
-"Yatırılan":"Puntata",
-"Kalanlar tutarsa":"Se i restanti sono corretti"
+"Bunlar zor tahminlerdir. Tutma ihtimali, seçimlerin birbirinden bağımsız olduğu varsayımıyla hesaplanır. Küçük sayılar yaklaşık orandır, gerçek oran farklı olabilir.":"Sono pronostici difficili. La probabilità presuppone che le scelte siano indipendenti. I numeri piccoli sono quote approssimative, la quota reale può variare.",
+"Toplam oran, tutan kolonların oranlarının toplamıdır. Kolonun oranı, içindeki seçimlerin oranlarının çarpımıdır. Her kolona 1 birim yatırılır. Toplam oran yatırılandan küçükse sistem tutsa bile para kaybedilir.":"La quota totale è la somma delle quote delle combinazioni vincenti. La quota di una combinazione è il prodotto delle quote delle sue scelte. Si punta 1 unità su ogni combinazione. Se la quota totale è inferiore alla puntata, si perde denaro anche se il sistema è vincente.",
+"Kolon: {0}":"Combinazioni: {0}",
+"Yatırılan {0}":"Puntata {0}"
 }

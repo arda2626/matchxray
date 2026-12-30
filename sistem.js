@@ -9,5 +9,12 @@
   sec=(havuz,{uygun=()=>true,takim=()=>[],alt=ALT,encok=ENCOK}={})=>{const mac=new Set,tk=new Set,o=[];for(const x of(Array.isArray(havuz)?havuz:[]).filter(x=>x&&x.id&&Number.isFinite(x.p)&&x.p>=alt&&x.p<1&&uygun(x)).sort((a,b)=>b.p-a.p||String(a.id).localeCompare(String(b.id)))){const t=takim(x)||[];if(mac.has(x.id)||t.some(k=>tk.has(k)))continue;mac.add(x.id);t.forEach(k=>tk.add(k));o.push(x);if(o.length>=encok)break}return o},
   bir=(l,k)=>({k,n:l.length,l,kolon:kombin(l.map((_,i)=>i),k).map(i=>({i,p:i.reduce((v,j)=>v*l[j].p,1)})),p:enAz(l.map(x=>x.p),k)}),
   // 3 seçimle 2/3 (3 kolon), 4 seçimle ayrıca 3/4 (4 kolon). Azsa hiç sistem yok
-  kur=a=>a.length<3?[]:[bir(a.slice(0,3),2),...(a.length>3?[bir(a.slice(0,4),3)]:[])];
-g.SISTEM={ALT,kombin,enAz,sec,kur,bir}})(typeof window==='undefined'?globalThis:window);
+  kur=a=>a.length<3?[]:[bir(a.slice(0,3),2),...(a.length>3?[bir(a.slice(0,4),3)]:[])],
+  // SİSTEM KAZANCI, resmi kural (iddaa.com ve Bilyoner yardım sayfaları): tutan her kolonun oranları çarpılır, kolonlar toplanır. Kolon başına 1 birim yatırılır, yatırılan = kolon sayısı.
+  // L: [{o oran, s 1 tuttu | 0 yattı | -1 oynanmadı (oran 1 sayılır, kolon yaşar) | null bekliyor}] -> {n kolon sayısı, satir:[{t tutan seçim, kolon tutan kolon, az, cok}]}. Yatan seçimin kolonları yanar
+  kazanc=(L,k)=>{const top=l=>kombin(l,k).reduce((t,c)=>t+c.reduce((q,x)=>q*(x.s===-1?1:x.o),1),0),T=L.filter(x=>x.s===1||x.s===-1),B=L.filter(x=>x.s==null),satir=[];
+    for(let e=Math.max(0,k-T.length);e<=B.length;e++){const V=(e?kombin(B,e):[[]]).map(b=>top([...T,...b]));satir.push({t:T.length+e,kolon:kombin(Array(T.length+e).fill(0),k).length,az:Math.min(...V),cok:Math.max(...V)})}
+    return{n:kombin(L,k).length,satir}},
+  // bu piyasaların gerçek oranı kaynağımızda yok: denk oranın %94'ü (NBA kombinesiyle aynı varsayım), kuponlardaki gibi iki haneli
+  yakOran=p=>Math.max(1.01,Math.round(94/p)/100);
+g.SISTEM={ALT,kombin,enAz,sec,kur,bir,kazanc,yakOran}})(typeof window==='undefined'?globalThis:window);

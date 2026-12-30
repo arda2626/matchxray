@@ -465,7 +465,6 @@
 "Yüksek",
 "Yüksek oranlı",
 "Çok yüksek",
-"Bunlar zor tahminlerdir. Tutma ihtimali, seçimlerin birbirinden bağımsız olduğu varsayımıyla hesaplanır. Küçük sayılar denk orandır, bahis oranı değildir.",
 "Özel tahminler, maç başına tek seçim. Ekleyerek kendi sistemini kur.",
 "Ekle",
 "Sporu aç, ligden kaç maç istediğini seç. En çok {0} maç. En güçlü tahminleri xRay seçer.",
@@ -1143,7 +1142,8 @@
 "baskılı",
 "{0} tutarsa",
 "Gelen oran",
-"Toplam oran, tutan kolonların oranlarının toplamıdır. Her kolona 1 birim yatırılır. Toplam oran yatırılandan küçükse sistem tutsa bile para kaybedilir.",
-"Yatırılan",
-"Kalanlar tutarsa"
+"Bunlar zor tahminlerdir. Tutma ihtimali, seçimlerin birbirinden bağımsız olduğu varsayımıyla hesaplanır. Küçük sayılar yaklaşık orandır, gerçek oran farklı olabilir.",
+"Toplam oran, tutan kolonların oranlarının toplamıdır. Kolonun oranı, içindeki seçimlerin oranlarının çarpımıdır. Her kolona 1 birim yatırılır. Toplam oran yatırılandan küçükse sistem tutsa bile para kaybedilir.",
+"Kolon: {0}",
+"Yatırılan {0}"
 ]

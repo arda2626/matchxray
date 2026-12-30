@@ -463,7 +463,6 @@
 "Yüksek":"Alto",
 "Yüksek oranlı":"Odd alta",
 "Çok yüksek":"Muito alto",
-"Bunlar zor tahminlerdir. Tutma ihtimali, seçimlerin birbirinden bağımsız olduğu varsayımıyla hesaplanır. Küçük sayılar denk orandır, bahis oranı değildir.":"São palpites difíceis. A chance é calculada supondo que as seleções são independentes. Os números pequenos são odds justas, não de casas de apostas.",
 "Özel tahminler, maç başına tek seçim. Ekleyerek kendi sistemini kur.":"Palpites especiais, um por jogo. Adicione e monte seu sistema.",
 "Ekle":"Adicionar",
 "Sporu aç, ligden kaç maç istediğini seç. En çok {0} maç. En güçlü tahminleri xRay seçer.":"Abra o esporte e escolha quantos jogos quer de cada liga. Máximo {0}. O xRay escolhe os palpites mais fortes.",
@@ -1143,7 +1142,8 @@
 "baskılı":"domina",
 "{0} tutarsa":"Se {0} acertarem",
 "Gelen oran":"Odd obtida",
-"Toplam oran, tutan kolonların oranlarının toplamıdır. Her kolona 1 birim yatırılır. Toplam oran yatırılandan küçükse sistem tutsa bile para kaybedilir.":"A odd total é a soma das odds das combinações vencedoras. É apostada 1 unidade em cada combinação. Se a odd total for menor que o valor apostado, há perda mesmo que o sistema acerte.",
-"Yatırılan":"Apostado",
-"Kalanlar tutarsa":"Se os restantes acertarem"
+"Bunlar zor tahminlerdir. Tutma ihtimali, seçimlerin birbirinden bağımsız olduğu varsayımıyla hesaplanır. Küçük sayılar yaklaşık orandır, gerçek oran farklı olabilir.":"São palpites difíceis. A probabilidade supõe que as seleções são independentes. Os números pequenos são odds aproximadas, a odd real pode ser diferente.",
+"Toplam oran, tutan kolonların oranlarının toplamıdır. Kolonun oranı, içindeki seçimlerin oranlarının çarpımıdır. Her kolona 1 birim yatırılır. Toplam oran yatırılandan küçükse sistem tutsa bile para kaybedilir.":"A odd total é a soma das odds das combinações vencedoras. A odd de uma combinação é o produto das odds das suas seleções. É apostada 1 unidade em cada combinação. Se a odd total for menor que o valor apostado, há perda mesmo que o sistema acerte.",
+"Kolon: {0}":"Combinações: {0}",
+"Yatırılan {0}":"Apostado {0}"
 }
