@@ -130,8 +130,17 @@
 {"i":"jn-4NMKS","s":"bas","lg":"jn","z":1798630109952,"d":30,"sk":[55,41],"t":["Nagasaki","Akita"],"o":[["Nagasaki -3,5 handikap",0.9351,"handikap",1]],"r":[82,71]},
 {"i":"ae-MCSKOLE","s":"fut","lg":"ae","z":1798636924125,"d":18,"sk":[0,0],"t":["MC Saida","Koléa"],"o":[["Koléa +1,5 handikap",0.7169,"handikap",1],["MC Saida kazanır",0.5773,"sonuc",0]],"r":[1,1]},
 {"i":"ae-WAMOUSM","s":"fut","lg":"ae","z":1798636924125,"d":21,"sk":[0,2],"t":["WA Mostaganem","Usm El Harrach"],"o":[["Usm El Harrach -1,5 handikap",0.723,"handikap",1],["3.5 gol alt",0.5257,"toplam",1]],"r":[0,3]},
-{"i":"tn-AZAYOU","s":"fut","lg":"tn","z":1798651808503,"d":68,"sk":[2,1],"t":["Azam","Young Africans"],"o":[["Azam kazanır",0.642,"sonuc",null],["Young Africans 1,5 gol üstü",0.4525,"takim",null]],"iy":[2,1]},
-{"i":"by-1JE5O","s":"bas","lg":"by","z":1798651808504,"d":8,"sk":[24,22],"t":["Michigan Wolverines","Toledo Rockets"],"o":[["Michigan Wolverines -2,5 handikap",0.7178,"handikap",null]]},
-{"i":"um-5BM5AG","s":"bas","lg":"um","z":1798651808504,"d":12,"sk":[13,14],"t":["George Mason Patriots","Dayton Flyers"],"o":[["George Mason Patriots +3,5 handikap",0.6864,"handikap",null],["George Mason Patriots -2,5 handikap",0.5155,"handikap",null]]},
-{"i":"el-EFSFCB","s":"bas","lg":"el","z":1798652688475,"d":8,"sk":[20,11],"t":["Anadolu Efes","Barcelona"],"o":[["Anadolu Efes -3,5 handikap",0.7226,"handikap",null],["Anadolu Efes toplam 92,5 sayı alt",0.5237,"takim",null]]}
+{"i":"tn-AZAYOU","s":"fut","lg":"tn","z":1798651808503,"d":68,"sk":[2,1],"t":["Azam","Young Africans"],"o":[["Azam kazanır",0.642,"sonuc",1],["Young Africans 1,5 gol üstü",0.4525,"takim",0]],"iy":[2,1],"r":[2,1]},
+{"i":"by-1JE5O","s":"bas","lg":"by","z":1798651808504,"d":8,"sk":[24,22],"t":["Michigan Wolverines","Toledo Rockets"],"o":[["Michigan Wolverines -2,5 handikap",0.7178,"handikap",1]],"r":[86,61]},
+{"i":"um-5BM5AG","s":"bas","lg":"um","z":1798651808504,"d":12,"sk":[13,14],"t":["George Mason Patriots","Dayton Flyers"],"o":[["George Mason Patriots +3,5 handikap",0.6864,"handikap",0],["George Mason Patriots -2,5 handikap",0.5155,"handikap",0]],"r":[57,70]},
+{"i":"el-EFSFCB","s":"bas","lg":"el","z":1798652688475,"d":8,"sk":[20,11],"t":["Anadolu Efes","Barcelona"],"o":[["Anadolu Efes -3,5 handikap",0.7226,"handikap",1],["Anadolu Efes toplam 92,5 sayı alt",0.5237,"takim",0]],"r":[101,75]},
+{"i":"nh-NYIWSH","s":"hok","lg":"nh","z":1798669890405,"d":34,"sk":[2,0],"t":["New York Islanders","Washington Capitals"],"o":[["Maç toplam 4,5 gol alt",0.6878,"toplam",null],["New York Islanders -1,5 handikap",0.5721,"handikap",null]]},
+{"i":"by-1KD1IP","s":"bas","lg":"by","z":1798669890405,"d":19,"sk":[51,51],"t":["Navy Midshipmen","Lafayette"],"o":[["Navy Midshipmen +3,5 handikap",0.6325,"handikap",null],["Navy Midshipmen kazanır",0.5195,"sonuc",null]]},
+{"i":"by-1KN1FE","s":"bas","lg":"by","z":1798669890405,"d":16,"sk":[56,37],"t":["North Carolina","California Golden Bears"],"o":[["North Carolina -3,5 handikap",0.8989,"handikap",null]]},
+{"i":"by-1L61LD","s":"bas","lg":"by","z":1798669890405,"d":17,"sk":[71,54],"t":["Ohio State Buckeyes","Oregon Ducks"],"o":[["Ohio State Buckeyes -3,5 handikap",0.8933,"handikap",null]]},
+{"i":"by-5X1MO","s":"bas","lg":"by","z":1798669890405,"d":18,"sk":[48,44],"t":["DePaul Blue Demons","Seton Hall Pirates"],"o":[["DePaul Blue Demons kazanır",0.7134,"sonuc",null]]},
+{"i":"um-5L45CE","s":"bas","lg":"um","z":1798669890405,"d":36,"sk":[52,58],"t":["Utah Utes","Houston Cougars"],"o":[["Houston Cougars +0,5 handikap",0.7131,"handikap",null],["Houston Cougars -3,5 handikap",0.5195,"handikap",null]]},
+{"i":"um-5EC5EV","s":"bas","lg":"um","z":1798669890405,"d":35,"sk":[57,57],"t":["Maryland Terrapins","Minnesota Golden Gophers"],"o":[["Maryland Terrapins +3,5 handikap",0.6881,"handikap",null],["Maryland Terrapins kazanır",0.5218,"sonuc",null]]},
+{"i":"by-1IR1EB","s":"bas","lg":"by","z":1798669890405,"d":12,"sk":[33,30],"t":["Lehigh","American University"],"o":[["Lehigh +2,5 handikap",0.7201,"handikap",null],["Lehigh -3,5 handikap",0.5541,"handikap",null]]},
+{"i":"um-5MG5YH","s":"bas","lg":"um","z":1798669890405,"d":14,"sk":[19,18],"t":["Yale Bulldogs","New Haven Chargers"],"o":[["Yale Bulldogs -1,5 handikap",0.7229,"handikap",null]]}
 ]
