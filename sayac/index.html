@@ -3,16 +3,14 @@
 const bekle=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const sayi=x=>Number.isFinite(Number(x))?Number(x):0;
 const hucre=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const al=async()=>{
-  const o=document.getElementById('o'),t=document.getElementById('t');
-  try{
-    const r=await fetch(AYAR.api+'/sayi?z='+Date.now(),{cache:'no-store',headers:{accept:'application/json'}});
-    if(!r.ok){const hata=await r.json().catch(()=>({}));throw new Error(hata.neden||hata.hata||('Sunucu HTTP '+r.status));}
-    const j=await r.json();
-    if(!j||!Array.isArray(j.gun))throw new Error(j?.hata||'Sunucudan sayaç verisi alınamadı.');
+// son alınan sayılar: servis yanıt vermezse ekran boşalmaz
+const sakla=j=>{try{localStorage.setItem('mxsayac',JSON.stringify({z:Date.now(),j}))}catch(e){}};
+const eski=()=>{try{const s=JSON.parse(localStorage.getItem('mxsayac'));return Array.isArray(s?.j?.gun)?s:null}catch(e){return null}};
+const ciz=j=>{
+    const o=document.getElementById('o'),t=document.getElementById('t');
     const G={};
     for(const x of j.gun){
-      if(!x||!/^\\d{4}-\\d{2}-\\d{2}$/.test(String(x.g||''))||!x.k)continue;
+      if(!x||!/^\d{4}-\d{2}-\d{2}$/.test(String(x.g||''))||!x.k)continue;
       (G[x.g]??={})[x.k]=sayi(x.n);
     }
     const toplam=k=>j.gun.filter(x=>x?.k===k).reduce((s,x)=>s+sayi(x.n),0);
@@ -27,10 +25,20 @@ const al=async()=>{
       const yeni=sayi(G[g].n),telegram=sayi(G[g].t),top=sayi(G[g].t)+sayi(G[g].s)+sayi(G[g].a);
       return '<tr><td>'+new Date(g+'T12:00:00Z').toLocaleDateString('tr-TR',{day:'numeric',month:'long'})+'</td><td>'+top.toLocaleString('tr-TR')+'</td><td>'+yeni.toLocaleString('tr-TR')+'</td><td>'+Math.max(0,top-yeni).toLocaleString('tr-TR')+'</td><td>'+telegram.toLocaleString('tr-TR')+'</td></tr>';
     }).join('')+'</tbody></table></div>':'Henüz kayıt yok.';
+};
+const al=async()=>{
+  const o=document.getElementById('o'),t=document.getElementById('t');
+  try{
+    const r=await fetch(AYAR.api+'/sayi?z='+Date.now(),{cache:'no-store',headers:{accept:'application/json'}});
+    if(!r.ok){const hata=await r.json().catch(()=>({}));throw new Error(hata.neden||hata.hata||('Sunucu HTTP '+r.status));}
+    const j=await r.json();
+    if(!j||!Array.isArray(j.gun))throw new Error(j?.hata||'Sunucudan sayaç verisi alınamadı.');
+    ciz(j);sakla(j);
   }catch(e){
     const mesaj=(e&&e.message&&e.message!=='Failed to fetch'?e.message:'Sayaç verileri şu an alınamıyor. Bağlantı yeniden denenecek.')+' Yeniden denenecek.';
-    o.innerHTML='<p role="status">'+mesaj+'</p>';
-    t.textContent=mesaj;
+    const s=eski();
+    if(s){ciz(s.j);o.insertAdjacentHTML('afterbegin','<p role="status">Son alınan sayılar: '+new Date(s.z).toLocaleString('tr-TR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+'</p>')}
+    else{o.innerHTML='<p role="status">'+hucre(mesaj)+'</p>';t.textContent=mesaj}
     console.error('MatchXray sayaç:',e);
     await bekle(15000);
     return al();
