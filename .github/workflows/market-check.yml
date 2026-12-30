@@ -156,8 +156,7 @@ jobs:
         run: node --test market-secim.test.mjs secim-arsiv.test.mjs sistem-havuzu.test.mjs sistem.test.mjs sistem-opt.test.mjs dil.test.mjs analiz.test.mjs
       - name: Build odds-gated coupons on repository snapshot
         run: |
-          node kupon.mjs
+          node karar.mjs
           node sistem-opt.mjs --yeni
-          node secki.mjs
           node zincir.mjs --aday 30
           node paylas.mjs --dene

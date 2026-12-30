@@ -26,14 +26,20 @@ Kod: `yeni.css` (`duzen.css`'ten sonra, `pc.css`'ten önce yüklenir), `index.ht
 - Futbolda ana tahmin orta oranlı (`app.js` `ortaF`/`tekT`, `hesap.mjs` `ORTAF`/`tekSec`; ikisi aynı kalır): %58-%75, denk oran ortalaması 1,50 civarı, 1,5 gol üstü yok (kullanıcı kuralı, 30 Aralık 2026; 31 Aralık'tan başlayan maçlar). Eski maçların tahmini değişmez. Üst özet kutusu `kabuk.js` `anaB`.
 
 ## Seriler ve ajanlar
-- Hazır listeler (`kupon.mjs`): bir maç aynı gün yalnız tek listede geçer; maç yetmezse liste sayısı azalır (kullanıcı kuralı, 30 Aralık 2026).
+- **MERKEZİ KARAR MOTORU 3.0 (`karar.mjs`, testler `karar.test.mjs`; kullanıcı kararı, 30 Aralık 2026):** Günün seçkisi, Sistem Havuzu, Oran grupları ve Analiz (güvenli, orta, riskli) yalnız `karar.json` kaydından beslenir; hiçbiri kendi tahminini üretmez. `kupon.mjs`, `secki.mjs`, `sistem-havuzu.mjs` artık çalıştırılmaz (`havuz.mjs` yalnız ölçüm işlevleri için okunur). Futbol ve basketbol, maç başına tek karar. Ayarlar dosyanın başındaki `AYAR` içindedir (en az oran 1,40, seçki 1,50, EV en az %2,5) ve 28 Ocak 2027'ye kadar değişmez.
+  - Oranı kaynakta olmayan market için seçim yazılmaz. Kota yok, sıfır seçim olabilir. Çelişki gerçek sonuç kümesine göre ölçülür (`uyumlu`): 2,5 üst ile 3,5 alt çelişki değildir. Futbolda iki takım 3 puandan yakınsa taraf seçilmez.
+  - Seriler, ana tahmin, Sistem Tahminleri ve AI alanı yalnız okunur; onlara ters karar alınmaz. Kararla aynı anda tutamayacak AI kartı Tahminler ekranında gizlenir (`aial.js`), kaydı değişmez.
+  - Bu altı bölümde bahis oranı gösterilir (kullanıcı kararı), bahis sitesi adı gösterilmez.
+  - `karar.json`, `denetci.json` (Performance Guardian, panel `/yonetim/`), `golge.json` (strateji laboratuvarı), `karar-oncesi.json` (geçiş arşivi) elle değiştirilmez. Gölge strateji canlıya yalnız kullanıcı onayıyla geçer.
+  - Geri dönüş: `onceki-3.0` git etiketi ve `geri-al.mjs`. Yayın sonrası denetim `izle.mjs`.
+- **Gölge kombine ve sistem** (`golge-kombine.mjs`, `golge-kombine.test.mjs`, `golge.yml`; kullanıcı kararı, 30 Aralık 2026): 2-3 maçlık kombine ve 2/3, 3/4, 4/5 sistem yalnız ölçülür. Kayıt ve `RAPOR.md` yalnız `golge` dalındadır; siteye, Telegram'a, `/yonetim/` sayfasına ve canlı kayıtlara girmez. `karar.json` yalnız okunur. Kurallar (`KURAL`) 28 Ocak 2027'ye kadar değişmez. Açılması ayrıca yönetici onayı ister. Az sonuçla başarı yazılmaz.
 - Karne'de Analiz (`merkez-kayit.json`) ve Sistem (`kupon.json` OPT) kayıtları ayrı düğmelerde durur (`app.js` `mkL`, `siL`), ana başarı yüzdesine katılmaz (kullanıcı isteği, 30 Aralık 2026).
 - 1000 → 1M (`zincir.mjs`): denk oran en az 1,40 (yalnız bu seri). 2 oran, 10 gün (`onkat.mjs`, `secim.mjs` `listeKur`): toplam 2,00-2,35, maç sayısı serbest, günde en fazla bir liste. İkisinde de 1,5 gol üstü yok, aynı maç iki seriye girmez, haber onayı şart. Kurallar `seri.test.mjs`.
 - Futbolda bütün yüzdeler ortak skor dağılımından okunur (`app.js` `oda`, `hesap.mjs` `ortak`; `tutarlilik.test.mjs`).
 - Uzman ajanlar `ajan.mjs` + `uzman.mjs` (plan: `docs/ajan-plani.md`), panel `/yonetim/`. `ajan.json`, `ajan-gunluk.json` elle değiştirilmez. Yapay zekâ çağırmazlar.
 - Haber notu yazıldıysa (`not.mjs`) aynı commit'ten önce `node ceviri.mjs --bekleyen` çalıştırılır; metin çıkarsa istenen dillere çevrilip `node ceviri.mjs /tmp/ceviri.json` ile yazılır (takım adları ve sayılar aynen), `ceviri.json` da eklenir.
 
-- Analiz merkezi havuzu `havuz.mjs` → `merkez.json`, `merkez-kayit.json` (elle değiştirilmez): hedef %60 orta, %30 güvenli, %10 riskli; market geçmişte en az 200 kez ölçülmüş ve yazıldığı kadar tutmuş olmalı; yetmezse sayı azalır.
+- `merkez.json`, `merkez-kayit.json` `karar.mjs` tarafından yazılır (elle değiştirilmez); market geçmişte en az 200 kez ölçülmüş ve yazıldığı kadar tutmuş olmalı.
 - Öğrenme `ogren.mjs` → `ogrenme.json`, `ogrenme-deney.json` (haftada bir); sürüm `model-surum.json`. Yeni yöntem canlıya yalnız: bağımsız sınamada iyileşme + en az 200 gölge sonucu + kullanıcı onayı ile, elle alınır. Geri dönüş: `aktif` alanı ve git geçmişi. Kayıtlar elle değiştirilmez.
 - Analiz merkezi `merkez.js` (analiz.json, benzer.json). Dil sayfaları `dilsay.mjs`. Günlük rapor `api/rapor.js` + `rapor.mjs` (09.00 TR, servis zamanlayıcısı).
 - **30 günlük dondurma (30 Aralık 2026 - 28 Ocak 2027):** yeni özellik, tasarım, menü, tahmin kuralı, adres değişikliği yok; yalnız site çökmesi, güvenlik, veri kaybı ya da kopan kaynak düzeltilir. Kullanıcı açıkça isterse kural kalkar.

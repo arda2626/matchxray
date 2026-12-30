@@ -1,0 +1,35 @@
+name: Gölge ölçüm
+# Yalnız ölçüm: kayıt "golge" dalına yazılır, siteye ve Telegram'a gitmez. Ana veri işinden ayrıdır, bozulursa onu etkilemez.
+on:
+  workflow_run:
+    workflows: [Günlük maç verisi]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: golge
+jobs:
+  olc:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          D="$RUNNER_TEMP/golge"
+          if git ls-remote --exit-code --heads origin golge > /dev/null; then
+            git fetch -q --depth 1 origin golge && git worktree add -q -B golge "$D" FETCH_HEAD
+          else
+            git worktree add -q --detach "$D" && git -C "$D" checkout -q --orphan golge && git -C "$D" rm -rfq .
+          fi
+          node golge-kombine.mjs "$D"
+          cd "$D" && git add golge-kombine.json RAPOR.md
+          git diff --cached --quiet && exit 0
+          git commit -qm "Gölge ölçüm" && git push -q origin golge:golge
