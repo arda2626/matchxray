@@ -1,0 +1,23 @@
+# Gemini anahtarını ve ücretsiz erişimi sınar, tek maçlık deneme tahmini alır. Yalnız elle çalışır; depoya ve siteye yazmaz
+name: Gemini kontrol
+on:
+  workflow_dispatch:
+    inputs:
+      mac:
+        description: Maç kodu
+        default: AVLLFC
+permissions:
+  contents: read
+jobs:
+  dene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MAC: ${{ inputs.mac }}
+        run: node araclar/gemini-kontrol.mjs
