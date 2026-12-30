@@ -75,3 +75,5 @@ test('oran gruplari kombinde ayni maci iki kez kullanmaz', () => {
 });
 
 test('oran grupları: futbol da girer, aynı maçta iki ters taraf çıkmaz',()=>{const o=(id,k,p,oran,s)=>({id,k,p,oran,s}),g=oranGruplari([o('n1','0',.6,1.9,'bas'),o('n2','2',.55,2,'bas')],{futbol:[o('f1','0',.5,1.85,'fut'),o('f1','2',.3,3.1,'fut'),o('f2','a3',.6,1.6,'fut')]});const L=g.flatMap(x=>x.picks.flatMap(p=>p.legs));assert.ok(L.some(x=>x.s==='fut'));const f=L.filter(x=>x.macId==='f1');assert.equal(new Set(f.map(x=>x.secim)).size,1)});
+
+test('aynı maç günde yalnız bir listede: gruplarda da tek kullanım',()=>{const o=(id,k,p,oran)=>({id,k,p,oran,s:'bas'}),g=oranGruplari([o('a','0',.7,1.5),o('b','2',.68,1.5),o('c','0',.66,1.6),o('d','0',.64,1.7),o('a','H+4.5',.6,1.9),o('b','A+4.5',.58,1.9)],{limit:10,maxMacKullanim:1}),ids=g.flatMap(x=>x.picks.flatMap(p=>p.legs.map(l=>l.macId)));assert.ok(ids.length);assert.equal(new Set(ids).size,ids.length)});

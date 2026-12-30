@@ -23,6 +23,7 @@ Kod: `yeni.css` (`duzen.css`'ten sonra, `pc.css`'ten önce yüklenir), `index.ht
 - Hareketler hafif olur, `prefers-reduced-motion` ayarına uyar.
 
 ## Seriler ve ajanlar
+- Hazır listeler (`kupon.mjs`): bir maç aynı gün yalnız tek listede geçer; maç yetmezse liste sayısı azalır (kullanıcı kuralı, 30 Aralık 2026).
 - 1000 → 1M (`zincir.mjs`): denk oran en az 1,40 (yalnız bu seri). 2 oran, 10 gün (`onkat.mjs`, `secim.mjs` `listeKur`): toplam 2,00-2,35, maç sayısı serbest, günde en fazla bir liste. İkisinde de 1,5 gol üstü yok, aynı maç iki seriye girmez, haber onayı şart. Kurallar `seri.test.mjs`.
 - Futbolda bütün yüzdeler ortak skor dağılımından okunur (`app.js` `oda`, `hesap.mjs` `ortak`; `tutarlilik.test.mjs`).
 - Uzman ajanlar `ajan.mjs` + `uzman.mjs` (plan: `docs/ajan-plani.md`), panel `/yonetim/`. `ajan.json`, `ajan-gunluk.json` elle değiştirilmez. Yapay zekâ çağırmazlar.
