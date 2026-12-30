@@ -126,5 +126,6 @@
 {"i":"by-1EZ1IQ","s":"bas","lg":"by","z":1798597956363,"d":7,"sk":[22,21],"t":["Boise State Broncos","Lamar Cardinals"],"o":[["Boise State Broncos +3,5 handikap",0.7221,"handikap",1],["Boise State Broncos -3,5 handikap",0.523,"handikap",1]],"r":[118,106]},
 {"i":"by-1EG1MW","s":"bas","lg":"by","z":1798597956363,"d":8,"sk":[33,20],"t":["Arizona State Sun Devils","Southern Illinois Saluk."],"o":[["Arizona State Sun Devils -3,5 handikap",0.8834,"handikap",1]],"r":[92,71]},
 {"i":"by-1F31OO","s":"bas","lg":"by","z":1798597956363,"d":6,"sk":[14,18],"t":["Bradley Braves","Valparaiso Beacons"],"o":[["Valparaiso Beacons +2,5 handikap",0.7324,"handikap",0],["Valparaiso Beacons -3,5 handikap",0.5644,"handikap",0]],"r":[82,78]},
-{"i":"bl-BRIADL","s":"bas","lg":"bl","z":1798620464623,"d":7,"sk":[18,8],"t":["Brisbane Bullets","Adelaide 36ers"],"o":[["Brisbane Bullets -0,5 handikap",0.7147,"handikap",null],["Adelaide 36ers toplam 73,5 sayı alt",0.517,"takim",null]]}
+{"i":"bl-BRIADL","s":"bas","lg":"bl","z":1798620464623,"d":7,"sk":[18,8],"t":["Brisbane Bullets","Adelaide 36ers"],"o":[["Brisbane Bullets -0,5 handikap",0.7147,"handikap",0],["Adelaide 36ers toplam 73,5 sayı alt",0.517,"takim",0]],"r":[83,93]},
+{"i":"jn-4NMKS","s":"bas","lg":"jn","z":1798630109952,"d":30,"sk":[55,41],"t":["Nagasaki","Akita"],"o":[["Nagasaki -3,5 handikap",0.9351,"handikap",null]]}
 ]
