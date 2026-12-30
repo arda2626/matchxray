@@ -64,7 +64,7 @@
 {"i":"by-1MS1MT","s":"bas","lg":"by","z":1798586646824,"d":6,"sk":[23,19],"t":["South Carolina Gamecocks","South Carolina State Bu."],"o":[["South Carolina Gamecocks -3,5 handikap",0.8066,"handikap",1]],"r":[99,63]},
 {"i":"by-5S1IZ","s":"bas","lg":"by","z":1798586646824,"d":6,"sk":[15,13],"t":["Brown Bears","Maine Black Bears"],"o":[["Brown Bears -2,5 handikap",0.7261,"handikap",1]],"r":[62,46]},
 {"i":"gl-RCITYSXF-1229","s":"bas","lg":"gl","z":1798587290465,"d":12,"sk":[43,42],"t":["Rip City Remix","Skyforce"],"o":[["Rip City Remix toplam 160,5 sayı alt",0.6816,"takim",1],["Rip City Remix +2,5 handikap",0.5194,"handikap",1]],"iy":[78,60],"r":[150,117]},
-{"i":"by-1J51LZ","s":"bas","lg":"by","z":1798587290465,"d":6,"sk":[2,0],"t":["Maryland Terrapins","Radford"],"o":[["Maryland Terrapins +0,5 handikap",0.7125,"handikap",null]]},
+{"i":"by-1J51LZ","s":"bas","lg":"by","z":1798587290465,"d":6,"sk":[2,0],"t":["Maryland Terrapins","Radford"],"o":[["Maryland Terrapins +0,5 handikap",0.7125,"handikap",1]],"r":[70,53]},
 {"i":"ix-IBHM","s":"hok","lg":"ix","z":1798589925358,"d":50,"sk":[1,2],"t":["Worcester Railers","Adirondack Thunder"],"o":[["Worcester Railers +1,5 handikap",0.691,"handikap",0]],"r":[1,5]},
 {"i":"by-1O71G6","s":"bas","lg":"by","z":1798589925359,"d":16,"sk":[35,44],"t":["UMBC Retrievers","Coppin State Eagles"],"o":[["Coppin State Eagles +1,5 handikap",0.7324,"handikap",1]],"r":[63,75]},
 {"i":"ix-HZI4","s":"hok","lg":"ix","z":1798589925359,"d":20,"sk":[0,2],"t":["Maine Mariners","Reading Royals"],"o":[["Reading Royals -0,5 handikap",0.7352,"handikap",null],["Reading Royals -1,5 handikap",0.5626,"handikap",null]]},
@@ -118,5 +118,6 @@
 {"i":"um-5KK5B4","s":"bas","lg":"um","z":1798593076488,"d":3,"sk":[3,2],"t":["UIC","Evansville"],"o":[["UIC -3,5 handikap",0.9009,"handikap",null]]},
 {"i":"um-5FK5LM","s":"bas","lg":"um","z":1798593076488,"d":6,"sk":[5,14],"t":["Nebraska Cornhuskers","Washington Huskies"],"o":[["Washington Huskies +2,5 handikap",0.723,"handikap",null],["Washington Huskies -3,5 handikap",0.553,"handikap",null]]},
 {"i":"nh-CGYSJ","s":"hok","lg":"nh","z":1798593725224,"d":6,"sk":[1,0],"t":["Calgary Flames","San Jose Sharks"],"o":[["Calgary Flames kazanır",0.6998,"sonuc",null],["Maç toplam 7,5 gol üst",0.521,"toplam",null]]},
-{"i":"by-1EM1K2","s":"bas","lg":"by","z":1798594378410,"d":0,"sk":[0,0],"t":["Auburn Tigers","Morgan State"],"o":[["Auburn Tigers -3,5 handikap",0.8841,"handikap",null]]}
+{"i":"by-1EM1K2","s":"bas","lg":"by","z":1798594378410,"d":0,"sk":[0,0],"t":["Auburn Tigers","Morgan State"],"o":[["Auburn Tigers -3,5 handikap",0.8841,"handikap",null]]},
+{"i":"by-1I615M","s":"bas","lg":"by","z":1798594744970,"d":2,"sk":[2,0],"t":["Iowa Hawkeyes","South Dakota Coyotes"],"o":[["Iowa Hawkeyes -2,5 handikap",0.7241,"handikap",null]]}
 ]
