@@ -17,6 +17,7 @@ const tut=ZSN,
   hal=a=>{const m=X.MZ.find(m=>m.id===a.id),r=a.r||m&&X.rz(m.id);if(a.s)return{h:a.s,r};if(Array.isArray(r)){const t=tut(a,r);return{h:t==null?'c':t?'t':'y',r}};const c=m&&X.skor(m);if(m&&X.lv(m)&&c)return{h:'c',r:c.s,d:c.d};return{h:Date.now()<a.t?'b':'c',r:null,d:''}},
   HAD={i:['–','Sayılmadı'],t:['✓','Tuttu'],y:['✗','Tutmadı'],c:['','Oynanıyor'],b:['','Bekliyor']},iki=v=>String(v).padStart(2,'0');
 const sayac=t=>{const n=Math.max(0,Math.floor((t-Date.now())/1000)),g=Math.floor(n/86400);return[...(g?[[g,'gün']]:[]),[Math.floor(n%86400/3600),'saat'],[Math.floor(n%3600/60),'dakika'],...(g?[]:[[n%60,'saniye']])].map(([v,a])=>`<span><b>${iki(v)}</b>${a}</span>`).join('')};
+const ACK=new Set;
 function adimK(a,no,p){const m=X.MZ.find(m=>m.id===a.id),d=hal(a),[im,ad_]=HAD[d.h],for_=k=>m?`<i>${X.shirt(m[k])}</i>`:'';
   return`<div class="za h-${d.h}"${m?` style="${X.duo(m)}"`:''}><div class="zb"><span>${no}. adım</span><em>${im?`<i>${im}</i>`:'<i class="nk"></i>'}${ad_}</em></div>
   <div class="zm"><div>${for_('h')}<small>${e(a.h)}</small></div><div>${d.r?`<strong>${d.r.join('-')}</strong>`:`<strong>${new Date(a.t).toLocaleTimeString('tr-TR',{timeZone:'Europe/Istanbul',hour:'2-digit',minute:'2-digit'})}</strong>`}<small>${d.h==='c'&&d.d?e(d.d):`<b class="zgu">${gun1(a.t)}</b>${e(a.lg)}`}</small></div><div>${for_('a')}<small>${e(a.a)}</small></div></div>
