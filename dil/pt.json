@@ -1143,6 +1143,7 @@
 "baskılı":"domina",
 "{0} tutarsa":"Se {0} acertarem",
 "Gelen oran":"Odd obtida",
-"Toplam oran, bütün kolonlara yatırılan tutara göredir. 1,00 altındaysa sistem tutsa bile yatırılanın hepsi geri gelmez.":"A odd total é relativa ao valor apostado em todas as combinações. Abaixo de 1,00, o valor não volta por completo mesmo que o sistema acerte.",
+"Toplam oran, tutan kolonların oranlarının toplamıdır. Her kolona 1 birim yatırılır. Toplam oran yatırılandan küçükse sistem tutsa bile para kaybedilir.":"A odd total é a soma das odds das combinações vencedoras. É apostada 1 unidade em cada combinação. Se a odd total for menor que o valor apostado, há perda mesmo que o sistema acerte.",
+"Yatırılan":"Apostado",
 "Kalanlar tutarsa":"Se os restantes acertarem"
 }

@@ -1143,6 +1143,7 @@
 "baskılı":"domine",
 "{0} tutarsa":"Si {0} sont justes",
 "Gelen oran":"Cote obtenue",
-"Toplam oran, bütün kolonlara yatırılan tutara göredir. 1,00 altındaysa sistem tutsa bile yatırılanın hepsi geri gelmez.":"La cote totale est rapportée à la mise sur toutes les combinaisons. Sous 1,00, la mise n’est pas entièrement récupérée même si le système passe.",
+"Toplam oran, tutan kolonların oranlarının toplamıdır. Her kolona 1 birim yatırılır. Toplam oran yatırılandan küçükse sistem tutsa bile para kaybedilir.":"La cote totale est la somme des cotes des combinaisons gagnantes. 1 unité est misée sur chaque combinaison. Si la cote totale est inférieure à la mise, on perd de l’argent même si le système passe.",
+"Yatırılan":"Mise",
 "Kalanlar tutarsa":"Si le reste est juste"
 }

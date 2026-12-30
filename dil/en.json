@@ -1143,6 +1143,7 @@
 "baskılı":"on top",
 "{0} tutarsa":"If {0} are correct",
 "Gelen oran":"Resulting odds",
-"Toplam oran, bütün kolonlara yatırılan tutara göredir. 1,00 altındaysa sistem tutsa bile yatırılanın hepsi geri gelmez.":"Total odds are relative to the stake across all combinations. Below 1.00, you do not get the full stake back even if the system wins.",
+"Toplam oran, tutan kolonların oranlarının toplamıdır. Her kolona 1 birim yatırılır. Toplam oran yatırılandan küçükse sistem tutsa bile para kaybedilir.":"Total odds are the sum of the odds of the winning combinations. 1 unit is staked on each combination. If the total odds are lower than the amount staked, money is lost even if the system wins.",
+"Yatırılan":"Staked",
 "Kalanlar tutarsa":"If the rest are correct"
 }

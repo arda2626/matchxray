@@ -1143,6 +1143,7 @@
 "baskılı":"drückt",
 "{0} tutarsa":"Wenn {0} stimmen",
 "Gelen oran":"Erzielte Quote",
-"Toplam oran, bütün kolonlara yatırılan tutara göredir. 1,00 altındaysa sistem tutsa bile yatırılanın hepsi geri gelmez.":"Die Gesamtquote bezieht sich auf den Einsatz über alle Kombinationen. Unter 1,00 kommt selbst bei gewonnenem System nicht der ganze Einsatz zurück.",
+"Toplam oran, tutan kolonların oranlarının toplamıdır. Her kolona 1 birim yatırılır. Toplam oran yatırılandan küçükse sistem tutsa bile para kaybedilir.":"Die Gesamtquote ist die Summe der Quoten der gewonnenen Kombinationen. Auf jede Kombination wird 1 Einheit gesetzt. Ist die Gesamtquote kleiner als der Einsatz, entsteht selbst bei gewonnenem System ein Verlust.",
+"Yatırılan":"Einsatz",
 "Kalanlar tutarsa":"Wenn der Rest stimmt"
 }

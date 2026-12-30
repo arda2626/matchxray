@@ -1143,6 +1143,7 @@
 "baskılı",
 "{0} tutarsa",
 "Gelen oran",
-"Toplam oran, bütün kolonlara yatırılan tutara göredir. 1,00 altındaysa sistem tutsa bile yatırılanın hepsi geri gelmez.",
+"Toplam oran, tutan kolonların oranlarının toplamıdır. Her kolona 1 birim yatırılır. Toplam oran yatırılandan küçükse sistem tutsa bile para kaybedilir.",
+"Yatırılan",
 "Kalanlar tutarsa"
 ]

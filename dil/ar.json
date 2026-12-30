@@ -1143,6 +1143,7 @@
 "baskılı":"يضغط",
 "{0} tutarsa":"إذا أصابت {0}",
 "Gelen oran":"السعر المحقق",
-"Toplam oran, bütün kolonlara yatırılan tutara göredir. 1,00 altındaysa sistem tutsa bile yatırılanın hepsi geri gelmez.":"السعر الإجمالي محسوب على المبلغ الموزع على كل التركيبات. إذا كان أقل من 1.00 فلن يعود المبلغ كاملا حتى لو نجح النظام.",
+"Toplam oran, tutan kolonların oranlarının toplamıdır. Her kolona 1 birim yatırılır. Toplam oran yatırılandan küçükse sistem tutsa bile para kaybedilir.":"السعر الإجمالي هو مجموع أسعار التركيبات الفائزة. توضع وحدة واحدة على كل تركيبة. إذا كان السعر الإجمالي أقل من المبلغ المدفوع فهناك خسارة حتى لو نجح النظام.",
+"Yatırılan":"المبلغ المدفوع",
 "Kalanlar tutarsa":"إذا أصابت البقية"
 }

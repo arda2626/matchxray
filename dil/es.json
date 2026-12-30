@@ -1143,6 +1143,7 @@
 "baskılı":"domina",
 "{0} tutarsa":"Si aciertan {0}",
 "Gelen oran":"Cuota obtenida",
-"Toplam oran, bütün kolonlara yatırılan tutara göredir. 1,00 altındaysa sistem tutsa bile yatırılanın hepsi geri gelmez.":"La cuota total se calcula sobre lo apostado en todas las combinaciones. Por debajo de 1,00 no se recupera todo lo apostado aunque el sistema acierte.",
+"Toplam oran, tutan kolonların oranlarının toplamıdır. Her kolona 1 birim yatırılır. Toplam oran yatırılandan küçükse sistem tutsa bile para kaybedilir.":"La cuota total es la suma de las cuotas de las combinaciones acertadas. Se apuesta 1 unidad en cada combinación. Si la cuota total es menor que lo apostado, se pierde dinero aunque el sistema acierte.",
+"Yatırılan":"Apostado",
 "Kalanlar tutarsa":"Si aciertan los restantes"
 }

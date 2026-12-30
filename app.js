@@ -764,10 +764,10 @@ const sysUygun=(o,gun)=>{const m=kmv(o.id);return!!m&&!started(m)&&!rz(m.id)&&!g
 const sysN=s=>s===1?'<i class="ok">Tuttu</i>':s===0?'<i class="no">Tutmadı</i>':s===-1?'<i>Sonuç yok</i>':'';
 // sistemin durumu: 1 tuttu, 0 artık tutamaz, null sürüyor
 const sysS=s=>{const t=s.l.filter(o=>o.s===1).length,b=s.l.filter(o=>o.s==null).length;return t>=s.k?1:t+b<s.k?0:null},
-  // yaklaşık toplam oran: tutan kolonların denk oranları toplamı, bütün kolonlara bölünür. Oynanmayan seçim 1 sayılır, kaybeden seçimin kolonu yanar.
+  // yaklaşık toplam oran: tutan kolonların denk oranları toplanır (kuponlardaki alışılmış hesap; kolon başına 1 birim, yatırılan = kolon sayısı). Oynanmayan seçim 1 sayılır, kaybeden seçimin kolonu yanar.
   // sürerken: sistemin tutmasına yeten en az seçimle (en düşük-en yüksek) ve kalanların hepsi tutarsa; bitince gerçekleşen
   sysO=s=>{const kb=(l,k)=>k?l.flatMap((x,i)=>kb(l.slice(i+1),k-1).map(y=>[x,...y])):[[]],n=kb(s.l,s.k).length||1,y=v=>v.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2}),h=(t,v)=>`<div><dt>${t}</dt><dd>${v}</dd></div>`,
-      get=l=>kb(l,s.k).reduce((t,c)=>t+c.reduce((q,x)=>q*(x.s===-1?1:1/x.p),1),0)/n,ku=d=>`<div class="sto"><b>Yaklaşık toplam oran</b><dl>${d}</dl></div>`,T=s.l.filter(x=>x.s===1||x.s===-1),B=s.l.filter(x=>x.s==null);
+      get=l=>kb(l,s.k).reduce((t,c)=>t+c.reduce((q,x)=>q*(x.s===-1?1:1/x.p),1),0),ku=d=>`<div class="sto"><b>Yaklaşık toplam oran</b><dl>${d}${h('Yatırılan',n)}</dl></div>`,T=s.l.filter(x=>x.s===1||x.s===-1),B=s.l.filter(x=>x.s==null);
     if(!B.length)return sysS(s)===1?ku(h('Gelen oran',y(get(T)))):'';if(sysS(s)===0)return'';
     const e=Math.max(0,s.k-T.length),V=kb(B,e).map(l=>get([...T,...l])),az=y(Math.min(...V)),cok=y(Math.max(...V));
     return ku((e<B.length?h(T.length+e+' tutarsa',az===cok?az:az+'-'+cok):'')+h(T.length+B.length===s.n?'Hepsi tutarsa':'Kalanlar tutarsa',y(get([...T,...B]))))},
@@ -779,7 +779,7 @@ function sistemD(){
   let out='<p class="soft kn">Önümüzdeki 96 saatin maçlarından, birbirinden farklı en çok 3 sistem. Her gün bir kez kurulur.</p>';
   if(!L.length)out+='<p class="none">Şu an sistem kurmaya yetecek güçlü seçim yok. Zayıf tahminle doldurmuyoruz.</p>';
   out+=L.map(sysK).join('');
-  if(L.length)out+='<p class="skw">Bunlar zor tahminlerdir. Tutma ihtimali, seçimlerin birbirinden bağımsız olduğu varsayımıyla hesaplanır. Küçük sayılar denk orandır, bahis oranı değildir.</p><p class="skw">Toplam oran, bütün kolonlara yatırılan tutara göredir. 1,00 altındaysa sistem tutsa bile yatırılanın hepsi geri gelmez.</p>';
+  if(L.length)out+='<p class="skw">Bunlar zor tahminlerdir. Tutma ihtimali, seçimlerin birbirinden bağımsız olduğu varsayımıyla hesaplanır. Küçük sayılar denk orandır, bahis oranı değildir.</p><p class="skw">Toplam oran, tutan kolonların oranlarının toplamıdır. Her kolona 1 birim yatırılır. Toplam oran yatırılandan küçükse sistem tutsa bile para kaybedilir.</p>';
   return out+kendiS()+havuzD();
 }
 // kişinin havuzdan seçtikleriyle kurduğu sistem; seçim günler arasında korunur

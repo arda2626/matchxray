@@ -1143,6 +1143,7 @@
 "baskılı":"domina",
 "{0} tutarsa":"Se {0} sono corretti",
 "Gelen oran":"Quota ottenuta",
-"Toplam oran, bütün kolonlara yatırılan tutara göredir. 1,00 altındaysa sistem tutsa bile yatırılanın hepsi geri gelmez.":"La quota totale si riferisce alla puntata su tutte le combinazioni. Sotto 1,00 non si recupera l’intera puntata anche se il sistema è vincente.",
+"Toplam oran, tutan kolonların oranlarının toplamıdır. Her kolona 1 birim yatırılır. Toplam oran yatırılandan küçükse sistem tutsa bile para kaybedilir.":"La quota totale è la somma delle quote delle combinazioni vincenti. Si punta 1 unità su ogni combinazione. Se la quota totale è inferiore alla puntata, si perde denaro anche se il sistema è vincente.",
+"Yatırılan":"Puntata",
 "Kalanlar tutarsa":"Se i restanti sono corretti"
 }
