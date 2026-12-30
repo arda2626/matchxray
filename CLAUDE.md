@@ -6,6 +6,7 @@
 Kod: `app.js` içinde `canliSecenek` (seçim), `window.CNTAH` (karta giden iki tahmin), `cizG`/`cizS` (açık canlı çizgi). `CNK` ve `cnPiy` eski kuraldır, kullanılmıyor.
 - Adaylar modelden gelir, yüzdesi %35 ile %95 arasında olanlar yarışır. %72'ye en yakın olan ana tahmindir. Alternatif tahmin orta oranlıdır: denk oranı 1,70 ile 2,30 arası, ana tahminle çelişmez; yoksa yazılmaz (kullanıcı kuralı, 29 Aralık 2026). Bu kural kullanıcının tercihidir, eski eşiklere (%72, %85, %90) geri çevrilmez.
 - Futbolda canlı istatistik (şut, isabet, korner ya da xG) yoksa tahmin gösterilmez. Zorlama tahmin yok.
+- Gol yönü tektir (`golY`, `canliYon`; kullanıcı kuralı, 30 Aralık 2026): 3+ gol ihtimali %50 ve üstüyse gol altı, altındaysa 2,5+ gol üstü ve KG var önerilmez. Canlıda yönü tempo belirler (şut, isabet, gol).
 - Çizgiler canlı skora ve kalan süreye göre kayar. Futbolda açık canlı çizgi varsa ve tazeyse toplam gol ve handikap yalnızca o çizgiden yazılır, yüzdeyi yine model hesaplar.
 - Canlı listesi spor başlığı altında lig lig ayrılır, en bilinen ligler üstte (`app.js` `BLN`, `canliH`).
 - Oran ve bahis sitesi adı ekranda gösterilmez.
@@ -27,6 +28,8 @@ Kod: `yeni.css` (`duzen.css`'ten sonra, `pc.css`'ten önce yüklenir), `index.ht
 - Uzman ajanlar `ajan.mjs` + `uzman.mjs` (plan: `docs/ajan-plani.md`), panel `/yonetim/`. `ajan.json`, `ajan-gunluk.json` elle değiştirilmez. Yapay zekâ çağırmazlar.
 - Haber notu yazıldıysa (`not.mjs`) aynı commit'ten önce `node ceviri.mjs --bekleyen` çalıştırılır; metin çıkarsa istenen dillere çevrilip `node ceviri.mjs /tmp/ceviri.json` ile yazılır (takım adları ve sayılar aynen), `ceviri.json` da eklenir.
 
+- Analiz merkezi `merkez.js` (analiz.json, benzer.json). Dil sayfaları `dilsay.mjs`. Günlük rapor `api/rapor.js` + `rapor.mjs` (09.00 TR, servis zamanlayıcısı).
+- **30 günlük dondurma (30 Aralık 2026 - 28 Ocak 2027):** yeni özellik, tasarım, menü, tahmin kuralı, adres değişikliği yok; yalnız site çökmesi, güvenlik, veri kaybı ya da kopan kaynak düzeltilir. Kullanıcı açıkça isterse kural kalkar.
 - Maç sohbeti: ekran `sohbet.js` + `sohbet.css`, sunucu `api/sohbet.js` (test `api-test/sohbet.mjs`, `sohbet-test.yml`). Yönetici yoksa kapalı kalır.
 
 ## Çalışma düzeni

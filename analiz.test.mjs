@@ -55,3 +55,5 @@ test('depo verisinde çıktı şeması',()=>{
     for(const v of[m.guven,m.veri])assert.ok(Number.isInteger(v)&&v>=0&&v<=100);
     assert.ok(['Düşük','Orta','Yüksek'].includes(m.risk));if(m.md.benzer)assert.ok(m.md.benzer[1]>=40)}
   assert.ok(Buffer.byteLength(JSON.stringify(A))<5e5)});
+
+test('gol yönü: bol gol beklenen maçta gol altı, az gol beklenen maçta 2,5 üst önerilmez',async()=>{const {oku,maclar,ihtimal}=await import('./hesap.mjs'),V=oku(),B=new Map(maclar(V).map(m=>[m.id,m])),A=JSON.parse(readFileSync('analiz.json','utf8'));let n=0;for(const[i,a]of Object.entries(A.M)){const m=B.get(i);if(a.s!=='fut'||!m)continue;n++;const u=ihtimal(m,'ust')>=.5;for(const[t]of a.alt)assert.ok(u?!/gol altı/.test(t):!/2,5 gol üstü|iki takım/i.test(t),i+t)}assert.ok(n>0)});

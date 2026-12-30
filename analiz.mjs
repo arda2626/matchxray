@@ -132,7 +132,7 @@ export function analiz(D,now=Date.now()){
     if(nl<2)eksik.push(nl?'sakatlık (tek takım)':'sakatlık');else kaynak.push('sakatlık listesi');
     const veri=veriPuani({model:!!ms,piyasa:!!mp,mac,liste:nl,benzer:!!bz}),fk=farkPuan([pm,pp,bz?.[0]??null]),guven=guvenPuani(p,fk,veri,kayip),d=deger(o,k,p,now);
     if(d!=null)kaynak.push('güncel oran');
-    const alt=(m.s==='fut'?Object.keys(TBN):['0','2']).filter(x=>x!==k).map(x=>[AD(x,V.T[m.h]?.[0]||m.h,V.T[m.a]?.[0]||m.a),yuv(ihtimal(m,x),3)]).filter(x=>x[1]<=.95).sort((a,b)=>b[1]-a[1]).slice(0,2);
+    const alt=(m.s==='fut'?Object.keys(TBN):['0','2']).filter(x=>x!==k&&(m.s!=='fut'||!(ihtimal(m,'ust')>=.5?['a2','a3']:['ust','kg']).includes(x))).map(x=>[AD(x,V.T[m.h]?.[0]||m.h,V.T[m.a]?.[0]||m.a),yuv(ihtimal(m,x),3)]).filter(x=>x[1]<=.95).sort((a,b)=>b[1]-a[1]).slice(0,2);
     M[m.id]={s:m.s,lg:m.lg,t:new Date(m.t).toISOString().slice(0,16)+'Z',k,p:yuv(p,3),md:{model:pm==null?null:yuv(pm,3),piyasa:pp==null?null:yuv(pp,3),benzer:bz&&[yuv(bz[0],3),bz[1]]},fark:fk,guven,veri,risk:riskAdi(p,guven),d,eksik,alt,kaynak,at:V.at}}
   // tenis: tek model oyuncu gücü; piyasa, sakatlık ve benzer maç arşivi yok
   for(const m of T?.M||[]){if(!pencere(m)||T.R?.[m[0]])continue;const k=m[5][0]>=m[5][2]?'0':'2',p=m[5][+k]/100,ad=i=>T.T[m[i]]?.[0]||m[i],mac=Math.min(D.tguc?.P?.[m[2]]?.n||0,D.tguc?.P?.[m[3]]?.n||0);
