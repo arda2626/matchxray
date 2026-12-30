@@ -1122,4 +1122,5 @@
 "Oran kaynağı vermediği için bakılmayan: takım toplamı, ilk yarı, çeyrek, oyuncu":"لم تُفحص لعدم توفر الأسعار: مجموع الفريق، الشوط الأول، الأرباع، اللاعبون",
 "Maç sonucu, Çifte şans, Handikap, Toplam gol":"نتيجة المباراة، فرصة مزدوجة، هانديكاب، مجموع الأهداف",
 "Maç galibi, Handikap, Toplam sayı":"الفائز، هانديكاب، مجموع النقاط",
-"Yüzde, xRay’in hesapladığı olasılıktır, kazanç garantisi değildir. Oran değişirse seçim güncellenir ya da yayından kalkar.":"النسبة هي الاحتمال الذي يحسبه xRay وليست ضمانًا للربح. إذا تغيّر السعر يُحدَّث الاختيار أو يُسحب."}
+"Yüzde, xRay’in hesapladığı olasılıktır, kazanç garantisi değildir. Oran değişirse seçim güncellenir ya da yayından kalkar.":"النسبة هي الاحتمال الذي يحسبه xRay وليست ضمانًا للربح. إذا تغيّر السعر يُحدَّث الاختيار أو يُسحب.",
+"Tek maç":"مباراة واحدة"}

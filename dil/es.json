@@ -1122,4 +1122,5 @@
 "Oran kaynağı vermediği için bakılmayan: takım toplamı, ilk yarı, çeyrek, oyuncu":"Sin revisar, la fuente no da cuotas: totales por equipo, primera mitad, cuartos, jugadores",
 "Maç sonucu, Çifte şans, Handikap, Toplam gol":"Resultado, doble oportunidad, hándicap, total de goles",
 "Maç galibi, Handikap, Toplam sayı":"Ganador, hándicap, total de puntos",
-"Yüzde, xRay’in hesapladığı olasılıktır, kazanç garantisi değildir. Oran değişirse seçim güncellenir ya da yayından kalkar.":"El porcentaje es la probabilidad que calcula xRay, no una garantía de ganancia. Si cambia la cuota, la selección se actualiza o se retira."}
+"Yüzde, xRay’in hesapladığı olasılıktır, kazanç garantisi değildir. Oran değişirse seçim güncellenir ya da yayından kalkar.":"El porcentaje es la probabilidad que calcula xRay, no una garantía de ganancia. Si cambia la cuota, la selección se actualiza o se retira.",
+"Tek maç":"Partido único"}
