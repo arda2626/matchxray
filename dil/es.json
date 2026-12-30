@@ -1074,5 +1074,11 @@
 "Kullanıcı tahmini:":"Predicción del usuario:",
 "Beğen":"Me gusta",
 "AI deneme alanı":"Zona de prueba IA",
-"Yönetim paneli":"Panel de administración"
+"Yönetim paneli":"Panel de administración",
+"AI tahminleri":"Pronósticos de IA",
+"Deneysel":"Experimental",
+"Birleşik AI":"IA combinada",
+"Deneme aşamasında. Başarısı henüz kanıtlanmadı.":"En pruebas. Su acierto aún no está demostrado.",
+"Bugünün AI tahminleri öğlen yayınlanır.":"Los pronósticos de IA de hoy se publican al mediodía.",
+"Bugünün AI tahminlerindeki maçlar başladı.":"Los partidos de los pronósticos de IA de hoy ya empezaron."
 }

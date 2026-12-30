@@ -157,3 +157,4 @@ html:not(.pc) #nav{grid-template-columns:repeat(6,minmax(0,1fr))!important}html:
 
 @supports(-webkit-touch-callout:none){input:not([type=checkbox],[type=radio],[type=range]),textarea,select{font-size:16px!important}}
 .kdo{color:var(--y2)}.kdo b{display:inline!important;font-size:inherit!important;color:var(--y1)}
+.ail .soft{margin:0 0 10px;font-size:13px}.ail .chips{margin-bottom:10px}.ail a.ktm{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}.skc.aik{box-shadow:inset 0 0 0 1px #b48cff66}.aik header i{color:#cdb2ff}
