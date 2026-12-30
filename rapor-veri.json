@@ -1,6 +1,6 @@
 {
- "at": "2026-12-30T01:30:32.588Z",
- "veri": "2026-12-30T01:30Z",
+ "at": "2026-12-30T02:30:20.576Z",
+ "veri": "2026-12-30T02:29Z",
  "dunG": "2026-12-29",
  "dun": {
   "n": 11,
@@ -15,11 +15,11 @@
   "roiN": 9
  },
  "hafta": {
-  "n": 132,
+  "n": 133,
   "tuttu": 85,
   "tutmadi": 45,
   "iptal": 0,
-  "bekleyen": 2,
+  "bekleyen": 3,
   "yuzde": 65.4,
   "beklenen": 66.3,
   "oran": 2.24,
@@ -27,11 +27,11 @@
   "roiN": 9
  },
  "ay": {
-  "n": 132,
+  "n": 133,
   "tuttu": 85,
   "tutmadi": 45,
   "iptal": 0,
-  "bekleyen": 2,
+  "bekleyen": 3,
   "yuzde": 65.4,
   "beklenen": 66.3,
   "oran": 2.24,
@@ -142,11 +142,11 @@
  },
  "guven": {
   "%70-79": {
-   "n": 38,
+   "n": 39,
    "tuttu": 25,
    "tutmadi": 12,
    "iptal": 0,
-   "bekleyen": 1,
+   "bekleyen": 2,
    "yuzde": 67.6,
    "beklenen": 75.9,
    "oran": null,
@@ -192,18 +192,18 @@
  },
  "canli": {
   "ana": {
-   "n": 67,
-   "tuttu": 49,
+   "n": 70,
+   "tuttu": 51,
    "beklenen": 72.6,
-   "gercek": 73.1
+   "gercek": 72.9
   },
   "alt": {
-   "n": 60,
-   "tuttu": 32,
-   "beklenen": 56.4,
-   "gercek": 53.3
+   "n": 62,
+   "tuttu": 33,
+   "beklenen": 56.2,
+   "gercek": 53.2
   },
-  "at": "2026-12-30T01:22:05.303Z"
+  "at": "2026-12-30T01:39:05.049Z"
  },
  "dil": {
   "en": 16,
@@ -216,5 +216,5 @@
   "metin": 2
  },
  "ajan": null,
- "mac": 183
+ "mac": 187
 }
