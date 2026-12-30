@@ -36,6 +36,13 @@ export class Merkez{
   async fetch(r){const y=new URL(r.url).pathname,x=JSON.parse(await r.text()||'{}'),n=Date.now();try{return await this.is(y,x,n)}catch(e){this.say('hata');throw e}}
   async is(y,x,n){
     if(y==='/durum')return C({acik:this.acik()?1:0});
+    // günlük rapor kaydı (rapor.js): son 70 gün durur, yöneticiye Telegram'dan gider
+    if(y.startsWith('/rapor')){this.q('CREATE TABLE IF NOT EXISTS rp(g TEXT PRIMARY KEY,z INTEGER,j TEXT,t TEXT,gn INTEGER)');
+      if(y==='/rapor/var'){const v=this.q('SELECT z FROM rp WHERE g=?',x.g)[0];return C({z:v?.z||0})}
+      if(y==='/rapor/son')return C({l:this.q('SELECT g,z,t,gn FROM rp ORDER BY g DESC LIMIT 14').map(v=>({...v,t:JSON.parse(v.t)}))});
+      if(y==='/rapor/oku')return C({l:this.q('SELECT j FROM rp ORDER BY g DESC LIMIT 60').map(v=>JSON.parse(v.j))});
+      if(y==='/rapor/sohbet'){const s=k=>this.q('SELECT n FROM gn WHERE g=? AND k=?',x.g,k)[0]?.n||0;return C({mesaj:s('mesaj'),hata:s('hata'),sikayet:s('sikayet'),engellenen:s('engellenen'),aktif:this.q('SELECT COUNT(*) n FROM gu WHERE g=?',x.g)[0].n})}
+      if(y==='/rapor/yaz'){const ali=this.q('SELECT tg FROM ky WHERE mod=2 AND tg IS NOT NULL');this.q('INSERT INTO rp VALUES(?,?,?,?,?) ON CONFLICT(g) DO UPDATE SET z=excluded.z,j=excluded.j,t=excluded.t,gn=excluded.gn',x.r.g,n,JSON.stringify(x.r),JSON.stringify(x.t),ali.length);this.q('DELETE FROM rp WHERE g<?',gunu(n-70*GUN));for(const q of ali)for(const t of x.t)await this.mesaj(q.tg,t.slice(0,4000));return C({giden:ali.length})}}
     // bottan gelir: giriş kodu üretilir ve kişiye Telegram'da yazılır
     if(y==='/botkod'){if(!this.hiz('b'+x.tg,5,10*DK))return C({hiz:1});this.q('DELETE FROM kod WHERE z<? OR tg=?',n-5*DK,x.tg);const k=String(crypto.getRandomValues(new Uint32Array(1))[0]%9e5+1e5);if(this.q('SELECT 1 FROM kod WHERE k=?',k).length)return C({hiz:1});this.q('INSERT INTO kod VALUES(?,?,?,?)',k,x.tg,String(x.ad||''),n);return C({k})}
     if(y==='/yonetici'){if(!this.hiz('y'+x.tg,5,SAAT)||this.acik()||!esit(await sha(String(x.k||'')),YON))return C({});const u=await this.bagla(x.tg,x.ad);this.q('UPDATE ky SET mod=2 WHERE u=?',u);this.log(u,'yönetici oldu',u);return C({tamam:1})}
@@ -127,6 +134,7 @@ let DZ=0,DV=null;
 export async function sohbet(r,env,u,o,yaz,kim,IZIN){const M=(y,x)=>env.MERKEZ.get(env.MERKEZ.idFromName('merkez')).fetch('https://m'+y,{method:'POST',body:JSON.stringify(x)}),p=u.pathname.slice(2);
   if(!env.MERKEZ||!env.ODA)return yaz({hata:'Sohbet hazır değil.'},503,o);
   if(p==='/durum'){if(!DV||Date.now()-DZ>(DV.acik?3e5:3e4)){DV=await(await M('/durum',{})).json();DZ=Date.now()}return yaz(DV,200,o)}
+  if(p==='/rapor')return yaz(await(await M('/rapor/son',{})).json(),200,o);
   if(p==='/oda'){if(!IZIN.includes(o))return yaz({hata:'izin'},403,o);const m=u.searchParams.get('m');if(!macNo(m))return yaz({hata:'maç'},400,o);return env.ODA.get(env.ODA.idFromName(m)).fetch(r)}
   if(r.method!=='POST'||!IZIN.includes(o))return yaz({hata:'izin'},403,o);const g=await r.text();if(g.length>4096)return yaz({hata:'çok büyük'},413,o);let d;try{d=JSON.parse(g||'{}')}catch(e){return yaz({hata:'biçim'},400,o)}
   if(p==='/giris'){const w=await kim(r.headers.get('x-kim'),env.BOT_TOKEN),q=await M('/giris',w?.tg?{tg:w.tg,ad:w.ad}:{k:String(d.k||'').replace(/\D/g,'').slice(0,6),ip:(await sha('ip'+(r.headers.get('cf-connecting-ip')||''))).slice(0,16)});return yaz(await q.json(),q.status,o)}

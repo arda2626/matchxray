@@ -11,7 +11,7 @@ i.d{flex:none;font-style:normal;font-size:12.5px;font-weight:700;padding:5px 10p
 <h2>Uzman ajanlar</h2><p class="s">Sürekli çalışmazlar. Veri yenilenince yalnız değişen maçlara bakarlar.</p><div class="iz" id="aj" style="margin-top:10px"></div>
 <h2>Otomatik işler</h2><div class="iz" id="is"><p class="s">Yükleniyor</p></div>
 <h2>Kullanım</h2><div class="iz" id="ku"></div>
-<h2>Hata kayıtları</h2><div id="ha"></div><section id="soh"></section></main>
+<section id="rp"></section><h2>Hata kayıtları</h2><div id="ha"></div><section id="soh"></section></main>
 <script>
 (async()=>{const $=i=>document.getElementById(i),e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),al=(u,o)=>fetch(u,o).then(r=>r.ok?r.json():null).catch(()=>null),z=Math.floor(Date.now()/6e4),
  sa=t=>{if(!t)return'Kayıt yok';const d=Math.round((Date.now()-t)/6e4);return d<1?'Şimdi':d<60?d+' dk önce':d<1440?Math.round(d/60)+' saat önce':new Date(t).toLocaleDateString('tr-TR',{timeZone:'Europe/Istanbul',day:'numeric',month:'long'})},n=x=>(x??0).toLocaleString('tr-TR'),
@@ -46,4 +46,7 @@ o.innerHTML=`<h2>Sohbet</h2><article class="k"><header><b>Bugün</b></header><dl
 <h3>Susturulan ve uzaklaştırılanlar</h3><div class="iz">${[...L.yasak.map(q=>[q,'Uzaklaştırıldı']),...L.susan.map(q=>[q,z(q.sus)+' saatine kadar susturuldu'])].map(([q,t])=>`<article class="k"><header><b>${e(q.ad)}</b></header><p class="s">${t}</p>${b('kisi',{u:q.u,is:'ac'},'Kaldır')}</article>`).join('')||bos('Kimse yok.')}</div>
 <h3>En çok yazılan maçlar</h3>${L.enCok.map(q=>`<p class="s">${e(q.ad)}: ${q.n} mesaj</p>`).join('')||bos('Kayıt yok.')}<h3>Son işlemler</h3>${L.kayit.slice(0,30).map(q=>`<p class="s">${z(q.z)}: ${e(q.ne)} ${e((q.ac||'').slice(0,80))}</p>`).join('')||bos('Kayıt yok.')}`}
 o.addEventListener('click',async v=>{const b=v.target.closest('[data-is]');if(!b)return;const d=JSON.parse(b.dataset.d);if(d.is==='yasak'&&!b.dataset.e){b.dataset.e=1;b.textContent='Emin misin?';return}b.disabled=true;try{await al('mod/'+b.dataset.is,d);ciz()}catch(x){b.disabled=false;b.textContent=x.message}});ciz()})();
+</script><script>
+// günlük rapor: servis her gün 09.00'da yazar (api/rapor.js)
+fetch('https://matchxray-api.ardarn26.workers.dev/s/rapor').then(r=>r.json()).then(j=>{const e=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));document.getElementById('rp').innerHTML='<h2>Günlük rapor</h2>'+(j.l?.length?j.l.map((r,i)=>`<details class="k" style="margin-bottom:10px"${i?'':' open'}><summary>${e(r.g)} <span class="s">${new Date(r.z).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}${r.gn?', Telegram’a gitti':', yönetici olmadığı için burada'}</span></summary>${r.t.map(t=>`<p style="white-space:pre-wrap;margin-top:10px;overflow-wrap:anywhere">${e(t)}</p>`).join('')}</details>`).join(''):'<p class="s">Henüz rapor yok.</p>')}).catch(()=>{});
 </script></body></html>

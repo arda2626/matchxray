@@ -54,6 +54,11 @@ export function benzer(H,{s,lg,p,k},once,tol=.03){
   const L=H.filter(x=>x.s===s&&x.t+3*SAAT<once&&x.p.every((v,i)=>Math.abs(v-p[i])<=tol)),ayni=L.filter(x=>x.lg===lg),Q=ayni.length>=60?ayni:L;
   return Q.length<40?null:[yuv(Q.filter(x=>tuttu(x.sk,k)).length/Q.length),Q.length]}
 
+// aynı eşleşme kuralı, bütün sonuç dağılımıyla: [maç, ev/ilk, beraberlik, dep, 3+ gol, iki takım da gol, ortalama toplam, aynı lig mi, en eski yıl]
+export function benzerDagilim(H,{s,lg,p},once,tol=.03){
+  const L=H.filter(x=>x.s===s&&x.t+3*SAAT<once&&x.p.every((v,i)=>Math.abs(v-p[i])<=tol)),ayni=L.filter(x=>x.lg===lg),Q=ayni.length>=60?ayni:L,n=Q.length;if(n<40)return null;
+  const o=f=>Math.round(1000*Q.filter(x=>f(x.sk)).length/n)/10;return[n,o(k=>k[0]>k[1]),o(k=>k[0]===k[1]),o(k=>k[0]<k[1]),s==='fut'?o(k=>k[0]+k[1]>2):null,s==='fut'?o(k=>k[0]&&k[1]):null,yuv(Q.reduce((a,x)=>a+x.sk[0]+x.sk[1],0)/n,1),Q===ayni?1:0,new Date(Math.min(...Q.map(x=>x.t))).getUTCFullYear()]}
+
 // ---- puanlar ----
 export const farkPuan=l=>{const v=l.filter(x=>x!=null);return v.length<2?null:yuv((Math.max(...v)-Math.min(...v))*100,1)};
 // veri = model ayrımı 25 + piyasa 25 + geçmiş maç 30·min(1,az olan takımın maçı/10) + sakatlık listesi (takım başı 5) + benzer 10
@@ -107,7 +112,7 @@ export function analiz(D,now=Date.now()){
   const secili=V.M.filter(m=>pencere(m)&&!V.R[m[0]]&&S[m[1]]);
   const dunya=new Set(Object.values(D.dunya||{}).map(x=>x[0])); // bu liglerde dış kaynak tahmini karışmış olabilir
   const H=oynat(G,V.SP,now),say=macSayisi(G,D.takim?.I,now),ek=D.eksik&&now-new Date(D.eksik.at)<7*GUN?D.eksik.S:null;
-  const sahaYeni=saha&&now-new Date(saha.at)<2*GUN,M={};
+  const sahaYeni=saha&&now-new Date(saha.at)<2*GUN,M={},BZ={};
   for(const m of maclar({...V,M:secili})){
     const sec=tekSec(m);if(!sec)continue;const{k,p}=sec,o=V.ORAN?.[m.id],md=MD[m.id],eksik=[],kaynak=[];
     // modelin kendi üçlüsü: modeller.json; yoksa fark sporlarında MU/MSIG; yoksa piyasa hiç karışmamışsa sayfadaki ihtimal
@@ -118,6 +123,7 @@ export function analiz(D,now=Date.now()){
     const pm=ms?pazar(ms,m,k,false):null,pp=mp?pazar(mp,m,k,true):null,bz=ms?benzer(H,{s:m.s,lg:m.lg,p:ms,k},now):null;
     if(ms)kaynak.push('güç modeli');else eksik.push('model ayrımı');
     if(mp)kaynak.push(md?.m?'piyasa':'piyasa');else eksik.push('piyasa');
+    if(ms){const b=benzerDagilim(H,{s:m.s,lg:m.lg,p:ms},now);if(b)BZ[m.id]=b}
     if(bz)kaynak.push('geçmiş maçlar');else eksik.push('benzer maç');
     const mac=Math.min(say[m.h]||0,say[m.a]||0);if(mac<10)eksik.push(mac?'takım geçmişi az':'takım geçmişi');
     const taraf=/^d?0$/.test(k)?m.h:/^d?2$/.test(k)?m.a:null;
@@ -132,11 +138,11 @@ export function analiz(D,now=Date.now()){
   for(const m of T?.M||[]){if(!pencere(m)||T.R?.[m[0]])continue;const k=m[5][0]>=m[5][2]?'0':'2',p=m[5][+k]/100,ad=i=>T.T[m[i]]?.[0]||m[i],mac=Math.min(D.tguc?.P?.[m[2]]?.n||0,D.tguc?.P?.[m[3]]?.n||0);
     const veri=veriPuani({model:true,piyasa:false,mac:mac/2,liste:0,benzer:false}),guven=guvenPuani(p,null,veri);
     M[m[0]]={s:'ten',lg:m[1],t:m[4],k,p:yuv(p,3),md:{model:yuv(p,3),piyasa:null,benzer:null},fark:null,guven,veri,risk:riskAdi(p,guven),d:null,eksik:['piyasa','benzer maç','sakatlık','zemin',...(mac<20?['oyuncu geçmişi az']:[])],alt:[[ad(k==='0'?3:2)+' kazanır',yuv(1-p,3)]],kaynak:['oyuncu gücü'],at:V.at}}
-  return{at:new Date(now).toISOString().slice(0,16)+'Z',surum:'2027.1',KAPSAM,M,P:performans(V,G)}}
+  return{at:new Date(now).toISOString().slice(0,16)+'Z',surum:'2027.1',KAPSAM,M,P:performans(V,G),BZ}}
 
 if(import.meta.url===pathToFileURL(process.argv[1]||'').href){
   const win=(f,d=null)=>existsSync(f)?JSON.parse(readFileSync(f,'utf8').replace(/^window\.\w+=/,'').replace(/;\s*$/,'')):d;
   const A=analiz({V:win('veri.js'),T:win('tenis.js'),saha:win('saha.js'),eksik:win('eksik.js'),G:win('gecmis.json'),modeller:win('modeller.json',{}),takim:win('takim.json'),tguc:win('tenis-guc.json'),dunya:win('dunya-lig.json')});
   const sat=o=>'{\n'+Object.entries(o).map(([k,v])=>JSON.stringify(k)+':'+JSON.stringify(v)).join(',\n')+'\n}';
   const cikti='{"at":'+JSON.stringify(A.at)+',"surum":"2027.1","KAPSAM":'+JSON.stringify(A.KAPSAM)+',\n"M":'+sat(A.M)+',\n"P":'+JSON.stringify(A.P)+'}\n';
-  writeFileSync('analiz.json',cikti);console.log(`Analiz: ${Object.keys(A.M).length} maç, ${(Buffer.byteLength(cikti)/1024).toFixed(0)} KB, ${A.P.uyari.length} uyarı`)}
+  writeFileSync('analiz.json',cikti);writeFileSync('benzer.json','{"at":'+JSON.stringify(A.at)+',\n"M":'+sat(A.BZ)+'}\n');console.log(`Analiz: ${Object.keys(A.M).length} maç, ${(Buffer.byteLength(cikti)/1024).toFixed(0)} KB, ${A.P.uyari.length} uyarı`)}
