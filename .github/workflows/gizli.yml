@@ -1,0 +1,35 @@
+# Gizli AI denemesi: Gemini her gün en çok 10 futbol maçını tahmin eder. Şifreli kaydı yalnız "gizli" dalına yazar; siteye dokunmaz
+name: Gizli AI denemesi
+on:
+  schedule:
+    - cron: '7 9 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: gizli-ai
+jobs:
+  tahmin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/checkout@v4
+        with:
+          ref: gizli
+          path: gizli-kayit
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GD: ${{ github.workspace }}/gizli-kayit
+        run: node araclar/gizli.mjs gemini
+      - run: |
+          cd gizli-kayit
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -qm "Gizli kayıt (gemini)"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 5; done
+          exit 1

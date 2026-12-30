@@ -1,0 +1,47 @@
+// GİZLİ AI DENEMESİ (30 Aralık 2026). Claude (günlük görev) ve Gemini (gizli.yml) aynı maçları birbirini ve istatistik motorunu görmeden tahmin eder.
+// Kayıtlar "gizli" dalında, GD klasöründe şifreli durur; siteye ve main dalındaki veriye yazmaz. Yalnız özel anahtarı (GKEY) olan okuyabilir.
+import{readFileSync,writeFileSync,existsSync,mkdirSync,readdirSync}from'node:fs';import{createPublicKey,createPrivateKey,generateKeyPairSync,diffieHellman,createHash,randomBytes,createCipheriv,createDecipheriv}from'node:crypto';import{oku,maclar,ihtimal,tuttu}from'../hesap.mjs';
+const ACIK='MCowBQYDK2VuAyEAnbSEETLKGQPzL+GKN/ZWG42ps4bgw4CAWNC+MpUMX0g=';
+export const PZ=['0','1','2','d0','d2','ust','a2','a3','kg'];
+const BLN=['tr','cl','ue','en','es','it','de','fr','uc','tt','fk','ck','ik','lk','nl','pt','be','sc','gr','sa','br','ar','us','ch'];
+const turet=(a,b)=>createHash('sha256').update(diffieHellman({privateKey:a,publicKey:b})).digest();
+export function sifrele(o,pub=ACIK){const e=generateKeyPairSync('x25519'),k=turet(e.privateKey,createPublicKey({key:Buffer.from(pub,'base64'),format:'der',type:'spki'})),iv=randomBytes(12),c=createCipheriv('aes-256-gcm',k,iv),d=Buffer.concat([c.update(JSON.stringify(o)),c.final()]);return[e.publicKey.export({type:'spki',format:'der'}),iv,c.getAuthTag(),d].map(x=>x.toString('base64')).join('.')}
+export function ac(s,key){const[p,iv,t,d]=s.trim().split('.').map(x=>Buffer.from(x,'base64')),k=turet(createPrivateKey({key:Buffer.from(key.trim(),'base64'),format:'der',type:'pkcs8'}),createPublicKey({key:p,format:'der',type:'spki'})),c=createDecipheriv('aes-256-gcm',k,iv);c.setAuthTag(t);return JSON.parse(Buffer.concat([c.update(d),c.final()]).toString())}
+export const gun=(t=Date.now())=>new Date(t+108e5).toISOString().slice(0,10);
+const json=f=>JSON.parse(readFileSync(f,'utf8'));
+// AI'a giden dosya: istatistik motorunun yüzdesi, seçimi ve piyasa oranı bilerek yoktur
+export function paket(V,D,S,id){const m=V.M.find(x=>x[0]===id);if(!m)throw Error('maç yok: '+id);const ad=k=>V.T[k]?.[0]||k,tk=k=>{const t=V.T[k]||[],g=V.G[k],f=D.S?.[k];return{takim:t[0],lig_sirasi:t[1],puan:t[2],galibiyet:t[3],beraberlik:t[4],maglubiyet:t[5],...(g?{oynanan:g[0],attigi:g[1],yedigi:g[2]}:{}),son_maclar:(f?.r||[]).map(r=>`${r[0]} ${r[3]?'ev':'dep'} ${ad(r[2])} ${r[4]}-${r[5]}`),eksikler:S?.[k]?.map(x=>x.slice(0,2).join(': '))??'bilgi yok'}};
+  return{id,lig:[V.LG[m[1]]].flat()[0]||m[1],baslama:m[4],ev:tk(m[2]),deplasman:tk(m[3])}}
+// kilitlenirken istatistik motorunun o anki yüzdeleri de saklanır ki sonra dürüst karşılaştırma yapılsın; ekrana yazılmaz
+export const ist=m=>Object.fromEntries(PZ.map(k=>[k,+ihtimal(m,k).toFixed(4)]));
+export function denetle(x,m,n=Date.now()){const h=[],y=v=>typeof v==='number'&&v>=0&&v<=100;if(!m)return['maç yok'];if(m.t<=n+6e4)h.push('maç başlamış ya da başlamak üzere');if(x.yok)return h;
+  if(![x.ev,x.beraberlik,x.deplasman,x.ust,x.kg].every(y))h.push('yüzde eksik');else if(Math.abs(x.ev+x.beraberlik+x.deplasman-100)>1.5)h.push('üçlü toplam 100 değil');
+  const p=k=>({0:x.ev,1:x.beraberlik,2:x.deplasman,d0:x.ev+x.beraberlik,d2:x.beraberlik+x.deplasman,ust:x.ust,a2:100-x.ust,kg:x.kg})[k];for(const a of[x.ana,x.alt]){if(!a){if(a===x.ana)h.push('ana tahmin yok');continue}if(!PZ.includes(a.k)||!y(a.p))h.push('tahmin türü hatalı');else if(p(a.k)!==undefined&&Math.abs(p(a.k)-a.p)>2)h.push(`${a.k} yüzdesi kendi dağılımıyla çelişiyor`)}return h}
+export function sec(V,A,once,n=Date.now(),kac=10){const M=maclar(V),sr=l=>{const i=BLN.indexOf(l);return i<0?99:i};return M.filter(m=>m.s==='fut'&&!once.has(m.id)&&m.t>n+45*6e4&&m.t<n+25*36e5&&A[m.id]?.veri>=80).sort((a,b)=>sr(a.lg)-sr(b.lg)||a.t-b.t).slice(0,kac).map(m=>m.id)}
+export function puanla(K,R){const B={};for(const q of K){const r=R[q.id];if(!r||q.yok)continue;const s=r[0]>r[1]?0:r[0]===r[1]?1:2,ek=(ad,u,us,kg,ana)=>{const b=B[ad]??={n:0,b3:0,bu:0,bk:0,an:0,at:0,ab:0};b.n++;b.b3+=u.reduce((v,p,i)=>v+(p-(i===s))**2,0);b.bu+=(us-(r[0]+r[1]>2))**2;b.bk+=(kg-(r[0]>0&&r[1]>0))**2;if(ana){b.an++;b.at+=tuttu(r,ana.k)?1:0;b.ab+=ana.p}};
+    ek(q.kim,[q.ev/100,q.beraberlik/100,q.deplasman/100],q.ust/100,q.kg/100,{k:q.ana.k,p:q.ana.p/100});ek('istatistik ('+q.kim+' maçları)',[q.ist[0],q.ist[1],q.ist[2]],q.ist.ust,q.ist.kg)}
+  return Object.fromEntries(Object.entries(B).map(([k,b])=>[k,{sonuc:b.n,brier_sonuc:+(b.b3/b.n).toFixed(4),brier_ust:+(b.bu/b.n).toFixed(4),brier_kg:+(b.bk/b.n).toFixed(4),...(b.an?{ana_tuttu:`${b.at}/${b.an}`,ana_beklenen:+(b.ab/b.an).toFixed(3)}:{})}]))}
+
+const GD=process.env.GD||'/tmp/gizli',GG=GD+'/gun/',lst=f=>existsSync(GG)?readdirSync(GG).filter(x=>x.endsWith(f)):[],eksik=()=>{try{const s=readFileSync('saha.js','utf8');return JSON.parse(s.slice(s.indexOf('{'),s.lastIndexOf('}')+1)).S}catch{return null}};
+const liste=()=>{const f=GG+gun()+'-liste.json';if(existsSync(f))return json(f);const L=sec(oku(),json('analiz.json').M,new Set(lst('-liste.json').flatMap(x=>json(GG+x))));mkdirSync(GG,{recursive:true});writeFileSync(f,JSON.stringify(L));return L};
+function kilit(kim,L){const f=GG+gun()+'-'+kim+'.enc';if(existsSync(f)){console.log('bugün zaten kilitli:',kim);return 0}const M=new Map(maclar(oku()).map(m=>[m.id,m])),iyi=[];for(const x of L){const h=denetle(x,M.get(x.id));if(h.length){console.log('RED',x.id,h.join(', '));continue}iyi.push({...x,kim,at:new Date().toISOString(),t:M.get(x.id).t,ist:ist(M.get(x.id))})}if(!iyi.length)return 0;mkdirSync(GG,{recursive:true});writeFileSync(f,sifrele(iyi));console.log('KİLİTLENDİ',kim,iyi.length);return iyi.length}
+const hepsi=()=>lst('.enc').flatMap(x=>ac(readFileSync(GG+x,'utf8'),process.env.GKEY));
+// biten maçların skoru ayrı dosyada saklanır; ana veri eski maçı silse de kayıt kaybolmaz
+const sonuc=K=>{const f=GD+'/sonuc.json',R=existsSync(f)?json(f):{},V=oku();for(const q of K)if(!R[q.id]&&V.R[q.id]&&Date.now()>q.t+105*6e4)R[q.id]=V.R[q.id].slice(0,2);writeFileSync(f,JSON.stringify(R));return R};
+
+async function gemini(){const K=(process.env.GEMINI_API_KEY||'').trim();if(!K)throw Error('anahtar yok');if(existsSync(GG+gun()+'-gemini.enc'))return console.log('bugün yapılmış');const V=oku(),D=json('takim.json'),S=eksik(),L=liste(),C=[],A=['gemini-3.8-flash','gemini-3.7-flash','gemini-3.6-flash','gemini-3.5-flash-lite'];
+  const N={type:'NUMBER'},Y={type:'STRING'},Z={type:'ARRAY',items:Y},T={type:'OBJECT',properties:{k:{type:'STRING',enum:PZ},p:N},required:['k','p']},sema={type:'OBJECT',properties:{ev:N,beraberlik:N,deplasman:N,ust:N,kg:N,ana:T,alt:T,senaryo:Z,risk:Z,eksik:Z,guven:{type:'STRING',enum:['düşük','orta','yüksek']}},required:['ev','beraberlik','deplasman','ust','kg','ana','alt','senaryo','risk','eksik','guven']};
+  const ist_='Bağımsız bir futbol analistisin. Maç için KENDİ olasılıklarını üret. Yüzdeler 0-100; ev+beraberlik+deplasman=100; ust = en az 3 gol, kg = iki takım da gol atar. ana = en değerli ana tahminin, alt = onunla çelişmeyen daha riskli alternatif. Türler: 0 ev kazanır, 1 beraberlik, 2 deplasman kazanır, d0 ev kaybetmez, d2 deplasman kaybetmez, ust en az 3 gol, a2 en çok 2 gol, a3 en çok 3 gol, kg iki takım da gol atar. ana ve alt yüzdeleri kendi dağılımınla aynı olmalı. Yalnız verilen veriyi kanıt say, haber ve sakatlık uydurma, bilmediğini eksik alanına yaz. En çok 3 senaryo ve 3 risk, kısa Türkçe.\n';
+  for(const id of L)for(const m of A){let r,j;try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,{method:'POST',headers:{'x-goog-api-key':K,'content-type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:ist_+JSON.stringify(paket(V,D,S,id))}]}],generationConfig:{responseMimeType:'application/json',responseSchema:sema,maxOutputTokens:8000}}),signal:AbortSignal.timeout(9e4)});j=await r.json()}catch(h){console.log(id,m,'cevap yok');continue}
+    if(!r.ok){console.log(id,m,'http',r.status);if([400,401,403].includes(r.status))return console.log('anahtar ya da istek sorunu, durdu')||kilit('gemini',C);await new Promise(z=>setTimeout(z,4e3));continue}
+    let x;try{x={id,...JSON.parse(j.candidates[0].content.parts.filter(x=>!x.thought).map(x=>x.text).join('')),model:m}}catch{console.log(id,m,'okunamadı');continue}const h=denetle(x,maclar(V).find(q=>q.id===id));if(h.length){console.log(id,m,'uygun değil:',h.join(', '));continue}C.push(x);console.log(id,m,'tamam',j.usageMetadata?.totalTokenCount);await new Promise(z=>setTimeout(z,4e3));break}
+  kilit('gemini',C)}
+
+if(import.meta.url==='file://'+process.argv[1]){const[,,k,a]=process.argv;
+  if(k==='liste')console.log(JSON.stringify(liste()));
+  else if(k==='paket'){const V=oku(),D=json('takim.json'),S=eksik();console.log(JSON.stringify(liste().slice(0,+a||5).map(i=>paket(V,D,S,i)),null,1))}
+  else if(k==='kilit')kilit('claude',json(a));
+  else if(k==='gemini')await gemini();
+  else if(k==='olc'){const K=hepsi(),R=sonuc(K);console.log(JSON.stringify({kayit:K.filter(q=>!q.yok).length,bekleyen:K.filter(q=>!q.yok&&!R[q.id]).length,ozet:puanla(K,R)},null,1));const y=K.filter(q=>R[q.id]&&!q.yok&&!tuttu(R[q.id],q.ana.k)).slice(-(+a||6));console.log('TUTMAYAN',JSON.stringify(y.map(({ist,at,t,...q})=>({...q,skor:R[q.id]}))))}
+  else if(k==='kural'){if(a)writeFileSync(GD+'/kural.enc',sifrele(readFileSync(a,'utf8')));else console.log(existsSync(GD+'/kural.enc')?ac(readFileSync(GD+'/kural.enc','utf8'),process.env.GKEY):'henüz kural yok')}
+  else console.log('liste | paket [n] | kilit dosya.json | gemini | olc [n] | kural [dosya]')}

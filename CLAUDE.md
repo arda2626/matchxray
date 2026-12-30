@@ -32,6 +32,7 @@ Kod: `yeni.css` (`duzen.css`'ten sonra, `pc.css`'ten önce yüklenir), `index.ht
 - Öğrenme `ogren.mjs` → `ogrenme.json`, `ogrenme-deney.json` (haftada bir); sürüm `model-surum.json`. Yeni yöntem canlıya yalnız: bağımsız sınamada iyileşme + en az 200 gölge sonucu + kullanıcı onayı ile, elle alınır. Geri dönüş: `aktif` alanı ve git geçmişi. Kayıtlar elle değiştirilmez.
 - Analiz merkezi `merkez.js` (analiz.json, benzer.json). Dil sayfaları `dilsay.mjs`. Günlük rapor `api/rapor.js` + `rapor.mjs` (09.00 TR, servis zamanlayıcısı).
 - **30 günlük dondurma (30 Aralık 2026 - 28 Ocak 2027):** yeni özellik, tasarım, menü, tahmin kuralı, adres değişikliği yok; yalnız site çökmesi, güvenlik, veri kaybı ya da kopan kaynak düzeltilir. Kullanıcı açıkça isterse kural kalkar.
+- Gizli AI denemesi (kullanıcı onayı, 30 Aralık 2026; dondurmanın istisnası): `araclar/gizli.mjs`, `gizli.yml` (Gemini, günde 10 maç) ve günlük Claude görevi (5 maç). Kayıt şifreli, yalnız `gizli` dalında. Siteye, tahminlere ve veri dosyalarına yazmaz; AI'a istatistik yüzdesi ve oran verilmez. Yayına alınması 200 sonuç + kullanıcı onayı ister.
 - Maç sohbeti: ekran `sohbet.js` + `sohbet.css`, sunucu `api/sohbet.js` (test `api-test/sohbet.mjs`, `sohbet-test.yml`). Yönetici yoksa kapalı kalır.
 
 ## Çalışma düzeni
