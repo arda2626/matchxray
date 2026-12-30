@@ -1,8 +1,11 @@
-# Gizli AI denemesi: Gemini her gün en çok 10 futbol maçını tahmin eder. Şifreli kaydı yalnız "gizli" dalına yazar; siteye dokunmaz
-name: Gizli AI denemesi
+# Deneysel AI alanı: Gemini, Claude'un 5 maçından sonra kalanlardan en çok 10 futbol ve basketbol maçını tahmin eder, sonra Claude'un kaydını denetler.
+# Tahmini normalde günlük Claude görevi başlatır; o çalışmazsa 14.07'de kendiliğinden çalışır. Öbür zamanlarda yalnız biten maçların sonucu işlenir, yapay zekâ çağrılmaz.
+# Kayıt yalnız "gizli" dalına yazılır; main dalındaki veriye ve yayındaki tahminlere dokunmaz
+name: Deneysel AI
 on:
   schedule:
-    - cron: '7 9 * * *'
+    - cron: '7 11 * * *'
+    - cron: '53 1,4,7,16,19,22 * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -10,7 +13,9 @@ concurrency: gizli-ai
 jobs:
   tahmin:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 30
+    env:
+      GD: ${{ github.workspace }}/gizli-kayit
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -20,16 +25,17 @@ jobs:
         with:
           ref: gizli
           path: gizli-kayit
-      - env:
+      - if: github.event_name == 'workflow_dispatch' || github.event.schedule == '7 11 * * *'
+        env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GD: ${{ github.workspace }}/gizli-kayit
         run: node araclar/gizli.mjs gemini
+      - run: node araclar/gizli.mjs yayin
       - run: |
           cd gizli-kayit
           git config user.name github-actions
           git config user.email github-actions@github.com
           git add -A
           git diff --cached --quiet && exit 0
-          git commit -qm "Gizli kayıt (gemini)"
+          git commit -qm "Deneysel AI kaydı"
           for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 5; done
           exit 1

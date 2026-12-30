@@ -19,3 +19,5 @@
 
 /* sekme içinde: üstte maç başlığı ve sekmeler olduğu gibi kalır */
 .shk:not(.pcs){position:relative;inset:auto;z-index:auto;height:480px;margin:-12px -18px 0;background:none;overflow:hidden}.shk{grid-template-rows:auto minmax(0,1fr) auto}.sh_b{gap:12px;justify-content:space-between;align-items:center;min-height:30px;padding:0 14px;background:none;overflow:visible}.pcs .sh_b{display:flex}.sh_b small{margin:0;font-weight:500}.shk .sh_b button{min-height:32px;padding:0 4px;font-size:12.5px;color:var(--y3)}.sh_l,.sh_y,.sh_h{grid-row:2}.sh_c{grid-row:3;background:none}.sh_g{grid-template-columns:36px 40px minmax(0,1fr) 44px}.shk .sh_g [data-pr]{width:36px;background:none}.sh_g .sh_a{width:32px;height:32px;font-size:14px}
+/* iPhone 16 pikselden küçük yazı kutusunda ekranı yakınlaştırır. Yazarken alt menü gizlenir */
+.shk .sh_g textarea,#sh_p input:not([type=checkbox]),#sh_p textarea{font-size:16px!important;line-height:1.35;font-family:inherit}body.yaz_ #nav{display:none!important}.sh_g textarea:focus{outline:1.5px solid var(--m2)!important;outline-offset:-1.5px}

@@ -32,6 +32,8 @@ export class Merkez{
   durum(k,n=Date.now()){return!k?'yok':k.yas?'yasak':k.sus>n?'sus':''}
   gor(k){return{u:k.u,ad:k.ad,mod:k.mod,bil:k.b,sus:k.sus>Date.now()?k.sus:0,yas:k.yas,eng:this.q('SELECT e FROM eng WHERE u=?',k.u).map(x=>x.e)}}
   async bagla(tg,ad){const u=await kimNo(tg,this.env.BOT_TOKEN),e=this.k(u);let a=temizle(ad,20)||'Taraftar';if(denetle(a))a='Taraftar';if(!e){this.q('INSERT INTO ky(u,tg,ad,at) VALUES(?,?,?,?)',u,tg,a,Date.now());this.say('yeni')}return u}
+  // yeni itiraz ve bildirilen mesaj yöneticilere Telegram'dan haber verilir
+  yonetici(t){for(const q of this.q('SELECT tg FROM ky WHERE mod=2 AND tg IS NOT NULL'))this.c.waitUntil?.(this.mesaj(q.tg,t+'\n\nPanel: https://matchxray.app/yonetim/'))}
   async mesaj(tg,t){try{await fetch(`https://api.telegram.org/bot${this.env.BOT_TOKEN}/sendMessage`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({chat_id:tg,text:t})})}catch(e){}}
   async fetch(r){const y=new URL(r.url).pathname,x=JSON.parse(await r.text()||'{}'),n=Date.now();try{return await this.is(y,x,n)}catch(e){this.say('hata');throw e}}
   async is(y,x,n){
@@ -55,7 +57,7 @@ export class Merkez{
       for(const h of(x.hedef||[]).slice(0,4)){const e=this.k(h);if(!e||h===x.u||!e.b||e.yas||n-e.sb<5*DK||this.q('SELECT 1 FROM eng WHERE u=? AND e=?',h,x.u).length)continue;this.q('UPDATE ky SET sb=? WHERE u=?',n,h);this.c.waitUntil?.(this.mesaj(e.tg,`💬 ${k.ad} maç sohbetinde sana yazdı${x.ad?`: ${x.ad}`:''}\n\nhttps://matchxray.app/#m_${x.m}\nBu bildirimleri sohbetteki profilinden kapatabilirsin.`))}return C({})}
     // otomatik denetime takılan mesaj: tekrarlanınca süreli susturma
     if(y==='/ihlal'){const k=this.k(x.u);if(!k)return C({});const s=n-k.ihz<GUN?k.ihl+1:1;this.q('UPDATE ky SET ihl=?,ihz=? WHERE u=?',s,n,x.u);this.say('engellenen');const sr=s>=10?GUN:s>=5?SAAT:0;if(sr){this.q('UPDATE ky SET sus=? WHERE u=?',n+sr,x.u);this.log('otomatik','susturuldu '+(sr/SAAT)+' saat',x.u,s+' ihlal')}return C({sus:sr?n+sr:0})}
-    if(y==='/sikayet'){this.q('INSERT INTO sk VALUES(?,?,?,?,?,?,?,?,0) ON CONFLICT(m,i) DO UPDATE SET n=excluded.n,ne=excluded.ne,z=excluded.z,d=CASE d WHEN 2 THEN 2 ELSE 0 END',x.m,x.i,x.u,x.ad,x.x,x.n,x.ne,n);this.say('sikayet');return C({})}
+    if(y==='/sikayet'){this.q('INSERT INTO sk VALUES(?,?,?,?,?,?,?,?,0) ON CONFLICT(m,i) DO UPDATE SET n=excluded.n,ne=excluded.ne,z=excluded.z,d=CASE d WHEN 2 THEN 2 ELSE 0 END',x.m,x.i,x.u,x.ad,x.x,x.n,x.ne,n);this.say('sikayet');if(x.n===1||x.n===3)this.yonetici(`🚩 Sohbette bildirilen mesaj${x.n===3?' gizlendi':''}: ${x.ad}\nMesaj: ${String(x.x).slice(0,200)}\nNeden: ${x.ne}`);return C({})}
     // kişinin kendi işlemleri
     const j=await coz(x.j,this.env.BOT_TOKEN),b=j&&this.k(j.u);if(!b||j.z<b.cik)return der('Yeniden giriş yap.',401);
     if(y==='/ben')return C({ben:this.gor(b),n:b.n});
@@ -63,7 +65,7 @@ export class Merkez{
     if(y==='/bildirim'){this.q('UPDATE ky SET b=? WHERE u=?',x.a?1:0,b.u);return C({ben:this.gor(this.k(b.u))})}
     if(y==='/engel'){if(!/^u[0-9a-f]{16}$/.test(x.e)||x.e===b.u)return der('Olmadı.');if(x.a)this.q('INSERT OR IGNORE INTO eng VALUES(?,?)',b.u,x.e);else this.q('DELETE FROM eng WHERE u=? AND e=?',b.u,x.e);return C({ben:this.gor(this.k(b.u))})}
     if(y==='/profil'){const k=this.k(x.e);return k?C({ad:k.ad,at:gunu(k.at),n:k.n,mod:k.mod?1:0}):der('Hesap yok.',404)}
-    if(y==='/itiraz'){if(!this.hiz('i'+b.u,3,GUN))return der('Günde en çok 3 itiraz gönderebilirsin.',429);const t=temizle(x.x,500),a=temizle(x.ac,300);if(!t&&!a)return der('İtirazını yaz.');this.q('INSERT INTO it(u,ad,x,ac,z) VALUES(?,?,?,?,?)',b.u,b.ad,t,a,n);return C({})}
+    if(y==='/itiraz'){if(!this.hiz('i'+b.u,3,GUN))return der('Günde en çok 3 itiraz gönderebilirsin.',429);const t=temizle(x.x,500),a=temizle(x.ac,300);if(!t&&!a)return der('İtirazını yaz.');this.q('INSERT INTO it(u,ad,x,ac,z) VALUES(?,?,?,?,?)',b.u,b.ad,t,a,n);this.yonetici(`⚖️ Sohbette yeni itiraz: ${b.ad}${t?`\nMesaj: ${t.slice(0,200)}`:''}${a?`\nAçıklama: ${a.slice(0,200)}`:''}`);return C({})}
     if(y==='/cikis'){this.q('UPDATE ky SET cik=? WHERE u=?',n,b.u);return C({})}
     if(y==='/hesapsil'){await this.hesapSil(b.u);return C({})}
     // moderasyon
