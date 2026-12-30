@@ -31,7 +31,7 @@ export function adaylar(m,{V,a,C,NOT={},AJ={},diger=[],now}){const o=V.ORAN?.[m.
     // zayıf tarafa artı handikap: iki takım yakın değilse yazılmaz (ana tahminle ters görünür)
     if(/^[HD]\+/.test(k)&&(k[0]==='H'?0:2)!==(m.p[0]>m.p[2]?0:2))continue;
     const h=ihtimal(d,k),z=C.O['bas|'+aile(k)+'|'+Math.min(9,Math.floor(h*10+1e-9))];if(!z||z[0]<KUR.enAzGecmis||Math.abs(z[2]-z[1])>KUR.enCokSapma)continue;const p=h+Math.min(0,(z[2]-z[1])*z[0]/(z[0]+300)); // geçmişte az tuttuysa düşürülür, yükseltilmez
-    if(p<KUR.p[0]||p>KUR.p[1])continue;const g=G.get(k),x=g||yuv(KUR.pay/p,2),e=p*x-1;if(e<KUR.enAzEV-(g?0:.02)||x<1.2)continue;if(diger.some(([,q])=>ters(k,q)))continue;
+    if(p<KUR.p[0]||p>KUR.p[1])continue;const g=G.get(k),x=g||yuv(KUR.pay/p,2),e=p*x-1;if(e<KUR.enAzEV-(g?0:.02)||x<1.3)continue;if(diger.some(([,q])=>ters(k,q)))continue;
     L.push({id:m.id,k,tr:tur(k),ad:adi(k,'bas',V.T[m.h][0],V.T[m.a][0]),p:yuv(p),o:yuv(x,2),...(g?{}:{y:1}),e:yuv(e),h:m.h,a:m.a,t:m.t,g:a.guven})}return L}
 // en iyi kupon: önce değer, sonra güven. Maç başına tek seçim, aynı türden en çok iki. on: öbür kuponların seçimleri (maç -> [seçim...]); ortak maç az olsun
 export function sec(A,tr='a',on={}){const{oran:[lo,hi],mac}=KUR.tur[tr],M=new Map;for(const x of A)if((on[x.id]||[]).every(k=>tur(k)!==x.tr&&!ters(k,x.k)))(M.get(x.id)||M.set(x.id,[]).get(x.id)).push(x);
