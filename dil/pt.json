@@ -1083,5 +1083,10 @@
 "AI kombinesi":"Combinada de IA",
 "Kombine":"Combinada",
 "xRay Öğrenme Alanı":"Área de aprendizado xRay",
-"Ana tahmin":"Palpite principal"
+"Ana tahmin":"Palpite principal",
+"Sistem":"Sistema",
+"Analiz seçimleri":"Escolhas da análise",
+"Sistemler":"Sistemas",
+"Sistem tutmadı: kalan maçlar yetmiyor.":"Sistema errado: os jogos restantes não bastam.",
+"Sistem tuttu, {0} seçim şimdiden tuttu.":"Sistema certo, {0} escolhas já corretas."
 }

@@ -1083,5 +1083,10 @@
 "AI kombinesi":"KI-Kombi",
 "Kombine":"Kombi",
 "xRay Öğrenme Alanı":"xRay Lernbereich",
-"Ana tahmin":"Haupttipp"
+"Ana tahmin":"Haupttipp",
+"Sistem":"System",
+"Analiz seçimleri":"Analyse-Tipps",
+"Sistemler":"Systeme",
+"Sistem tutmadı: kalan maçlar yetmiyor.":"System verfehlt: Die restlichen Spiele reichen nicht.",
+"Sistem tuttu, {0} seçim şimdiden tuttu.":"System getroffen, {0} Tipps schon richtig."
 }

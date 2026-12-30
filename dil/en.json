@@ -1083,5 +1083,10 @@
 "AI kombinesi":"AI combo",
 "Kombine":"Combo",
 "xRay Öğrenme Alanı":"xRay Learning Area",
-"Ana tahmin":"Main pick"
+"Ana tahmin":"Main pick",
+"Sistem":"System",
+"Analiz seçimleri":"Analysis picks",
+"Sistemler":"Systems",
+"Sistem tutmadı: kalan maçlar yetmiyor.":"System missed: the remaining matches are not enough.",
+"Sistem tuttu, {0} seçim şimdiden tuttu.":"System hit, {0} picks already correct."
 }
