@@ -1,13 +1,13 @@
 {
- "at": "2026-12-30T11:28:30.034Z",
- "n": 128,
- "bekleyen": 1,
+ "at": "2026-12-30T12:18:21.902Z",
+ "n": 129,
+ "bekleyen": 0,
  "sonucsuz": 0,
  "ana": {
-  "n": 128,
-  "tuttu": 94,
-  "beklenen": 73.2,
-  "gercek": 73.4
+  "n": 129,
+  "tuttu": 95,
+  "beklenen": 73.4,
+  "gercek": 73.6
  },
  "alternatif": {
   "n": 99,
@@ -47,9 +47,9 @@
    "gercek": 100
   },
   "90-100": {
-   "n": 6,
-   "tuttu": 6,
-   "beklenen": 93,
+   "n": 7,
+   "tuttu": 7,
+   "beklenen": 93.1,
    "gercek": 100
   }
  },
@@ -73,10 +73,10 @@
    "gercek": 45.8
   },
   "Handikap": {
-   "n": 95,
-   "tuttu": 71,
-   "beklenen": 68.9,
-   "gercek": 74.7
+   "n": 96,
+   "tuttu": 72,
+   "beklenen": 69.2,
+   "gercek": 75
   }
  }
 }
