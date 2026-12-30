@@ -166,7 +166,9 @@ let kzG=0;document.addEventListener('click',e=>{const b=e.target.closest?.('[dat
 // KARNE KAYDI: her tahminde aynı alanlar ayrı yazılır: tahmin, maç ve gerçek skor, durum, ihtimal, denk oran; çok maçlıda her maçın kendi sonucu ve toplam denk oran
 const kDur=(o,s)=>{if(s)return{t:['✓','Tuttu'],y:['✗','Tutmadı'],i:['–','Oynanmadı']}[s];const m=kmv(o.id);if(!m)return['•','Bekliyor'];const x=CN[m.id]?.st==='x'?CN[m.id].d:'';return x?['–',x==='Durdu'?'Yarıda kaldı':x]:kcn(o)?['•','Oynanıyor']:Date.now()-m.t>3*864e5?['–','Sonuç yok']:started(m)?['•','Sonuç bekleniyor']:['•','Bekliyor']},
   kOran=(l,ad='Denk oran')=>`<small class="kof"><span>İhtimal <b>${yuz(carp(l))}</b></span><span>${ad} <b>${denk(carp(l))}</b></span></small>`,
-  tekS=o=>`<${o.kid?`button data-ka="${o.kid}"`:kmv(o.id)?`button data-m="${o.id}"`:'div'} class="kst kts ${o.s==='t'?'kt':o.s==='y'?'ky':''}"><i>${kDur(o,o.s)[0]}</i><span><b>${esc(o.ad)}</b><small>${esc(o.h)} ${o.R?`<b class="num">${o.R.join('-')}</b>`:'-'} ${esc(o.a)}</small>${kOran([o])}</span><em>${kDur(o,o.s)[1]}</em></${o.kid||kmv(o.id)?'button':'div'}>`;
+  // başlamış ama sonucu henüz yazılmamış maçın canlı skoru ve dakikası (Karne satırları). Ertelenen ya da skoru gelmeyen maçta boş
+  cSk=m=>{const L=m&&!rz(m.id)&&started(m)&&CN[m.id];return L&&L.s&&(L.st==='in'||L.st==='post')?L:null},
+  tekS=o=>`<${o.kid?`button data-ka="${o.kid}"`:kmv(o.id)?`button data-m="${o.id}"`:'div'} class="kst kts ${o.s==='t'?'kt':o.s==='y'?'ky':''}"><i>${kDur(o,o.s)[0]}</i><span><b>${esc(o.ad)}</b><small>${esc(o.h)} ${(L=>o.R?`<b class="num">${o.R.join('-')}</b> ${esc(o.a)}`:L?`<b class="num csk${L.st==='in'?'':' bt'}">${L.s.join('-')}</b> ${esc(o.a)} <b class="csk${L.st==='in'?'':' bt'}">${esc(L.d)}</b>`:`- ${esc(o.a)}`)(cSk(kmv(o.id)))}</small>${kOran([o])}</span><em>${kDur(o,o.s)[1]}</em></${o.kid||kmv(o.id)?'button':'div'}>`;
 const karA=new Map,kpgT=t=>new Date(+t).toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'});document.addEventListener('click',e=>{const b=e.target.closest?.('[data-kg]');if(b){karA.set(b.dataset.kg,b.getAttribute('aria-expanded')!=='true');drawKarne()}});
 const kst=l=>{const R=l.filter(o=>!kmv(o.id)?.ip).map(o=>tutO(o));return!R.length?'i':R.includes(false)?'y':R.every(x=>x)?'t':''};
 // canlı tahminlerin ölçümü (canliolc.mjs): en az 100 maç sonuçlanınca Karne'de görünür
@@ -760,7 +762,7 @@ const ackup=new Set;function bilet(c,l,o){const m0=M.find(m=>m.id===l[0].id),v=c
 let sistemSecimleri=new Map,hvG='';
 const sysUygun=(o,gun)=>{const m=kmv(o.id);return!!m&&!started(m)&&!rz(m.id)&&!gec(m)&&CN[m.id]?.st!=='x'&&kpg(m.t)===gun&&Number.isFinite(o.p)&&o.p>0&&o.p<1},
   sysYz=v=>v<.001?'<%0,1':'%'+(v<.1?(v*100).toLocaleString('tr-TR',{maximumFractionDigits:1}):Math.round(v*100)),
-  sysAd=o=>{const m=kmv(o.id);if(!m)return'<b>'+esc(o.ad)+'</b>';const R=rz(m.id);return'<b>'+esc(T[m.h]?.[0]||'')+' – '+esc(T[m.a]?.[0]||'')+'</b><small>'+esc(o.ad||legT(m,o.k))+' · '+dt(m.t,{day:'numeric',month:'short'})+' '+hr(m)+(R?' · '+R.join('-'):'')+'</small>'};
+  sysAd=o=>{const m=kmv(o.id);if(!m)return'<b>'+esc(o.ad)+'</b>';const R=rz(m.id);return'<b>'+esc(T[m.h]?.[0]||'')+' – '+esc(T[m.a]?.[0]||'')+'</b><small>'+esc(o.ad||legT(m,o.k))+' · '+dt(m.t,{day:'numeric',month:'short'})+' '+hr(m)+(L=>R?' · <b class="nw">'+R.join('-')+'</b>':L?' · <b class="csk'+(L.st==='in'?'':' bt')+'">'+L.s.join('-')+'</b> <b class="csk'+(L.st==='in'?'':' bt')+'">'+esc(L.d)+'</b>':'')(cSk(m))+'</small>'};
 const sysN=s=>s===1?'<i class="ok">Tuttu</i>':s===0?'<i class="no">Tutmadı</i>':s===-1?'<i>Sonuç yok</i>':'';
 // sistemin durumu: 1 tuttu, 0 artık tutamaz, null sürüyor
 const sysS=s=>{const t=s.l.filter(o=>o.s===1).length,b=s.l.filter(o=>o.s==null).length;return t>=s.k?1:t+b<s.k?0:null},

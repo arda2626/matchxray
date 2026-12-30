@@ -182,3 +182,5 @@ html body .ksk button[aria-pressed=true]{background:linear-gradient(180deg,#0a3a
 .grf .bsk{margin:12px 0 0;padding:12px 0 0;border-top:1px solid #ffffff1a}
 /* sistem kartında yaklaşık toplam oran */
 .sto{margin:0 0 12px;padding:12px 14px;border-radius:14px;background:var(--k2)}.sto p{display:grid;grid-template-columns:1fr auto minmax(118px,auto);gap:12px;align-items:baseline;margin:0;padding:8px 0;font-size:14px;color:var(--y1)}.sto p+p{border-top:1px solid #ffffff14}.sto p:first-child{grid-template-columns:1fr auto;padding-top:0}.sto p:last-child{padding-bottom:0}.sto small{font-size:12px;color:var(--y2)}.sto strong{font-size:16px;font-weight:800;text-align:end;font-variant-numeric:tabular-nums}
+/* Karne satırlarında canlı skor ve dakika */
+.csk.bt{color:inherit!important}.csk:not(.bt){color:#ff9d8e!important}.csk{font-weight:700;white-space:nowrap}.sys-legs small b.nw,.sys-legs small b.csk{display:inline;font-size:inherit;white-space:nowrap}
