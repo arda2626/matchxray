@@ -1,19 +1,19 @@
 {
- "at": "2026-12-30T01:22:05.303Z",
- "n": 67,
- "bekleyen": 52,
+ "at": "2026-12-30T01:32:58.591Z",
+ "n": 69,
+ "bekleyen": 51,
  "sonucsuz": 0,
  "ana": {
-  "n": 67,
-  "tuttu": 49,
+  "n": 69,
+  "tuttu": 50,
   "beklenen": 72.6,
-  "gercek": 73.1
+  "gercek": 72.5
  },
  "alternatif": {
-  "n": 60,
-  "tuttu": 32,
-  "beklenen": 56.4,
-  "gercek": 53.3
+  "n": 62,
+  "tuttu": 33,
+  "beklenen": 56.2,
+  "gercek": 53.2
  },
  "dilim": {
   "35-50": {
@@ -23,9 +23,9 @@
    "gercek": 66.7
   },
   "50-60": {
-   "n": 34,
-   "tuttu": 17,
-   "beklenen": 53.3,
+   "n": 36,
+   "tuttu": 18,
+   "beklenen": 53.2,
    "gercek": 50
   },
   "60-70": {
@@ -35,10 +35,10 @@
    "gercek": 63.6
   },
   "70-80": {
-   "n": 55,
-   "tuttu": 38,
-   "beklenen": 73.1,
-   "gercek": 69.1
+   "n": 57,
+   "tuttu": 39,
+   "beklenen": 73,
+   "gercek": 68.4
   },
   "80-90": {
    "n": 2,
@@ -67,16 +67,16 @@
    "gercek": 74.4
   },
   "Takım toplamı": {
-   "n": 45,
+   "n": 46,
    "tuttu": 24,
-   "beklenen": 61.4,
-   "gercek": 53.3
+   "beklenen": 61.2,
+   "gercek": 52.2
   },
   "Handikap": {
-   "n": 31,
-   "tuttu": 22,
-   "beklenen": 69,
-   "gercek": 71
+   "n": 34,
+   "tuttu": 24,
+   "beklenen": 68.7,
+   "gercek": 70.6
   }
  }
 }
