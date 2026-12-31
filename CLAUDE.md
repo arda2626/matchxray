@@ -7,7 +7,7 @@ Kod: `app.js` içinde `canliSecenek` (seçim), `window.CNTAH` (karta giden iki t
 - Adaylar modelden gelir, yüzdesi %35 ile %95 arasında olanlar yarışır. %72'ye en yakın olan ana tahmindir. Alternatif tahmin orta oranlıdır: denk oranı 1,70 ile 2,30 arası, ana tahminle çelişmez; yoksa yazılmaz (kullanıcı kuralı, 29 Aralık 2026). Bu kural kullanıcının tercihidir, eski eşiklere (%72, %85, %90) geri çevrilmez.
 - Futbolda canlı istatistik (şut, isabet, korner ya da xG) yoksa tahmin gösterilmez. Zorlama tahmin yok.
 - Gol yönü tektir (`golY`, `canliYon`; kullanıcı kuralı, 30 Aralık 2026): 3+ gol ihtimali %50 ve üstüyse gol altı, altındaysa 2,5+ gol üstü ve KG var önerilmez. Canlıda yönü tempo belirler (şut, isabet, gol).
-- Çizgiler canlı skora ve kalan süreye göre kayar. Futbolda açık canlı çizgi varsa ve tazeyse toplam gol ve handikap yalnızca o çizgiden yazılır, yüzdeyi yine model hesaplar.
+- Çizgiler canlı skora ve kalan süreye göre kayar. Futbol dışında tablo ve "Canlıda en iyi seçenekler" aynı hesabı (`canliTop`) okur; yarısından az ihtimalli alt ya da üst önerilmez (31 Aralık 2026). Futbolda açık canlı çizgi varsa ve tazeyse toplam gol ve handikap yalnızca o çizgiden yazılır, yüzdeyi yine model hesaplar.
 - Canlı listesi spor başlığı altında lig lig ayrılır, en bilinen ligler üstte (`app.js` `BLN`, `canliH`).
 - Oran ve bahis sitesi adı ekranda gösterilmez.
 - Korner ve kart yalnızca canlı verisi olduğunda eklenir. Yüzde uydurulmaz.

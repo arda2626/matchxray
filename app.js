@@ -285,7 +285,9 @@ const CY={nb:{g:14.3,y1:[.4997,12.04,.491,11.23],c1:[.2513,8.39,.283,8.24],c2:[.
 function ceyrek(m,k){const[a,st,b,sm]=CY[m.lg][k],t=top_(m).t*a,f=Fz(Math.min(.995,Math.max(.005,m.p[0]/100)))*CY[m.lg].g*b,h=1-Fi((.5-f)/sm),d=Fi((-.5-f)/sm),z=Math.floor(t)+.5,u=x=>1-Fi((x-t)/st),n=[T[m.h][0],T[m.a][0]];return[[CYN[k]+' kim kazanır?',[[n[0],h],['Berabere biter',1-h-d],[n[1],d]]],[CYN[k]+' toplam sayı',[-6,-3,0,3,6].flatMap(q=>{const x=z+q;return q<0?[[vir(x)+' üst',u(x)]]:q>0?[[vir(x)+' alt',1-u(x)]]:[[vir(x)+' üst',u(x)],[vir(x)+' alt',1-u(x)]]})]]}
 const yzT=r=>{const s=r.reduce((t,x)=>t+x[1],0);if(r.length<2||r.length>3||Math.abs(s-1)>.004)return null;const q=r.map(x=>Math.round(x[1]*100)),i=q.indexOf(Math.max(...q));q[i]+=100-q.reduce((t,v)=>t+v,0);return q.every(v=>v>0&&v<100)?q:null},BR=mx=>([n,v],i,r)=>`<div class="bar"><span>${n}</span><span><i style="width:${v/mx*100}%"></i></span><b>${(q=>q?'%'+q[i]:pc(v))(r&&yzT(r))}</b></div>`;
 // basketbolda maç sürerken: skora ve kalan süreye göre toplam sayı ve handikap; altında maç öncesi alt/üst, yarı ve çeyrek tahminleri durur
-function canliBas(){/* skor ve dakika hep canlı kayıttan: min/lead canlıda da dolar ama sc basketbolda dolmaz, oradan okunursa atılan sayılar toplama girmez */const L=CN[cur.id],score=L?.st==='in'?L.s:null,minute=L?.min;if(!score||minute==null)return'';const n=LEN(cur),k=Math.max(.004,(n-minute)/n),t=top_(cur),bt=score[0]+score[1]+t.t*k,st=(HS_SS[cur.lg]||18)*Math.sqrt(k),bf=score[0]-score[1]+mu(cur)*k,sf=S2.bas.sig*Math.sqrt(k)*(1+.24*Math.min(1,(1-k)*4)),y=v=>Math.min(.99,Math.max(.01,v)),z=Math.round(bt)-.5,ad=k<.15?[2,4]:[4,8],hz=-Math.round(bf),h=x=>(x>0?'+':x<0?'−':'')+vir(Math.abs(x));
+// canlı toplam: maç sayfasındaki tablo ile "en iyi seçenekler" aynı hesabı okur. Atılan sayı + kalan sürede beklenen (%65 maç öncesi, %35 bu maçın hızı). tm: takımların beklenen sonu, şu anki sayılarının üstüne
+const canliTop=(m,L)=>{const b=Number(top_?.(m)?.t??V.TG?.[m.id]),s=L.s||[0,0],c=s[0]+s[1],e=Math.max(.02,Math.min(.996,L.min/LEN(m)));if(!(b>0)||!c&&e>.05)return null;/* süre ilerlemiş ama sayı yoksa skor gelmemiştir */const k=1-e,kal=.65*b*k+.35*c/e*k,f=mu(m)*k,ts=m.s==='bas'?HS_SS[m.lg]||18:({ame:14,hok:2.8,hen:5.5,rug:13,bey:9,afl:24})[m.s]||Math.max(1,(S2[m.s]?.sig||4)*1.5);return{t:c+kal,sd:ts*Math.sqrt(k),tm:[0,1].map(i=>s[i]+Math.max(0,(kal+(i?-f:f))/2))}};
+function canliBas(){/* skor ve dakika hep canlı kayıttan: min/lead canlıda da dolar ama sc basketbolda dolmaz, oradan okunursa atılan sayılar toplama girmez */const L=CN[cur.id],score=L?.st==='in'?L.s:null,minute=L?.min;if(!score||minute==null)return'';const n=LEN(cur),k=Math.max(.004,(n-minute)/n),ct=canliTop(cur,L);if(!ct)return'';const bt=ct.t,st=ct.sd,bf=score[0]-score[1]+mu(cur)*k+liveSportEdge(cur,L),sf=S2.bas.sig*Math.sqrt(k)*(1+.24*Math.min(1,(1-k)*4)),y=v=>Math.min(.99,Math.max(.01,v)),z=Math.round(bt)-.5,ad=k<.15?[2,4]:[4,8],hz=-Math.round(bf),h=x=>(x>0?'+':x<0?'−':'')+vir(Math.abs(x));
   const A=[['Canlı toplam sayı',/* skorun zaten geçtiği çizgi yazılmaz */[...ad.slice().filter(a=>z-a>score[0]+score[1]).reverse().map(a=>[vir(z-a)+' üst',y(1-Fi((z-a-bt)/st))]),[vir(z)+' üst',y(1-Fi((z-bt)/st))],[vir(z)+' alt',y(Fi((z-bt)/st))],...ad.map(a=>[vir(z+a)+' alt',y(Fi((z+a-bt)/st))])]],['Canlı handikap',[-3,0,3].flatMap(a=>{const x=hz+a+(hz+a>=0?.5:-.5),p=y(1-Fi((-x-bf)/sf));return[[`${T[cur.h][0]} ${h(x)}`,p],[`${T[cur.a][0]} ${h(-x)}`,1-p]]})]];
   return`<p class="soft">Şu an ${L.s.join('-')}, beklenen toplam ${Math.round(bt)} sayı. Her skorda yenilenir. Handikap, takıma eklenen ya da çıkarılan sayıdır.</p>`+A.map(([t,r])=>`<h4>${t}</h4>${r.map(BR(1)).join('')}`).join('')}
 const HS_SS={nb:18,el:17.5,gl:19.5,bl:18.5};
@@ -610,41 +612,16 @@ const RSK=p=>p>=.75?['g4','İdeal']:p>=.58?['g3','Dengeli']:p>=.4?['g2','Riskli'
           }
         }
         // Toplam pazarı yalnızca maç için sezon/model toplamı mevcutsa açılır.
-        const base=top_?.(m),totalMean=Number(base?.t??V.TG?.[m.id]);
-        if(Number.isFinite(totalMean)&&totalMean>0){
-          const current=score[0]+score[1],elapsed=Math.max(.02,Math.min(.98,L.min/LEN(m))),
-            baselineRemain=Math.max(0,totalMean*(1-elapsed)),
-            paceRemain=current/elapsed*(1-elapsed),
-            mean=current+.65*baselineRemain+.35*paceRemain,
-            sd=(({bas:18,ame:14,hok:2.8,hen:5.5,rug:13,bey:9,afl:24})[m.s]||Math.max(1,(S2[m.s]?.sig||4)*1.5))*Math.sqrt(1-elapsed),
-            low=Math.floor(mean-.4*sd)+.5,mid=Math.floor(mean)+.5,high=Math.ceil(mean+.4*sd)-.5;
-          for(const line of new Set([low,mid,high])){
-            const over=1-Fi((line+.5-mean)/sd),q=String(line).replace('.',',');
-            add('Maç toplam '+q+' '+(S2[m.s].u==='gol'?'gol':'sayı')+' üst',over,'toplam');
-            add('Maç toplam '+q+' '+(S2[m.s].u==='gol'?'gol':'sayı')+' alt',1-over,'toplam');
-          }
-          // Takım toplamları: yalnızca maç toplam beklentisi ve takım güç farkı mevcutsa.
-          // Set bazlı sporlarda sayı/gol çizgisi üretilmez.
-          if(!['ten','vol','mma'].includes(m.s)){
-            const strength=mu(m),teamMeans=[
-              Math.max(score[0],mean/2+strength*k/2),
-              Math.max(score[1],mean/2-strength*k/2)
-            ];
-            for(let i=0;i<2;i++){
-              const remain=Math.max(0,teamMeans[i]-score[i]),
-                pace=score[i]/elapsed*(1-elapsed),
-                tm=score[i]+.65*remain+.35*pace,
-                ts=Math.max(.5,sd/Math.SQRT2),
-                lines=new Set([Math.floor(tm-.4*ts)+.5,Math.floor(tm)+.5,Math.ceil(tm+.4*ts)-.5]),
-                team=n(i),unit=S2[m.s].u==='gol'?'gol':'sayı',group=i===0?'takim-toplam-ev':'takim-toplam-dep';
-              for(const line of lines){
-                if(line<score[i]-.5)continue;
-                const q=String(line).replace('.',','),over=1-Fi((line+.5-tm)/ts);
-                add(team+' toplam '+q+' '+unit+' üst',over,group);
-                add(team+' toplam '+q+' '+unit+' alt',1-over,group);
-              }
-            }
-          }
+        // Yarısından az ihtimalli taraf önerilmez: aynı çizginin öbür tarafı daha olasıdır, tabloyla çelişir (kullanıcı uyarısı, 31 Aralık 2026).
+        const ct=canliTop(m,L);
+        if(ct){
+          const bir=S2[m.s].u==='gol'?'gol':'sayı',ciz=(ad,mean,sd,en,grup)=>{
+            for(const line of new Set([Math.floor(mean-.4*sd)+.5,Math.floor(mean)+.5,Math.ceil(mean+.4*sd)-.5])){
+              if(line<en)continue;const over=1-Fi((line-mean)/sd),q=String(line).replace('.',',');
+              if(over>=.5)add(ad+' toplam '+q+' '+bir+' üst',over,grup);else add(ad+' toplam '+q+' '+bir+' alt',1-over,grup)}};
+          ciz('Maç',ct.t,ct.sd,score[0]+score[1],'toplam');
+          // Takım toplamları: set bazlı sporlarda sayı/gol çizgisi üretilmez.
+          if(!['ten','vol','mma'].includes(m.s))for(const i of[0,1])ciz(n(i),ct.tm[i],Math.max(.5,ct.sd/Math.SQRT2),score[i],i?'takim-toplam-dep':'takim-toplam-ev');
         }
       }
     }
