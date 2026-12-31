@@ -234,5 +234,14 @@
 "bas:68":["oi","Norveç BLNO","🇳🇴","NorvecBlno","bas"],
 "bas:89":["oj","Slovenya Basketbol 1. SKL","🇸🇮","Slovenya1Skl","bas"],
 "bas:230":["ok","Finlandiya Kadınlar Basketbol I Divisioona","🇫🇮","FinlandiyaIDivisioonaWom","bas"],
-"bas:403":["ol","Tayvan Basketbol P. LEAGUE+","🇹🇼","TayvanPLeague","bas"]
+"bas:403":["ol","Tayvan Basketbol P. LEAGUE+","🇹🇼","TayvanPLeague","bas"],
+"vol:175":["on","Türkiye Kadınlar Voleybol 1. Lig","🇹🇷","Turkiye1LigiWomen","vol"],
+"vol:121":["pw","Portekiz Kadınlar Voleybol 1. Divisão","🇵🇹","Portekiz1DivisaoWomen","vol"],
+"vol:163":["op","İsviçre Kadınlar NLA","🇨🇭","IsvicreNlaWomen","vol"],
+"vol:32":["oq","Çin CVL","🇨🇳","CinCvl","vol"],
+"hok:32":["or","Polonya Polish Hockey League","🇵🇱","PolonyaPolishHockeyLeagu","hok"],
+"bas:10":["os","Fransa Kadınlar Basketbol French League","🇫🇷","FransaFrenchLeagueWomen","bas"],
+"bas:261":["ot","Portekiz Basketbol Proliga","🇵🇹","PortekizProliga","bas"],
+"bas:229":["ou","Finlandiya Basketbol I Divisioona A","🇫🇮","FinlandiyaIDivisioonaA","bas"],
+"bas:234":["ov","Yunanistan Kadınlar Basketbol A1","🇬🇷","YunanistanA1Women","bas"]
 }

@@ -1,6 +1,6 @@
 {
- "at": "2026-12-30T22:40:54.267Z",
- "veri": "2026-12-30T22:40Z",
+ "at": "2026-12-31T01:40:36.948Z",
+ "veri": "2026-12-31T01:39Z",
  "dunG": "2026-12-30",
  "dun": {
   "n": 10,
@@ -15,11 +15,11 @@
   "roiN": 10
  },
  "hafta": {
-  "n": 140,
+  "n": 142,
   "tuttu": 88,
   "tutmadi": 52,
   "iptal": 0,
-  "bekleyen": 0,
+  "bekleyen": 2,
   "yuzde": 62.9,
   "beklenen": 65.8,
   "oran": 2.26,
@@ -27,11 +27,11 @@
   "roiN": 19
  },
  "ay": {
-  "n": 140,
+  "n": 142,
   "tuttu": 88,
   "tutmadi": 52,
   "iptal": 0,
-  "bekleyen": 0,
+  "bekleyen": 2,
   "yuzde": 62.9,
   "beklenen": 65.8,
   "oran": 2.26,
@@ -52,11 +52,11 @@
    "roiN": 3
   },
   "Basketbol": {
-   "n": 36,
+   "n": 38,
    "tuttu": 22,
    "tutmadi": 14,
    "iptal": 0,
-   "bekleyen": 0,
+   "bekleyen": 2,
    "yuzde": 61.1,
    "beklenen": 65,
    "oran": 2.52,
@@ -66,11 +66,11 @@
  },
  "lig": {
   "NBA": {
-   "n": 35,
+   "n": 37,
    "tuttu": 22,
    "tutmadi": 13,
    "iptal": 0,
-   "bekleyen": 0,
+   "bekleyen": 2,
    "yuzde": 62.9,
    "beklenen": 64.8,
    "oran": 2.52,
@@ -177,6 +177,18 @@
    "roi": null,
    "roiN": 3
   },
+  "%50-59": {
+   "n": 22,
+   "tuttu": 14,
+   "tutmadi": 6,
+   "iptal": 0,
+   "bekleyen": 2,
+   "yuzde": 70,
+   "beklenen": 56.6,
+   "oran": 1.88,
+   "roi": null,
+   "roiN": 1
+  },
   "%80-89": {
    "n": 20,
    "tuttu": 16,
@@ -188,18 +200,6 @@
    "oran": null,
    "roi": null,
    "roiN": 0
-  },
-  "%50-59": {
-   "n": 20,
-   "tuttu": 14,
-   "tutmadi": 6,
-   "iptal": 0,
-   "bekleyen": 0,
-   "yuzde": 70,
-   "beklenen": 56.6,
-   "oran": 1.88,
-   "roi": null,
-   "roiN": 1
   },
   "%30-39": {
    "n": 12,
@@ -227,7 +227,7 @@
    "beklenen": 54.9,
    "gercek": 50
   },
-  "at": "2026-12-30T22:31:30.483Z"
+  "at": "2026-12-30T22:43:14.383Z"
  },
  "dil": {
   "en": 16,
@@ -291,5 +291,5 @@
    "ms": 0
   }
  },
- "mac": 223
+ "mac": 189
 }
