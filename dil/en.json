@@ -1168,5 +1168,7 @@
 "Kaynaktan gelen gerçek oran alınır. Oranı olmayan maç seçilmez.":"The real odds from the source are used. A match without odds is not picked.",
 "Tutarsa puan maçın oranıyla çarpılır. Tutmazsa 1.000 puandan yeniden başlar.":"If it lands, the points are multiplied by the match odds. If not, it restarts from 1,000 points.",
 "Bir adım yaklaşık iki denemenin birinde tutar; 10 adımın hepsinin tutma ihtimali binde bir kadardır. Para yok, yalnızca puan. 18+ Bahis tavsiyesi değildir.":"One step lands about every second try; the chance of all 10 is about one in a thousand. No money, only points. 18+ Not betting advice.",
-"Bir milyon için üst üste yaklaşık 17 adımın tutması gerekir, ihtimali binde birden azdır. Para yok, yalnızca puan. Bunu gerçek parayla denemek neredeyse her zaman hepsini kaybettirir. 18+ Bahis tavsiyesi değildir.":"Reaching a million takes about 17 steps in a row; the chance is below one in a thousand. No money, only points. Trying this with real money almost always loses everything. 18+ Not betting advice."
+"Bir milyon için üst üste yaklaşık 17 adımın tutması gerekir, ihtimali binde birden azdır. Para yok, yalnızca puan. Bunu gerçek parayla denemek neredeyse her zaman hepsini kaybettirir. 18+ Bahis tavsiyesi değildir.":"Reaching a million takes about 17 steps in a row; the chance is below one in a thousand. No money, only points. Trying this with real money almost always loses everything. 18+ Not betting advice.",
+"Bu tahminlerin sonuçları":"Results of these predictions",
+"Ana tahminler":"Main predictions"
 }

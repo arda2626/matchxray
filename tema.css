@@ -184,3 +184,6 @@ html body .ksk button[aria-pressed=true]{background:linear-gradient(180deg,#0a3a
 .sto{margin:0 0 12px;padding:12px 14px;border-radius:14px;background:var(--k2)}.sto p{display:grid;grid-template-columns:1fr auto minmax(118px,auto);gap:12px;align-items:baseline;margin:0;padding:8px 0;font-size:14px;color:var(--y1)}.sto p+p{border-top:1px solid #ffffff14}.sto p:first-child{grid-template-columns:1fr auto;padding-top:0}.sto p:last-child{padding-bottom:0}.sto small{font-size:12px;color:var(--y2)}.sto strong{font-size:16px;font-weight:800;text-align:end;font-variant-numeric:tabular-nums}
 /* Karne satırlarında canlı skor ve dakika */
 .csk.bt{color:inherit!important}.csk:not(.bt){color:#ff9d8e!important}.csk{font-weight:700;white-space:nowrap}.sys-legs small b.nw,.sys-legs small b.csk{display:inline;font-size:inherit;white-space:nowrap}
+/* ana sayfadaki performans kutuları Karne'de maç listesini açar */
+.koz{cursor:pointer}.koz:has(+.kzl){margin-bottom:0}.kln.kzl{margin:8px 0 16px}.kab{margin:14px 0 10px;font-size:19px}.kas{display:flex;justify-content:space-between;gap:12px;margin:16px 2px 8px;font-size:15px;color:var(--y2)}.kas b{color:var(--y1,#fff);font-variant-numeric:tabular-nums}
+.kan{display:flex;justify-content:space-between;margin-bottom:0}.kan+.kgn{margin-top:4px}
