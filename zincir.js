@@ -1,6 +1,6 @@
 // 1000 → 1M ve "2 oran, 10 gün" bölümü (alt menü). İki seriyi yapay zekâ yönetir; veri zincir.json ve onkat.json'dan gelir (aiseri.mjs). Yalnızca puan, para yok
 // maç sonucuna göre seçim tuttu mu; bilmediği türde null döner, sonuç dosyadan beklenir (kodlar: araclar/market.mjs, eşitliği aiseri.test.mjs sınar)
-const notG=n=>n&&(!window.DIL||DIL.k==='tr'||DIL.t(n)!==n);/* çevirisi olmayan günlük not başka dilde gösterilmez */
+const notG=n=>n&&(!window.DIL||DIL.tam(n));/* çevirisi olmayan günlük not başka dilde gösterilmez */
 const ZSN=(a,[h,w])=>{const k=a.k,t=h+w;let m;if(/^[012]$/.test(k))return+k===(h>w?0:h<w?2:1);if(k==='d0')return h>=w;if(k==='d2')return w>=h;if(k==='d1')return h!==w;if(k==='ust')return t>2;if(k==='a2')return t<3;if(k==='a3')return t<4;if(k==='kg')return h>0&&w>0;if(k==='kgy')return!(h&&w);if(m=k.match(/^([HA])([+-]\d+\.5)$/))return(m[1]==='H'?h-w:w-h)+ +m[2]>0;if(m=k.match(/^(g|e|d|)([UA])(\d+\.5)$/)){const v=m[1]==='e'?h:m[1]==='d'?w:t;return m[2]==='U'?v>+m[3]:v<+m[3]}return null};
 (()=>{const X=window.MX;if(!X)return;const e=X.esc,n0=v=>Math.round(v).toLocaleString('tr-TR'),yz=p=>'%'+Math.min(99,Math.round(p*100));let D=null,yk=null,E=false;
 const yaz=a=>a.ad||(m=>m?X.legT({h:0,a:0,...m},a.k):a.k)(X.MZ.find(m=>m.id===a.id)),orn=v=>(+v).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});

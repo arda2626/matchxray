@@ -78,9 +78,19 @@ def tur():
                         g.evaluate('d=>DIL.sec(d,0)',d);g.wait_for_timeout(1500)
                         for v in('kup','zin','karne','ist'):
                             g.evaluate('v=>document.querySelector(`#nav [data-v=${v}]`)?.click()',v);g.wait_for_timeout(1200);bak(f'{d} {v}')
-                            k=[x.strip()[:80] for x in g.evaluate('document.body.innerText').split('\n') if re.search(r'\b(tahminler|tuttu|tutmadı|beklenen|kazanır|yenilmez|üstü|altı|başladı|deplasmanda|maçında|göster)\b',x,re.I)]
+                            k=[x.strip()[:80] for x in g.evaluate('document.body.innerText').split('\n') if re.search(r'\b(saniye|tutarsa|tutmazsa|önde|berabere|yarıyı|sayısı|maçın|henüz|korner|tahminler|tuttu|tutmadı|beklenen|kazanır|yenilmez|üstü|altı|başladı|deplasmanda|maçında|göster)\b',x,re.I)]
                             if k:H.append(f'{d} {v}: Türkçe kaldı: {k[0]}')
                     g.evaluate("DIL.sec('tr',0)")
+                    # öğrenme alanı: ayrı sayfa, aynı çeviri
+                    g.goto(U+'ai/');g.wait_for_timeout(3000)
+                    for d in('tr','en','ar'):
+                        g.evaluate('d=>DIL.sec(d,0)',d);g.wait_for_timeout(1200)
+                        for v in('bug','kom','kar','gec'):
+                            g.evaluate('v=>document.querySelector(`[data-b=${v}]`).click()',v);g.wait_for_timeout(600);t=g.evaluate('document.body.innerText')
+                            if g.evaluate('document.documentElement.scrollWidth')>391:H.append(f'ai {d} {v}: yana taşma')
+                            k=[] if d=='tr' else [x.strip()[:80] for x in t.split('\n') if re.search(r'\b(tuttu|tutmadı|kazanır|kaybetmez|üstü|altı|yarı|sonuç|oran|seçenekler)\b',x,re.I)]
+                            if k:H.append(f'ai {d} {v}: Türkçe kaldı: {k[0]}')
+                    g.goto(U);g.wait_for_timeout(4000)
             except Exception as x:H.append(f'{ad}: {str(x)[:200]}')
             b.close()
     return H
