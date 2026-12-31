@@ -1,7 +1,4 @@
 {
-"la-clippers-philadelphia-76ers-2026-12-28":[[25,0,75],1798423200000,3],
-"los-angeles-lakers-memphis-grizzlies-2026-12-28":[[54,0,46],1798423200000,3],
-"warriors-vipers-2026-12-28":[[53,0,47],1798423200000,3],
 "western-sydney-canberra-united-2026-12-28":[[23,25,52],1798437600000,3],
 "sydney-fc-macarthur-fc-2026-12-28":[[54,24,22],1798444800000,3],
 "afc-fylde-gateshead-2026-12-28":[[71,18,11],1798470000000,3],
@@ -175,8 +172,8 @@
 "indiana-pacers-orlando-magic-2026-12-31":[[58,0,42],1798747200000,4],
 "vegas-golden-knights-st-louis-blues-2026-12-31":[[60,0,40],1798747200000,4],
 "rip-city-remix-skyforce-2026-12-31":[[46,0,54],1798747200000,4],
-"minnesota-timberwolves-denver-nuggets-2027-01-01":[[50,0,50],1798750800000,4],
-"sacramento-kings-brooklyn-nets-2027-01-01":[[33,0,67],1798758000000,4],
+"minnesota-timberwolves-denver-nuggets-2027-01-01":[[47,0,53],1798750800000,4],
+"sacramento-kings-brooklyn-nets-2027-01-01":[[38,0,62],1798758000000,4],
 "utah-mammoth-colorado-avalanche-2027-01-01":[[46,0,54],1798758000000,4],
 "new-orleans-pelicans-los-angeles-lakers-2027-01-01":[[16,0,84],1798765200000,4],
 "oklahoma-city-thunder-miami-heat-2027-01-01":[[57,0,43],1798765200000,4],
@@ -240,5 +237,8 @@
 "detroit-pistons-orlando-magic-2027-01-02":[[61,0,39],1798849800000,4],
 "toronto-raptors-la-clippers-2027-01-02":[[66,0,34],1798849800000,4],
 "milwaukee-bucks-philadelphia-76ers-2027-01-02":[[33,0,67],1798851600000,4],
-"houston-rockets-dallas-mavericks-2027-01-02":[[63,0,37],1798853400000,4]
+"houston-rockets-dallas-mavericks-2027-01-02":[[63,0,37],1798853400000,4],
+"utah-jazz-boston-celtics-2027-01-02":[[22,0,78],1798857000000,4],
+"osaka-marvelous-victorina-himeji-2027-01-02":[[47,0,53],1798859100000,4],
+"wellington-phoenix-newcastle-jets-2027-01-02":[[52,22,26],1798862400000,4]
 }
