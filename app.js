@@ -9,6 +9,8 @@ const V=window.VERI,TN=window.TENIS;if(TN){Object.assign(V.T,TN.T);Object.assign
 {const E=window.ASM;if(E){Object.assign(V.T,E.T);Object.assign(V.KIT,E.KIT);Object.assign(V.LG,E.LG);for(const k in E.SP){V.SP[k]??=[E.SP[k][0],[]];V.SP[k][1]=[...V.SP[k][1],...E.SP[k][1]]}V.KUP=[...V.KUP||[],...Object.values(E.SP).flatMap(x=>x[1])];(V.AZ??=[]).push(...E.M);for(const k in E.R)V.R[k]??=E.R[k]}}
 {const o={};for(const k of['fut','bas','vol','ten','esp','ame','hok','hen','fsl','kri','mma','bey','rug','dar','snk','mtn','bad','flo','bnd','plv','sut','afl'])if(V.SP[k]?.[1].length)o[k]=V.SP[k];V.SP=o}
 window.KADIN?.takim(V);
+// maç nöbetçisi (nobet.mjs): günü ya da saati değişen, sonucu geç gelen ve ertelenen maçlar
+{const N=window.NOB;if(N){const L=[...V.M,...V.AZ||[]];for(const m of L){if(N.s?.[m[0]]&&!V.R[m[0]])m[4]=N.s[m[0]];if(N.r?.[m[0]])V.R[m[0]]??=N.r[m[0]]}for(const id in N.e||{}){const i=V.M.findIndex(m=>m[0]===id);if(i>=0&&!V.R[id]){(V.IP??={})[id]=V.M[i];V.M.splice(i,1)}}}}
 const T=V.T,LG=V.LG,KT={cl:V.CLS,ue:V.UES||{}},KUP=V.KUP||[],NT=V.NT,RS=V.R,SP=V.SP,SL=Object.fromEntries(Object.entries(SP).flatMap(([k,v])=>v[1].map(l=>[l,k])));
 const mk=([id,lg,h,a,t,p,l,est,x])=>({id,x,lg,h,a,t:new Date(t),p,l:l||null,est:est||(l&&!NT[lg]?1:0),s:SL[lg],w2:SL[lg]!=='fut',w3:SL[lg]==='hen'||SL[lg]==='rug'}),NS_=new Set(['ten','vol','mma','hen','rug','bey','afl','esp','kri','fsl','mtn','dar','snk','bad','flo','bnd','plv','sut']),M=V.M.map(mk),FIRST=M[0];
 // verisi az olan maçlar (V.AZ): listede ve canlı skorda görünür; tahmin ve karne almaz

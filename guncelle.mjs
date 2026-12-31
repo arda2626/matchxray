@@ -10,7 +10,7 @@ import {readFileSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {oku,dist,Fi} from './hesap.mjs';
 import {EK,KUPEK,VOL,DK,SPO} from './ligler.mjs';
-const V=oku();V.M.push(...V.AZ||[]);const AZ0=new Set((V.AZ||[]).map(m=>m[0]));V.AZ=[];const Y=JSON.parse(readFileSync(process.argv[2],'utf8')),hata=[],int=v=>Number.isInteger(v)&&v>=0,by=()=>Object.fromEntries(V.M.map(m=>[m[0],m]));
+const V=oku('veri.js',1);V.M.push(...V.AZ||[]);const AZ0=new Set((V.AZ||[]).map(m=>m[0]));V.AZ=[];const Y=JSON.parse(readFileSync(process.argv[2],'utf8')),hata=[],int=v=>Number.isInteger(v)&&v>=0,by=()=>Object.fromEntries(V.M.map(m=>[m[0],m]));
 // ek ligler sayfanın listelerine işlenir; YB: canlı skor yolu ve X etiketi
 const dv=new Set([...V.M.map(m=>m[1]),...(Y.mac||[]).map(m=>m.lg)]);for(const k of DK)if(!dv.has(k)){delete V.LG[k];delete V.NT[k];V.SP.fut[1]=V.SP.fut[1].filter(x=>x!==k);V.KUP=V.KUP.filter(x=>x!==k)}
 for(const k in EK){if(DK.has(k)&&!dv.has(k))continue;V.LG[k]=EK[k][1];const s=EK[k][4]==='bas'?'bas':'fut';if(!V.SP[s][1].includes(k))V.SP[s][1].push(k);if(EK[k][4]==='kupa'&&!V.KUP.includes(k))V.KUP.push(k)}
@@ -26,6 +26,8 @@ for(const[k,v]of Object.entries(Y.renk||{}))if(V.T[k]&&/^[0-9a-f]{3,6} [0-9a-f]{
 // yeni sonuç takımların karnesine de işlenir; aşağıdaki puan, cl ve gol kayıtları verildiyse onların yerine geçer
 V.UES??={};V.KUP??=[];const GRUP={cl:V.CLS,ue:V.UES};
 const isle=(m,[x,y])=>{if(V.KUP.includes(m[1]))return;const f=spor[m[1]]==='fut',gr=GRUP[m[1]];[[m[2],x,y],[m[3],y,x]].forEach(([k,a,b])=>{const t=gr?gr[k]:V.T[k],o=gr?1:2;if(!t)return;t[o+(a>b?1:a===b?2:3)]++;if(f)t[o]+=a>b?3:a===b?1:0;if(!gr&&V.G[k])V.G[k]=[V.G[k][0]+1,V.G[k][1]+a,V.G[k][2]+b]})};
+// nöbetçinin bulduğu saat ve sonuçlar kalıcı veriye işlenir (nobet.mjs)
+let NB={};try{NB=JSON.parse(readFileSync('nobet.json','utf8'))}catch(e){}Y.saat={...NB.s,...Y.saat};Y.sonuc={...Object.fromEntries(Object.entries(NB.r||{}).filter(([k])=>by()[k])),...Y.sonuc};
 // maç bizdeki saatten farklı saatte oynandıysa önce saati düzeltilir; yoksa sonucu atlanır, maç da kaynaktan çıktığı için silinirdi
 for(const[k,t]of Object.entries(Y.saat||{})){const m=by()[k];if(m&&!V.R[k])m[4]=t}
 // saati değişen maçın sonucu bizdeki saatten önce gelebilir: o sonuç atlanır, bütün güncelleme durmaz
@@ -46,7 +48,7 @@ function tahmin(m){const s=spor[m.lg];
   const[k,ev]={nb:[8,1.3],el:[5,1.6],gl:[8,1.2],bl:[5,1.2],nf:[4,1.2],nh:[18,1.17]}[m.lg]||[6,1.2],w=t=>{const[, , ,g,b,l]=V.T[t],y=m.lg==='nh'?l+b:l;return(g+k)/(g+y+2*k)},o=w(m.h)/(1-w(m.h))*(1-w(m.a))/w(m.a)*ev,v=+(100*o/(1+o)).toFixed(1);return[[v,0,+(100-v).toFixed(1)],0]}
 // ek liglerde kaynaktan çıkan (ertelenen ya da takımı değişen) gelecek maçlar silinir
 const onceM=new Map(V.M.map(m=>[m[0],m]));
-{const tam=new Set(Y.tam||[]);V.M=V.M.filter(m=>!tam.has(m[1])||V.R[m[0]]||+new Date(m[4])<Date.now()+36e5||(Y.mac||[]).some(x=>x.lg===m[1]&&x.h===m[2]&&x.a===m[3]&&Math.abs(new Date(x.t)-new Date(m[4]))<3*864e5))}
+{const tam=new Set(Y.tam||[]);V.M=V.M.filter(m=>!tam.has(m[1])||V.R[m[0]]||NB.s?.[m[0]]||+new Date(m[4])<Date.now()+36e5||(Y.mac||[]).some(x=>x.lg===m[1]&&x.h===m[2]&&x.a===m[3]&&Math.abs(new Date(x.t)-new Date(m[4]))<3*864e5))}
 if(Y.iptal?.length){const s=new Set(Y.iptal);V.M=V.M.filter(m=>!s.has(m[0]))}
 // yayınlanmış bir tahminin maçı ertelenir ya da iptal edilirse kaydı kaybolmaz: V.IP'ye geçer, karnede "Oynanmadı" yazar, tuttu ya da tutmadı sayılmaz
 {const oku_=f=>{try{return JSON.parse(readFileSync(f,'utf8'))}catch(e){return null}},yay=new Set([...Object.values(oku_('kupon.json')?.G||{}).flat(),...(oku_('gonderilen.json')||[])].flatMap(x=>(x.l||[]).map(o=>o.id))),simdi=new Set(V.M.map(m=>m[0]));V.IP??={};for(const[id,m]of onceM)if(!simdi.has(id)&&yay.has(id)&&!V.R[id])V.IP[id]=m;for(const id in V.IP)if(simdi.has(id)||V.R[id]||!yay.has(id)&&Date.now()-new Date(V.IP[id][4])>60*864e5)delete V.IP[id]}
@@ -60,6 +62,8 @@ for(const m of Y.mac||[]){const t=+new Date(m.t),iki=spor[m.lg]!=='fut';
   // başlamış maçın ihtimali değiştirilmez
   if(e){if(+new Date(e[4])>Date.now()&&!V.R[e[0]]){V.M[V.M.indexOf(e)]=[e[0],...z];gun++}continue}
   let id=(m.lg==='en'?'':m.lg+'-')+m.h.replace(/^[a-z]{2}/,'')+m.a.replace(/^[a-z]{2}/,'');if(by()[id])id+='-'+m.t.slice(5,10).replace('-','');V.M.push([id,...z]);ek++}
+// kaynağın eski saati nöbetçinin düzelttiği saatin üzerine yazılmaz
+for(const m of V.M)if(NB.s?.[m[0]]&&!V.R[m[0]])m[4]=NB.s[m[0]];
 // maça özel yayıncı (voleybol)
 V.TV??={};for(const m of Y.mac||[])if(m.tv){const x=V.M.find(x=>x[1]===m.lg&&x[2]===m.h&&x[3]===m.a&&Math.abs(new Date(x[4])-new Date(m.t))<3*864e5);if(x)V.TV[x[0]]=m.tv}
 // canlı skor numarası (dunya.mjs)

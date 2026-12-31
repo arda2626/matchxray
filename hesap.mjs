@@ -1,6 +1,8 @@
 // Sayfadaki ihtimal hesabının aynısı; kanal paylaşımı ve günlük güncelleme kullanır
 import {readFileSync} from 'node:fs';
-export const oku=(f='veri.js')=>JSON.parse(readFileSync(f,'utf8').replace(/^window\.VERI=/,'').replace(/;\s*$/,''));
+// nöbetçinin düzelttiği saat ve sonuçlar (nobet.mjs) her okuyucuda geçerlidir; ham=1 yalnız guncelle.mjs ve nobet.mjs için
+export const nobetUygula=(V,N)=>{if(!N)return V;for(const m of[...V.M,...(V.AZ||[])])if(N.s?.[m[0]]&&!V.R[m[0]])m[4]=N.s[m[0]];for(const m of[...V.M,...(V.AZ||[])])if(N.r?.[m[0]])V.R[m[0]]??=N.r[m[0]];for(const id in N.e||{}){const i=V.M.findIndex(m=>m[0]===id);if(i>=0&&!V.R[id]){(V.IP??={})[id]=V.M[i];V.M.splice(i,1)}}return V};
+export const oku=(f='veri.js',ham=0)=>{const V=JSON.parse(readFileSync(f,'utf8').replace(/^window\.VERI=/,'').replace(/;\s*$/,''));if(ham||f!=='veri.js')return V;let N=null;try{N=JSON.parse(readFileSync('nobet.json','utf8'))}catch{}return nobetUygula(V,N)};
 const poi=(l,n=10)=>{const r=[Math.exp(-l)];for(let k=1;k<=n;k++)r.push(r[k-1]*l/k);return r};
 export function dist(lh,la){const x=poi(lh),y=poi(la),p=[0,0,0];let over=0,both=0,sum=0;
   x.forEach((q,i)=>y.forEach((w,j)=>{const v=q*w;sum+=v;p[i>j?0:i===j?1:2]+=v;if(i+j>2)over+=v;if(i&&j)both+=v}));
