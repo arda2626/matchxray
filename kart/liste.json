@@ -1,5 +1,4 @@
 {
-"western-sydney-canberra-united-2026-12-28":[[23,25,52],1798437600000,3],
 "sydney-fc-macarthur-fc-2026-12-28":[[54,24,22],1798444800000,3],
 "afc-fylde-gateshead-2026-12-28":[[71,18,11],1798470000000,3],
 "afc-hornchurch-boreham-wood-2026-12-28":[[16,20,64],1798470000000,3],
@@ -179,7 +178,7 @@
 "oklahoma-city-thunder-miami-heat-2027-01-01":[[57,0,43],1798765200000,4],
 "calgary-flames-winnipeg-jets-2027-01-01":[[44,0,56],1798765200000,4],
 "cincinnati-bengals-baltimore-ravens-2027-01-01":[[82,0,18],1798766100000,4],
-"phoenix-suns-new-york-knicks-2027-01-01":[[53,0,47],1798768800000,4],
+"phoenix-suns-new-york-knicks-2027-01-01":[[46,0,54],1798768800000,4],
 "dallas-stars-new-york-rangers-2027-01-01":[[60,0,40],1798768800000,4],
 "san-diego-clippers-austin-spurs-2027-01-01":[[37,0,63],1798768800000,4],
 "auckland-fc-adelaide-united-fc-2027-01-01":[[47,24,29],1798776000000,4],
@@ -240,5 +239,15 @@
 "houston-rockets-dallas-mavericks-2027-01-02":[[63,0,37],1798853400000,4],
 "utah-jazz-boston-celtics-2027-01-02":[[22,0,78],1798857000000,4],
 "osaka-marvelous-victorina-himeji-2027-01-02":[[47,0,53],1798859100000,4],
-"wellington-phoenix-newcastle-jets-2027-01-02":[[52,22,26],1798862400000,4]
+"wellington-phoenix-newcastle-jets-2027-01-02":[[52,22,26],1798862400000,4],
+"leon-tapatio-2026-12-31":[[83,11,6],1798729200000,4],
+"denso-airybees-gunma-green-wings-2027-01-02":[[30,0,70],1798866300000,4],
+"sydney-fc-brisbane-roar-2027-01-02":[[45,24,31],1798869000000,4],
+"canberra-united-melbourne-victory-2027-01-02":[[36,29,35],1798869600000,4],
+"toray-arrows-shizuoka-suntory-sunbirds-osaka-2027-01-02":[[58,0,42],1798869900000,4],
+"nippon-steel-sakai-voreas-hokkaido-2027-01-02":[[44,0,56],1798869900000,4],
+"fragolad-kagoshima-tokyo-great-bears-2027-01-02":[[33,0,67],1798869900000,4],
+"illawarra-hawks-cairns-taipans-2027-01-02":[[58,0,42],1798871400000,4],
+"western-sydney-adelaide-united-2027-01-02":[[32,26,42],1798873200000,4],
+"aleeza-aichi-kurobe-aqua-fairies-2027-01-02":[[78,0,22],1798873500000,4]
 }
