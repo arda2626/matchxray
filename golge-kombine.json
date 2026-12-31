@@ -6,7 +6,7 @@
   "enErken": "2027-01-28",
   "onay": "yönetici onayı yok"
  },
- "at": 1798670553916,
+ "at": 1798686334774,
  "G": {
   "2026-12-30 K2": {
    "tur": "K2",
@@ -514,7 +514,10 @@
      "o2": 1.513
     }
    ],
-   "d": "bekliyor"
+   "d": "geçersiz",
+   "gn": "maç onaysız başladı",
+   "gz": 1798686334774,
+   "gec": 0
   },
   "2026-12-31 K3": {
    "tur": "K3",
@@ -593,7 +596,10 @@
      "o2": 1.556
     }
    ],
-   "d": "bekliyor"
+   "d": "geçersiz",
+   "gn": "maç onaysız başladı",
+   "gz": 1798686334774,
+   "gec": 0
   },
   "2026-12-31 S2/3": {
    "tur": "S2/3",
@@ -672,7 +678,10 @@
      "o2": 1.556
     }
    ],
-   "d": "bekliyor"
+   "d": "geçersiz",
+   "gn": "maç onaysız başladı",
+   "gz": 1798686334774,
+   "gec": 0
   },
   "2026-12-31 S3/4": {
    "tur": "S3/4",
@@ -899,7 +908,7 @@
  "say": {
   "yeni": 0,
   "biten": 0,
-  "gecersiz": 2
+  "gecersiz": 3
  },
- "aday": 8
+ "aday": 9
 }
