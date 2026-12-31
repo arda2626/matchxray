@@ -33,7 +33,7 @@ const bir=async m=>{const s=await al(B+m.yol+'/summary?event='+m.e);if(!s)return
 for(const[id,y]of SAL)M[id]={y:y.toLocaleLowerCase('tr').replace(/(^|[\s.-])(\p{L})/gu,(_,a,b)=>a+b.toLocaleUpperCase('tr')).replace(/^Tvf /,'TVF '),k:1};
 // canlı skor için kaynak numarası; başlamış maçın bilgisi iki gün durur
 for(const[id,m]of Object.entries(eski.M||{}))if(!M[id]&&V.M.some(x=>x[0]===id&&now-new Date(x[4])<2*GUN))M[id]=m;
-for(const[id,e]of Object.entries(Y.kod||{}))if(V.M.some(x=>x[0]===id&&Math.abs(now-new Date(x[4]))<2*GUN))(M[id]??={}).e=+e;
+for(const[id,e]of Object.entries(Y.kod||{}))if(V.M.some(x=>x[0]===id&&Math.abs(now-new Date(x[4]))<2*GUN)){(M[id]??={}).e=+e;if(Y.sz?.[id])M[id].b=1;else if(Y.sz)delete M[id].b}
 Object.assign(F,Y.elform||{});
 for(const k in EN)S[k]=EN[k].slice(0,8);
 // HAVA: yalnızca açık havada oynanan sporlar

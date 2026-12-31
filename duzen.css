@@ -388,3 +388,4 @@ body[data-v]:not([data-v=tara]) #dgr{display:none}#ttl:not(.lo){font-weight:800}
 .skb{margin-top:12px}.skn{margin:0 0 12px!important}.skw{margin-top:0!important}.skw{margin:-4px 0 12px;padding:11px 14px;border-radius:14px;background:#ffb4541a;color:#ffcf8f;font-size:14px;line-height:1.45}.ska{margin:8px 0 14px}.ska p{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;padding:11px 2px;border-bottom:1px solid var(--cz)}.ska small{display:block;color:var(--soft);font-size:13px}.ska i{margin:0}
 .skg{margin:18px 0 8px;padding:16px;border-radius:var(--kose);background:var(--yuz);box-shadow:var(--ken)}.skg p{margin:0 0 14px;font-size:14px;line-height:1.55;color:#c4ccd9}
 @media(min-width:900px){.skl{grid-template-columns:1fr 1fr}}
+.sko .gip{position:relative;display:inline-block;font-style:normal;opacity:.75}.sko .gip:after{content:"";position:absolute;left:-2px;right:-2px;top:50%;height:2px;background:#ff4d4d;transform:rotate(-45deg)}

@@ -1342,5 +1342,9 @@
 "Biten {0}":"Finished {0}",
 "devam ediyor":"ongoing",
 "Şu an devam eden yok.":"Nothing in progress right now.",
-"Burada henüz sonuç yok.":"No results here yet."
+"Burada henüz sonuç yok.":"No results here yet.",
+"Gol iptal":"Goal disallowed",
+"gol iptal":"goal disallowed",
+"Canlı skor yok":"No live score",
+"Saat kesin değil":"Time not confirmed"
 }

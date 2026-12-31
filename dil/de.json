@@ -1342,5 +1342,9 @@
 "Biten {0}":"Beendet {0}",
 "devam ediyor":"laufend",
 "Şu an devam eden yok.":"Zurzeit läuft nichts.",
-"Burada henüz sonuç yok.":"Hier gibt es noch keine Ergebnisse."
+"Burada henüz sonuç yok.":"Hier gibt es noch keine Ergebnisse.",
+"Gol iptal":"Tor aberkannt",
+"gol iptal":"Tor aberkannt",
+"Canlı skor yok":"Kein Liveergebnis",
+"Saat kesin değil":"Uhrzeit nicht bestätigt"
 }

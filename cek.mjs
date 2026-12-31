@@ -82,7 +82,7 @@ for(const[lg,yol]of Object.entries(LIG).sort((a,b)=>kupMu(a[0])-kupMu(b[0])))try
     const H=c.competitors?.find(x=>x.homeAway==='home'),A=c.competitors?.find(x=>x.homeAway==='away');if(!H?.team||!A?.team||/\bTBD\b/i.test(H.team.displayName+' '+A.team.displayName))continue;
     const h=bul(H.team),a=bul(A.team),t=+new Date(c.date||e.date);if(!h||!a||!t)continue;
     const v=V.M.find(m=>m[1]===lg&&m[2]===h&&m[3]===a&&(d=>d<3*GUN&&!(d>20*36e5&&(q.completed||+new Date(m[4])<now)))(Math.abs(new Date(m[4])-t))); // aynı iki takım 2 gün arayla yeniden oynayabilir
-    if(v)Y.kod[v[0]]=e.id;
+    if(v){Y.kod[v[0]]=e.id;/* saati açıklanmamış maç */(Y.sz??={})[v[0]]=c.timeValid===false?1:0}
     if(q.completed){if(!v||V.R[v[0]]||now<+new Date(v[4])+90*6e4)continue;const s=[H.score,A.score].map(Number);
       // futbolda yalnızca normal sürede biten maç; uzatmalı eleme maçının 90 dakika skoru burada yoktur
       if(!s.every(Number.isInteger)||/POSTPONED|CANCEL|ABANDON|FORFEIT/.test(q.name)||(!ABD.includes(lg)&&q.name!=='STATUS_FULL_TIME')){uyar(`${lg}: sonuç yazılmadı ${v[0]} (${q.name})`);continue}
