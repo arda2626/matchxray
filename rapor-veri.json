@@ -1,6 +1,6 @@
 {
- "at": "2026-12-31T17:53:35.150Z",
- "veri": "2026-12-31T17:52Z",
+ "at": "2026-12-31T20:51:46.306Z",
+ "veri": "2026-12-31T20:51Z",
  "dunG": "2026-12-30",
  "dun": {
   "n": 10,
@@ -15,23 +15,23 @@
   "roiN": 10
  },
  "hafta": {
-  "n": 119,
-  "tuttu": 70,
-  "tutmadi": 49,
+  "n": 116,
+  "tuttu": 67,
+  "tutmadi": 47,
   "iptal": 0,
-  "bekleyen": 0,
+  "bekleyen": 2,
   "yuzde": 58.8,
-  "beklenen": 65.8,
+  "beklenen": 66,
   "oran": 2.23,
   "roi": null,
   "roiN": 21
  },
  "ay": {
-  "n": 142,
+  "n": 144,
   "tuttu": 88,
   "tutmadi": 54,
   "iptal": 0,
-  "bekleyen": 0,
+  "bekleyen": 2,
   "yuzde": 62,
   "beklenen": 65.7,
   "oran": 2.23,
@@ -52,11 +52,11 @@
    "roiN": 3
   },
   "Basketbol": {
-   "n": 38,
+   "n": 40,
    "tuttu": 22,
    "tutmadi": 16,
    "iptal": 0,
-   "bekleyen": 0,
+   "bekleyen": 2,
    "yuzde": 57.9,
    "beklenen": 64.6,
    "oran": 2.43,
@@ -66,11 +66,11 @@
  },
  "lig": {
   "NBA": {
-   "n": 37,
+   "n": 39,
    "tuttu": 22,
    "tutmadi": 15,
    "iptal": 0,
-   "bekleyen": 0,
+   "bekleyen": 2,
    "yuzde": 59.5,
    "beklenen": 64.5,
    "oran": 2.43,
@@ -140,11 +140,11 @@
    "roiN": 1
   },
   "Toplam sayı": {
-   "n": 10,
+   "n": 12,
    "tuttu": 6,
    "tutmadi": 4,
    "iptal": 0,
-   "bekleyen": 0,
+   "bekleyen": 2,
    "yuzde": 60,
    "beklenen": 67.4,
    "oran": 1.91,
@@ -190,11 +190,11 @@
    "roiN": 3
   },
   "%50-59": {
-   "n": 22,
+   "n": 24,
    "tuttu": 14,
    "tutmadi": 8,
    "iptal": 0,
-   "bekleyen": 0,
+   "bekleyen": 2,
    "yuzde": 63.6,
    "beklenen": 56.7,
    "oran": 1.9,
@@ -239,7 +239,7 @@
    "beklenen": 54.6,
    "gercek": 51.6
   },
-  "at": "2026-12-31T14:56:40.691Z"
+  "at": "2026-12-31T18:43:26.879Z"
  },
  "dil": {
   "en": 16,
@@ -303,5 +303,5 @@
    "ms": 0
   }
  },
- "mac": 238
+ "mac": 193
 }
