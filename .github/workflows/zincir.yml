@@ -1,56 +1,14 @@
 name: Zincir adımı
-# 1000 → 1M ve 2 oran, 10 gün: yapay zekânın kilitlediği adımı yazar, maç bitince sonucu işler (aiseri.mjs). Kendisi seçim yapmaz, veri hakkı harcamaz
-on:
-  schedule:
-    - cron: '4,19,34,49 * * * *'
-  # GitHub zamanlı işlerin çoğunu atlıyor; bu yüzden veri işi her bittiğinde de çalışır
-  workflow_run:
-    workflows: [Günlük maç verisi, Deneysel AI]
-    types: [completed]
-  workflow_dispatch:
-permissions:
-  contents: write
-  actions: write
-concurrency: zincir
+on: workflow_dispatch
+permissions: {contents: read}
 jobs:
-  adim:
+  p:
     runs-on: ubuntu-latest
-    timeout-minutes: 330
+    timeout-minutes: 8
     steps:
-      # NÖBET: günlük veri işi GitHub'da sık atlanıyor. Son veri 3 saatten eskiyse ve çalışan iş yoksa buradan başlatılır; sabah ve gece kanal paylaşımı atlandıysa o da
-      - name: Veri nöbeti
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          R="repos/$GITHUB_REPOSITORY"; yas() { T=$(gh api "$R/commits?path=$1&per_page=1" --jq '.[0].commit.committer.date'); echo $(( ($(date +%s) - $(date -d "$T" +%s)) / 60 )); }
-          C=$(gh api "$R/actions/workflows/veri.yml/runs?per_page=5" --jq '[.workflow_runs[]|select(.status!="completed")]|length')
-          B=$(gh api "$R/actions/workflows/veri.yml/runs?per_page=2&event=workflow_dispatch" --jq '[.workflow_runs[]|select((now-(.created_at|fromdate))<2400)]|length')
-          V=$(yas veri.js); echo "veri $V dakika önce, çalışan $C, yeni başlatılan $B"
-          if [ "$V" -ge 180 ] && [ "$C" = 0 ] && [ "$B" = 0 ]; then gh api -X POST "$R/actions/workflows/veri.yml/dispatches" -f ref=main; echo "veri başlatıldı"; fi
-          S=$(TZ=Europe/Istanbul date +%H%M | sed 's/^0*//'); S=${S:-0}
-          if { [ "$S" -ge 1030 ] && [ "$S" -le 1500 ]; } || { [ "$S" -ge 2230 ] && [ "$S" -le 2350 ]; }; then
-            G=$(gh api "$R/contents/gonderilen.json" -H 'Accept: application/vnd.github.raw' | python3 -c "import json,sys,time;d=json.load(sys.stdin);print(int((time.time()*1000-max(x['at'] for x in d))/36e5))")
-            K=$(gh api "$R/actions/workflows/kanal.yml/runs?per_page=1" --jq '[.workflow_runs[]|select((now-(.created_at|fromdate))<3600)]|length'); echo "son paylaşım $G saat önce"
-            if [ "$G" -ge 9 ] && [ "$V" -lt 240 ] && [ "$K" = 0 ]; then gh api -X POST "$R/actions/workflows/kanal.yml/dispatches" -f ref=main; echo "kanal başlatıldı"; fi
-          fi
       - uses: actions/checkout@v4
-        with:
-          ref: main
       - uses: actions/setup-node@v4
-        with:
-          node-version: 22
+        with: {node-version: 22}
       - run: |
-          git config user.name github-actions
-          git config user.email github-actions@users.noreply.github.com
-          # adımın maçı oynanırken iş açık kalıp dört dakikada bir sorar; böylece sonuç ve sıradaki adım gecikmez
-          for i in $(seq 1 70); do
-            # maç nöbetçisi: saati değişen, sonucu gelmeyen maçlar (nobet.mjs)
-            [ $((i % 3)) = 1 ] && { node nobet.mjs || true; }
-            C=$(node aiseri.mjs --hizli); echo "$C"; node net.mjs || true
-            if ! git diff --quiet zincir.json onkat.json nobet.json; then
-              git add nobet.js nobet.json zincir.json net.json onkat.json $(ls motor-seri.json 2>/dev/null) && git commit -qm "Zincir adımı"; git pull -q --rebase && git push -q || true
-            fi
-            echo "$C" | grep -q '^BEKLE' || break
-            sleep 240; git pull -q --rebase || true
-          done
+          node nobet.mjs; echo ==1; cat nobet.json; echo ==2; node nobet.mjs; echo ==3
+          node -e "import('./hesap.mjs').then(({oku})=>{const V=oku();for(const i of ['tn-COAMBE','ey-TEADAY','sd-DAMJAB'])console.log(V.M.find(m=>m[0]===i)?.[4],V.R[i])})"
