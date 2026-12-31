@@ -1,6 +1,6 @@
 # Gölge kombine ve sistem raporu
 
-Güncelleme: 31.12.2026 07:14:45. Kural sürümü G1, özet 1d9c4c3d3c6f382d.
+Güncelleme: 31.12.2026 13:56:43. Kural sürümü G1, özet 1d9c4c3d3c6f382d.
 
 **Canlıda değil.** Ziyaretçiye gösterilmez, Telegram'a gitmez. En erken 28 Ocak 2027'den sonra ve yalnız ayrı yönetici onayıyla açılabilir.
 
@@ -49,20 +49,20 @@ Güncelleme: 31.12.2026 07:14:45. Kural sürümü G1, özet 1d9c4c3d3c6f382d.
 
 ## Korelasyon sınaması
 
-1 seçim çifti sonuçlandı. İkisinin birlikte tutması bağımsız hesapla 36%, gerçekte 0%. Kullanılan korelasyon değerleri varsayımdır, ölçülmüş değildir.
+2 seçim çifti sonuçlandı. İkisinin birlikte tutması bağımsız hesapla 35%, gerçekte 0%. Kullanılan korelasyon değerleri varsayımdır, ölçülmüş değildir.
 
 ## Son kuponlar
 
 - **2026-12-31 S4/5**: geçersiz (seçim değişti), 5 kolon, en çok 41.821, maliyet 5, beklenen +23,4%, temkinli -26,2%, piyasa haklıysa -12,1%
-  Utah Jazz +5,5 handikap (1.847); 217,5 sayı üstü (1.87) ✗; Toulouse kazanır (1.513); Swansea City kazanır (1.556); Brighton kazanır (1.741)
+  Utah Jazz +5,5 handikap (1.847) ✓; 217,5 sayı üstü (1.87) ✗; Toulouse kazanır (1.513); Swansea City kazanır (1.556); Brighton kazanır (1.741)
 - **2026-12-31 S3/4**: geçersiz (seçim değişti), 4 kolon, en çok 19.977, maliyet 4, beklenen +19,9%, temkinli -22,4%, piyasa haklıysa -9,5%
-  Utah Jazz +5,5 handikap (1.847); 217,5 sayı üstü (1.87) ✗; Toulouse kazanır (1.513); West Ham United kazanır (1.625)
+  Utah Jazz +5,5 handikap (1.847) ✓; 217,5 sayı üstü (1.87) ✗; Toulouse kazanır (1.513); West Ham United kazanır (1.625)
 - **2026-12-31 S2/3**: geçersiz (maç onaysız başladı), 3 kolon, en çok 8.023, maliyet 3, beklenen +11,2%, temkinli -15,7%, piyasa haklıysa -8,2%
-  Utah Jazz +5,5 handikap (1.847); Toulouse kazanır (1.513); 3,5 gol altı (1.556)
+  Utah Jazz +5,5 handikap (1.847) ✓; Toulouse kazanır (1.513); 3,5 gol altı (1.556)
 - **2026-12-31 K3**: geçersiz (maç onaysız başladı), oran 4.348, maliyet 1, beklenen +17,3%, temkinli -22,6%, piyasa haklıysa -12,1%
-  Utah Jazz +5,5 handikap (1.847); Toulouse kazanır (1.513); 3,5 gol altı (1.556)
+  Utah Jazz +5,5 handikap (1.847) ✓; Toulouse kazanır (1.513); 3,5 gol altı (1.556)
 - **2026-12-31 K2**: geçersiz (maç onaysız başladı), oran 2.795, maliyet 1, beklenen +13,0%, temkinli -16,2%, piyasa haklıysa -6,4%
-  Utah Jazz +5,5 handikap (1.847); Toulouse kazanır (1.513)
+  Utah Jazz +5,5 handikap (1.847) ✓; Toulouse kazanır (1.513)
 - **2026-12-30 S4/5**: geçersiz (seçim değişti), 5 kolon, en çok 39.262, maliyet 5, beklenen +24,0%, temkinli -23,9%, piyasa haklıysa -15,3%
   3,5 gol altı (1.667); 218,5 sayı üstü (1.935) ✗; Hearts kazanır (1.606) ✗; 3,5 gol altı (1.556); West Ham United kazanır (1.625)
 - **2026-12-30 S3/4**: geçersiz (seçim değişti), 4 kolon, en çok 19.201, maliyet 4, beklenen +19,6%, temkinli -19,3%, piyasa haklıysa -12,9%
