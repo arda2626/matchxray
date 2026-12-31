@@ -187,3 +187,5 @@ html body .ksk button[aria-pressed=true]{background:linear-gradient(180deg,#0a3a
 /* ana sayfadaki performans kutuları Karne'de maç listesini açar */
 .koz{cursor:pointer}.koz:has(+.kzl){margin-bottom:0}.kln.kzl{margin:8px 0 16px}.kab{margin:14px 0 10px;font-size:19px}.kas{display:flex;justify-content:space-between;gap:12px;margin:16px 2px 8px;font-size:15px;color:var(--y2)}.kas b{color:var(--y1,#fff);font-variant-numeric:tabular-nums}
 .kan{display:flex;justify-content:space-between;margin-bottom:0}.kan+.kgn{margin-top:4px}
+/* NBA kombinesi satırı: maça dokununca açılır, gün, canlı skor ve sonuç yazar */
+.nbk .aikm>.nbr{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:44px;height:auto;margin:10px 0 0;padding:10px 0 0;border:0;border-top:1px solid var(--ci);border-radius:0;background:none;box-shadow:none;color:inherit;font:inherit;text-align:start}.nbr>span{min-width:0}.nbr>span:last-child{flex:none;text-align:end;font-weight:800}.nbr small b{font-weight:700;color:var(--y1)}.nbr .cl{color:#ffb454}.nbr small b.cl{color:#ffb454}
