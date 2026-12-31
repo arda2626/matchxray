@@ -193,3 +193,11 @@ html body .ksk button[aria-pressed=true]{background:linear-gradient(180deg,#0a3a
 #tl .btl>.lgh{margin:12px 0 8px!important;width:100%;min-height:44px!important}.btl{padding-bottom:10px}#tl .btl>.lgh:first-child{margin-top:0!important}
 [dir=rtl] .zt li+li:before{right:auto;left:50%}
 .nbr .num{white-space:nowrap}
+
+/* Karne'de altı sekme telefonda iki sıra durur */
+.ksk:has(button:nth-child(6)){grid-template-columns:repeat(3,minmax(0,1fr))}html body .ksk:has(button:nth-child(6)) button{min-height:84px}@media(min-width:700px){.ksk:has(button:nth-child(6)){grid-template-columns:repeat(6,minmax(0,1fr))}}
+.kaw>small{display:block;margin:10px 2px 4px;font-size:12px;color:var(--y3)}
+/* serinin toplamı ve seçimin dayanağı (zincir.js) */
+.zs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 8px}.zs span{min-width:0;padding:10px 12px;border-radius:14px;background:var(--yuz);box-shadow:var(--ken);font-size:12px;color:var(--y3)}.zs b{display:block;margin-top:4px;font-size:17px;color:var(--y1);font-variant-numeric:tabular-nums}.zs b.v{color:var(--ok)}
+.zd{margin:12px 0 0;text-align:start}.zd dl{margin:4px 0 10px}.zd dl div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-top:1px solid var(--ci);font-size:14px}.zd dl div:first-child{border-top:0}.zd dt{color:var(--y2)}.zd dd{margin:0;text-align:end;font-weight:700;color:var(--y1);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.zd dd small{display:block;font-weight:500;color:var(--y3)}.zd p{margin:0 0 10px}
+.ail .kln{margin:10px 0 14px}

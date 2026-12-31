@@ -70,6 +70,8 @@ def tur():
                     g.evaluate("document.querySelector('#nav [data-v=karne]').click()");g.wait_for_timeout(1500)
                     for d in g.evaluate("[...document.querySelectorAll('.ksk [data-kf]')].map(x=>x.dataset.kf)"):
                         g.evaluate("k=>{document.querySelector(`.ksk [data-kf=${k}]`).click();document.querySelector('[data-kz=\"0\"]').click()}",d);g.wait_for_timeout(700);bak('karne '+d)
+                        if not g.evaluate("k=>document.querySelector(`.ksk [data-kf=${k}]`)?.getAttribute('aria-pressed')==='true'",d):H.append(f'telefon: karne {d} sekmesi açılmıyor')
+                        if g.evaluate("[...document.querySelectorAll('#klist .aikm .nbr')].some(x=>x.tagName!=='BUTTON'&&/Oynanıyor/.test(x.innerText))"):H.append(f'telefon: karne {d} kuponunda maç açılmıyor')
                         if len(g.evaluate("document.querySelector('#klist').innerText"))<20:H.append(f'telefon: karne {d} boş')
                     # çeviri: öbür dillerde Türkçe cümle kalmamalı
                     for d in('en','de','fr','es','pt','it','ar'):
