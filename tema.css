@@ -166,7 +166,7 @@ html body .kk_ .chips.sfl{background:none!important}
 .nbk{margin:0 0 6px}.nbk .aikm{box-shadow:inset 0 0 0 1px var(--ci)}.aikm em i{font-size:18px}
 .dvb{margin:0 0 14px}.dvm small{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:3px;font-size:13px;font-weight:400;color:var(--y2)}.dvm small i{font-style:normal;font-size:14px!important;font-weight:600}.dvm small i:not([class=ok]):not([class=no]){color:var(--y2)!important}.dvm b{font-weight:700}
 .skc .ail_{margin-top:10px}.skc .ail_ em small{display:block;margin-top:4px;font-size:12px;font-weight:400;color:var(--y2)}.skc .ail_ em small b{color:var(--y1)}
-.ksk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:4px 0 12px;padding:5px;border-radius:var(--r1);background:var(--yuz);box-shadow:var(--ken)}
+.ksk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:4px 0 12px;padding:5px;border-radius:var(--r1);background:var(--yuz);box-shadow:var(--ken)}
 html body .ksk button{display:flex;flex-direction:column;align-items:center;gap:0;min-width:0;min-height:92px;height:auto;padding:10px 4px 9px;border:0;border-radius:15px;background:none;color:var(--y2);transition:background .2s,color .2s}
 .ksk i{display:grid;place-items:center;height:24px}.ksk svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 html body #duel .ksk b{margin:5px 0 3px;font-size:12.5px!important;font-weight:600!important;line-height:1.2!important;font-family:inherit!important;font-stretch:normal!important;letter-spacing:0!important;color:inherit;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -192,3 +192,4 @@ html body .ksk button[aria-pressed=true]{background:linear-gradient(180deg,#0a3a
 .esk1,.esk2{display:block}body .kst .esk2 i{all:unset;display:inline-block;unicode-bidi:isolate;margin-inline-end:10px;font-weight:600}body .kst .esk2 .ok{color:var(--ok)}body .kst .esk2 .no{color:#ff5d6c}#duel .khb li b{display:inline-block;min-width:44px}
 #tl .btl>.lgh{margin:12px 0 8px!important;width:100%;min-height:44px!important}.btl{padding-bottom:10px}#tl .btl>.lgh:first-child{margin-top:0!important}
 [dir=rtl] .zt li+li:before{right:auto;left:50%}
+.nbr .num{white-space:nowrap}

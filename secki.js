@@ -1,7 +1,7 @@
 // GÜNÜN SEÇKİSİ (Tahminler sekmesinin üst bölümü). Veri secki.json'dan gelir (secki.mjs); Açık Karne'den ve hazır listelerden ayrıdır
 (()=>{let D=null,y=0,ks=false;const RA={guvenli:'Güvenli',orta:'Orta risk',riskli:'Riskli'},E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),yz=p=>'%'+Math.round(p*100),dk=p=>(1/p).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2}),st=t=>new Date(t).toLocaleTimeString('tr-TR',{timeZone:'Europe/Istanbul',hour:'2-digit',minute:'2-digit'}),
   BS=[['Bugünün xRay seçkisi','Her maçı yazmıyoruz. Yalnızca verinin öne çıkardıkları burada.'],['Yüzlerce maçtan süzülenler','Neden bazı maçlara hiç tahmin yok? Öne çıkmayanı eliyoruz.'],['Az tahmin, açık sonuç','Tutan da tutmayan da silinmeden kayıtta kalır.']],
-  al=c=>{if(y)return;y=1;fetch('secki.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{D=j.G||{}}).catch(()=>{D={}}).finally(c)},
+  al=c=>{if(y)return;y=1;fetch('secki.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{window.KADIN?.duz(j);D=j.G||{}}).catch(()=>{D={}}).finally(c)},
   gn=t=>new Date(t).toLocaleDateString(window.DIL?.loc||'tr-TR',{timeZone:'Europe/Istanbul',day:'numeric',month:'short'}),
   durum=(o,c)=>o.s===1?'<i class="ok">Tuttu</i>':o.s===0?'<i class="no">Tutmadı</i>':o.s===-1?'<i>Sonuç yok</i>':c.now>o.t?'<i>Oynanıyor</i>':'',
   forma=(m,t,ad,c)=>`<span class="tk_">${m?c.shirt(t):'<i class="yf" aria-hidden="true"></i>'}<b>${E(ad)}</b></span>`,

@@ -64,6 +64,13 @@ def tur():
                         for q in g.evaluate("[...[...document.querySelectorAll('.skz')].map(z=>[...z.querySelectorAll('.skc[data-skc]')].map(x=>x.dataset.skc)),[...document.querySelectorAll('.kgr [data-kc]')].map(x=>x.innerText.match(/\\d\\d:\\d\\d/)?.[0]||'')]"):
                             z=g.evaluate("q=>q.map(i=>+(MX.MZ.find(m=>m.id===i)?.t)||i)",q)
                             if z!=sorted(z):H.append(f'telefon: Tahminler {d}. günde saat sırası bozuk {q[:6]}')
+                    # kadın takımı erkek takımıyla aynı adı taşımamalı; Karne sekmelerinin hepsi çizilmeli
+                    k=g.evaluate("(()=>{const T=VERI.T,k=m=>/Kad[ıi]n/.test(VERI.LG[m.lg])&&m.s!=='ten',E=new Set(MX.MZ.filter(m=>!k(m)).flatMap(m=>[T[m.h][0],T[m.a][0]]));return MX.MZ.filter(k).filter(m=>E.has(T[m.h][0])).map(m=>T[m.h][0]).slice(0,3)})()")
+                    if k:H.append(f'telefon: kadın takımı işaretsiz {k}')
+                    g.evaluate("document.querySelector('#nav [data-v=karne]').click()");g.wait_for_timeout(1500)
+                    for d in g.evaluate("[...document.querySelectorAll('.ksk [data-kf]')].map(x=>x.dataset.kf)"):
+                        g.evaluate("k=>{document.querySelector(`.ksk [data-kf=${k}]`).click();document.querySelector('[data-kz=\"0\"]').click()}",d);g.wait_for_timeout(700);bak('karne '+d)
+                        if len(g.evaluate("document.querySelector('#klist').innerText"))<20:H.append(f'telefon: karne {d} boş')
                     # çeviri: öbür dillerde Türkçe cümle kalmamalı
                     for d in('en','de','fr','es','pt','it','ar'):
                         g.evaluate('d=>DIL.sec(d,0)',d);g.wait_for_timeout(1500)

@@ -7,7 +7,7 @@ const cizgi=(ad,alt,ust,s0,s1)=>{const u=yz(ust),a=100-u;return`<div class="pzc"
 const kutu=r=>{const q=X.yzT(r)||r.map(x=>yz(x[1])),mx=Math.max(...q);return`<div class="pzk n${r.length}">${r.map((x,i)=>`<div class="${q[i]===mx?'on':''}"><b>%${q[i]}</b><span>${e(x[0])}</span></div>`).join('')}</div>`};
 const altust=(r,b)=>{const g=new Map;for(const[n,v]of r){const z=/^([\d,]+) (üst|alt)$/.exec(n);if(z)(g.get(z[1])||g.set(z[1],{}).get(z[1]))[z[2]]=v}return[...g].map(([x,o])=>[x,o.üst??1-o.alt]).filter(([,u])=>acik(u)).slice(0,4).map(([x,u])=>cizgi(`${x} ${b}`,1-u,u,'Alt','Üst')).join('')};
 // maçtaki bölümler: [başlık, içerik]
-function bolum(m){const L=new Map(X.paz()),al=n=>L.get(n),B=[],ek=(t,h)=>h&&B.push([t,h]),ks=k=>{const n=X.T[k][0];return n.length>16?X.shAd?.(k)||n.split(' ').slice(0,2).join(' '):n};
+function bolum(m){const L=new Map(X.paz()),al=n=>L.get(n),B=[],ek=(t,h)=>h&&B.push([t,h]),ks=k=>{const n=X.T[k][0];return n.length>16?X.shAd?.(k)||n.split(' ').slice(0,2).join(' ')+(/ \(K\)$/.test(n)?' (K)':''):n};
   if(!m.w2){const cs=al('Çifte şans');if(cs&&cs.every(x=>x[1]<.995))ek('Çifte şans',kutu([[ks(m.h)+' yenilmez',cs[0][1]],['Beraberlik olmaz',cs[1][1]],[ks(m.a)+' yenilmez',cs[2][1]]]));
     if(al('Toplam gol'))ek('Toplam gol',altust(al('Toplam gol'),'gol'));const k=al('Karşılıklı gol');if(k&&acik(k[0][1]))ek('Karşılıklı gol',cizgi('İki takım da gol atar',k[1][1],k[0][1],'Yok','Var'));
     const y=al('İlk yarı golleri');if(y)ek('İlk yarı golleri',altust(y,'gol'));return B}

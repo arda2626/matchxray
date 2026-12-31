@@ -5,6 +5,7 @@
   oku=()=>{try{const k=localStorage.getItem('mxdil');return L[k]?k:''}catch(e){return''}},
   tara=()=>{for(const d of navigator.languages||[navigator.language||'']){const k=String(d).slice(0,2).toLowerCase();if(L[k])return k}return''},
   bot=/bot|crawl|spider|slurp|lighthouse|headless|preview/i.test(navigator.userAgent)&&!window.__dilsinav;
+const KDK={en:' (W)',de:' (F)',fr:' (F)',es:' (F)',pt:' (F)',it:' (F)',ar:' (سيدات)'};/* kadın takımı işareti, kadin.js */
 let D=null,P=[],B=new Map,U=new Map,k='tr';
 const kac=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),
   hazir=j=>{D=j;B=new Map;tarih();P=Object.keys(j).filter(s=>/\{\d/.test(s)).map(s=>{const n=[];return{r:new RegExp('^'+s.split(/(\{\d+\})/).map(x=>/^\{\d+\}$/.test(x)?(n.push(+x.slice(1,-1)),'(.+?)'):kac(x)).join('')+'$'),n,s,u:s.replace(/\{\d+\}/g,'').length,b:s.split('{')[0]}}).sort((a,b)=>b.u-a.u);
@@ -26,7 +27,7 @@ const kac=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),
     const g=/^([\u{1F1E6}-\u{1F1FF}]{2}|\u{1F3F4}[\u{E0060}-\u{E007F}]+|[^\p{L}\d]+)?\s*(.+)$/u.exec(s);if(g){let x=g[2],w=0;for(const[a,b]of U)if(x===a||x.startsWith(a+' ')){x=b+x.slice(a.length);w=1;break}if(g[1]&&/\p{Extended_Pictographic}|\p{RI}/u.test(g[1]))w=1;if(w)for(const z of SOZ)if(D[z])x=x.replace(new RegExp('(^|\\s)'+z+'(?=\\s|$)'),'$1'+D[z]);if(w)return(g[1]?g[1].trim()+' ':'')+x}
     return null},
   ara_=(s,d)=>d>3||!s?s:ara(s,d)??s,
-  cev=(s,d=0)=>{if(!D||!/\p{L}|%|\d,\d/u.test(s))return s;let v=B.get(s);if(v==null){v=ara(s,d);if(v==null)v=s;v=sayi(gunA(v)).replace(/(\d)[ \u00a0]%/g,'$1%');if(B.size>6000)B.clear();B.set(s,v)}return v},
+  cev=(s,d=0)=>{if(!D||!/\p{L}|%|\d,\d/u.test(s))return s;let v=B.get(s);if(v==null){v=ara(s,d);if(v==null)v=s;v=sayi(gunA(v)).replace(/(\d)[ \u00a0]%/g,'$1%').replace(/ \(K\)/g,KDK[k]||' (W)');if(B.size>6000)B.clear();B.set(s,v)}return v},
   // düğüm -> [özgün metin, yazılan çeviri]
   W=new WeakMap,AT=['aria-label','placeholder','title'],atla=e=>!e||e.closest?.('script,style,svg text,[translate=no],textarea'),
   metin=n=>{const x=n.nodeValue,w=W.get(n);if(w&&w[1]===x&&w[2]===k)return;const o=w&&w[1]===x?w[0]:x;if(!o.trim()||atla(n.parentElement))return;let y=o;if(D){const t=o.replace(/\s+/g,' ').trim(),c=cev(t);if(c!==t)y=o.slice(0,o.length-o.trimStart().length)+c+o.slice(o.trimEnd().length)}W.set(n,[o,y,k]);if(y!==x)n.nodeValue=y},
@@ -34,7 +35,7 @@ const kac=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),
   gez=r=>{if(r.nodeType===3){metin(r);return}if(r.nodeType!==1)return;ozel(r);const w=document.createTreeWalker(r,5);let n;while(n=w.nextNode())n.nodeType===3?metin(n):ozel(n)};
 let G=null;const izle=()=>{if(G||!D)return;G=new MutationObserver(l=>{for(const m of l)if(m.type==='characterData')metin(m.target);else if(m.type==='attributes')ozel(m.target);else for(const n of m.addedNodes)gez(n)});G.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:AT})},
   yaz=()=>{const h=document.documentElement;h.lang=k;h.dir=k==='ar'?'rtl':'ltr';window.DIL.k=k;window.DIL.loc=L[k][2];if(document.body){gez(document.body);izle()}},
-  sec=async(y,kay=1)=>{if(!L[y])return;if(y!=='tr'){const r=await fetch(`/dil/${y}.json?v=12`);if(!r.ok)throw Error('dil '+r.status);const j=await r.json(),q=await fetch('/ceviri.json?z='+Math.floor(Date.now()/18e5)).then(r=>r.ok?r.json():null).catch(()=>null);/* sonradan yazılan maç notları (ceviri.mjs) */for(const x of Object.values(q?.C||{}))if(x.c?.[y])j[x.m]=x.c[y];k=y;hazir(j)}else{k='tr';D=null;P=[]}if(kay)try{localStorage.setItem('mxdil',y)}catch(e){}B.clear();yaz();window.MX?.ciz?.()};
+  sec=async(y,kay=1)=>{if(!L[y])return;if(y!=='tr'){const r=await fetch(`/dil/${y}.json?v=13`);if(!r.ok)throw Error('dil '+r.status);const j=await r.json(),q=await fetch('/ceviri.json?z='+Math.floor(Date.now()/18e5)).then(r=>r.ok?r.json():null).catch(()=>null);/* sonradan yazılan maç notları (ceviri.mjs) */for(const x of Object.values(q?.C||{}))if(x.c?.[y])j[x.m]=x.c[y];k=y;hazir(j)}else{k='tr';D=null;P=[]}if(kay)try{localStorage.setItem('mxdil',y)}catch(e){}B.clear();yaz();window.MX?.ciz?.()};
 window.DIL={L,k,loc:'tr-TR',sec,t:s=>cev(s)};
 const bas=async()=>{let y=oku()||(bot?'tr':tara());if(!y)try{const r=await fetch((window.AYAR?.api||'')+'/ulke',{signal:AbortSignal.timeout(1500)}),j=await r.json();y=UL[j.u]||'en'}catch(e){y='en'}if(y!=='tr')await sec(y,0).catch(e=>console.warn('dil yüklenemedi',e))};
 bas()})();
