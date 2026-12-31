@@ -153,7 +153,7 @@
 "illawarra-hawks-phoenix-2026-12-31":[[52,0,48],1798698600000,4],
 "cc-mariners-melbourne-city-fc-2026-12-31":[[19,22,59],1798704000000,4],
 "cairns-taipans-breakers-2026-12-31":[[50,0,50],1798705800000,4],
-"al-ettifaq-al-fayha-2026-12-31":[[50,24,26],1798722600000,4],
+"al-ettifaq-al-fayha-2026-12-31":[[54,23,23],1798722600000,4],
 "al-kholood-al-hazem-2026-12-31":[[47,25,28],1798729800000,4],
 "al-ittihad-al-taawoun-2026-12-31":[[64,20,16],1798736400000,4],
 "charlotte-hornets-san-antonio-spurs-2026-12-31":[[24,0,76],1798740000000,4],
@@ -161,7 +161,7 @@
 "cleveland-charge-blue-coats-2026-12-31":[[43,0,57],1798740000000,4],
 "ottawa-senators-pittsburgh-penguins-2026-12-31":[[63,0,37],1798743600000,4],
 "detroit-red-wings-carolina-hurricanes-2026-12-31":[[29,0,71],1798743600000,4],
-"tampa-bay-lightning-montreal-canadiens-2026-12-31":[[54,0,46],1798743600000,4],
+"tampa-bay-lightning-montreal-canadiens-2026-12-31":[[50,0,50],1798743600000,4],
 "columbus-blue-jackets-washington-capitals-2026-12-31":[[49,0,51],1798743600000,4],
 "raptors-905-noblesville-boom-2026-12-31":[[43,0,57],1798743600000,4],
 "atlanta-hawks-milwaukee-bucks-2026-12-31":[[79,0,21],1798747200000,4],
@@ -252,5 +252,14 @@
 "adelaide-36ers-phoenix-2027-01-02":[[55,0,45],1798878600000,4],
 "sydney-fc-brisbane-roar-fc-2027-01-02":[[53,25,22],1798879200000,4],
 "kuzeyboru-manisa-buyuksehir-2027-01-02":[[64,0,36],1798884000000,4],
-"turk-hava-yollari-afyon-belediye-yuntas-2027-01-02":[[87,0,13],1798884000000,4]
+"turk-hava-yollari-afyon-belediye-yuntas-2027-01-02":[[87,0,13],1798884000000,4],
+"vakifbank-goztepe-2027-01-02":[[92,0,8],1798887600000,4],
+"pa-ac-bydgoszcz-stal-mielec-2027-01-02":[[63,0,37],1798887600000,4],
+"cagliari-genoa-2027-01-02":[[35,31,34],1798889400000,4],
+"dundee-dundee-united-2027-01-02":[[32,26,42],1798893000000,4],
+"brighton-manchester-united-2027-01-02":[[55,22,23],1798893000000,4],
+"rayo-vallecano-atletico-madrid-2027-01-02":[[20,23,57],1798894800000,4],
+"eibar-real-sociedad-ii-2027-01-02":[[55,24,21],1798894800000,4],
+"wealdstone-aldershot-town-2027-01-02":[[56,23,21],1798894800000,4],
+"chanmari-fc-real-kashmir-2027-01-02":[[45,25,30],1798894800000,4]
 }
