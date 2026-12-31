@@ -1,5 +1,5 @@
 # Sitenin kendi kendini denetimi: gerçek sayfalar telefon (iPhone motoru) ve bilgisayarda gezilir. Hata varsa iş kırmızı olur ve ne olduğu yazılır. .github/workflows/saglik.yml çalıştırır
-import json,sys,time,urllib.request
+import json,re,sys,time,urllib.request
 from playwright.sync_api import sync_playwright
 U='https://matchxray.app/'
 def oku(u,h={}):
@@ -50,6 +50,28 @@ def tur():
                         if g.evaluate("q=>{const b=document.querySelectorAll('#tb button')[q];if(!b||b.hidden||!b.offsetWidth)return false;b.click();return true}",q):g.wait_for_timeout(500);bak(f'maç {i} sekme {q}')
                     if g.locator('#shb').is_visible():g.evaluate("document.querySelector('#shb').click()");g.wait_for_timeout(1500);bak('canlı saha '+i);g.evaluate("document.querySelector('#usk').click()")
                 print(ad,'gezilen maç',len(L))
+                if ad=='telefon':
+                    # maçtan maça geçiş: başlamamış maçın sayfasında istatistik ve maç olayı bulunamaz (31 Aralık 2026: önceki maçınki asılı kalıyordu)
+                    for i in g.evaluate("(()=>{const n=Date.now(),b=MX.MZ.filter(m=>m.t>n+36e5&&!m.az);return[...new Set(b.map(m=>m.s))].slice(0,5).map(s=>b.find(m=>m.s===s).id)})()"):
+                        o=g.evaluate("(()=>{const m=MX.MZ.find(m=>MX.lv(m)&&m.s==='fut')||MX.MZ.find(m=>MX.fin(m)&&m.s==='fut'&&!m.az);if(m)MX.ac(m.id);return m?.id})()")
+                        if not o:break
+                        g.wait_for_timeout(2500);g.evaluate("MX.ac(MX.cur().id);window.KUTU?.(MX.cur(),[['Topa sahip olma','29','71','%']])");g.wait_for_timeout(1800);g.evaluate('i=>MX.ac(i)',i);g.wait_for_timeout(2500)
+                        if g.evaluate("['ozi','ozg','ktt'].some(x=>document.getElementById(x)?.innerText.trim())"):H.append(f'telefon: {o} maçının istatistiği {i} sayfasında kaldı')
+                    # sıralama: seçki ve oran grupları başlama saatine, biten maçlar bilinen lige göre
+                    g.evaluate("document.querySelector('#nav [data-v=kup]').click()");g.wait_for_timeout(1500)
+                    for d in range(g.locator('[data-kd]').count()):
+                        g.evaluate("d=>document.querySelectorAll('[data-kd]')[d].click()",d);g.wait_for_timeout(500)
+                        for q in g.evaluate("[...[...document.querySelectorAll('.skz')].map(z=>[...z.querySelectorAll('.skc[data-skc]')].map(x=>x.dataset.skc)),[...document.querySelectorAll('.kgr [data-kc]')].map(x=>x.innerText.match(/\\d\\d:\\d\\d/)?.[0]||'')]"):
+                            z=g.evaluate("q=>q.map(i=>+(MX.MZ.find(m=>m.id===i)?.t)||i)",q)
+                            if z!=sorted(z):H.append(f'telefon: Tahminler {d}. günde saat sırası bozuk {q[:6]}')
+                    # çeviri: öbür dillerde Türkçe cümle kalmamalı
+                    for d in('en','de','fr','es','pt','it','ar'):
+                        g.evaluate('d=>DIL.sec(d,0)',d);g.wait_for_timeout(1500)
+                        for v in('kup','zin','karne','ist'):
+                            g.evaluate('v=>document.querySelector(`#nav [data-v=${v}]`)?.click()',v);g.wait_for_timeout(1200);bak(f'{d} {v}')
+                            k=[x.strip()[:80] for x in g.evaluate('document.body.innerText').split('\n') if re.search(r'\b(tahminler|tuttu|tutmadı|beklenen|kazanır|yenilmez|üstü|altı|başladı|deplasmanda|maçında|göster)\b',x,re.I)]
+                            if k:H.append(f'{d} {v}: Türkçe kaldı: {k[0]}')
+                    g.evaluate("DIL.sec('tr',0)")
             except Exception as x:H.append(f'{ad}: {str(x)[:200]}')
             b.close()
     return H

@@ -54,6 +54,6 @@ Kod: `yeni.css` (`duzen.css`'ten sonra, `pc.css`'ten önce yüklenir), `index.ht
 
 ## Çalışma düzeni
 - Görünüm ve mantık değişikliği yayından önce kullanıcıya gösterilir.
-- Yayından önce `node kontrol.mjs` çalıştırılır, 390 px ekranda bakılır.
+- Yayından önce `node kontrol.mjs` çalıştırılır, 390 px ekranda bakılır. Site taraması `saglik.py` (`saglik.yml`) günde birkaç kez siteyi gezer: maçtan maça geçiş, saat sırası, dillerde Türkçe kalan yazı, taşma. Kullanıcının bulduğu her hata için buraya bir kontrol eklenir.
 - `yeni.css` veya `secki.js` değişince `index.html` içindeki `?v=` sayısı artırılır.
 - `veri.js` ve diğer üretilen veriler elle değiştirilmez. Gizli anahtar hiçbir dosyaya yazılmaz.
