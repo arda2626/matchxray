@@ -1,5 +1,4 @@
 {
-"sydney-fc-macarthur-fc-2026-12-28":[[54,24,22],1798444800000,3],
 "afc-fylde-gateshead-2026-12-28":[[71,18,11],1798470000000,3],
 "afc-hornchurch-boreham-wood-2026-12-28":[[16,20,64],1798470000000,3],
 "altrincham-barrow-2026-12-28":[[35,28,37],1798470000000,3],
@@ -109,7 +108,6 @@
 "warriors-vipers-2026-12-30":[[48,0,52],1798599600000,4],
 "san-diego-clippers-austin-spurs-2026-12-30":[[33,0,67],1798599600000,4],
 "los-angeles-lakers-houston-rockets-2026-12-30":[[45,0,55],1798601400000,4],
-"tijuana-puebla-2026-12-28":[[49,25,26],1798448400000,3],
 "necaxa-morelia-2026-12-28":[[56,24,20],1798473600000,3],
 "brisbane-roar-perth-glory-2026-12-30":[[24,27,49],1798609800000,4],
 "brisbane-bullets-adelaide-36ers-2026-12-30":[[42,0,58],1798619400000,4],
@@ -172,7 +170,7 @@
 "vegas-golden-knights-st-louis-blues-2026-12-31":[[60,0,40],1798747200000,4],
 "rip-city-remix-skyforce-2026-12-31":[[46,0,54],1798747200000,4],
 "minnesota-timberwolves-denver-nuggets-2027-01-01":[[47,0,53],1798750800000,4],
-"sacramento-kings-brooklyn-nets-2027-01-01":[[38,0,62],1798758000000,4],
+"sacramento-kings-brooklyn-nets-2027-01-01":[[35,0,65],1798758000000,4],
 "utah-mammoth-colorado-avalanche-2027-01-01":[[46,0,54],1798758000000,4],
 "new-orleans-pelicans-los-angeles-lakers-2027-01-01":[[16,0,84],1798765200000,4],
 "oklahoma-city-thunder-miami-heat-2027-01-01":[[57,0,43],1798765200000,4],
@@ -239,7 +237,7 @@
 "houston-rockets-dallas-mavericks-2027-01-02":[[63,0,37],1798853400000,4],
 "utah-jazz-boston-celtics-2027-01-02":[[22,0,78],1798857000000,4],
 "osaka-marvelous-victorina-himeji-2027-01-02":[[47,0,53],1798859100000,4],
-"wellington-phoenix-newcastle-jets-2027-01-02":[[52,22,26],1798862400000,4],
+"wellington-phoenix-newcastle-jets-2027-01-02":[[49,23,28],1798862400000,4],
 "leon-tapatio-2026-12-31":[[83,11,6],1798729200000,4],
 "denso-airybees-gunma-green-wings-2027-01-02":[[30,0,70],1798866300000,4],
 "sydney-fc-brisbane-roar-2027-01-02":[[45,24,31],1798869000000,4],
@@ -249,5 +247,10 @@
 "fragolad-kagoshima-tokyo-great-bears-2027-01-02":[[33,0,67],1798869900000,4],
 "illawarra-hawks-cairns-taipans-2027-01-02":[[58,0,42],1798871400000,4],
 "western-sydney-adelaide-united-2027-01-02":[[32,26,42],1798873200000,4],
-"aleeza-aichi-kurobe-aqua-fairies-2027-01-02":[[78,0,22],1798873500000,4]
+"aleeza-aichi-kurobe-aqua-fairies-2027-01-02":[[78,0,22],1798873500000,4],
+"osaka-bluteon-hokkaido-yellow-stars-2027-01-02":[[94,0,6],1798877100000,4],
+"adelaide-36ers-phoenix-2027-01-02":[[55,0,45],1798878600000,4],
+"sydney-fc-brisbane-roar-fc-2027-01-02":[[53,25,22],1798879200000,4],
+"kuzeyboru-manisa-buyuksehir-2027-01-02":[[64,0,36],1798884000000,4],
+"turk-hava-yollari-afyon-belediye-yuntas-2027-01-02":[[87,0,13],1798884000000,4]
 }
