@@ -1,0 +1,1 @@
+2026-12-31: 14 sonuç (futbol 12, basketbol 2). Tutmayanlar (hepsi Gemini): Crystal Palace - Bournemouth KG var, Palace'ın forvet eksiklerine az ağırlık; Aston Villa - Liverpool çifte şans ve St Johnstone - Hearts 2,5 üst, büyük olasılıkla şans. Sayı kural çıkarmaya yetmez.
