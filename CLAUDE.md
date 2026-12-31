@@ -8,7 +8,7 @@ Kod: `app.js` içinde `canliSecenek` (seçim), `window.CNTAH` (karta giden iki t
 - Futbolda canlı istatistik (şut, isabet, korner ya da xG) yoksa tahmin gösterilmez. Zorlama tahmin yok.
 - Gol yönü tektir (`golY`, `canliYon`; kullanıcı kuralı, 30 Aralık 2026): 3+ gol ihtimali %50 ve üstüyse gol altı, altındaysa 2,5+ gol üstü ve KG var önerilmez. Canlıda yönü tempo belirler (şut, isabet, gol).
 - Çizgiler canlı skora ve kalan süreye göre kayar. Futbol dışında tablo ve "Canlıda en iyi seçenekler" aynı hesabı (`canliTop`) okur; yarısından az ihtimalli alt ya da üst önerilmez (31 Aralık 2026). Futbolda açık canlı çizgi varsa ve tazeyse toplam gol ve handikap yalnızca o çizgiden yazılır, yüzdeyi yine model hesaplar.
-- Canlı listesi spor başlığı altında lig lig ayrılır, en bilinen ligler üstte (`app.js` `BLN`, `canliH`).
+- Canlı listesi spor başlığı altında lig lig ayrılır, en bilinen ligler üstte (`app.js` `BLN`, `canliH`). Biten maçlar da aynı sırayla lig lig durur (`bitL`; kullanıcı isteği, 31 Aralık 2026).
 - Oran ve bahis sitesi adı ekranda gösterilmez.
 - Korner ve kart yalnızca canlı verisi olduğunda eklenir. Yüzde uydurulmaz.
 - Ölçüm: `canliolc.mjs` görünen tahminleri `canli-kayit.json` dosyasına yazar, özeti `canli-ozet.json`. Bu iki dosya elle değiştirilmez.
