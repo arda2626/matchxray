@@ -1338,5 +1338,9 @@
 "Ortak maç":"Partido común",
 "istatistik motoru":"estadística",
 "ev kazanır":"gana el local",
-"Sonuç":"Resultado"
+"Sonuç":"Resultado",
+"Biten {0}":"Terminados {0}",
+"devam ediyor":"en curso",
+"Şu an devam eden yok.":"Nada en curso ahora mismo.",
+"Burada henüz sonuç yok.":"Aún no hay resultados aquí."
 }

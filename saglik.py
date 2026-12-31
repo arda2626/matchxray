@@ -71,6 +71,9 @@ def tur():
                     for d in g.evaluate("[...document.querySelectorAll('.ksk [data-kf]')].map(x=>x.dataset.kf)"):
                         g.evaluate("k=>{document.querySelector(`.ksk [data-kf=${k}]`).click();document.querySelector('[data-kz=\"0\"]').click()}",d);g.wait_for_timeout(700);bak('karne '+d)
                         if not g.evaluate("k=>document.querySelector(`.ksk [data-kf=${k}]`)?.getAttribute('aria-pressed')==='true'",d):H.append(f'telefon: karne {d} sekmesi açılmıyor')
+                        if not g.evaluate("!!document.querySelector('#duel .khl')&&document.querySelectorAll('#kfl [data-kh]').length===5"):H.append(f'telefon: karne {d} başarı halkası ya da süzgeç yok')
+                        # gün içinde ve kupon içinde sıra maç saatine göre
+                        if g.evaluate("""(()=>{const s=l=>l.some((x,i)=>i&&x<l[i-1]);return[...document.querySelectorAll('#klist .kgn_')].some(k=>s([...k.querySelectorAll('.kst .kof span:first-child b')].map(x=>x.innerText).filter(x=>/^\\d\\d:\\d\\d$/.test(x))))})()"""):H.append(f'telefon: karne {d} saat sırası bozuk')
                         if g.evaluate("[...document.querySelectorAll('#klist .aikm .nbr')].some(x=>x.tagName!=='BUTTON'&&/Oynanıyor/.test(x.innerText))"):H.append(f'telefon: karne {d} kuponunda maç açılmıyor')
                         if len(g.evaluate("document.querySelector('#klist').innerText"))<20:H.append(f'telefon: karne {d} boş')
                     # çeviri: öbür dillerde Türkçe cümle kalmamalı

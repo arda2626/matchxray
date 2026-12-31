@@ -1338,5 +1338,9 @@
 "Ortak maç":"Shared match",
 "istatistik motoru":"statistics engine",
 "ev kazanır":"home win",
-"Sonuç":"Result"
+"Sonuç":"Result",
+"Biten {0}":"Finished {0}",
+"devam ediyor":"ongoing",
+"Şu an devam eden yok.":"Nothing in progress right now.",
+"Burada henüz sonuç yok.":"No results here yet."
 }
