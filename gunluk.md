@@ -1,1 +1,2 @@
 2026-12-31: 14 sonuç (futbol 12, basketbol 2). Tutmayanlar (hepsi Gemini): Crystal Palace - Bournemouth KG var, Palace'ın forvet eksiklerine az ağırlık; Aston Villa - Liverpool çifte şans ve St Johnstone - Hearts 2,5 üst, büyük olasılıkla şans. Sayı kural çıkarmaya yetmez.
+2027-01-01: sonuç sayısı 28 (futbol 17, basketbol 11). Yeni Claude tutmayanları: Auckland - Adelaide 'en az bir yarıyı kazanır' (yalnız şans), Charlotte - San Antonio handikap (eksik veri: kilit anında yıldız oyuncunun durumu belirsizdi). Gemini'nin basketbol takım sayısı 0/2; sayı kural için çok az.
