@@ -6,7 +6,7 @@
   "enErken": "2027-01-28",
   "onay": "yönetici onayı yok"
  },
- "at": 1798789825279,
+ "at": 1798818517748,
  "G": {
   "2026-12-30 K2": {
    "tur": "K2",
@@ -1344,7 +1344,7 @@
  "say": {
   "yeni": 0,
   "biten": 0,
-  "gecersiz": 1
+  "gecersiz": 0
  },
- "aday": 8
+ "aday": 10
 }

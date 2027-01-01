@@ -1,6 +1,6 @@
 # Gölge kombine ve sistem raporu
 
-Güncelleme: 01.01.2027 10:50:25. Kural sürümü G1, özet 1d9c4c3d3c6f382d.
+Güncelleme: 01.01.2027 18:48:37. Kural sürümü G1, özet 1d9c4c3d3c6f382d.
 
 **Canlıda değil.** Ziyaretçiye gösterilmez, Telegram'a gitmez. En erken 28 Ocak 2027'den sonra ve yalnız ayrı yönetici onayıyla açılabilir.
 
