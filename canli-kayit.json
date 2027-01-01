@@ -205,6 +205,6 @@
 {"i":"ix-I91UU","s":"hok","lg":"ix","z":1798761780035,"d":20,"sk":[1,0],"t":["Wheeling Nailers","Bloomington Bison"],"o":[["Bloomington Bison +1,5 handikap",0.7021,"handikap",1],["Wheeling Nailers kazanır",0.5699,"sonuc",1]],"r":[2,1]},
 {"i":"by-4Y1OJ","s":"bas","lg":"by","z":1798761780035,"d":6,"sk":[0,0],"t":["Butler Bulldogs","UConn"],"o":[["UConn +3,5 handikap",0.6794,"handikap",1],["UConn kazanır",0.5787,"sonuc",1]],"r":[60,72]},
 {"i":"au-AUCADL","s":"fut","lg":"au","z":1798779258706,"d":45,"sk":[0,1],"t":["Auckland FC","Adelaide United FC"],"o":[["3.5 gol alt",0.7502,"toplam",1],["Adelaide United FC kazanır",0.493,"sonuc",1]],"r":[1,2]},
-{"i":"jn-1801QR","s":"bas","lg":"jn","z":1798786211118,"d":41,"sk":[78,84],"t":["Kobe","Shinshu"],"o":[["Shinshu -2,5 handikap",0.7016,"handikap",null]]},
+{"i":"jn-1801QR","s":"bas","lg":"jn","z":1798786211118,"d":41,"sk":[78,84],"t":["Kobe","Shinshu"],"o":[["Shinshu -2,5 handikap",0.7016,"handikap",1]],"r":[88,98]},
 {"i":"jn-KUKS","s":"bas","lg":"jn","z":1798786211118,"d":22,"sk":[37,29],"t":["Brave Thunders","Akita"],"o":[["Brave Thunders -3,5 handikap",0.765,"handikap",null]]}
 ]
