@@ -147,3 +147,5 @@ html body #mac :is(.v-bh,.v-ad)>h3{margin:0!important}html body #mac .v-bh{margi
 #mac#mac#mac [data-t] :is(.v-bh,.v-ad)>h3{margin:0!important}
 html body #tl#tl .gsw>.gsc .cc[aria-pressed=true] small{color:var(--mu)!important}
 .v-kat :is(b,small){grid-column:1}@media(min-width:700px){.v-kat{grid-template-columns:repeat(5,minmax(0,1fr))!important}.v-kat button{min-width:0}}
+#sps:empty,body:not([data-v]) #sps{display:none!important}
+@media(scripting:enabled){body:not([data-v]) #dgr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}}

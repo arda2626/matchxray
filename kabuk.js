@@ -6,7 +6,7 @@
   bit=g=>{const x=X(),a=Date.now()-g*G,o=[];for(const m of x.MZ){const r=x.rz(m.id);if(!r||m.az||m.t<a||m.p.length!==3)continue;const y=Math.max(...m.p),s=r[0]>r[1]?0:r[0]===r[1]?1:2;o.push({t:+m.t,lg:m.lg,s:m.s,p:y,b:m.p.indexOf(y)===s,id:m.id,k:String(m.p.indexOf(y))})}return o},
   // hazır listelerde ve seçkide verilen tahminler, her biri bir kez
   lis=g=>{const x=X(),a=Date.now()-g*G,u=new Set,o=[];for(const l of Object.values(x.KG()||{}))for(const k of l)for(const q of k.l){const m=x.M_(q.id);if(!m||m.t<a||u.has(q.id+q.k))continue;const s=x.tutO(q);if(s==null)continue;u.add(q.id+q.k);o.push({k:q.k,p:q.p,b:s,t:+m.t})}return o},
-  oran=l=>l.length?Math.round(100*l.filter(q=>q.b).length/l.length):0,gunK=t=>new Date(t).toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'}),loc=()=>window.DIL?.loc||'tr-TR',gunY=(t,o={day:'numeric',month:'short'})=>new Date(t).toLocaleDateString(loc(),{timeZone:'Europe/Istanbul',...o}),
+  oran=l=>l.length?Math.round(100*l.filter(q=>q.b).length/l.length):0,gunK=t=>new Date(+new Date(t)+108e5).toISOString().slice(0,10),loc=()=>window.DIL?.loc||'tr-TR',gunY=(t,o={day:'numeric',month:'short'})=>new Date(t).toLocaleDateString(loc(),{timeZone:'Europe/Istanbul',...o}),
   ondalik=v=>v.toLocaleString(loc(),{minimumFractionDigits:2,maximumFractionDigits:2}),
   say=(n,a,alt='')=>`<div class="kz"><small>${a}</small><b>${n}</b>${alt?`<span>${alt}</span>`:''}</div>`;
 let gA=7,gI=30,acik=false,once=null;

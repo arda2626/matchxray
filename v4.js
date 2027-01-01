@@ -1,7 +1,7 @@
 // MATCHXRAY 4.0 ARAYÜZÜ: ana sayfa, tahmin merkezi, tahmin kartı, seri kartları, başarı paneli, yapay zekâ sekmesi, profil ve kısa açıklamalar.
 // Tahmin hesabı yapmaz; yalnız kayıtları (secki.json, kupon.json, analiz.json, ai.json, zincir.json, onkat.json) okur. Kaynakta olmayan değer yazılmaz
 (()=>{const X=()=>window.MX,E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),TZ={timeZone:'Europe/Istanbul'},loc=()=>window.DIL?.loc||'tr-TR',
-  gnu=t=>new Date(t).toLocaleDateString('sv-SE',TZ),st=t=>new Date(t).toLocaleTimeString('tr-TR',{...TZ,hour:'2-digit',minute:'2-digit'}),
+  /* Türkiye saati yıl boyu UTC+3'tür; Intl bin maçta saniyeler tutuyordu */gnu=t=>new Date(+new Date(t)+108e5).toISOString().slice(0,10),st=t=>new Date(t).toLocaleTimeString('tr-TR',{...TZ,hour:'2-digit',minute:'2-digit'}),
   gunA=t=>{const g=gnu(t),n=Date.now();return g===gnu(n)?'Bugün':g===gnu(n+864e5)?'Yarın':new Date(t).toLocaleDateString(loc(),{...TZ,day:'numeric',month:'short',weekday:'short'})},
   or2=v=>(+v).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2}),n0=v=>Math.round(v).toLocaleString('tr-TR'),yz=p=>'%'+Math.round(p*100),
   ik=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`,OK=ik('<path d="m9 5 7 7-7 7"/>'),

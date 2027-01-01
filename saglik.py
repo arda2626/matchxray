@@ -69,8 +69,10 @@ def tur():
                     # 4.0 ana sayfası: bölümler dolu, aynı maç iki farklı tahminle yazılmaz
                     if g.locator('.v-ev>section').count()<4:H.append('telefon: ana sayfa bölümleri eksik')
                     if g.evaluate("(()=>{const M={};for(const e of document.querySelectorAll('.v-ev .v-k,.v-ev .v-r')){const i=e.dataset.skc||e.dataset.m,a=e.querySelector('.v-ad h3,span>small')?.textContent;if(M[i]&&M[i]!==a)return true;M[i]=a}return false})()"):H.append('telefon: ana sayfada aynı maça iki farklı tahmin yazıyor')
+                    # fosforlu düğmede yazı koyu kalmalı (2 Ocak 2027)
                     g.evaluate("document.querySelector('#nav [data-v=kup]').click()");g.wait_for_timeout(1500)
-                    for v in('tum','ai','kup','sec'):g.evaluate('v=>document.querySelector(`.v-kat [data-vt=${v}]`)?.click()',v);g.wait_for_timeout(700);bak('Tahminler '+v)
+                    if g.evaluate("[...document.querySelectorAll('.v-kat [aria-pressed=true] *,.v-d [aria-pressed=true]')].some(e=>/25[0-9], 25[0-9], 25[0-9]/.test(getComputedStyle(e).color))"):H.append('telefon: seçili düğmede yazı okunmuyor')
+                    for v in('tum','ai','kup','sis','sec'):g.evaluate('v=>document.querySelector(`.v-kat [data-vt=${v}]`)?.click()',v);g.wait_for_timeout(700);bak('Tahminler '+v)
                     g.evaluate("document.querySelector('.v-kat [data-vt=kup]').click()");g.wait_for_timeout(700)
                     # kombine satırları kartın içini baştan sona doldurmalı (1 Ocak 2027: AI kombinesinde daralıp ortalanmıştı)
                     if g.evaluate("[...document.querySelectorAll('.aikm')].some(a=>{const s=getComputedStyle(a),w=a.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight);return w>0&&[...a.querySelectorAll('.nbr')].some(n=>n.offsetWidth<w-2)})"):H.append('telefon: kombine satırları kartı doldurmuyor')

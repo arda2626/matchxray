@@ -15,6 +15,9 @@ Kod: `app.js` içinde `canliSecenek` (seçim), `window.CNTAH` (karta giden iki t
 
 ## Arayüz
 **4.0 arayüzü (kullanıcı isteği, 2 Ocak 2027; dondurmanın istisnası):** tasarım sistemi `v4.css` (en son yüklenir; renk, köşe, yazı değişkenleri burada), ekranlar `v4.js`: ana sayfa (`ana`), Tahminler (`tah`: bütün tahminler, seçki, kuponlar, yapay zekâ), tahmin kartı (`kart`), seri kartları, Karne paneli, Yapay zekâ sekmesi (`yz`), Profil. Alt menü: Ana Sayfa, Tahminler, Canlı, Seriler, Profil.
+- **Kalıcı marka renkleri (kullanıcı seçimi bana bıraktı, 2 Ocak 2027):** zemin #091326, kart #142440; fosforlu yeşil #C8F135 yalnız eylem düğmesi, seçili öğe ve göstergede, üstündeki yazı koyu (`--mu`); buz mavisi #9FC0FF bağlantı ve bekleyende; yeşil #2FD39A yalnız tutanda, kırmızı #EF5350 tutmayanda, turuncu #F5A623 uyarıda. Liste kartlarının düğmesi çerçevelidir. Gereksiz renk ve tasarım değişikliği yapılmaz.
+- Tahminler bölümleri: tekli, seçki, kombine (`kup`), sistem (`sis`), yapay zekâ. Her tahminde güncelleme saati yazar. Maçın Yapay zekâ sekmesinde Claude, Gemini, istatistik motoru ve piyasa beklentisi ayrı kutudur; analiz yoksa öyle yazar.
+- Takım logosu verisi yok, forma çizimi kullanılır; uydurma logo konmaz.
 - Ana sayfada ve Tahminler'de maç başına tek tahmin yazılır (`havuz`): önce merkezi karar ve seçki, yoksa ana tahmin.
 - Güven ile olasılık ayrı şeylerdir: güven `ajan.json`/`analiz.json` puanından (80 ve üstü Yüksek, 65 ve üstü Orta), olasılık tahminin kendisinden gelir. Gerekçe yalnız kayıttan yazılır.
 - Tahmin adları ekranda `sade.js` ile sade Türkçe yazılır (`SADE`); kayıtlar ve paylaşım metni değişmez.
