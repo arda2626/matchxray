@@ -1,6 +1,6 @@
 {
- "at": "2027-01-01T00:00:44.540Z",
- "veri": "2027-01-01T00:00Z",
+ "at": "2027-01-01T03:01:28.333Z",
+ "veri": "2027-01-01T03:00Z",
  "dunG": "2026-12-31",
  "dun": {
   "n": 4,
@@ -15,11 +15,11 @@
   "roiN": 4
  },
  "hafta": {
-  "n": 116,
+  "n": 118,
   "tuttu": 67,
   "tutmadi": 49,
   "iptal": 0,
-  "bekleyen": 0,
+  "bekleyen": 2,
   "yuzde": 57.8,
   "beklenen": 65.8,
   "oran": 2.2,
@@ -27,11 +27,11 @@
   "roiN": 23
  },
  "ay": {
-  "n": 144,
+  "n": 146,
   "tuttu": 88,
   "tutmadi": 56,
   "iptal": 0,
-  "bekleyen": 0,
+  "bekleyen": 2,
   "yuzde": 61.1,
   "beklenen": 65.5,
   "oran": 2.2,
@@ -52,11 +52,11 @@
    "roiN": 3
   },
   "Basketbol": {
-   "n": 40,
+   "n": 42,
    "tuttu": 22,
    "tutmadi": 18,
    "iptal": 0,
-   "bekleyen": 0,
+   "bekleyen": 2,
    "yuzde": 55,
    "beklenen": 64.1,
    "oran": 2.35,
@@ -66,11 +66,11 @@
  },
  "lig": {
   "NBA": {
-   "n": 39,
+   "n": 41,
    "tuttu": 22,
    "tutmadi": 17,
    "iptal": 0,
-   "bekleyen": 0,
+   "bekleyen": 2,
    "yuzde": 56.4,
    "beklenen": 64,
    "oran": 2.35,
@@ -127,6 +127,18 @@
    "roi": null,
    "roiN": 0
   },
+  "Toplam sayı": {
+   "n": 14,
+   "tuttu": 6,
+   "tutmadi": 6,
+   "iptal": 0,
+   "bekleyen": 2,
+   "yuzde": 50,
+   "beklenen": 65.4,
+   "oran": 1.89,
+   "roi": null,
+   "roiN": 4
+  },
   "Gol altı": {
    "n": 12,
    "tuttu": 6,
@@ -138,18 +150,6 @@
    "oran": 1.71,
    "roi": null,
    "roiN": 1
-  },
-  "Toplam sayı": {
-   "n": 12,
-   "tuttu": 6,
-   "tutmadi": 6,
-   "iptal": 0,
-   "bekleyen": 0,
-   "yuzde": 50,
-   "beklenen": 65.4,
-   "oran": 1.89,
-   "roi": null,
-   "roiN": 4
   },
   "Handikap": {
    "n": 10,
@@ -190,11 +190,11 @@
    "roiN": 3
   },
   "%50-59": {
-   "n": 24,
+   "n": 26,
    "tuttu": 14,
    "tutmadi": 10,
    "iptal": 0,
-   "bekleyen": 0,
+   "bekleyen": 2,
    "yuzde": 58.3,
    "beklenen": 56.6,
    "oran": 1.89,
@@ -228,18 +228,18 @@
  },
  "canli": {
   "ana": {
-   "n": 169,
-   "tuttu": 123,
-   "beklenen": 73.1,
-   "gercek": 72.8
+   "n": 183,
+   "tuttu": 131,
+   "beklenen": 72.9,
+   "gercek": 71.6
   },
   "alt": {
-   "n": 124,
-   "tuttu": 64,
-   "beklenen": 54.6,
-   "gercek": 51.6
+   "n": 134,
+   "tuttu": 69,
+   "beklenen": 54.5,
+   "gercek": 51.5
   },
-  "at": "2026-12-31T18:43:26.879Z"
+  "at": "2027-01-01T00:03:00.111Z"
  },
  "dil": {
   "en": 16,
