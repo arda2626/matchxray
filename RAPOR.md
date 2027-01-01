@@ -1,6 +1,6 @@
 # Gölge kombine ve sistem raporu
 
-Güncelleme: 01.01.2027 03:02:04. Kural sürümü G1, özet 1d9c4c3d3c6f382d.
+Güncelleme: 01.01.2027 07:53:02. Kural sürümü G1, özet 1d9c4c3d3c6f382d.
 
 **Canlıda değil.** Ziyaretçiye gösterilmez, Telegram'a gitmez. En erken 28 Ocak 2027'den sonra ve yalnız ayrı yönetici onayıyla açılabilir.
 
@@ -56,9 +56,9 @@ Güncelleme: 01.01.2027 03:02:04. Kural sürümü G1, özet 1d9c4c3d3c6f382d.
 ## Son kuponlar
 
 - **2027-01-01 S4/5**: bekliyor, 5 kolon, en çok 58.537, maliyet 5, beklenen +19,9%, temkinli -20,2%, piyasa haklıysa -14,2%
-  3,5 gol altı (1.588); 3,5 gol üstü (2.1); 3,5 gol üstü (1.8); 212,5 sayı üstü (1.909); Leeds United kazanır (1.88)
+  3,5 gol altı (1.588); 3,5 gol üstü (2.1); 3,5 gol üstü (1.8); 212,5 sayı üstü (1.909) ✓; Leeds United kazanır (1.88)
 - **2027-01-01 S3/4**: bekliyor, 4 kolon, en çok 22.244, maliyet 4, beklenen +13,6%, temkinli -12,7%, piyasa haklıysa -11,7%
-  3,5 gol altı (1.588); 3,5 gol üstü (1.8); Brighton kazanır (1.8); 212,5 sayı üstü (1.909)
+  3,5 gol altı (1.588); 3,5 gol üstü (1.8); Brighton kazanır (1.8); 212,5 sayı üstü (1.909) ✓
 - **2027-01-01 S2/3**: bekliyor, 3 kolon, en çok 8.957, maliyet 3, beklenen +9,7%, temkinli -6,3%, piyasa haklıysa -7,7%
   3,5 gol altı (1.588); 3,5 gol üstü (1.8); Brighton kazanır (1.8)
 - **2027-01-01 K3**: bekliyor, oran 5.145, maliyet 1, beklenen +14,9%, temkinli -9,3%, piyasa haklıysa -11,3%
