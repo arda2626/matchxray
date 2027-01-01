@@ -1,6 +1,6 @@
 # Gölge kombine ve sistem raporu
 
-Güncelleme: 01.01.2027 09:48:50. Kural sürümü G1, özet 1d9c4c3d3c6f382d.
+Güncelleme: 01.01.2027 10:50:25. Kural sürümü G1, özet 1d9c4c3d3c6f382d.
 
 **Canlıda değil.** Ziyaretçiye gösterilmez, Telegram'a gitmez. En erken 28 Ocak 2027'den sonra ve yalnız ayrı yönetici onayıyla açılabilir.
 
@@ -14,13 +14,13 @@ Güncelleme: 01.01.2027 09:48:50. Kural sürümü G1, özet 1d9c4c3d3c6f382d.
 | K3 | 3 | 0 | 0 | 2 | 1 | - | - | - | Veri yetersiz | - |
 | S2/3 | 3 | 0 | 0 | 2 | 1 | - | - | - | Veri yetersiz | - |
 | S3/4 | 3 | 0 | 0 | 2 | 1 | - | - | - | Veri yetersiz | - |
-| S4/5 | 3 | 0 | 0 | 2 | 1 | - | - | - | Veri yetersiz | - |
+| S4/5 | 3 | 0 | 0 | 3 | 0 | - | - | - | Veri yetersiz | - |
 
 ## Oran aralığına göre
 
 | | Kupon | Kazanan | Kaybeden | Geçersiz | Bekleyen | Beklenen | Gerçek getiri | Fark | %95 aralık | Geçersizler dahil |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 10,00 üstü | 1 | 0 | 0 | 0 | 1 | - | - | - | Veri yetersiz | - |
+| 10,00 üstü | 1 | 0 | 0 | 1 | 0 | - | - | - | Veri yetersiz | - |
 | 3,00 altı | 4 | 0 | 0 | 2 | 2 | - | - | - | Veri yetersiz | - |
 | 3,00-5,00 | 5 | 0 | 0 | 5 | 0 | - | - | - | Veri yetersiz | - |
 | 5,00-10,00 | 5 | 0 | 0 | 3 | 2 | - | - | - | Veri yetersiz | - |
@@ -30,7 +30,7 @@ Güncelleme: 01.01.2027 09:48:50. Kural sürümü G1, özet 1d9c4c3d3c6f382d.
 | | Kupon | Kazanan | Kaybeden | Geçersiz | Bekleyen | Beklenen | Gerçek getiri | Fark | %95 aralık | Geçersizler dahil |
 |---|---|---|---|---|---|---|---|---|---|---|
 | futbol | 3 | 0 | 0 | 0 | 3 | - | - | - | Veri yetersiz | - |
-| karma | 12 | 0 | 0 | 10 | 2 | - | - | - | Veri yetersiz | - |
+| karma | 12 | 0 | 0 | 11 | 1 | - | - | - | Veri yetersiz | - |
 
 ## Markete göre
 
@@ -38,7 +38,7 @@ Güncelleme: 01.01.2027 09:48:50. Kural sürümü G1, özet 1d9c4c3d3c6f382d.
 |---|---|---|---|---|---|---|---|---|---|---|
 | Handikap + Maç sonucu + Toplam | 4 | 0 | 0 | 4 | 0 | - | - | - | Veri yetersiz | - |
 | Handikap + Maç sonucu | 1 | 0 | 0 | 1 | 0 | - | - | - | Veri yetersiz | - |
-| Maç sonucu + Toplam | 9 | 0 | 0 | 4 | 5 | - | - | - | Veri yetersiz | - |
+| Maç sonucu + Toplam | 9 | 0 | 0 | 5 | 4 | - | - | - | Veri yetersiz | - |
 | Toplam | 1 | 0 | 0 | 1 | 0 | - | - | - | Veri yetersiz | - |
 
 ## Korelasyona göre
@@ -47,7 +47,7 @@ Güncelleme: 01.01.2027 09:48:50. Kural sürümü G1, özet 1d9c4c3d3c6f382d.
 |---|---|---|---|---|---|---|---|---|---|---|
 | düşük (0,04 altı) | 10 | 0 | 0 | 6 | 4 | - | - | - | Veri yetersiz | - |
 | orta (0,04-0,07) | 1 | 0 | 0 | 1 | 0 | - | - | - | Veri yetersiz | - |
-| yüksek (0,07 ve üstü) | 4 | 0 | 0 | 3 | 1 | - | - | - | Veri yetersiz | - |
+| yüksek (0,07 ve üstü) | 4 | 0 | 0 | 4 | 0 | - | - | - | Veri yetersiz | - |
 
 ## Korelasyon sınaması
 
@@ -55,7 +55,7 @@ Güncelleme: 01.01.2027 09:48:50. Kural sürümü G1, özet 1d9c4c3d3c6f382d.
 
 ## Son kuponlar
 
-- **2027-01-01 S4/5**: bekliyor, 5 kolon, en çok 58.537, maliyet 5, beklenen +19,9%, temkinli -20,2%, piyasa haklıysa -14,2%
+- **2027-01-01 S4/5**: geçersiz (seçim iptal edildi), 5 kolon, en çok 58.537, maliyet 5, beklenen +19,9%, temkinli -20,2%, piyasa haklıysa -14,2%
   3,5 gol altı (1.588); 3,5 gol üstü (2.1); 3,5 gol üstü (1.8); 212,5 sayı üstü (1.909) ✓; Leeds United kazanır (1.88)
 - **2027-01-01 S3/4**: bekliyor, 4 kolon, en çok 22.244, maliyet 4, beklenen +13,6%, temkinli -12,7%, piyasa haklıysa -11,7%
   3,5 gol altı (1.588); 3,5 gol üstü (1.8); Brighton kazanır (1.8); 212,5 sayı üstü (1.909) ✓
