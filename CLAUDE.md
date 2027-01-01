@@ -15,8 +15,11 @@ Kod: `app.js` içinde `canliSecenek` (seçim), `window.CNTAH` (karta giden iki t
 
 ## Arayüz
 **4.0 arayüzü (kullanıcı isteği, 2 Ocak 2027; dondurmanın istisnası):** tasarım sistemi `v4.css` (en son yüklenir; renk, köşe, yazı değişkenleri burada), ekranlar `v4.js`: ana sayfa (`ana`), Tahminler (`tah`: bütün tahminler, seçki, kuponlar, yapay zekâ), tahmin kartı (`kart`), seri kartları, Karne paneli, Yapay zekâ sekmesi (`yz`), Profil. Alt menü: Ana Sayfa, Tahminler, Canlı, Seriler, Profil.
-- **Kalıcı marka renkleri (kullanıcı seçimi bana bıraktı, 2 Ocak 2027):** zemin #091326, kart #142440; fosforlu yeşil #C8F135 yalnız eylem düğmesi, seçili öğe ve göstergede, üstündeki yazı koyu (`--mu`); buz mavisi #9FC0FF bağlantı ve bekleyende; yeşil #2FD39A yalnız tutanda, kırmızı #EF5350 tutmayanda, turuncu #F5A623 uyarıda. Liste kartlarının düğmesi çerçevelidir. Gereksiz renk ve tasarım değişikliği yapılmaz.
-- Tahminler bölümleri: tekli, seçki, kombine (`kup`), sistem (`sis`), yapay zekâ. Her tahminde güncelleme saati yazar. Maçın Yapay zekâ sekmesinde Claude, Gemini, istatistik motoru ve piyasa beklentisi ayrı kutudur; analiz yoksa öyle yazar.
+- **Yeni düzen ve marka renkleri (kullanıcı isteği ve örnek görselleri, 2 Ocak 2027):** zemin #05050F, kart #0F1020; üçlü vurgu mor #B28BFF, fosforlu yeşil #C4FA12, mavi #5C8DFF. Fosforlu yeşil düğme, seçili öğe ve göstergede, üstündeki yazı koyu (`--mu`); yeşil #3DDC97 tutanda, kırmızı tutmayanda. Gereksiz renk ve tasarım değişikliği yapılmaz.
+- Ana sayfa: alt çizgili sekmeler, üç renkli kısayol, 41 dilimli başarı göstergesi (`dil_`), spora göre üç halka (`hal3`), günün özeti, tahmin tablosu, sıradaki maçlar, seri grafikleri (`puanG`, kayıttaki gerçek puanlar).
+- Tahminler: arama, spor hapları, maç hapları, sıralanabilir tablo (`tablo`, `sat_`). Satır açılınca gerekçe, güven, oran ve güncelleme saati görünür. Yazılar sade Türkçe kalır, yazı en az 13 px.
+- Karne: 270° gösterge (`V4.halka`), şu anki ve en uzun seri, orana, spora, türe ve güne göre "tuttu, tutmadı" satırları; 10 sonuçtan azsa "Veri az".
+- Maçın Yapay zekâ sekmesinde Claude, Gemini, istatistik motoru ve piyasa beklentisi ayrıdır; analiz yoksa öyle yazar.
 - Takım logosu verisi yok, forma çizimi kullanılır; uydurma logo konmaz.
 - Ana sayfada ve Tahminler'de maç başına tek tahmin yazılır (`havuz`): önce merkezi karar ve seçki, yoksa ana tahmin.
 - Güven ile olasılık ayrı şeylerdir: güven `ajan.json`/`analiz.json` puanından (80 ve üstü Yüksek, 65 ve üstü Orta), olasılık tahminin kendisinden gelir. Gerekçe yalnız kayıttan yazılır.

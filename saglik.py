@@ -68,10 +68,10 @@ def tur():
                     g.evaluate("document.querySelector('#nav [data-v=ana]').click()");g.wait_for_timeout(1500)
                     # 4.0 ana sayfası: bölümler dolu, aynı maç iki farklı tahminle yazılmaz
                     if g.locator('.v-ev>section').count()<4:H.append('telefon: ana sayfa bölümleri eksik')
-                    if g.evaluate("(()=>{const M={};for(const e of document.querySelectorAll('.v-ev .v-k,.v-ev .v-r')){const i=e.dataset.skc||e.dataset.m,a=e.querySelector('.v-ad h3,span>small')?.textContent;if(M[i]&&M[i]!==a)return true;M[i]=a}return false})()"):H.append('telefon: ana sayfada aynı maça iki farklı tahmin yazıyor')
+                    if g.evaluate("(()=>{const M={};for(const e of document.querySelectorAll('.v-ev .v-t,.v-ev .v-vs')){const i=e.dataset.tid||e.dataset.m,a=e.querySelector('.t2 b,.v-vh span')?.textContent;if(M[i]&&M[i]!==a)return true;M[i]=a}return false})()"):H.append('telefon: ana sayfada aynı maça iki farklı tahmin yazıyor')
                     # fosforlu düğmede yazı koyu kalmalı (2 Ocak 2027)
                     g.evaluate("document.querySelector('#nav [data-v=kup]').click()");g.wait_for_timeout(1500)
-                    if g.evaluate("[...document.querySelectorAll('.v-kat [aria-pressed=true] *,.v-d [aria-pressed=true]')].some(e=>/25[0-9], 25[0-9], 25[0-9]/.test(getComputedStyle(e).color))"):H.append('telefon: seçili düğmede yazı okunmuyor')
+                    if g.evaluate("[...document.querySelectorAll('.v-d [aria-pressed=true]')].some(e=>/25[0-9], 25[0-9], 25[0-9]/.test(getComputedStyle(e).color))"):H.append('telefon: seçili düğmede yazı okunmuyor')
                     for v in('tum','ai','kup','sis','sec'):g.evaluate('v=>document.querySelector(`.v-kat [data-vt=${v}]`)?.click()',v);g.wait_for_timeout(700);bak('Tahminler '+v)
                     g.evaluate("document.querySelector('.v-kat [data-vt=kup]').click()");g.wait_for_timeout(700)
                     # kombine satırları kartın içini baştan sona doldurmalı (1 Ocak 2027: AI kombinesinde daralıp ortalanmıştı)
@@ -79,7 +79,7 @@ def tur():
                     g.evaluate("document.querySelector('.v-kat [data-vt=sec]').click()");g.wait_for_timeout(700)
                     for d in range(g.locator('[data-kd]').count()):
                         g.evaluate("d=>document.querySelectorAll('[data-kd]')[d].click()",d);g.wait_for_timeout(500)
-                        for q in g.evaluate("[...[...document.querySelectorAll('.skz,.v-l')].map(z=>[...z.querySelectorAll('[data-skc]')].map(x=>x.dataset.skc)),[...document.querySelectorAll('.kgr [data-kc]')].map(x=>x.innerText.match(/\\d\\d:\\d\\d/)?.[0]||'')]"):
+                        for q in g.evaluate("[...[...document.querySelectorAll('.skz,.v-tb')].map(z=>[...z.querySelectorAll('[data-skc],[data-tid]')].map(x=>x.dataset.skc||x.dataset.tid)),[...document.querySelectorAll('.kgr [data-kc]')].map(x=>x.innerText.match(/\\d\\d:\\d\\d/)?.[0]||'')]"):
                             z=g.evaluate("q=>q.map(i=>+(MX.MZ.find(m=>m.id===i)?.t)||i)",q)
                             if z!=sorted(z):H.append(f'telefon: Tahminler {d}. günde saat sırası bozuk {q[:6]}')
                     # kadın takımı erkek takımıyla aynı adı taşımamalı; Karne sekmelerinin hepsi çizilmeli
