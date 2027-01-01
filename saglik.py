@@ -66,6 +66,8 @@ def tur():
                         if g.evaluate("['ozi','ozg','ktt'].some(x=>document.getElementById(x)?.innerText.trim())"):H.append(f'telefon: {o} maçının istatistiği {i} sayfasında kaldı')
                     # sıralama: seçki ve oran grupları başlama saatine, biten maçlar bilinen lige göre
                     g.evaluate("document.querySelector('#nav [data-v=kup]').click()");g.wait_for_timeout(1500)
+                    # kombine satırları kartın içini baştan sona doldurmalı (1 Ocak 2027: AI kombinesinde daralıp ortalanmıştı)
+                    if g.evaluate("[...document.querySelectorAll('.aikm')].some(a=>{const s=getComputedStyle(a),w=a.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight);return w>0&&[...a.querySelectorAll('.nbr')].some(n=>n.offsetWidth<w-2)})"):H.append('telefon: kombine satırları kartı doldurmuyor')
                     for d in range(g.locator('[data-kd]').count()):
                         g.evaluate("d=>document.querySelectorAll('[data-kd]')[d].click()",d);g.wait_for_timeout(500)
                         for q in g.evaluate("[...[...document.querySelectorAll('.skz')].map(z=>[...z.querySelectorAll('.skc[data-skc]')].map(x=>x.dataset.skc)),[...document.querySelectorAll('.kgr [data-kc]')].map(x=>x.innerText.match(/\\d\\d:\\d\\d/)?.[0]||'')]"):
