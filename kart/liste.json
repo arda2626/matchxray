@@ -151,7 +151,7 @@
 "san-diego-clippers-austin-spurs-2027-01-01":[[37,0,63],1798768800000,4],
 "auckland-fc-adelaide-united-fc-2027-01-01":[[44,24,32],1798776000000,4],
 "newcastle-jets-wellington-phoenix-2027-01-01":[[16,19,65],1798783200000,4],
-"western-sydney-macarthur-fc-2027-01-01":[[61,20,19],1798790400000,4],
+"western-sydney-macarthur-fc-2027-01-01":[[57,22,21],1798790400000,4],
 "jackjumpers-perth-wildcats-2027-01-01":[[55,0,45],1798792200000,4],
 "millwall-wolves-2027-01-01":[[27,26,47],1798806600000,4],
 "abha-al-fateh-2027-01-01":[[40,27,33],1798807800000,4],
@@ -331,5 +331,10 @@
 "breakers-perth-wildcats-2027-01-03":[[55,0,45],1798948800000,4],
 "denso-airybees-gunma-green-wings-2027-01-03":[[30,0,70],1798949100000,4],
 "nippon-steel-sakai-voreas-hokkaido-2027-01-03":[[44,0,56],1798949100000,4],
-"fragolad-kagoshima-tokyo-great-bears-2027-01-03":[[33,0,67],1798949100000,4]
+"fragolad-kagoshima-tokyo-great-bears-2027-01-03":[[33,0,67],1798949100000,4],
+"aleeza-aichi-kurobe-aqua-fairies-2027-01-03":[[78,0,22],1798952700000,4],
+"toray-arrows-shizuoka-suntory-sunbirds-osaka-2027-01-03":[[58,0,42],1798952700000,4],
+"wolfdogs-nagoya-vc-nagano-tridents-2027-01-03":[[73,0,27],1798954500000,4],
+"melbourne-victory-perth-glory-fc-2027-01-03":[[55,24,21],1798956000000,4],
+"brisbane-bullets-melbourne-united-2027-01-03":[[34,0,66],1798956000000,4]
 }
