@@ -1,6 +1,6 @@
 {
- "at": "2027-01-01T03:01:28.333Z",
- "veri": "2027-01-01T03:00Z",
+ "at": "2027-01-01T04:51:43.633Z",
+ "veri": "2027-01-01T04:50Z",
  "dunG": "2026-12-31",
  "dun": {
   "n": 4,
@@ -16,27 +16,27 @@
  },
  "hafta": {
   "n": 118,
-  "tuttu": 67,
+  "tuttu": 69,
   "tutmadi": 49,
   "iptal": 0,
-  "bekleyen": 2,
-  "yuzde": 57.8,
-  "beklenen": 65.8,
-  "oran": 2.2,
+  "bekleyen": 0,
+  "yuzde": 58.5,
+  "beklenen": 65.6,
+  "oran": 2.18,
   "roi": null,
-  "roiN": 23
+  "roiN": 25
  },
  "ay": {
   "n": 146,
-  "tuttu": 88,
+  "tuttu": 90,
   "tutmadi": 56,
   "iptal": 0,
-  "bekleyen": 2,
-  "yuzde": 61.1,
-  "beklenen": 65.5,
-  "oran": 2.2,
+  "bekleyen": 0,
+  "yuzde": 61.6,
+  "beklenen": 65.4,
+  "oran": 2.18,
   "roi": null,
-  "roiN": 23
+  "roiN": 25
  },
  "spor": {
   "Futbol": {
@@ -53,29 +53,29 @@
   },
   "Basketbol": {
    "n": 42,
-   "tuttu": 22,
+   "tuttu": 24,
    "tutmadi": 18,
    "iptal": 0,
-   "bekleyen": 2,
-   "yuzde": 55,
-   "beklenen": 64.1,
-   "oran": 2.35,
+   "bekleyen": 0,
+   "yuzde": 57.1,
+   "beklenen": 63.7,
+   "oran": 2.3,
    "roi": null,
-   "roiN": 15
+   "roiN": 17
   }
  },
  "lig": {
   "NBA": {
    "n": 41,
-   "tuttu": 22,
+   "tuttu": 24,
    "tutmadi": 17,
    "iptal": 0,
-   "bekleyen": 2,
-   "yuzde": 56.4,
-   "beklenen": 64,
-   "oran": 2.35,
+   "bekleyen": 0,
+   "yuzde": 58.5,
+   "beklenen": 63.5,
+   "oran": 2.3,
    "roi": null,
-   "roiN": 15
+   "roiN": 17
   },
   "Premier Lig": {
    "n": 19,
@@ -129,15 +129,15 @@
   },
   "Toplam sayı": {
    "n": 14,
-   "tuttu": 6,
+   "tuttu": 8,
    "tutmadi": 6,
    "iptal": 0,
-   "bekleyen": 2,
-   "yuzde": 50,
-   "beklenen": 65.4,
-   "oran": 1.89,
+   "bekleyen": 0,
+   "yuzde": 57.1,
+   "beklenen": 63.8,
+   "oran": 1.9,
    "roi": null,
-   "roiN": 4
+   "roiN": 6
   },
   "Gol altı": {
    "n": 12,
@@ -191,15 +191,15 @@
   },
   "%50-59": {
    "n": 26,
-   "tuttu": 14,
+   "tuttu": 16,
    "tutmadi": 10,
    "iptal": 0,
-   "bekleyen": 2,
-   "yuzde": 58.3,
-   "beklenen": 56.6,
+   "bekleyen": 0,
+   "yuzde": 61.5,
+   "beklenen": 56.4,
    "oran": 1.89,
    "roi": null,
-   "roiN": 5
+   "roiN": 7
   },
   "%80-89": {
    "n": 20,
@@ -296,5 +296,5 @@
    "ms": 0
   }
  },
- "mac": 152
+ "mac": 153
 }
