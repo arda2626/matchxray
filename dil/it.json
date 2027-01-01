@@ -572,7 +572,6 @@
 "Denk oran, ihtimalin karşılığıdır. Bir bahis sitesinin oranı değildir. Yeni veri geldikçe maça kadar güncellenir, son güncelleme {0}.": "La quota equa rispecchia la probabilità. Non è la quota di un sito di scommesse. Si aggiorna con nuovi dati fino alla gara; ultimo aggiornamento {0}.",
 "{0} kazanır ve {1} gol üstü": "Vince {0} e over {1} gol",
 "Böyle {0} tahminin yaklaşık {1} tanesi tutar.": "Su {0} pronostici così, circa {1} riescono.",
-"{0} favori. Gol sayısı ortada. En olası skor {1}-{2}.": "{0} favorita. Numero di gol in bilico. Risultato più probabile {1}-{2}.",
 "İhtimal, takımların {0}’ten beri oynadığı bütün maçlardan çıkan güce dayanıyor. Maç yaklaşınca piyasa beklentisi de eklenir. Bu ligin geçmiş verisi az, tahmin daha kabadır.": "La probabilità si basa sulla forza ricavata da tutte le partite delle squadre dal {0}. Vicino alla gara si aggiungono le attese del mercato. Questo campionato ha pochi dati storici: il pronostico è più approssimativo.",
 "{0} kazanır, iki takım da gol atar": "Vince {0} ed entrambe segnano",
 "Baskı grafiği. Yukarıda {0}, aşağıda {1}": "Grafico della pressione. Sopra {0}, sotto {1}",
@@ -1836,5 +1835,15 @@
 "Aralarındaki son {0} maçın hepsinde bu maçta beklenen {1} golden fazlası oldu.": "ultimi {0} scontri diretti: più dei {1} gol attesi qui.",
 "Aralarındaki son {0} maçın {1} tanesinde bu maçta beklenen {2} golden fazlası oldu.": "{1} su ultimi {0} scontri diretti: più dei {2} gol attesi qui.",
 "Aralarındaki son {0} maçın hepsinde bu maçta beklenen {1} golden azı oldu.": "ultimi {0} scontri diretti: meno dei {1} gol attesi qui.",
-"Aralarındaki son {0} maçın {1} tanesinde bu maçta beklenen {2} golden azı oldu.": "{1} su ultimi {0} scontri diretti: meno dei {2} gol attesi qui."
+"Aralarındaki son {0} maçın {1} tanesinde bu maçta beklenen {2} golden azı oldu.": "{1} su ultimi {0} scontri diretti: meno dei {2} gol attesi qui.",
+"En olası skor {0}. {1} kazanırsa {2}.": "Punteggio più probabile {0}. Se vince {1}: {2}.",
+"{0} kazanır, {1} gol üstü": "Vince {0}, oltre {1} gol",
+"{0} kazanır, {1} gol altı": "Vince {0}, meno di {1} gol",
+"NBA uygulaması / {0}": "App NBA / {0}",
+"{0} YouTube kanalı": "Canale YouTube {0}",
+"beIN Sports ya da S Sport": "beIN Sports o S Sport",
+"Canlı arşivde henüz yeterli benzer maç yok.": "Non ci sono ancora abbastanza partite simili in archivio.",
+"Tahmin kesin sonuç değildir.": "Un pronostico non è una certezza.",
+"Oynama ihtimali %{0}": "Probabilità di giocare %{0}",
+"İlk yarı {0} kazanır": "Vince {0} il 1º tempo"
 }

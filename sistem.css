@@ -1,7 +1,7 @@
 /* MatchXray Akıllı Sistem Kuponları */
 .sys-wrap{display:grid;gap:14px;margin:14px 0 28px;color:var(--ink,#f3f6ff)}
 .sys-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px;border:1px solid #ffffff16;border-radius:22px;background:linear-gradient(135deg,#1c3156,#142440 72%);box-shadow:inset 0 1px #ffffff12}
-.sys-kicker{font-size:12px;font-weight:800;letter-spacing:.12em;color:#7fb2ff}
+.sys-kicker{font-size:12px;font-weight:800;letter-spacing:.12em;color:#9fc0ff}
 .sys-head h2{margin:7px 0 4px;font-size:22px;letter-spacing:-.04em}
 .sys-head p{margin:0;color:#aebdd0;font-size:13px;line-height:1.45}
 .sys-count{flex:none;padding:7px 10px;border-radius:12px;background:#ffffff12;color:#b9eff8;font-size:12px;font-weight:800}
@@ -13,28 +13,28 @@
 .sys-pick>div,.sys-column{min-width:0}
 .sys-pick b,.sys-column b{display:block;font-size:13px;line-height:1.35}
 .sys-pick small,.sys-column small{display:block;margin-top:3px;color:#a8b6c8;font-size:12px;line-height:1.35}
-.sys-pick>strong{font-size:14px;color:#20c997;font-variant-numeric:tabular-nums}
-.sys-pick button{min-width:66px;min-height:36px;padding:6px 9px;border:1px solid #7fb2ff55;border-radius:11px;background:#1c3156;color:#bdeefa;font-size:12px;font-weight:700}
+.sys-pick>strong{font-size:14px;color:#2fd39a;font-variant-numeric:tabular-nums}
+.sys-pick button{min-width:66px;min-height:36px;padding:6px 9px;border:1px solid #9fc0ff55;border-radius:11px;background:#1c3156;color:#bdeefa;font-size:12px;font-weight:700}
 .sys-ticket{background:linear-gradient(145deg,#1c3156,#142440)}
 .sys-ticket-top{margin-bottom:10px}
 .sys-ticket-top span{padding:5px 9px;border-radius:10px;background:#1b3851;color:#aee8f2;font-weight:700}
 .sys-metrics{display:flex;flex-wrap:wrap;gap:8px 18px;padding:10px 0;border-top:1px solid #ffffff12;border-bottom:1px solid #ffffff12;color:#aebdd0;font-size:12px}
-.sys-metrics b{display:block;margin-top:3px;color:#20c997;font-size:17px;font-variant-numeric:tabular-nums}
+.sys-metrics b{display:block;margin-top:3px;color:#2fd39a;font-size:17px;font-variant-numeric:tabular-nums}
 .sys-columns{display:grid;gap:9px;margin-top:11px}
 .sys-column{padding:12px;border-radius:14px;background:#ffffff08;border:1px solid #ffffff10}
 .sys-column-head{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px}
-.sys-column-head strong{color:#20c997}
+.sys-column-head strong{color:#2fd39a}
 .sys-column>small{display:block;margin-top:9px;color:#aebdd0}
 .sys-more{margin-top:12px;color:#b9eaf3;font-size:13px}
 .sys-more summary{padding:8px 0;cursor:pointer}
 .sys-mini{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;padding:9px 0;border-top:1px solid #ffffff12;font-size:12px;align-items:start}
 .sys-mini span{color:#aebdd0}
-.sys-mini strong{color:#20c997}
+.sys-mini strong{color:#2fd39a}
 .sys-note,.sys-empty{padding:14px;border-radius:14px;background:#ffffff08;color:#aebdd0;font-size:12px;line-height:1.55}
 .sys-empty{display:grid;gap:6px;font-size:13px}
 .sys-empty b{color:#eef5ff}
 @media(min-width:700px){.sys-columns{grid-template-columns:repeat(2,minmax(0,1fr))}.sys-head h2{font-size:25px}}
 
-.sys-legs{list-style:none;counter-reset:s;margin:0;padding:0}.sys-legs li{counter-increment:s;display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 0;border-top:1px solid #ffffff12}.sys-legs li:before{content:counter(s);display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:#1b3851;color:#aee8f2;font-size:12px;font-weight:800}.sys-legs b{display:block;font-size:14px;line-height:1.35}.sys-legs small{display:block;margin-top:3px;color:#a8b6c8;font-size:12px}.sys-legs strong{color:#20c997;font-size:15px;font-variant-numeric:tabular-nums}
+.sys-legs{list-style:none;counter-reset:s;margin:0;padding:0}.sys-legs li{counter-increment:s;display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 0;border-top:1px solid #ffffff12}.sys-legs li:before{content:counter(s);display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:#1b3851;color:#aee8f2;font-size:12px;font-weight:800}.sys-legs b{display:block;font-size:14px;line-height:1.35}.sys-legs small{display:block;margin-top:3px;color:#a8b6c8;font-size:12px}.sys-legs strong{color:#2fd39a;font-size:15px;font-variant-numeric:tabular-nums}
 .sys-kols{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.sys-kols span{padding:7px 11px;border-radius:10px;background:#ffffff0d;color:#aebdd0;font-size:13px}.sys-kols b{color:#eef5ff;font-variant-numeric:tabular-nums}
 .sys-pick button{min-height:44px!important}.sys-pick button[aria-pressed=false]{background:none!important;color:#aebdd0!important}

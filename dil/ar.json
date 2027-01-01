@@ -572,7 +572,6 @@
 "Denk oran, ihtimalin karşılığıdır. Bir bahis sitesinin oranı değildir. Yeni veri geldikçe maça kadar güncellenir, son güncelleme {0}.": "السعر العادل هو مقابل الاحتمال، وليس سعر موقع مراهنات. يُحدَّث مع ورود بيانات جديدة حتى المباراة، وآخر تحديث {0}.",
 "{0} kazanır ve {1} gol üstü": "{0} يفوز وأكثر من {1} أهداف",
 "Böyle {0} tahminin yaklaşık {1} tanesi tutar.": "يصيب نحو {1} من كل {0} توقع كهذا.",
-"{0} favori. Gol sayısı ortada. En olası skor {1}-{2}.": "{0} هو المرشح. عدد الأهداف غير محسوم. أرجح نتيجة {1}-{2}.",
 "İhtimal, takımların {0}’ten beri oynadığı bütün maçlardan çıkan güce dayanıyor. Maç yaklaşınca piyasa beklentisi de eklenir. Bu ligin geçmiş verisi az, tahmin daha kabadır.": "يستند الاحتمال إلى القوة المستخلصة من كل مباريات الفريقين منذ {0}. ومع اقتراب المباراة تُضاف توقعات السوق. البيانات السابقة لهذا الدوري قليلة، لذا التوقع أقل دقة.",
 "{0} kazanır, iki takım da gol atar": "{0} يفوز وكلا الفريقين يسجل",
 "Baskı grafiği. Yukarıda {0}, aşağıda {1}": "مخطط الضغط. في الأعلى {0} وفي الأسفل {1}",
@@ -1836,5 +1835,15 @@
 "Aralarındaki son {0} maçın hepsinde bu maçta beklenen {1} golden fazlası oldu.": "آخر {0} مواجهات: أكثر من {1} أهداف المتوقعة هنا.",
 "Aralarındaki son {0} maçın {1} tanesinde bu maçta beklenen {2} golden fazlası oldu.": "{1} من آخر {0} مواجهات: أكثر من {2} أهداف المتوقعة هنا.",
 "Aralarındaki son {0} maçın hepsinde bu maçta beklenen {1} golden azı oldu.": "آخر {0} مواجهات: أقل من {1} أهداف المتوقعة هنا.",
-"Aralarındaki son {0} maçın {1} tanesinde bu maçta beklenen {2} golden azı oldu.": "{1} من آخر {0} مواجهات: أقل من {2} أهداف المتوقعة هنا."
+"Aralarındaki son {0} maçın {1} tanesinde bu maçta beklenen {2} golden azı oldu.": "{1} من آخر {0} مواجهات: أقل من {2} أهداف المتوقعة هنا.",
+"En olası skor {0}. {1} kazanırsa {2}.": "النتيجة الأرجح {0}. إذا فاز {1}: {2}.",
+"{0} kazanır, {1} gol üstü": "فوز {0}، أكثر من {1} أهداف",
+"{0} kazanır, {1} gol altı": "فوز {0}، أقل من {1} أهداف",
+"NBA uygulaması / {0}": "تطبيق NBA / {0}",
+"{0} YouTube kanalı": "قناة {0} على يوتيوب",
+"beIN Sports ya da S Sport": "beIN Sports أو S Sport",
+"Canlı arşivde henüz yeterli benzer maç yok.": "لا توجد مباريات مشابهة كافية في الأرشيف بعد.",
+"Tahmin kesin sonuç değildir.": "التوقع ليس يقينًا.",
+"Oynama ihtimali %{0}": "احتمال المشاركة %{0}",
+"İlk yarı {0} kazanır": "فوز {0} في الشوط الأول"
 }

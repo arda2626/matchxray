@@ -572,7 +572,6 @@
 "Denk oran, ihtimalin karşılığıdır. Bir bahis sitesinin oranı değildir. Yeni veri geldikçe maça kadar güncellenir, son güncelleme {0}.": "Fair odds are the equivalent of the probability, not a bookmaker's odds. Updated with new data until the match; last update {0}.",
 "{0} kazanır ve {1} gol üstü": "{0} wins and over {1} goals",
 "Böyle {0} tahminin yaklaşık {1} tanesi tutar.": "About {1} of {0} such predictions are correct.",
-"{0} favori. Gol sayısı ortada. En olası skor {1}-{2}.": "{0} are favourites. Goal count is open. Most likely score {1}-{2}.",
 "İhtimal, takımların {0}’ten beri oynadığı bütün maçlardan çıkan güce dayanıyor. Maç yaklaşınca piyasa beklentisi de eklenir. Bu ligin geçmiş verisi az, tahmin daha kabadır.": "The probability is based on team strength from all matches played since {0}. Market expectation is added as the match approaches. This league has little past data, so the prediction is rougher.",
 "{0} kazanır, iki takım da gol atar": "{0} wins, both teams score",
 "Baskı grafiği. Yukarıda {0}, aşağıda {1}": "Pressure chart. {0} above, {1} below",
@@ -1836,5 +1835,15 @@
 "Aralarındaki son {0} maçın hepsinde bu maçta beklenen {1} golden fazlası oldu.": "last {0} meetings: more than the {1} goals expected here.",
 "Aralarındaki son {0} maçın {1} tanesinde bu maçta beklenen {2} golden fazlası oldu.": "{1} of the last {0} meetings: more than the {2} goals expected here.",
 "Aralarındaki son {0} maçın hepsinde bu maçta beklenen {1} golden azı oldu.": "last {0} meetings: fewer than the {1} goals expected here.",
-"Aralarındaki son {0} maçın {1} tanesinde bu maçta beklenen {2} golden azı oldu.": "{1} of the last {0} meetings: fewer than the {2} goals expected here."
+"Aralarındaki son {0} maçın {1} tanesinde bu maçta beklenen {2} golden azı oldu.": "{1} of the last {0} meetings: fewer than the {2} goals expected here.",
+"En olası skor {0}. {1} kazanırsa {2}.": "Most likely score {0}. If {1} win: {2}.",
+"{0} kazanır, {1} gol üstü": "{0} to win, over {1} goals",
+"{0} kazanır, {1} gol altı": "{0} to win, under {1} goals",
+"NBA uygulaması / {0}": "NBA app / {0}",
+"{0} YouTube kanalı": "{0} YouTube channel",
+"beIN Sports ya da S Sport": "beIN Sports or S Sport",
+"Canlı arşivde henüz yeterli benzer maç yok.": "Not enough similar matches in the live archive yet.",
+"Tahmin kesin sonuç değildir.": "A prediction is not a certainty.",
+"Oynama ihtimali %{0}": "Chance of playing %{0}",
+"İlk yarı {0} kazanır": "{0} to win first half"
 }

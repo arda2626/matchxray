@@ -574,7 +574,6 @@
 "Denk oran, ihtimalin karşılığıdır. Bir bahis sitesinin oranı değildir. Yeni veri geldikçe maça kadar güncellenir, son güncelleme {0}.",
 "{0} kazanır ve {1} gol üstü",
 "Böyle {0} tahminin yaklaşık {1} tanesi tutar.",
-"{0} favori. Gol sayısı ortada. En olası skor {1}-{2}.",
 "İhtimal, takımların {0}’ten beri oynadığı bütün maçlardan çıkan güce dayanıyor. Maç yaklaşınca piyasa beklentisi de eklenir. Bu ligin geçmiş verisi az, tahmin daha kabadır.",
 "{0} kazanır, iki takım da gol atar",
 "Baskı grafiği. Yukarıda {0}, aşağıda {1}",
@@ -1836,5 +1835,15 @@
 "Aralarındaki son {0} maçın hepsinde bu maçta beklenen {1} golden fazlası oldu.",
 "Aralarındaki son {0} maçın {1} tanesinde bu maçta beklenen {2} golden fazlası oldu.",
 "Aralarındaki son {0} maçın hepsinde bu maçta beklenen {1} golden azı oldu.",
-"Aralarındaki son {0} maçın {1} tanesinde bu maçta beklenen {2} golden azı oldu."
+"Aralarındaki son {0} maçın {1} tanesinde bu maçta beklenen {2} golden azı oldu.",
+"En olası skor {0}. {1} kazanırsa {2}.",
+"{0} kazanır, {1} gol üstü",
+"{0} kazanır, {1} gol altı",
+"NBA uygulaması / {0}",
+"{0} YouTube kanalı",
+"beIN Sports ya da S Sport",
+"Canlı arşivde henüz yeterli benzer maç yok.",
+"Tahmin kesin sonuç değildir.",
+"Oynama ihtimali %{0}",
+"İlk yarı {0} kazanır"
 ]
