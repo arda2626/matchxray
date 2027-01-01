@@ -48,7 +48,7 @@ def tur():
                     for y in(400,1500,0):
                         g.evaluate('y=>scrollTo(0,y)',y);g.wait_for_timeout(300);r=g.evaluate("[scrollY,innerHeight-document.querySelector('#nav').getBoundingClientRect().bottom,document.scrollingElement.scrollTop]")
                         if abs(r[0]-y)>5 or r[1]<0 or r[1]>60 or r[2]:H.append(f'telefon: alt menü yerinde değil {r}')
-                for v in('kup','cn','lig','zin','karne','tara'):
+                for v in('ana','kup','cn','lig','zin','prof','karne','tara'):
                     g.evaluate('v=>(document.querySelector(`#nav [data-v=${v}]`)||document.querySelector(`#lgb[data-v=${v}]`)).click()',v);g.wait_for_timeout(1800);bak(v)
                 L=g.evaluate('''(()=>{const n=Date.now(),k=f=>MX.MZ.filter(f).sort(()=>Math.random()-.5);return[...k(m=>MX.lv(m)).slice(0,5),...k(m=>!m.az&&m.t>n&&m.t<n+2*864e5).slice(0,6),...k(m=>MX.fin(m)).slice(0,3)].map(m=>m.id)})()''')
                 for i in L:
@@ -65,12 +65,19 @@ def tur():
                         g.wait_for_timeout(2500);g.evaluate("MX.ac(MX.cur().id);window.KUTU?.(MX.cur(),[['Topa sahip olma','29','71','%']])");g.wait_for_timeout(1800);g.evaluate('i=>MX.ac(i)',i);g.wait_for_timeout(2500)
                         if g.evaluate("['ozi','ozg','ktt'].some(x=>document.getElementById(x)?.innerText.trim())"):H.append(f'telefon: {o} maçının istatistiği {i} sayfasında kaldı')
                     # sıralama: seçki ve oran grupları başlama saatine, biten maçlar bilinen lige göre
+                    g.evaluate("document.querySelector('#nav [data-v=ana]').click()");g.wait_for_timeout(1500)
+                    # 4.0 ana sayfası: bölümler dolu, aynı maç iki farklı tahminle yazılmaz
+                    if g.locator('.v-ev>section').count()<4:H.append('telefon: ana sayfa bölümleri eksik')
+                    if g.evaluate("(()=>{const M={};for(const e of document.querySelectorAll('.v-ev .v-k,.v-ev .v-r')){const i=e.dataset.skc||e.dataset.m,a=e.querySelector('.v-ad h3,span>small')?.textContent;if(M[i]&&M[i]!==a)return true;M[i]=a}return false})()"):H.append('telefon: ana sayfada aynı maça iki farklı tahmin yazıyor')
                     g.evaluate("document.querySelector('#nav [data-v=kup]').click()");g.wait_for_timeout(1500)
+                    for v in('tum','ai','kup','sec'):g.evaluate('v=>document.querySelector(`.v-kat [data-vt=${v}]`)?.click()',v);g.wait_for_timeout(700);bak('Tahminler '+v)
+                    g.evaluate("document.querySelector('.v-kat [data-vt=kup]').click()");g.wait_for_timeout(700)
                     # kombine satırları kartın içini baştan sona doldurmalı (1 Ocak 2027: AI kombinesinde daralıp ortalanmıştı)
                     if g.evaluate("[...document.querySelectorAll('.aikm')].some(a=>{const s=getComputedStyle(a),w=a.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight);return w>0&&[...a.querySelectorAll('.nbr')].some(n=>n.offsetWidth<w-2)})"):H.append('telefon: kombine satırları kartı doldurmuyor')
+                    g.evaluate("document.querySelector('.v-kat [data-vt=sec]').click()");g.wait_for_timeout(700)
                     for d in range(g.locator('[data-kd]').count()):
                         g.evaluate("d=>document.querySelectorAll('[data-kd]')[d].click()",d);g.wait_for_timeout(500)
-                        for q in g.evaluate("[...[...document.querySelectorAll('.skz')].map(z=>[...z.querySelectorAll('.skc[data-skc]')].map(x=>x.dataset.skc)),[...document.querySelectorAll('.kgr [data-kc]')].map(x=>x.innerText.match(/\\d\\d:\\d\\d/)?.[0]||'')]"):
+                        for q in g.evaluate("[...[...document.querySelectorAll('.skz,.v-l')].map(z=>[...z.querySelectorAll('[data-skc]')].map(x=>x.dataset.skc)),[...document.querySelectorAll('.kgr [data-kc]')].map(x=>x.innerText.match(/\\d\\d:\\d\\d/)?.[0]||'')]"):
                             z=g.evaluate("q=>q.map(i=>+(MX.MZ.find(m=>m.id===i)?.t)||i)",q)
                             if z!=sorted(z):H.append(f'telefon: Tahminler {d}. günde saat sırası bozuk {q[:6]}')
                     # kadın takımı erkek takımıyla aynı adı taşımamalı; Karne sekmelerinin hepsi çizilmeli
@@ -89,7 +96,7 @@ def tur():
                     # çeviri: öbür dillerde Türkçe cümle kalmamalı
                     for d in('en','de','fr','es','pt','it','ar'):
                         g.evaluate('d=>DIL.sec(d,0)',d);g.wait_for_timeout(1500)
-                        for v in('kup','zin','karne','ist'):
+                        for v in('ana','kup','zin','prof','karne','ist'):
                             g.evaluate('v=>document.querySelector(`#nav [data-v=${v}]`)?.click()',v);g.wait_for_timeout(1200);bak(f'{d} {v}')
                             k=[x.strip()[:80] for x in g.evaluate('document.body.innerText').split('\n') if re.search(r'\b(saniye|tutarsa|tutmazsa|önde|berabere|yarıyı|sayısı|maçın|henüz|korner|tahminler|tuttu|tutmadı|beklenen|kazanır|yenilmez|üstü|altı|başladı|deplasmanda|maçında|göster)\b',x,re.I)]
                             if k:H.append(f'{d} {v}: Türkçe kaldı: {k[0]}')

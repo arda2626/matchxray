@@ -14,7 +14,13 @@ Kod: `app.js` içinde `canliSecenek` (seçim), `window.CNTAH` (karta giden iki t
 - Ölçüm: `canliolc.mjs` görünen tahminleri `canli-kayit.json` dosyasına yazar, özeti `canli-ozet.json`. Bu iki dosya elle değiştirilmez.
 
 ## Arayüz
-2027 tasarımı: renk, köşe ve boşluk yalnız `tema.css` değişkenlerinden (en son yüklenir). Kabuk, yan menü, İstatistikler, Ayarlar, Hakkında: `kabuk.js`. Çeviri: `dil.js` + `dil/*.json` (anahtar Türkçe metnin kendisi; yeni ekran metni `dil/kaynak.json` ve 7 dile eklenir, `node --test dil.test.mjs`).
+**4.0 arayüzü (kullanıcı isteği, 2 Ocak 2027; dondurmanın istisnası):** tasarım sistemi `v4.css` (en son yüklenir; renk, köşe, yazı değişkenleri burada), ekranlar `v4.js`: ana sayfa (`ana`), Tahminler (`tah`: bütün tahminler, seçki, kuponlar, yapay zekâ), tahmin kartı (`kart`), seri kartları, Karne paneli, Yapay zekâ sekmesi (`yz`), Profil. Alt menü: Ana Sayfa, Tahminler, Canlı, Seriler, Profil.
+- Ana sayfada ve Tahminler'de maç başına tek tahmin yazılır (`havuz`): önce merkezi karar ve seçki, yoksa ana tahmin.
+- Güven ile olasılık ayrı şeylerdir: güven `ajan.json`/`analiz.json` puanından (80 ve üstü Yüksek, 65 ve üstü Orta), olasılık tahminin kendisinden gelir. Gerekçe yalnız kayıttan yazılır.
+- Tahmin adları ekranda `sade.js` ile sade Türkçe yazılır (`SADE`); kayıtlar ve paylaşım metni değişmez.
+- Arama sayfalarının görünümü `m.css` sonundaki 4.0 bölümündedir.
+
+Önceki katman: `tema.css`. Kabuk, yan menü, İstatistikler, Ayarlar, Hakkında: `kabuk.js`. Çeviri: `dil.js` + `dil/*.json` (anahtar Türkçe metnin kendisi; yeni ekran metni `dil/kaynak.json` ve 7 dile eklenir, `node --test dil.test.mjs`).
 Sistem Tahminleri `sistem-opt.mjs` (kupon.json OPT), Sistem Havuzu `sistem-havuzu.mjs` (kupon.json SYS), ortak analiz havuzu `analiz.mjs` (analiz.json).
 Kod: `yeni.css` (`duzen.css`'ten sonra, `pc.css`'ten önce yüklenir), `index.html`, `secki.js`.
 - Koyu tema, mobil öncelik, dokunma alanı en az 44 px.
