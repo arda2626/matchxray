@@ -17,7 +17,9 @@ def tur():
         except Exception as x:H.append(f'açılmadı: /{y} {x}')
     # maç nöbetçisi (nobet.mjs): saati geçmiş, sonucu dört saattir gelmeyen maç kalmamalı. On saati geçen hata sayılır
     try:
-        b=[x for x in json.loads(oku(U+'nobet.json')).get('b',[]) if x[2] and time.time()-time.mktime(time.strptime(x[1],'%Y-%m-%dT%H:%MZ'))+time.timezone>36e3]
+        tum=json.loads(oku(U+'nobet.json')).get('b',[])
+        if len(tum)>20:H.append(f'sonuç bekleyen maç birikti: {len(tum)}')
+        b=[x for x in tum if x[2] and time.time()-time.mktime(time.strptime(x[1],'%Y-%m-%dT%H:%MZ'))+time.timezone>36e3]
         if b:H.append(f'sonucu gelmeyen maç: {", ".join(x[0]+" "+x[1] for x in b[:6])}')
     except Exception as x:H.append(f'maç nöbetçisi okunamadı: {x}')
     try:json.loads(oku('https://matchxray-api.ardarn26.workers.dev/sonuc',{'origin':U[:-1]}))

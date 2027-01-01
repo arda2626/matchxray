@@ -23,7 +23,13 @@ jobs:
           R="repos/$GITHUB_REPOSITORY"
           yas() { T=$(gh api "$R/commits?path=veri.js&per_page=1" --jq '.[0].commit.committer.date') || T=$(date -u +%FT%TZ); echo $(( ($(date +%s) - $(date -d "$T" +%s)) / 60 )); }
           Y=$(yas); K=$(( 172 - Y )); [ "$K" -lt 20 ] && K=20
-          echo "veri $Y dakika önce, $K dakika bekleniyor"; sleep $(( K * 60 ))
+          echo "veri $Y dakika önce, $K dakika bekleniyor"; 
+          # beklerken maç nöbetini de denetler: çalışan ya da sırada iş yoksa ve son tur 20 dakikadan eskiyse yeniden başlatır
+          while [ "$K" -gt 0 ]; do
+            A=$K; [ "$A" -gt 15 ] && A=15; sleep $(( A * 60 )); K=$(( K - A ))
+            Z=$(gh api "$R/actions/workflows/zincir.yml/runs?per_page=5" --jq '[.workflow_runs[]|select(.status!="completed" or (now-(.updated_at|fromdate))<1200)]|length') || Z=1
+            [ "$Z" = 0 ] && gh api -X POST "$R/actions/workflows/zincir.yml/dispatches" -f ref=main && echo "maç nöbeti başlatıldı"
+          done
           C=$(gh api "$R/actions/workflows/veri.yml/runs?per_page=5" --jq '[.workflow_runs[]|select(.status!="completed" and .event!="push")]|length')
           Y=$(yas); echo "veri $Y dakika önce, çalışan $C"
           if [ "$C" = 0 ] && [ "$Y" -ge 150 ]; then gh api -X POST "$R/actions/workflows/veri.yml/dispatches" -f ref=main; echo "veri başlatıldı"; else sleep 1200; gh api -X POST "$R/actions/workflows/nobet.yml/dispatches" -f ref=main; fi

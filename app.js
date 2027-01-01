@@ -168,7 +168,7 @@ let kzG=0;document.addEventListener('click',e=>{const b=e.target.closest?.('[dat
 // tek tahminin karne satırı: takımlar, tahmin, skor, sonuç, olasılık, varsa oran
 // KARNE KAYDI: her tahminde aynı alanlar ayrı yazılır: tahmin, maç ve gerçek skor, durum, ihtimal, denk oran; çok maçlıda her maçın kendi sonucu ve toplam denk oran
 // canlı skoru gelmeyen maç: oynanıyor olabilecek sürede 'Sonuç bekleniyor' denmez; kaynak saati kesinleştirmediyse (saha.js b) o yazılır
-const skB=m=>Date.now()-m.t<(m.s==='fut'?125:180)*6e4?SH.M[m.id]?.b?'Saat kesin değil':'Canlı skor yok':'Sonuç bekleniyor';
+const skB=m=>Date.now()-m.t<(m.s==='fut'?125:180)*6e4?SH.M[m.id]?.b?'Saat kesin değil':'Canlı skor yok':Date.now()-m.t>864e5?'Sonuç yok':'Sonuç bekleniyor';
 const kDur=(o,s)=>{if(s)return{t:['✓','Tuttu'],y:['✗','Tutmadı'],i:['–','Oynanmadı']}[s];const m=kmv(o.id);if(!m)return['•','Bekliyor'];const x=CN[m.id]?.st==='x'?CN[m.id].d:'';return x?['–',x==='Durdu'?'Yarıda kaldı':x]:kcn(o)?['•','Oynanıyor']:Date.now()-m.t>3*864e5?['–','Sonuç yok']:started(m)?['•',skB(m)]:['•','Bekliyor']},
   kOran=(l,ad='Denk oran',t=0)=>`<small class="kof">${t?`<span><b>${dt(new Date(t),{hour:'2-digit',minute:'2-digit'})}</b></span>`:''}<span>İhtimal <b>${yuz(carp(l))}</b></span><span>${ad} <b>${denk(carp(l))}</b></span></small>`,
   // başlamış ama sonucu henüz yazılmamış maçın canlı skoru ve dakikası (Karne satırları). Ertelenen ya da skoru gelmeyen maçta boş
