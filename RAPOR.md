@@ -1,6 +1,6 @@
 # Gölge kombine ve sistem raporu
 
-Güncelleme: 31.12.2026 21:42:34. Kural sürümü G1, özet 1d9c4c3d3c6f382d.
+Güncelleme: 01.01.2027 03:02:04. Kural sürümü G1, özet 1d9c4c3d3c6f382d.
 
 **Canlıda değil.** Ziyaretçiye gösterilmez, Telegram'a gitmez. En erken 28 Ocak 2027'den sonra ve yalnız ayrı yönetici onayıyla açılabilir.
 
@@ -10,25 +10,27 @@ Güncelleme: 31.12.2026 21:42:34. Kural sürümü G1, özet 1d9c4c3d3c6f382d.
 
 | | Kupon | Kazanan | Kaybeden | Geçersiz | Bekleyen | Beklenen | Gerçek getiri | Fark | %95 aralık | Geçersizler dahil |
 |---|---|---|---|---|---|---|---|---|---|---|
-| K2 | 2 | 0 | 0 | 2 | 0 | - | - | - | Veri yetersiz | - |
-| K3 | 2 | 0 | 0 | 2 | 0 | - | - | - | Veri yetersiz | - |
-| S2/3 | 2 | 0 | 0 | 2 | 0 | - | - | - | Veri yetersiz | - |
-| S3/4 | 2 | 0 | 0 | 2 | 0 | - | - | - | Veri yetersiz | - |
-| S4/5 | 2 | 0 | 0 | 2 | 0 | - | - | - | Veri yetersiz | - |
+| K2 | 3 | 0 | 0 | 2 | 1 | - | - | - | Veri yetersiz | - |
+| K3 | 3 | 0 | 0 | 2 | 1 | - | - | - | Veri yetersiz | - |
+| S2/3 | 3 | 0 | 0 | 2 | 1 | - | - | - | Veri yetersiz | - |
+| S3/4 | 3 | 0 | 0 | 2 | 1 | - | - | - | Veri yetersiz | - |
+| S4/5 | 3 | 0 | 0 | 2 | 1 | - | - | - | Veri yetersiz | - |
 
 ## Oran aralığına göre
 
 | | Kupon | Kazanan | Kaybeden | Geçersiz | Bekleyen | Beklenen | Gerçek getiri | Fark | %95 aralık | Geçersizler dahil |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 3,00 altı | 2 | 0 | 0 | 2 | 0 | - | - | - | Veri yetersiz | - |
+| 10,00 üstü | 1 | 0 | 0 | 0 | 1 | - | - | - | Veri yetersiz | - |
+| 3,00 altı | 4 | 0 | 0 | 2 | 2 | - | - | - | Veri yetersiz | - |
 | 3,00-5,00 | 5 | 0 | 0 | 5 | 0 | - | - | - | Veri yetersiz | - |
-| 5,00-10,00 | 3 | 0 | 0 | 3 | 0 | - | - | - | Veri yetersiz | - |
+| 5,00-10,00 | 5 | 0 | 0 | 3 | 2 | - | - | - | Veri yetersiz | - |
 
 ## Spora göre
 
 | | Kupon | Kazanan | Kaybeden | Geçersiz | Bekleyen | Beklenen | Gerçek getiri | Fark | %95 aralık | Geçersizler dahil |
 |---|---|---|---|---|---|---|---|---|---|---|
-| karma | 10 | 0 | 0 | 10 | 0 | - | - | - | Veri yetersiz | - |
+| futbol | 3 | 0 | 0 | 0 | 3 | - | - | - | Veri yetersiz | - |
+| karma | 12 | 0 | 0 | 10 | 2 | - | - | - | Veri yetersiz | - |
 
 ## Markete göre
 
@@ -36,16 +38,16 @@ Güncelleme: 31.12.2026 21:42:34. Kural sürümü G1, özet 1d9c4c3d3c6f382d.
 |---|---|---|---|---|---|---|---|---|---|---|
 | Handikap + Maç sonucu + Toplam | 4 | 0 | 0 | 4 | 0 | - | - | - | Veri yetersiz | - |
 | Handikap + Maç sonucu | 1 | 0 | 0 | 1 | 0 | - | - | - | Veri yetersiz | - |
-| Maç sonucu + Toplam | 4 | 0 | 0 | 4 | 0 | - | - | - | Veri yetersiz | - |
+| Maç sonucu + Toplam | 9 | 0 | 0 | 4 | 5 | - | - | - | Veri yetersiz | - |
 | Toplam | 1 | 0 | 0 | 1 | 0 | - | - | - | Veri yetersiz | - |
 
 ## Korelasyona göre
 
 | | Kupon | Kazanan | Kaybeden | Geçersiz | Bekleyen | Beklenen | Gerçek getiri | Fark | %95 aralık | Geçersizler dahil |
 |---|---|---|---|---|---|---|---|---|---|---|
-| düşük (0,04 altı) | 6 | 0 | 0 | 6 | 0 | - | - | - | Veri yetersiz | - |
+| düşük (0,04 altı) | 10 | 0 | 0 | 6 | 4 | - | - | - | Veri yetersiz | - |
 | orta (0,04-0,07) | 1 | 0 | 0 | 1 | 0 | - | - | - | Veri yetersiz | - |
-| yüksek (0,07 ve üstü) | 3 | 0 | 0 | 3 | 0 | - | - | - | Veri yetersiz | - |
+| yüksek (0,07 ve üstü) | 4 | 0 | 0 | 3 | 1 | - | - | - | Veri yetersiz | - |
 
 ## Korelasyon sınaması
 
@@ -53,6 +55,16 @@ Güncelleme: 31.12.2026 21:42:34. Kural sürümü G1, özet 1d9c4c3d3c6f382d.
 
 ## Son kuponlar
 
+- **2027-01-01 S4/5**: bekliyor, 5 kolon, en çok 58.537, maliyet 5, beklenen +19,9%, temkinli -20,2%, piyasa haklıysa -14,2%
+  3,5 gol altı (1.588); 3,5 gol üstü (2.1); 3,5 gol üstü (1.8); 212,5 sayı üstü (1.909); Leeds United kazanır (1.88)
+- **2027-01-01 S3/4**: bekliyor, 4 kolon, en çok 22.244, maliyet 4, beklenen +13,6%, temkinli -12,7%, piyasa haklıysa -11,7%
+  3,5 gol altı (1.588); 3,5 gol üstü (1.8); Brighton kazanır (1.8); 212,5 sayı üstü (1.909)
+- **2027-01-01 S2/3**: bekliyor, 3 kolon, en çok 8.957, maliyet 3, beklenen +9,7%, temkinli -6,3%, piyasa haklıysa -7,7%
+  3,5 gol altı (1.588); 3,5 gol üstü (1.8); Brighton kazanır (1.8)
+- **2027-01-01 K3**: bekliyor, oran 5.145, maliyet 1, beklenen +14,9%, temkinli -9,3%, piyasa haklıysa -11,3%
+  3,5 gol altı (1.588); 3,5 gol üstü (1.8); Brighton kazanır (1.8)
+- **2027-01-01 K2**: bekliyor, oran 2.858, maliyet 1, beklenen +10,1%, temkinli -5,0%, piyasa haklıysa -6,8%
+  3,5 gol altı (1.588); Brighton kazanır (1.8)
 - **2026-12-31 S4/5**: geçersiz (seçim değişti), 5 kolon, en çok 41.821, maliyet 5, beklenen +23,4%, temkinli -26,2%, piyasa haklıysa -12,1%
   Utah Jazz +5,5 handikap (1.847) ✓; 217,5 sayı üstü (1.87) ✗; Toulouse kazanır (1.513); Swansea City kazanır (1.556); Brighton kazanır (1.741)
 - **2026-12-31 S3/4**: geçersiz (seçim değişti), 4 kolon, en çok 19.977, maliyet 4, beklenen +19,9%, temkinli -22,4%, piyasa haklıysa -9,5%
