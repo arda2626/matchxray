@@ -1,6 +1,6 @@
 {
- "at": "2027-01-01T14:32:18.292Z",
- "veri": "2027-01-01T14:31Z",
+ "at": "2027-01-01T17:31:06.402Z",
+ "veri": "2027-01-01T17:30Z",
  "dunG": "2026-12-31",
  "dun": {
   "n": 4,
@@ -15,41 +15,41 @@
   "roiN": 4
  },
  "hafta": {
-  "n": 99,
+  "n": 100,
   "tuttu": 58,
-  "tutmadi": 41,
+  "tutmadi": 42,
   "iptal": 0,
   "bekleyen": 0,
-  "yuzde": 58.6,
-  "beklenen": 66.9,
-  "oran": 2.18,
+  "yuzde": 58,
+  "beklenen": 67.3,
+  "oran": 2.12,
   "roi": null,
-  "roiN": 25
+  "roiN": 28
  },
  "ay": {
-  "n": 134,
-  "tuttu": 81,
+  "n": 126,
+  "tuttu": 73,
   "tutmadi": 53,
   "iptal": 0,
   "bekleyen": 0,
-  "yuzde": 60.4,
-  "beklenen": 65.3,
-  "oran": 2.18,
+  "yuzde": 57.9,
+  "beklenen": 65.4,
+  "oran": 2.12,
   "roi": null,
-  "roiN": 25
+  "roiN": 28
  },
  "spor": {
   "Futbol": {
-   "n": 79,
-   "tuttu": 48,
+   "n": 71,
+   "tuttu": 40,
    "tutmadi": 31,
    "iptal": 0,
    "bekleyen": 0,
-   "yuzde": 60.8,
-   "beklenen": 66,
-   "oran": 1.97,
+   "yuzde": 56.3,
+   "beklenen": 66.4,
+   "oran": 1.79,
    "roi": null,
-   "roiN": 3
+   "roiN": 6
   },
   "Basketbol": {
    "n": 42,
@@ -88,29 +88,41 @@
    "oran": 2.59,
    "roi": null,
    "roiN": 1
+  },
+  "Championship": {
+   "n": 10,
+   "tuttu": 3,
+   "tutmadi": 7,
+   "iptal": 0,
+   "bekleyen": 0,
+   "yuzde": 30,
+   "beklenen": 67.7,
+   "oran": 1.66,
+   "roi": null,
+   "roiN": 3
   }
  },
  "tur": {
   "Maç sonucu": {
-   "n": 49,
+   "n": 47,
    "tuttu": 28,
-   "tutmadi": 21,
+   "tutmadi": 19,
    "iptal": 0,
    "bekleyen": 0,
-   "yuzde": 57.1,
-   "beklenen": 60.9,
-   "oran": 2.81,
+   "yuzde": 59.6,
+   "beklenen": 61.9,
+   "oran": 2.68,
    "roi": null,
-   "roiN": 8
+   "roiN": 9
   },
   "Gol üstü": {
-   "n": 25,
-   "tuttu": 19,
+   "n": 22,
+   "tuttu": 16,
    "tutmadi": 6,
    "iptal": 0,
    "bekleyen": 0,
-   "yuzde": 76,
-   "beklenen": 70.3,
+   "yuzde": 72.7,
+   "beklenen": 70,
    "oran": null,
    "roi": null,
    "roiN": 0
@@ -127,29 +139,29 @@
    "roi": null,
    "roiN": 6
   },
+  "Gol altı": {
+   "n": 11,
+   "tuttu": 3,
+   "tutmadi": 8,
+   "iptal": 0,
+   "bekleyen": 0,
+   "yuzde": 27.3,
+   "beklenen": 70.2,
+   "oran": 1.65,
+   "roi": null,
+   "roiN": 3
+  },
   "Çifte şans": {
-   "n": 12,
-   "tuttu": 11,
+   "n": 10,
+   "tuttu": 9,
    "tutmadi": 1,
    "iptal": 0,
    "bekleyen": 0,
-   "yuzde": 91.7,
-   "beklenen": 80.4,
+   "yuzde": 90,
+   "beklenen": 81.1,
    "oran": null,
    "roi": null,
    "roiN": 0
-  },
-  "Gol altı": {
-   "n": 10,
-   "tuttu": 4,
-   "tutmadi": 6,
-   "iptal": 0,
-   "bekleyen": 0,
-   "yuzde": 40,
-   "beklenen": 71,
-   "oran": 1.71,
-   "roi": null,
-   "roiN": 1
   },
   "Handikap": {
    "n": 10,
@@ -166,48 +178,48 @@
  },
  "guven": {
   "%60-69": {
-   "n": 38,
-   "tuttu": 24,
-   "tutmadi": 14,
+   "n": 39,
+   "tuttu": 23,
+   "tutmadi": 16,
    "iptal": 0,
    "bekleyen": 0,
-   "yuzde": 63.2,
+   "yuzde": 59,
    "beklenen": 65.7,
-   "oran": 1.8,
+   "oran": 1.76,
    "roi": null,
-   "roiN": 9
+   "roiN": 12
   },
   "%70-79": {
-   "n": 34,
-   "tuttu": 23,
+   "n": 30,
+   "tuttu": 19,
    "tutmadi": 11,
    "iptal": 0,
    "bekleyen": 0,
-   "yuzde": 67.6,
-   "beklenen": 75.8,
+   "yuzde": 63.3,
+   "beklenen": 75.5,
    "oran": 1.36,
    "roi": null,
    "roiN": 3
   },
   "%50-59": {
-   "n": 24,
-   "tuttu": 14,
+   "n": 22,
+   "tuttu": 12,
    "tutmadi": 10,
    "iptal": 0,
    "bekleyen": 0,
-   "yuzde": 58.3,
+   "yuzde": 54.5,
    "beklenen": 56.4,
    "oran": 1.89,
    "roi": null,
    "roiN": 7
   },
   "%80-89": {
-   "n": 20,
-   "tuttu": 16,
+   "n": 19,
+   "tuttu": 15,
    "tutmadi": 4,
    "iptal": 0,
    "bekleyen": 0,
-   "yuzde": 80,
+   "yuzde": 78.9,
    "beklenen": 83.3,
    "oran": null,
    "roi": null,
@@ -228,10 +240,10 @@
  },
  "canli": {
   "ana": {
-   "n": 206,
-   "tuttu": 149,
+   "n": 208,
+   "tuttu": 150,
    "beklenen": 73,
-   "gercek": 72.3
+   "gercek": 72.1
   },
   "alt": {
    "n": 147,
@@ -239,7 +251,7 @@
    "beklenen": 54.5,
    "gercek": 51.7
   },
-  "at": "2027-01-01T07:51:25.320Z"
+  "at": "2027-01-01T15:49:40.063Z"
  },
  "dil": {
   "en": 16,
@@ -296,5 +308,5 @@
    "ms": 0
   }
  },
- "mac": 227
+ "mac": 283
 }
