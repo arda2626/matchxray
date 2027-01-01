@@ -1845,5 +1845,11 @@
 "Canlı arşivde henüz yeterli benzer maç yok.",
 "Tahmin kesin sonuç değildir.",
 "Oynama ihtimali %{0}",
-"İlk yarı {0} kazanır"
+"İlk yarı {0} kazanır",
+"Dostluk Maçları",
+"Şehir",
+"{0} toplam {1} gol altı",
+"{0} toplam {1} gol üstü",
+"{0} toplam {1} gol altı %{2}",
+"{0} toplam {1} gol üstü %{2}"
 ]

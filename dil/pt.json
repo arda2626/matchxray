@@ -1845,5 +1845,11 @@
 "Canlı arşivde henüz yeterli benzer maç yok.": "Ainda não há jogos parecidos suficientes no arquivo.",
 "Tahmin kesin sonuç değildir.": "Palpite não é certeza.",
 "Oynama ihtimali %{0}": "Chance de jogar %{0}",
-"İlk yarı {0} kazanır": "{0} vence o 1º tempo"
+"İlk yarı {0} kazanır": "{0} vence o 1º tempo",
+"Dostluk Maçları": "Amistosos",
+"Şehir": "Cidade",
+"{0} toplam {1} gol altı": "{0} menos de {1} gols",
+"{0} toplam {1} gol üstü": "{0} mais de {1} gols",
+"{0} toplam {1} gol altı %{2}": "{0} menos de {1} gols %{2}",
+"{0} toplam {1} gol üstü %{2}": "{0} mais de {1} gols %{2}"
 }

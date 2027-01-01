@@ -1845,5 +1845,11 @@
 "Canlı arşivde henüz yeterli benzer maç yok.": "Not enough similar matches in the live archive yet.",
 "Tahmin kesin sonuç değildir.": "A prediction is not a certainty.",
 "Oynama ihtimali %{0}": "Chance of playing %{0}",
-"İlk yarı {0} kazanır": "{0} to win first half"
+"İlk yarı {0} kazanır": "{0} to win first half",
+"Dostluk Maçları": "Friendlies",
+"Şehir": "City",
+"{0} toplam {1} gol altı": "{0} under {1} goals",
+"{0} toplam {1} gol üstü": "{0} over {1} goals",
+"{0} toplam {1} gol altı %{2}": "{0} under {1} goals %{2}",
+"{0} toplam {1} gol üstü %{2}": "{0} over {1} goals %{2}"
 }
