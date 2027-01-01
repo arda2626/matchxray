@@ -1,49 +1,49 @@
 {
- "at": "2027-01-01T15:49:40.063Z",
- "n": 208,
- "bekleyen": 12,
+ "at": "2027-01-01T22:24:55.807Z",
+ "n": 220,
+ "bekleyen": 9,
  "sonucsuz": 0,
  "ana": {
-  "n": 208,
-  "tuttu": 150,
+  "n": 220,
+  "tuttu": 159,
   "beklenen": 73,
-  "gercek": 72.1
+  "gercek": 72.3
  },
  "alternatif": {
-  "n": 147,
-  "tuttu": 76,
-  "beklenen": 54.5,
-  "gercek": 51.7
+  "n": 159,
+  "tuttu": 84,
+  "beklenen": 54.3,
+  "gercek": 52.8
  },
  "dilim": {
   "35-50": {
-   "n": 14,
-   "tuttu": 9,
-   "beklenen": 47.3,
-   "gercek": 64.3
+   "n": 17,
+   "tuttu": 12,
+   "beklenen": 47.2,
+   "gercek": 70.6
   },
   "50-60": {
-   "n": 119,
-   "tuttu": 60,
+   "n": 128,
+   "tuttu": 65,
    "beklenen": 53.4,
-   "gercek": 50.4
+   "gercek": 50.8
   },
   "60-70": {
-   "n": 55,
-   "tuttu": 36,
-   "beklenen": 67.3,
-   "gercek": 65.5
+   "n": 59,
+   "tuttu": 38,
+   "beklenen": 67.1,
+   "gercek": 64.4
   },
   "70-80": {
-   "n": 146,
-   "tuttu": 100,
-   "beklenen": 72.8,
-   "gercek": 68.5
+   "n": 153,
+   "tuttu": 106,
+   "beklenen": 72.9,
+   "gercek": 69.3
   },
   "80-90": {
-   "n": 13,
-   "tuttu": 13,
-   "beklenen": 85.7,
+   "n": 14,
+   "tuttu": 14,
+   "beklenen": 85.3,
    "gercek": 100
   },
   "90-100": {
@@ -61,22 +61,22 @@
    "gercek": 59.5
   },
   "Toplam alt/üst": {
-   "n": 54,
-   "tuttu": 36,
-   "beklenen": 63.8,
-   "gercek": 66.7
+   "n": 62,
+   "tuttu": 42,
+   "beklenen": 63.2,
+   "gercek": 67.7
   },
   "Takım toplamı": {
-   "n": 74,
-   "tuttu": 36,
-   "beklenen": 60.3,
-   "gercek": 48.6
+   "n": 86,
+   "tuttu": 45,
+   "beklenen": 60.9,
+   "gercek": 52.3
   },
   "Handikap": {
-   "n": 185,
-   "tuttu": 129,
-   "beklenen": 68.9,
-   "gercek": 69.7
+   "n": 189,
+   "tuttu": 131,
+   "beklenen": 68.8,
+   "gercek": 69.3
   }
  }
 }
