@@ -69,6 +69,9 @@ def tur():
                     # 4.0 ana sayfası: bölümler dolu, aynı maç iki farklı tahminle yazılmaz
                     if g.locator('.v-ev>section').count()<4:H.append('telefon: ana sayfa bölümleri eksik')
                     if g.evaluate("(()=>{const M={};for(const e of document.querySelectorAll('.v-ev .v-t,.v-ev .v-vs')){const i=e.dataset.tid||e.dataset.m,a=e.querySelector('.t2 b,.v-vh span')?.textContent;if(M[i]&&M[i]!==a)return true;M[i]=a}return false})()"):H.append('telefon: ana sayfada aynı maça iki farklı tahmin yazıyor')
+                    # canlı maç varken Canlı ekranı yenilenince sayfa boş kalmamalı (2 Ocak 2027: özet kutusu uygulama hazır olmadan çalışıp her şeyi durduruyordu)
+                    g.evaluate("""()=>{const L=MX.MZ.filter(m=>+m.t<Date.now()&&Date.now()-m.t<3*36e5&&!MX.rz(m.id)).slice(0,8);addEventListener('pagehide',()=>localStorage.setItem('mxcanli',JSON.stringify(L.map(m=>[m.id,{st:'in',s:[0,0],d:'Canlı',min:30,an:Date.now(),z:Date.now(),p:m.p}]))));document.querySelector('#nav [data-v=cn]').click()}""");g.wait_for_timeout(1200);g.reload();g.wait_for_timeout(5000)
+                    if not g.evaluate("!!window.MX&&document.querySelector('main').innerText.length>100"):H.append('telefon: Canlı ekranı yenilenince boş kalıyor')
                     # fosforlu düğmede yazı koyu kalmalı (2 Ocak 2027)
                     g.evaluate("document.querySelector('#nav [data-v=kup]').click()");g.wait_for_timeout(1500)
                     if g.evaluate("[...document.querySelectorAll('.v-d [aria-pressed=true]')].some(e=>/25[0-9], 25[0-9], 25[0-9]/.test(getComputedStyle(e).color))"):H.append('telefon: seçili düğmede yazı okunmuyor')
