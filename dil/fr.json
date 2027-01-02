@@ -2158,5 +2158,7 @@
 "Maç öncesi tahminler": "Pronostics d'avant-match",
 "Şu an {0}, beklenen toplam {1} sayı.": "Actuellement {0}, total attendu {1} points.",
 "Her skorda yenilenir.": "Mis à jour à chaque point.",
-"Handikap, takıma eklenen ya da çıkarılan sayıdır.": "Le handicap est un nombre de points ajoutés ou retirés à une équipe."
+"Handikap, takıma eklenen ya da çıkarılan sayıdır.": "Le handicap est un nombre de points ajoutés ou retirés à une équipe.",
+"Bugün yeni adım yok": "Pas de nouvelle étape aujourd’hui",
+"Kurallara uyan seçim çıkmadı, yapay zekâ yarın öğlen yeniden bakacak.": "Aucun choix ne respectait les règles. L’IA regardera à nouveau demain midi."
 }

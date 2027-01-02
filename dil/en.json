@@ -2158,5 +2158,7 @@
 "Maç öncesi tahminler": "Pre-match predictions",
 "Şu an {0}, beklenen toplam {1} sayı.": "Now {0}, expected total {1} points.",
 "Her skorda yenilenir.": "Updates with every score.",
-"Handikap, takıma eklenen ya da çıkarılan sayıdır.": "A handicap is points added to or taken from a team."
+"Handikap, takıma eklenen ya da çıkarılan sayıdır.": "A handicap is points added to or taken from a team.",
+"Bugün yeni adım yok": "No new step today",
+"Kurallara uyan seçim çıkmadı, yapay zekâ yarın öğlen yeniden bakacak.": "No pick met the rules. The AI will look again tomorrow around noon."
 }

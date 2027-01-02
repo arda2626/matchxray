@@ -2158,5 +2158,7 @@
 "Maç öncesi tahminler": "توقعات ما قبل المباراة",
 "Şu an {0}, beklenen toplam {1} sayı.": "الآن {0}، المجموع المتوقع {1} نقطة.",
 "Her skorda yenilenir.": "يتحدث مع كل نقطة.",
-"Handikap, takıma eklenen ya da çıkarılan sayıdır.": "الهانديكاب نقاط تضاف إلى الفريق أو تُخصم منه."
+"Handikap, takıma eklenen ya da çıkarılan sayıdır.": "الهانديكاب نقاط تضاف إلى الفريق أو تُخصم منه.",
+"Bugün yeni adım yok": "لا خطوة جديدة اليوم",
+"Kurallara uyan seçim çıkmadı, yapay zekâ yarın öğlen yeniden bakacak.": "لم يستوفِ أي اختيار القواعد. سيعيد الذكاء الاصطناعي البحث غدًا ظهرًا."
 }

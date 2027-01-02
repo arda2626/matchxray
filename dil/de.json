@@ -2158,5 +2158,7 @@
 "Maç öncesi tahminler": "Prognosen vor dem Spiel",
 "Şu an {0}, beklenen toplam {1} sayı.": "Jetzt {0}, erwartet insgesamt {1} Punkte.",
 "Her skorda yenilenir.": "Aktualisiert sich bei jedem Korb.",
-"Handikap, takıma eklenen ya da çıkarılan sayıdır.": "Ein Handicap sind Punkte, die einem Team gegeben oder abgezogen werden."
+"Handikap, takıma eklenen ya da çıkarılan sayıdır.": "Ein Handicap sind Punkte, die einem Team gegeben oder abgezogen werden.",
+"Bugün yeni adım yok": "Heute kein neuer Schritt",
+"Kurallara uyan seçim çıkmadı, yapay zekâ yarın öğlen yeniden bakacak.": "Kein Tipp erfüllte die Regeln. Die KI schaut morgen Mittag erneut."
 }

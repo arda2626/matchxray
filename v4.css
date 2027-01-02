@@ -299,3 +299,5 @@ html body .v-t .t1{grid-row:2}html body .v-t .t3{grid-row:2}html body .v-t .t2{g
 
 /* yeni logo (kullanıcı seçimi, 2 Ocak 2027): adın "Xray" kısmı fosforlu yeşil */
 html body :is(#ttl b,#pclo b,.khk h1 b,.kbn h1 b,#kmn header b i){color:var(--m1)!important;-webkit-text-fill-color:currentColor;text-shadow:none!important}
+
+.zbos{margin:14px 0;padding:14px 16px;border-radius:18px;background:#0F1020;box-shadow:inset 0 0 0 1px #ffffff14}.zbos b{display:block;color:#fff;font-size:16px;margin-bottom:3px}
