@@ -2170,5 +2170,15 @@
 "Listedeki bütün tahminlerin tutması gerekir. Sistem listesinde bir kısmı yeter.": "Every pick in the list must land. In a system list, some are enough.",
 "Kendi tahmin listeni yap": "Make your own pick list",
 "Tahmin listesi": "Pick list",
-"Listedeki bütün tahminlerin tutması gerekir.": "Every pick in the list must land."
+"Listedeki bütün tahminlerin tutması gerekir.": "Every pick in the list must land.",
+"Tutan ve tutmayan hepsi": "All hits and misses",
+"AI tahmini": "AI pick",
+"18+ | İstatistik tahminidir, bahis tavsiyesi değildir": "18+ | Statistical estimate, not betting advice",
+"Hepsinin tutma ihtimali": "Chance all land",
+"Paylaş’a bas, X’i seç. Yazı ve etiketler de kopyalanır; gelmezse gönderiye yapıştır.": "Tap Share and pick the app. The text is copied too; paste it if it is missing.",
+"Önce resme basılı tut ve kaydet. Sonra “X’i yazıyla aç”a bas, resmi galeriden ekle.": "Press and hold the image to save it. Then tap “Open X with text” and add the image from your gallery.",
+"Paylaş’a bas, uygulamayı seç. Yazı da kopyalanır; gelmezse gönderiye yapıştır.": "Tap Share and pick the app. The text is copied too; paste it if it is missing.",
+"Resme basılı tut ve kaydet. Sonra “X’i yazıyla aç”a bas, resmi galeriden ekle.": "Press and hold the image to save it. Then tap “Open X with text” and add the image from your gallery.",
+"Paylaş’a basıp Instagram ya da WhatsApp’ı seç.": "Tap Share and pick the app. The text is copied too; paste it if it is missing.",
+"Resme basılı tut, kaydet, sonra hikâyene ekle.": "Press and hold the image to save it. Then tap “Open X with text” and add the image from your gallery."
 }

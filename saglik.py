@@ -108,6 +108,7 @@ def tur():
                         # gün içinde en yeni maç üstte; devam edenler ayrı ve en üstte
                         if g.evaluate("""(()=>{const s=l=>l.some((x,i)=>i&&x>l[i-1]);return[...document.querySelectorAll('#klist .kgn_')].filter(k=>!/\\d+$/.test(k.querySelector('h3')?.innerText.trim())).some(k=>s([...k.querySelectorAll('.kst .kof span:first-child b')].map(x=>x.innerText).filter(x=>/^\\d\\d:\\d\\d$/.test(x))))})()"""):H.append(f'telefon: karne {d} saat sırası bozuk')
                         if g.evaluate("[...document.querySelectorAll('#klist .aikm .nbr')].some(x=>x.tagName!=='BUTTON'&&/Oynanıyor/.test(x.innerText))"):H.append(f'telefon: karne {d} kuponunda maç açılmıyor')
+                        if g.evaluate("[...document.querySelectorAll('#klist .aikm.tt_')].length>0&&!document.querySelector('#klist .aikm.tt_ .pkb_')"):H.append(f'telefon: karne {d} tutan listede paylaş düğmesi yok')
                         if len(g.evaluate("document.querySelector('#klist').innerText"))<20:H.append(f'telefon: karne {d} boş')
                     # çeviri: öbür dillerde Türkçe cümle kalmamalı
                     for d in('en','de','fr','es','pt','it','ar'):
