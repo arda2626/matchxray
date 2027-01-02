@@ -110,6 +110,15 @@ def tur():
                         if g.evaluate("[...document.querySelectorAll('#klist .aikm .nbr')].some(x=>x.tagName!=='BUTTON'&&/Oynanıyor/.test(x.innerText))"):H.append(f'telefon: karne {d} kuponunda maç açılmıyor')
                         if g.evaluate("[...document.querySelectorAll('#klist .aikm.tt_')].length>0&&!document.querySelector('#klist .aikm.tt_ .pkb_')"):H.append(f'telefon: karne {d} tutan listede paylaş düğmesi yok')
                         if len(g.evaluate("document.querySelector('#klist').innerText"))<20:H.append(f'telefon: karne {d} boş')
+                    # kullanıcının bulduğu hatalar (2 Ocak 2027): yenilenince yer kaymaz, üst sekmeler başa dönmez; sistem satırı maçı açar; atak yazısı sahada görünür; başlamamış NBA kartında geçmiş sonuç yazmaz
+                    g.evaluate("document.querySelector('.ksk [data-kf=si]')?.click()");g.wait_for_timeout(2500)
+                    if g.evaluate("document.querySelectorAll('#klist .sys-legs li').length>0&&!document.querySelector('#klist .sysb[data-nbm]')"):H.append('telefon: karnede sistem maçına basılmıyor')
+                    g.evaluate("()=>{scrollTo(0,500);document.querySelector('.ksk').scrollLeft=70}");g.wait_for_timeout(2200)
+                    k=g.evaluate("()=>{const e=document.querySelector('#klist .sys-legs li');const t=e?.getBoundingClientRect().top;document.getElementById('klist').insertAdjacentHTML('afterbegin','<p class=\"dn_\" style=\"height:120px\">.</p>');const s=document.querySelector('.ksk');s.outerHTML=s.outerHTML;return e?t:null}");g.wait_for_timeout(400)
+                    if k is not None and abs(g.evaluate("document.querySelector('#klist .sys-legs li').getBoundingClientRect().top")-k)>3:H.append('telefon: ekran yenilenince sayfa kayıyor')
+                    if abs(g.evaluate("document.querySelector('.ksk').scrollLeft")-70)>3:H.append('telefon: karne sekmeleri yenilenince başa dönüyor')
+                    g.evaluate("document.querySelector('.dn_')?.remove()")
+                    if g.evaluate("()=>{const e=document.createElement('div');e.id='sna_';e.className='yn_';document.body.append(e);const d=getComputedStyle(e).display;e.remove();return d==='none'}"):H.append('canlı saha: atak yazısı gizli')
                     # karma kombine (kullanıcı isteği, 2 Ocak 2027): sekme yerinde, oran sınırları ve en az 1,30 korunur
                     if not g.evaluate("!!document.querySelector('.ksk [data-kf=krm]')"):H.append('telefon: karnede Kombine sekmesi yok')
                     for x in g.evaluate("""async()=>{try{const r=await fetch('/karma.json?'+Date.now());if(!r.ok)return['karma.json alınamadı'];const d=await r.json(),S={g:[2,3],o:[3,6],r:[6,15]};return Object.entries(d.G||{}).flatMap(([k,v])=>[...(v.o<S[v.tr][0]-.011||v.o>S[v.tr][1]+.011?[k+' oran sınır dışı '+v.o]:[]),...(v.L.some(x=>x.o<1.3)?[k+' 1,30 altı seçim']:[])])}catch(e){return['karma.json okunamadı']}}"""):H.append('karma kombine: '+x)
