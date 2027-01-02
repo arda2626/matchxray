@@ -1,6 +1,6 @@
 {
- "at": "2027-01-02T01:24:15.846Z",
- "veri": "2027-01-02T01:23Z",
+ "at": "2027-01-02T04:25:21.060Z",
+ "veri": "2027-01-02T04:24Z",
  "dunG": "2027-01-01",
  "dun": {
   "n": 5,
@@ -15,28 +15,28 @@
   "roiN": 5
  },
  "hafta": {
-  "n": 97,
+  "n": 95,
   "tuttu": 54,
-  "tutmadi": 40,
+  "tutmadi": 41,
   "iptal": 0,
-  "bekleyen": 3,
-  "yuzde": 57.4,
-  "beklenen": 68.2,
-  "oran": 2.12,
-  "roi": null,
-  "roiN": 28
+  "bekleyen": 0,
+  "yuzde": 56.8,
+  "beklenen": 67.9,
+  "oran": 2.09,
+  "roi": -16.4,
+  "roiN": 31
  },
  "ay": {
   "n": 124,
-  "tuttu": 70,
-  "tutmadi": 51,
+  "tuttu": 72,
+  "tutmadi": 52,
   "iptal": 0,
-  "bekleyen": 3,
-  "yuzde": 57.9,
-  "beklenen": 65.6,
-  "oran": 2.12,
-  "roi": null,
-  "roiN": 28
+  "bekleyen": 0,
+  "yuzde": 58.1,
+  "beklenen": 65.4,
+  "oran": 2.09,
+  "roi": -16.4,
+  "roiN": 31
  },
  "spor": {
   "Futbol": {
@@ -53,29 +53,29 @@
   },
   "Basketbol": {
    "n": 45,
-   "tuttu": 24,
-   "tutmadi": 18,
+   "tuttu": 26,
+   "tutmadi": 19,
    "iptal": 0,
-   "bekleyen": 3,
-   "yuzde": 57.1,
-   "beklenen": 63.7,
-   "oran": 2.3,
+   "bekleyen": 0,
+   "yuzde": 57.8,
+   "beklenen": 63.3,
+   "oran": 2.24,
    "roi": null,
-   "roiN": 17
+   "roiN": 20
   }
  },
  "lig": {
   "NBA": {
    "n": 44,
-   "tuttu": 24,
-   "tutmadi": 17,
+   "tuttu": 26,
+   "tutmadi": 18,
    "iptal": 0,
-   "bekleyen": 3,
-   "yuzde": 58.5,
-   "beklenen": 63.5,
-   "oran": 2.3,
+   "bekleyen": 0,
+   "yuzde": 59.1,
+   "beklenen": 63.1,
+   "oran": 2.24,
    "roi": null,
-   "roiN": 17
+   "roiN": 20
   },
   "Premier Lig": {
    "n": 19,
@@ -129,15 +129,15 @@
   },
   "Toplam sayı": {
    "n": 17,
-   "tuttu": 8,
-   "tutmadi": 6,
+   "tuttu": 10,
+   "tutmadi": 7,
    "iptal": 0,
-   "bekleyen": 3,
-   "yuzde": 57.1,
-   "beklenen": 63.8,
+   "bekleyen": 0,
+   "yuzde": 58.8,
+   "beklenen": 62.7,
    "oran": 1.9,
    "roi": null,
-   "roiN": 6
+   "roiN": 9
   },
   "Gol altı": {
    "n": 11,
@@ -191,15 +191,15 @@
   },
   "%50-59": {
    "n": 23,
-   "tuttu": 11,
-   "tutmadi": 9,
+   "tuttu": 13,
+   "tutmadi": 10,
    "iptal": 0,
-   "bekleyen": 3,
-   "yuzde": 55,
-   "beklenen": 56.4,
+   "bekleyen": 0,
+   "yuzde": 56.5,
+   "beklenen": 56.6,
    "oran": 1.89,
    "roi": null,
-   "roiN": 7
+   "roiN": 10
   },
   "%80-89": {
    "n": 17,
@@ -228,18 +228,18 @@
  },
  "canli": {
   "ana": {
-   "n": 220,
-   "tuttu": 159,
+   "n": 229,
+   "tuttu": 166,
    "beklenen": 73,
-   "gercek": 72.3
+   "gercek": 72.5
   },
   "alt": {
-   "n": 159,
-   "tuttu": 84,
+   "n": 165,
+   "tuttu": 86,
    "beklenen": 54.3,
-   "gercek": 52.8
+   "gercek": 52.1
   },
-  "at": "2027-01-01T22:24:55.807Z"
+  "at": "2027-01-02T02:57:11.122Z"
  },
  "dil": {
   "en": 16,
@@ -303,5 +303,5 @@
    "ms": 0
   }
  },
- "mac": 553
+ "mac": 573
 }
