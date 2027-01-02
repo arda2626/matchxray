@@ -2137,5 +2137,21 @@
 "Teknik faul",
 "{0}: iki sayı",
 "Hava atışı",
-"İhlal"
+"İhlal",
+"Tahmin henüz yok",
+"Elimizde bu ligin geçmiş maçları yok, o yüzden tahmin yapmıyoruz.",
+"Dövüşe yaklaşınca yeterli veri gelirse tahmin burada görünür.",
+"Saat, kartın o bölümünün başlangıcıdır.",
+"Bu maç ortada. {0}. tur.",
+"{0} açık favori. {1}. tur.",
+"{0} favori. {1}. tur.",
+"{0} bir adım önde. {1}. tur.",
+"Bu ligin geçmiş verisi az, tahmin daha kabadır.",
+"En az {0} gol olur {1}",
+"En fazla {0} gol olur {1}",
+"Bu skorla {0} kazanmak üzere, %{1}.",
+"Bu skorla en olası sonuç beraberlik, %{0}.",
+"Sakatlandı: {0}",
+"Bonusa 1 faul var",
+"Maç öncesi: {0}"
 ]

@@ -74,6 +74,10 @@ def tur():
                     # canlı maç varken Canlı ekranı yenilenince sayfa boş kalmamalı (2 Ocak 2027: özet kutusu uygulama hazır olmadan çalışıp her şeyi durduruyordu)
                     g.evaluate("""()=>{const L=MX.MZ.filter(m=>+m.t<Date.now()&&Date.now()-m.t<3*36e5&&!MX.rz(m.id)).slice(0,8);addEventListener('pagehide',()=>localStorage.setItem('mxcanli',JSON.stringify(L.map(m=>[m.id,{st:'in',s:[0,0],d:'Canlı',min:30,an:Date.now(),z:Date.now(),p:m.p}]))));document.querySelector('#nav [data-v=cn]').click()}""");g.wait_for_timeout(1200);g.reload();g.wait_for_timeout(5000)
                     if not g.evaluate("!!window.MX&&document.querySelector('main').innerText.length>100"):H.append('telefon: Canlı ekranı yenilenince boş kalıyor')
+                    # maç öncesi tahmin oynanırken skora göre değişmemeli (2 Ocak 2027: 0-1 olunca "iki takım da gol atar %76"ya dönüyordu)
+                    k=g.evaluate("""()=>{const K=[];for(const m of MX.MZ.filter(m=>m.s==='fut'&&!m.az&&m.l&&m.t>Date.now()).slice(0,12)){const c=MX.CN[m.id],a=JSON.stringify(MX.tekT(m));for(const s of[[0,0],[0,1],[1,0]]){MX.CN[m.id]={st:'in',s,d:'18’',min:18,an:Date.now(),z:Date.now()};MX.ac(m.id);if(JSON.stringify(MX.tekT(m))!==a){K.push(m.id);break}}if(c)MX.CN[m.id]=c;else delete MX.CN[m.id]}return K}""")
+                    if k:H.append(f'telefon: maç öncesi tahmin skora göre değişiyor {k[:4]}')
+                    g.evaluate("document.querySelector('#nav [data-v=ana]').click()");g.wait_for_timeout(800)
                     # rakam hizası: dar "1" alt alta sayıları kaydırmamalı (2 Ocak 2027)
                     if g.evaluate("(()=>{const d=document.createElement('div');d.innerHTML='<div class=\"m\"><div class=\"tm\"><b>0</b></div><div class=\"tm\"><b>1</b></div></div>';document.querySelector('#tl').append(d);const[a,b]=[...d.querySelectorAll('b')].map(x=>x.getBoundingClientRect().width);d.remove();return Math.abs(a-b)>.5})()"):H.append('telefon: skor rakamları hizasız')
                     # fosforlu düğmede yazı koyu kalmalı (2 Ocak 2027)
@@ -109,6 +113,11 @@ def tur():
                             g.evaluate('v=>document.querySelector(`#nav [data-v=${v}]`)?.click()',v);g.wait_for_timeout(1200);bak(f'{d} {v}')
                             k=[x.strip()[:80] for x in g.evaluate('document.body.innerText').split('\n') if re.search(r'\b(saniye|tutarsa|tutmazsa|önde|berabere|yarıyı|sayısı|maçın|henüz|korner|tahminler|tuttu|tutmadı|beklenen|kazanır|yenilmez|üstü|altı|başladı|deplasmanda|maçında|göster)\b',x,re.I)]
                             if k:H.append(f'{d} {v}: Türkçe kaldı: {k[0]}')
+                    # maç sayfaları da çevrilmeli: verisi az, dövüş ve tenis maçı (2 Ocak 2027: "Elimizde bu ligin geçmiş maçları yok" Türkçe kalıyordu)
+                    for i in g.evaluate("(()=>{const n=Date.now(),b=f=>MX.MZ.find(m=>m.t>n&&f(m))?.id;return[b(m=>m.az&&m.s==='fut'),b(m=>m.s==='mma'),b(m=>m.s==='ten'&&!m.az)].filter(Boolean)})()"):
+                        for d in('en','de'):
+                            g.evaluate('d=>DIL.sec(d,0)',d);g.evaluate('i=>MX.ac(i)',i);g.wait_for_timeout(1500);k=[x.strip()[:80] for x in g.evaluate("document.querySelector('main').innerText").split('\n') if re.search(r'\b(yok|bu|için|maç|tahmin|ve|sonra|henüz|ortada|favori|başlangıcıdır)\b',x,re.I)]
+                            if k:H.append(f'{d} maç {i}: Türkçe kaldı: {k[0]}')
                     g.evaluate("DIL.sec('tr',0)")
                     # öğrenme alanı: ayrı sayfa, aynı çeviri
                     g.goto(U+'ai/');g.wait_for_timeout(3000)

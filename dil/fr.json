@@ -2137,5 +2137,21 @@
 "Teknik faul": "Faute technique",
 "{0}: iki sayı": "{0} : deux points",
 "Hava atışı": "Entre-deux",
-"İhlal": "Violation"
+"İhlal": "Violation",
+"Tahmin henüz yok": "Pas encore de pronostic",
+"Elimizde bu ligin geçmiş maçları yok, o yüzden tahmin yapmıyoruz.": "Nous n'avons pas les anciens matchs de ce championnat, donc pas de pronostic.",
+"Dövüşe yaklaşınca yeterli veri gelirse tahmin burada görünür.": "Si assez de données arrivent avant le combat, le pronostic s'affichera ici.",
+"Saat, kartın o bölümünün başlangıcıdır.": "L'heure est celle du début de cette partie de la soirée.",
+"Bu maç ortada. {0}. tur.": "Match très ouvert. Tour {0}.",
+"{0} açık favori. {1}. tur.": "{0} est nettement favori. Tour {1}.",
+"{0} favori. {1}. tur.": "{0} est favori. Tour {1}.",
+"{0} bir adım önde. {1}. tur.": "{0} a un léger avantage. Tour {1}.",
+"Bu ligin geçmiş verisi az, tahmin daha kabadır.": "Ce championnat a peu de données passées, le pronostic est donc plus approximatif.",
+"En az {0} gol olur {1}": "Au moins {0} buts {1}",
+"En fazla {0} gol olur {1}": "Au plus {0} buts {1}",
+"Bu skorla {0} kazanmak üzere, %{1}.": "Avec ce score, {0} est tout près de gagner, %{1}.",
+"Bu skorla en olası sonuç beraberlik, %{0}.": "Avec ce score, le nul est le résultat le plus probable, %{0}.",
+"Sakatlandı: {0}": "Blessé : {0}",
+"Bonusa 1 faul var": "1 faute avant le bonus",
+"Maç öncesi: {0}": "Avant-match : {0}"
 }

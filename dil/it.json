@@ -2137,5 +2137,21 @@
 "Teknik faul": "Fallo tecnico",
 "{0}: iki sayı": "{0}: due punti",
 "Hava atışı": "Palla a due",
-"İhlal": "Violazione"
+"İhlal": "Violazione",
+"Tahmin henüz yok": "Ancora nessun pronostico",
+"Elimizde bu ligin geçmiş maçları yok, o yüzden tahmin yapmıyoruz.": "Non abbiamo partite passate di questo campionato, quindi niente pronostico.",
+"Dövüşe yaklaşınca yeterli veri gelirse tahmin burada görünür.": "Se arrivano abbastanza dati prima dell'incontro, il pronostico appare qui.",
+"Saat, kartın o bölümünün başlangıcıdır.": "L'orario è l'inizio di quella parte della serata.",
+"Bu maç ortada. {0}. tur.": "Partita aperta. Turno {0}.",
+"{0} açık favori. {1}. tur.": "{0} nettamente favorito. Turno {1}.",
+"{0} favori. {1}. tur.": "{0} favorito. Turno {1}.",
+"{0} bir adım önde. {1}. tur.": "{0} leggermente avanti. Turno {1}.",
+"Bu ligin geçmiş verisi az, tahmin daha kabadır.": "Questo campionato ha pochi dati passati, quindi il pronostico è più approssimativo.",
+"En az {0} gol olur {1}": "Almeno {0} gol {1}",
+"En fazla {0} gol olur {1}": "Al massimo {0} gol {1}",
+"Bu skorla {0} kazanmak üzere, %{1}.": "Con questo punteggio {0} è vicino alla vittoria, %{1}.",
+"Bu skorla en olası sonuç beraberlik, %{0}.": "Con questo punteggio il pareggio è il più probabile, %{0}.",
+"Sakatlandı: {0}": "Infortunato: {0}",
+"Bonusa 1 faul var": "1 fallo al bonus",
+"Maç öncesi: {0}": "Prima della partita: {0}"
 }

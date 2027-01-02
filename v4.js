@@ -63,6 +63,8 @@ const kuponlar=(tur='')=>{const n=Date.now(),L=[],c={now:n},k=window.AIAL?.kz?.(
   risk='<p class="v-risk">'+ik('<path d="M12 4 3 19.500h18zM12 10v4.500M12 17v.1"/>')+'<span>Hedefe ulaşma ihtimali binde birden azdır. Tutmayan ilk adımda seri 1.000 puana döner.</span></p>';
 // FİLTRELER
 const F={gun:'bug',sp:'hep',mk:'hep',or:'hep',gv:'hep',sira:'saat',q:'',n:20};let kat='tum',GS=0,FA=0;
+// ilk canlı skor gelmeden "yok" denmez; gelince yazı düzelir (2 Ocak 2027)
+const cnYok=x=>{if(x.cnH())return'Şu an yok';const t=setInterval(()=>{if(!x.cnH())return;clearInterval(t);const e=document.querySelector('.v-3k [data-kg="cn"] em,.v-3k [data-kg="cn"] small');if(e&&!/\d/.test(e.textContent))e.textContent='Şu an yok'},500);return'Yükleniyor'};
 const MK={hep:'Bütün türler',ms:'Maç sonucu',cs:'Kaybetmez',gol:'Gol sayısı',kg:'İki takım da gol atar',hand:'Farkla sonuç',sayi:'Toplam sayı',diger:'Diğer'},mkO=o=>{const t=SADET(o.ad).t;return MK[t]?t:'diger'},
   OR={hep:['Bütün oranlar',0,1e9],a:['1,50 altı',0,1.5],b:['1,50 - 2,00',1.5,2],c:['2,00 ve üstü',2,1e9]},GV={hep:'Bütün seviyeler',y:'Yüksek',o:'Orta',d:'Düşük'},
   gF={bug:o=>gnu(o.t)===gnu(Date.now()),yar:o=>gnu(o.t)===gnu(Date.now()+864e5),tum:()=>true},spF={hep:()=>true,fut:o=>o.s==='fut',bas:o=>o.s==='bas',dig:o=>!['fut','bas'].includes(o.s)},
@@ -106,7 +108,7 @@ const V={bi,kart,canliUst:l=>{const SA=X()?.SA/* sayfa yenilenirken uygulama hen
     return`<div class="v-ev"><header class="v-hos"><h1>Bugün</h1><p>${new Date(n).toLocaleDateString(loc(),{...TZ,day:'numeric',month:'long',weekday:'long'})}</p></header>
     <nav class="v-sk" aria-label="Bölümler"><button aria-pressed="true" data-kg="ana">Genel bakış</button><button data-vt="sec">Günün seçkisi</button><button data-vt="kup">Kombineler</button><button data-vt="sis">Sistemler</button>${window.AYAR?.ai?'<button data-vt="ai">Yapay zekâ</button>':''}<button data-kg="ist">İstatistikler</button></nav>
     ${manset()}
-    <div class="v-3k" role="group" aria-label="Hızlı erişim">${TL('data-vt="tum"',0,'<path d="M5 20V10M10 20V5M15 20v-8M20 20V8"/>','Tahminler',`${n0(bt.length)} tahmin`)}${TL('data-kg="cn"',1,CNI,'Canlı',c?`${c} maç`:'Şu an yok')}${TL('data-kg="mrk"',2,'<rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/>','Analiz','Modeller')}</div>
+    <div class="v-3k" role="group" aria-label="Hızlı erişim">${TL('data-vt="tum"',0,'<path d="M5 20V10M10 20V5M15 20v-8M20 20V8"/>','Tahminler',`${n0(bt.length)} tahmin`)}${TL('data-kg="cn"',1,CNI,'Canlı',c?`${c} maç`:cnYok(x))}${TL('data-kg="mrk"',2,'<rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/>','Analiz','Modeller')}</div>
     ${takimlar()}
     ${yokken(A.N)}
     ${c?`<section>${bas('Canlı maçlar','Skorlar kendiliğinden yenilenir.',tum('data-kg="cn"'))}${window.KABUK.OZ.canli(1)}</section>`:''}

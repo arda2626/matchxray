@@ -2137,5 +2137,21 @@
 "Teknik faul": "Technical foul",
 "{0}: iki sayı": "{0}: two points",
 "Hava atışı": "Jump ball",
-"İhlal": "Violation"
+"İhlal": "Violation",
+"Tahmin henüz yok": "No prediction yet",
+"Elimizde bu ligin geçmiş maçları yok, o yüzden tahmin yapmıyoruz.": "We have no past matches for this league, so we make no prediction.",
+"Dövüşe yaklaşınca yeterli veri gelirse tahmin burada görünür.": "If enough data arrives closer to the fight, the prediction appears here.",
+"Saat, kartın o bölümünün başlangıcıdır.": "The time is the start of that part of the card.",
+"Bu maç ortada. {0}. tur.": "This match is open. Round {0}.",
+"{0} açık favori. {1}. tur.": "{0} is the clear favourite. Round {1}.",
+"{0} favori. {1}. tur.": "{0} is the favourite. Round {1}.",
+"{0} bir adım önde. {1}. tur.": "{0} is slightly ahead. Round {1}.",
+"Bu ligin geçmiş verisi az, tahmin daha kabadır.": "This league has little past data, so the prediction is rougher.",
+"En az {0} gol olur {1}": "At least {0} goals {1}",
+"En fazla {0} gol olur {1}": "At most {0} goals {1}",
+"Bu skorla {0} kazanmak üzere, %{1}.": "With this score {0} are close to winning, %{1}.",
+"Bu skorla en olası sonuç beraberlik, %{0}.": "With this score a draw is the most likely result, %{0}.",
+"Sakatlandı: {0}": "Injured: {0}",
+"Bonusa 1 faul var": "1 foul to the bonus",
+"Maç öncesi: {0}": "Pre-match: {0}"
 }

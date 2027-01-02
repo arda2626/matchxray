@@ -2137,5 +2137,21 @@
 "Teknik faul": "خطأ فني",
 "{0}: iki sayı": "{0}: نقطتان",
 "Hava atışı": "كرة قفز",
-"İhlal": "مخالفة"
+"İhlal": "مخالفة",
+"Tahmin henüz yok": "لا يوجد توقع بعد",
+"Elimizde bu ligin geçmiş maçları yok, o yüzden tahmin yapmıyoruz.": "لا نملك مباريات سابقة لهذا الدوري، لذلك لا نقدم توقعًا.",
+"Dövüşe yaklaşınca yeterli veri gelirse tahmin burada görünür.": "إذا وصلت بيانات كافية قبل النزال فسيظهر التوقع هنا.",
+"Saat, kartın o bölümünün başlangıcıdır.": "الوقت هو بداية ذلك الجزء من الأمسية.",
+"Bu maç ortada. {0}. tur.": "مباراة متكافئة. الجولة {0}.",
+"{0} açık favori. {1}. tur.": "{0} المرشح الأوضح. الجولة {1}.",
+"{0} favori. {1}. tur.": "{0} هو المرشح. الجولة {1}.",
+"{0} bir adım önde. {1}. tur.": "{0} متقدم قليلًا. الجولة {1}.",
+"Bu ligin geçmiş verisi az, tahmin daha kabadır.": "بيانات هذا الدوري السابقة قليلة، لذلك التوقع أقل دقة.",
+"En az {0} gol olur {1}": "{0} أهداف على الأقل {1}",
+"En fazla {0} gol olur {1}": "{0} أهداف على الأكثر {1}",
+"Bu skorla {0} kazanmak üzere, %{1}.": "بهذه النتيجة {0} قريب من الفوز، %{1}.",
+"Bu skorla en olası sonuç beraberlik, %{0}.": "بهذه النتيجة التعادل هو الأرجح، %{0}.",
+"Sakatlandı: {0}": "أُصيب: {0}",
+"Bonusa 1 faul var": "خطأ واحد حتى البونص",
+"Maç öncesi: {0}": "قبل المباراة: {0}"
 }
