@@ -1,6 +1,6 @@
 {
- "at": "2027-01-02T07:50:28.873Z",
- "veri": "2027-01-02T07:49Z",
+ "at": "2027-01-02T10:53:17.624Z",
+ "veri": "2027-01-02T10:52Z",
  "dunG": "2027-01-01",
  "dun": {
   "n": 5,
@@ -15,38 +15,38 @@
   "roiN": 5
  },
  "hafta": {
-  "n": 95,
-  "tuttu": 54,
+  "n": 94,
+  "tuttu": 53,
   "tutmadi": 41,
   "iptal": 0,
   "bekleyen": 0,
-  "yuzde": 56.8,
+  "yuzde": 56.4,
   "beklenen": 67.9,
   "oran": 2.09,
   "roi": -16.4,
   "roiN": 31
  },
  "ay": {
-  "n": 124,
-  "tuttu": 72,
-  "tutmadi": 52,
+  "n": 116,
+  "tuttu": 66,
+  "tutmadi": 50,
   "iptal": 0,
   "bekleyen": 0,
-  "yuzde": 58.1,
-  "beklenen": 65.4,
+  "yuzde": 56.9,
+  "beklenen": 65.7,
   "oran": 2.09,
   "roi": -16.4,
   "roiN": 31
  },
  "spor": {
   "Futbol": {
-   "n": 66,
-   "tuttu": 37,
-   "tutmadi": 29,
+   "n": 58,
+   "tuttu": 31,
+   "tutmadi": 27,
    "iptal": 0,
    "bekleyen": 0,
-   "yuzde": 56.1,
-   "beklenen": 66.8,
+   "yuzde": 53.4,
+   "beklenen": 67.5,
    "oran": 1.79,
    "roi": null,
    "roiN": 6
@@ -104,25 +104,25 @@
  },
  "tur": {
   "Maç sonucu": {
-   "n": 44,
-   "tuttu": 27,
+   "n": 42,
+   "tuttu": 25,
    "tutmadi": 17,
    "iptal": 0,
    "bekleyen": 0,
-   "yuzde": 61.4,
-   "beklenen": 62.8,
+   "yuzde": 59.5,
+   "beklenen": 61.8,
    "oran": 2.68,
    "roi": null,
    "roiN": 9
   },
   "Gol üstü": {
-   "n": 22,
-   "tuttu": 16,
-   "tutmadi": 6,
+   "n": 18,
+   "tuttu": 13,
+   "tutmadi": 5,
    "iptal": 0,
    "bekleyen": 0,
-   "yuzde": 72.7,
-   "beklenen": 70,
+   "yuzde": 72.2,
+   "beklenen": 72.8,
    "oran": null,
    "roi": null,
    "roiN": 0
@@ -166,80 +166,68 @@
  },
  "guven": {
   "%60-69": {
-   "n": 39,
-   "tuttu": 23,
+   "n": 38,
+   "tuttu": 22,
    "tutmadi": 16,
    "iptal": 0,
    "bekleyen": 0,
-   "yuzde": 59,
-   "beklenen": 65.7,
+   "yuzde": 57.9,
+   "beklenen": 65.9,
    "oran": 1.76,
    "roi": null,
    "roiN": 12
   },
   "%70-79": {
-   "n": 30,
-   "tuttu": 19,
+   "n": 29,
+   "tuttu": 18,
    "tutmadi": 11,
    "iptal": 0,
    "bekleyen": 0,
-   "yuzde": 63.3,
-   "beklenen": 75.5,
+   "yuzde": 62.1,
+   "beklenen": 75.4,
    "oran": 1.36,
    "roi": null,
    "roiN": 3
   },
   "%50-59": {
-   "n": 23,
-   "tuttu": 13,
+   "n": 21,
+   "tuttu": 11,
    "tutmadi": 10,
    "iptal": 0,
    "bekleyen": 0,
-   "yuzde": 56.5,
+   "yuzde": 52.4,
    "beklenen": 56.6,
    "oran": 1.89,
    "roi": null,
    "roiN": 10
   },
   "%80-89": {
-   "n": 17,
-   "tuttu": 13,
+   "n": 15,
+   "tuttu": 11,
    "tutmadi": 4,
    "iptal": 0,
    "bekleyen": 0,
-   "yuzde": 76.5,
-   "beklenen": 83.6,
+   "yuzde": 73.3,
+   "beklenen": 83.4,
    "oran": null,
    "roi": null,
    "roiN": 0
-  },
-  "%30-39": {
-   "n": 10,
-   "tuttu": 1,
-   "tutmadi": 9,
-   "iptal": 0,
-   "bekleyen": 0,
-   "yuzde": 10,
-   "beklenen": 35.5,
-   "oran": 3.57,
-   "roi": null,
-   "roiN": 5
   }
  },
  "canli": {
   "ana": {
-   "n": 229,
-   "tuttu": 166,
-   "beklenen": 73,
-   "gercek": 72.5
+   "n": 235,
+   "tuttu": 170,
+   "beklenen": 72.9,
+   "gercek": 72.3
   },
   "alt": {
-   "n": 165,
-   "tuttu": 86,
-   "beklenen": 54.3,
-   "gercek": 52.1
+   "n": 170,
+   "tuttu": 90,
+   "beklenen": 54.2,
+   "gercek": 52.9
   },
-  "at": "2027-01-02T02:57:11.122Z"
+  "at": "2027-01-02T10:18:56.052Z"
  },
  "dil": {
   "en": 16,
