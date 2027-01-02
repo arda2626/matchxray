@@ -90,4 +90,5 @@ Kod: `yeni.css` (`duzen.css`'ten sonra, `pc.css`'ten önce yüklenir), `index.ht
 - Görünüm ve mantık değişikliği yayından önce kullanıcıya gösterilir.
 - Yayından önce `node kontrol.mjs` çalıştırılır, 390 px ekranda bakılır. Site taraması `saglik.py` (`saglik.yml`) günde birkaç kez siteyi gezer: maçtan maça geçiş, saat sırası, dillerde Türkçe kalan yazı, taşma. Kullanıcının bulduğu her hata için buraya bir kontrol eklenir.
 - `yeni.css` veya `secki.js` değişince `index.html` içindeki `?v=` sayısı artırılır.
+- **Hız** (kullanıcı isteği, 2 Ocak 2027): `surum.mjs` büyük veri dosyalarının özetini `index.html` adreslerine yazar; `ist, tenis, ekmac, asmac, saha` değişince çalıştırılır (`veri.yml` kendisi yapar, `kontrol.mjs` denetler). `sw.js` sürüm numaralı dosyayı bir kez doğrular, her açılışta yeniden indirmez; bu yüzden js/css değişince `?v=` mutlaka artırılır. `canli()` her kaynağı geldikçe çizer.
 - `veri.js` ve diğer üretilen veriler elle değiştirilmez. Gizli anahtar hiçbir dosyaya yazılmaz.

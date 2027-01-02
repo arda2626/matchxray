@@ -1,5 +1,5 @@
 // NBA KOMBİNESİ kartı (Tahminler). Verisi nba-kombine.json, hesabı nba.mjs; burada seçim yapılmaz
-(()=>{let D=null,y=0;const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),st=t=>new Date(t).toLocaleTimeString('tr-TR',{timeZone:'Europe/Istanbul',hour:'2-digit',minute:'2-digit'}),or=x=>x.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2}),
+(()=>{let D=null,y=0;const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),st=t=>{const d=+new Date(t);return Number.isFinite(d)?new Date(d+108e5).toISOString().slice(11,16):''},or=x=>x.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2}),
   sn=s=>s===1?'<i class="ok">Tuttu</i>':s===0?'<i class="no">Tutmadı</i>':s===-1?'<i>Oynanmadı</i>':'';
 // takım adı ayrı yazılır, çeviri iki kelimelik adı bölmez
   const ad=x=>{for(const t of[x.h,x.a])if(x.ad.startsWith(t+' ')&&/ sayı /.test(x.ad))return`<bdi>${E(t)}</bdi> <span>${E(x.ad.slice(t.length+1))}</span>`;return E(globalThis.SADE?SADE(x.ad):x.ad)};

@@ -11,7 +11,7 @@ const nabiz=(G,s,son,n,f)=>{const g=[...G].sort((a,b)=>a[0]-b[0]);if(g.filter(q=
 const SV=[[0,'Yeni başlayan'],[5,'Gözlemci'],[20,'Analist'],[50,'Usta'],[100,'Röntgen ustası']],seviye=n=>{let i=0;while(SV[i+1]&&n>=SV[i+1][0])i++;return{i,ad:SV[i][1],son:SV[i+1]?.[0]??null,w:SV[i+1]?Math.round(100*(n-SV[i][0])/(SV[i+1][0]-SV[i][0])):100}};
 const FKR=window.FKR={cekis,soz,nabiz,seviye};if(typeof document==='undefined')return;
 const X=()=>window.MX,I=()=>window.V4.ic,E=s=>X().esc(String(s??'')),$=i=>document.getElementById(i),az=()=>document.documentElement.classList.contains('az-hareket')||matchMedia('(prefers-reduced-motion:reduce)').matches,
-  st=t=>new Date(t).toLocaleTimeString('tr-TR',{timeZone:'Europe/Istanbul',hour:'2-digit',minute:'2-digit'}),gn=t=>new Date(t).toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'}),yz=v=>'%'+Math.round(v),ad=(m,i)=>E(X().T[i?m.a:m.h][0]),sh=(m,i)=>X().shirt(i?m.a:m.h),bsl=(a,b='')=>`<div class="v-bas"><div><h2>${a}</h2>${b?`<p>${b}</p>`:''}</div></div>`;
+  st=t=>{const d=+new Date(t);return Number.isFinite(d)?new Date(d+108e5).toISOString().slice(11,16):''},gn=t=>new Date(t).toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'}),yz=v=>'%'+Math.round(v),ad=(m,i)=>E(X().T[i?m.a:m.h][0]),sh=(m,i)=>X().shirt(i?m.a:m.h),bsl=(a,b='')=>`<div class="v-bas"><div><h2>${a}</h2>${b?`<p>${b}</p>`:''}</div></div>`;
 // ---- CANLI: en çekişmeli maçlar
 const cekL=()=>{const x=X();return x.MZ.filter(m=>x.lv(m)).map(m=>{const c=x.CN[m.id],n=x.LEN(m),d=+c.min||0;return{m,c,d,n,v:/^(fut|bas|hok)$/.test(m.s)?cekis(c.p,d,n):0}}).filter(q=>q.v>=.6).sort((a,b)=>b.v-a.v).slice(0,6)};
 const EKG='M0 20H14l4-6 4 6h6l4-15 6 27 5-16 3 4H60l4-6 4 6h6l4-15 6 27 5-16 3 4H120';
