@@ -33,6 +33,7 @@ Kod: `app.js` içinde `canliSecenek` (seçim), `window.CNTAH` (karta giden iki t
 - **Tek skor** (`denk.js`, `denk.test.mjs`; kullanıcı isteği, 2 Ocak 2027): basketbol ve hokeyde canlı saha, üst skor ve çeyrek tablosu aynı kaydı (`MX.skor`) okur, birlikte değişir (`canli.js` `esit`). Serbest atışta "2/2" yalnız ikisi de girdiyse yazılır: kaçıncı atış olduğu kelimeyle, isabet ayrı yazar (`ATIS`).
 - **Skorda ölçü ESPN** (`denk.js` `SAPMA`, `SURE`, `AKIS`; kullanıcı onayı, 2 Ocak 2027): ESPN kaydı olan basketbol maçında iki kaynak çelişirse, ESPN'in oyun saati öbür kaynağı 10 saniye geçtiği halde skoru düşükse fazla sayı çıkarılır; kaynak yalnızca yavaşsa dokunulmaz. Yüksek olan skor tek başına doğru sayılmaz (Bucks - 76ers: öbür kaynak 76, ESPN ve NBA 74).
 - **Maç öncesi tahmin sabittir** (`app.js` `tekT`, `ONC`; 2 Ocak 2027): maç oynanırken skor ve süre onu değiştirmez; canlı tahmin ayrı yazılır.
+- **Canlı sayfada tek yüzde** (2 Ocak 2027): canlı maçta halkalar alttaki tabloyla aynı canlı hesabı okur; maç öncesi cümle ve halkalar canlı yüzdenin yanına yazılmaz. Dakika her yerde `MX.CN[id].d` kaydındandır. "Maçın nabzı" denge değişmediyse çizilmez. Çekişmeli kartta spor ve lig yazar; çekişme bütün sonuçlara (beraberlik dahil) bakar.
 - Canlı ekranında yaklaşan maçlar en üstte durur (kullanıcı isteği, 2 Ocak 2027).
 - Arama sayfalarının görünümü `m.css` sonundaki 4.0 bölümündedir.
 

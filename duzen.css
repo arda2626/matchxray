@@ -138,7 +138,7 @@ header.on{position:relative!important}
 /* listedeki izle etiketi */
 .yi{display:flex;align-items:center;justify-content:center;gap:3px;width:max-content;margin:5px auto 0;padding:3px 6px;border-radius:7px;background:#2fd39a;color:#06120b;font-size:12px;font-weight:800;line-height:1}.yi svg{width:8px;height:8px;fill:currentColor}
 /* karnesi bilinmeyen takımlarda boş karşılaştırma gizli */
-#mac.kz #nums,#mac.kz h3:has(+#nums){display:none}
+#mac.ksz #nums,#mac.ksz h3:has(+#nums){display:none}
 /* FRO: canlı skoru olmayan maç */
 .fro{display:inline-block;margin-top:3px;padding:2px 6px;border-radius:6px;background:#f5a62326;color:#f5a623;font-size:12px;font-weight:800;font-style:normal;letter-spacing:.04em;line-height:1.2}
 #fro{margin:12px 0 0;padding:9px 13px;border-radius:12px;background:#f5a6231f;color:#f5a623;font-size:13.5px;line-height:1.35;text-align:center}#fro[hidden]{display:none}#fro b{margin-right:5px;color:#f5a623}
@@ -351,7 +351,7 @@ body::before{height:460px;background:radial-gradient(90% 60% at 12% -8%,#8fb0ff2
 .oyv{margin-top:26px;padding:16px;border-radius:24px;background:var(--yuz);box-shadow:var(--ken)}#mac#mac .oyv h3{margin:0 0 12px!important;font-size:17px!important}.oyv #pmsg{margin:10px 0 0}
 #mac#mac #yay,#mac#mac #fz,#mac#mac #oyz:not(:empty){margin:12px 0 0!important}#mac#mac #yay[hidden]{display:none}
 #mac#mac .pyl{grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}#mac#mac .pyl button{margin:0!important;min-height:46px;padding:0 4px!important;font-size:13.5px;font-weight:600}#mac#mac .pyl .hkb{grid-column:1/-1;width:100%;font-size:15px}#mac#mac #note{margin:16px 2px 0!important;font-size:13px}
-#nums,.kcm,#ssf>div[style]{padding:4px 16px 14px!important;border-radius:24px;background:var(--yuz);box-shadow:var(--ken)}#mac.az #bsz,#mac.kz #bsz,#bsz:has(#nums:empty){display:none}
+#nums,.kcm,#ssf>div[style]{padding:4px 16px 14px!important;border-radius:24px;background:var(--yuz);box-shadow:var(--ken)}#mac.az #bsz,#mac.ksz #bsz,#bsz:has(#nums:empty){display:none}
 .sko li{min-height:46px}.kts{margin-bottom:10px}
 #mac#mac .pyl button:not(.hkb){grid-column:auto!important}.oyv .pick button{background:#ffffff14!important;color:#e6edf5}.oyv .pick button:disabled{opacity:.55}.oyv .pick [aria-pressed=true]{background:#fff!important;color:#0b0e14!important}
 .ktm_{width:100%;min-height:46px;margin-top:10px;border-radius:16px;background:#8fb0ff14;box-shadow:inset 0 0 0 1px #8fb0ff40;color:#8fb0ff;font-size:15px;font-weight:600}

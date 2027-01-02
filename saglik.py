@@ -4,6 +4,8 @@ from playwright.sync_api import sync_playwright
 U='https://matchxray.app/'
 # basketbolda canlı saha, skor sütunu ve çeyrek toplamı aynı sayıyı yazmalı; yarım isabet "2/2 girdi" diye yazılmamalı (2 Ocak 2027)
 SKOR="""(()=>{const m=MX.cur();if(m?.s!=='bas')return'';if(/\\d\\/\\d girdi/.test(document.querySelector('#cvy')?.textContent||''))return'serbest atış sırası isabet gibi yazıyor';const c=document.querySelector('#cvq2 strong')?.textContent.replace(/\\s/g,''),t=[...document.querySelectorAll('#asd tr')].slice(1);if(!/\\d/.test(c||'')||t.length<2)return'';const s=t.map(r=>+r.lastElementChild.textContent).join(':'),h=t.map(r=>[...r.querySelectorAll('td')].slice(0,-1).reduce((a,x)=>a+ +x.textContent,0)).join(':');return s!==c?`canlı saha ${c}, çeyrek tablosu ${s}`:h!==s&&Math.abs(h.split(':').reduce((a,x)=>a+ +x,0)-s.split(':').reduce((a,x)=>a+ +x,0))<13?`çeyrek toplamı ${h}, skor ${s}`:''})()"""
+# canlı futbolda halkadaki "3+ gol" ile tablodaki 2,5 gol üstü, "iki takım da gol atar" ile karşılıklı gol aynı yüzdeyi yazmalı (2 Ocak 2027: %61 ve %42 yan yanaydı)
+CELISKI="""(()=>{const m=MX.cur();if(!MX.lv(m)||MX.CN[m.id]?.st!=='in')return'';const y=e=>+(e?.textContent.match(/%(\\d+)/)||[])[1],r=[...document.querySelectorAll('#rings>div')],p=[...document.querySelectorAll('#mx-market-panel .pzc')],h=a=>y(r.find(e=>e.textContent.includes(a))?.querySelector('b')),t=a=>y(p.find(e=>e.textContent.includes(a))?.querySelectorAll('span')[1]);for(const[a,b]of[['3+ gol','2,5 gol'],['İki takım da gol atar','İki takım da gol atar']]){const u=h(a),v=t(b);if(u>=0&&v>=0&&Math.abs(u-v)>3)return`${a}: halkada %${u}, tabloda %${v}`}return document.querySelector('#ndr_')?.textContent.trim()?'canlı sayfada maç öncesi cümle duruyor':''})()"""
 def oku(u,h={}):
     for i in range(3):
         try:
@@ -22,6 +24,10 @@ def tur():
         tum=json.loads(oku(U+'nobet.json')).get('b',[])
         if len(tum)>20:H.append(f'sonuç bekleyen maç birikti: {len(tum)}')
         b=[x for x in tum if x[2] and time.time()-time.mktime(time.strptime(x[1],'%Y-%m-%dT%H:%MZ'))+time.timezone>36e3]
+        # 24 saati geçen maçta site zaten "Sonuç yok" yazar: uyarı olarak kalır, taramayı sürekli kırmızı tutup yeni hataları gizlemez (2 Ocak 2027)
+        ys=lambda x:time.time()-time.mktime(time.strptime(x[1],'%Y-%m-%dT%H:%MZ'))+time.timezone
+        es=[x for x in b if ys(x)>864e2];b=[x for x in b if ys(x)<=864e2]
+        if es:print('::warning::24 saattir sonucu gelmeyen maç: '+', '.join(x[0] for x in es[:12]))
         if b:H.append(f'sonucu gelmeyen maç: {", ".join(x[0]+" "+x[1] for x in b[:6])}')
     except Exception as x:H.append(f'maç nöbetçisi okunamadı: {x}')
     try:json.loads(oku('https://matchxray-api.ardarn26.workers.dev/sonuc',{'origin':U[:-1]}))
@@ -74,6 +80,15 @@ def tur():
                     # canlı maç varken Canlı ekranı yenilenince sayfa boş kalmamalı (2 Ocak 2027: özet kutusu uygulama hazır olmadan çalışıp her şeyi durduruyordu)
                     g.evaluate("""()=>{const L=MX.MZ.filter(m=>+m.t<Date.now()&&Date.now()-m.t<3*36e5&&!MX.rz(m.id)).slice(0,8);addEventListener('pagehide',()=>localStorage.setItem('mxcanli',JSON.stringify(L.map(m=>[m.id,{st:'in',s:[0,0],d:'Canlı',min:30,an:Date.now(),z:Date.now(),p:m.p}]))));document.querySelector('#nav [data-v=cn]').click()}""");g.wait_for_timeout(1200);g.reload();g.wait_for_timeout(5000)
                     if not g.evaluate("!!window.MX&&document.querySelector('main').innerText.length>100"):H.append('telefon: Canlı ekranı yenilenince boş kalıyor')
+                    # 2 Ocak 2027: çekişmeli kartta spor ve lig yazmalı; canlı maç sayfasında aynı bilgi iki farklı yüzdeyle yazmamalı
+                    g.evaluate("document.querySelector('#nav [data-v=cn]').click()");g.wait_for_timeout(1500)
+                    if g.evaluate("[...document.querySelectorAll('.f-cm')].some(e=>!e.querySelector('.l b')?.textContent.trim()||!e.querySelector('.l span')?.textContent.trim())"):H.append('telefon: çekişmeli maç kartında spor ya da lig yazmıyor')
+                    if g.evaluate("[...document.querySelectorAll('.f-cm')].some(e=>[...e.querySelectorAll('small,.z span')].some(x=>{const n=x.textContent.match(/%(\\d+)/);return n&&+n[1]>85}))"):H.append('telefon: sonucu belli maç çekişmeli diye gösteriliyor')
+                    for i in g.evaluate("MX.MZ.filter(m=>m.s==='fut'&&!m.az&&m.l&&MX.lv(m)&&MX.CN[m.id]?.min!=null).slice(0,4).map(m=>m.id)"):
+                        g.evaluate('i=>MX.ac(i)',i);g.wait_for_timeout(2000)
+                        k=g.evaluate(CELISKI)
+                        if k:H.append(f'telefon: {i} {k}')
+                    g.evaluate("document.querySelector('#nav [data-v=ana]').click()");g.wait_for_timeout(800)
                     # maç öncesi tahmin oynanırken skora göre değişmemeli (2 Ocak 2027: 0-1 olunca "iki takım da gol atar %76"ya dönüyordu)
                     k=g.evaluate("""()=>{const K=[];for(const m of MX.MZ.filter(m=>m.s==='fut'&&!m.az&&m.l&&m.t>Date.now()).slice(0,12)){const c=MX.CN[m.id],a=JSON.stringify(MX.tekT(m));for(const s of[[0,0],[0,1],[1,0]]){MX.CN[m.id]={st:'in',s,d:'18’',min:18,an:Date.now(),z:Date.now()};MX.ac(m.id);if(JSON.stringify(MX.tekT(m))!==a){K.push(m.id);break}}if(c)MX.CN[m.id]=c;else delete MX.CN[m.id]}return K}""")
                     if k:H.append(f'telefon: maç öncesi tahmin skora göre değişiyor {k[:4]}')
