@@ -1,6 +1,6 @@
 # Gölge kombine ve sistem raporu
 
-Güncelleme: 02.01.2027 05:55:53. Kural sürümü G1, özet 1d9c4c3d3c6f382d.
+Güncelleme: 02.01.2027 10:51:51. Kural sürümü G1, özet 1d9c4c3d3c6f382d.
 
 **Canlıda değil.** Ziyaretçiye gösterilmez, Telegram'a gitmez. En erken 28 Ocak 2027'den sonra ve yalnız ayrı yönetici onayıyla açılabilir.
 
@@ -51,20 +51,20 @@ Güncelleme: 02.01.2027 05:55:53. Kural sürümü G1, özet 1d9c4c3d3c6f382d.
 
 ## Korelasyon sınaması
 
-17 seçim çifti sonuçlandı. İkisinin birlikte tutması bağımsız hesapla 39%, gerçekte 29%. Kullanılan korelasyon değerleri varsayımdır, ölçülmüş değildir.
+18 seçim çifti sonuçlandı. İkisinin birlikte tutması bağımsız hesapla 38%, gerçekte 33%. Kullanılan korelasyon değerleri varsayımdır, ölçülmüş değildir.
 
 ## Son kuponlar
 
 - **2027-01-02 S4/5**: geçersiz (seçim iptal edildi), 5 kolon, en çok 45.268, maliyet 5, beklenen +26,9%, temkinli -11,5%, piyasa haklıysa -12,5%
-  217,5 sayı üstü (1.877); 229,5 sayı altı (1.926); Atletico Madrid kazanır (1.75); 3,5 gol altı (1.588); Brentford kazanır (1.556)
+  217,5 sayı üstü (1.877) ✓; 229,5 sayı altı (1.926) ✓; Atletico Madrid kazanır (1.75); 3,5 gol altı (1.588); Brentford kazanır (1.556)
 - **2027-01-02 S3/4**: geçersiz (seçim iptal edildi), 4 kolon, en çok 27.894, maliyet 4, beklenen +23,4%, temkinli -5,8%, piyasa haklıysa -10,3%
-  217,5 sayı üstü (1.877); 229,5 sayı altı (1.926); Atletico Madrid kazanır (1.75); 3,5 gol üstü (2.1)
+  217,5 sayı üstü (1.877) ✓; 229,5 sayı altı (1.926) ✓; Atletico Madrid kazanır (1.75); 3,5 gol üstü (2.1)
 - **2027-01-02 S2/3**: bekliyor, 3 kolon, en çok 11.601, maliyet 3, beklenen +17,4%, temkinli -3,1%, piyasa haklıysa -9,5%
-  217,5 sayı üstü (1.877); 229,5 sayı altı (1.926); 3,5 gol üstü (2.1)
+  217,5 sayı üstü (1.877) ✓; 229,5 sayı altı (1.926) ✓; 3,5 gol üstü (2.1)
 - **2027-01-02 K3**: bekliyor, oran 7.592, maliyet 1, beklenen +27,1%, temkinli -4,7%, piyasa haklıysa -13,9%
-  217,5 sayı üstü (1.877); 229,5 sayı altı (1.926); 3,5 gol üstü (2.1)
+  217,5 sayı üstü (1.877) ✓; 229,5 sayı altı (1.926) ✓; 3,5 gol üstü (2.1)
 - **2027-01-02 K2**: bekliyor, oran 3.942, maliyet 1, beklenen +15,9%, temkinli -4,0%, piyasa haklıysa -9,7%
-  217,5 sayı üstü (1.877); 3,5 gol üstü (2.1)
+  217,5 sayı üstü (1.877) ✓; 3,5 gol üstü (2.1)
 - **2027-01-01 S4/5**: geçersiz (seçim iptal edildi), 5 kolon, en çok 58.537, maliyet 5, beklenen +19,9%, temkinli -20,2%, piyasa haklıysa -14,2%
   3,5 gol altı (1.588); 3,5 gol üstü (2.1); 3,5 gol üstü (1.8); 212,5 sayı üstü (1.909) ✓; Leeds United kazanır (1.88) ✓
 - **2027-01-01 S3/4**: geçersiz (seçim iptal edildi), 4 kolon, en çok 22.244, maliyet 4, beklenen +13,6%, temkinli -12,7%, piyasa haklıysa -11,7%
