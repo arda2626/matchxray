@@ -110,6 +110,9 @@ def tur():
                         if g.evaluate("[...document.querySelectorAll('#klist .aikm .nbr')].some(x=>x.tagName!=='BUTTON'&&/Oynanıyor/.test(x.innerText))"):H.append(f'telefon: karne {d} kuponunda maç açılmıyor')
                         if g.evaluate("[...document.querySelectorAll('#klist .aikm.tt_')].length>0&&!document.querySelector('#klist .aikm.tt_ .pkb_')"):H.append(f'telefon: karne {d} tutan listede paylaş düğmesi yok')
                         if len(g.evaluate("document.querySelector('#klist').innerText"))<20:H.append(f'telefon: karne {d} boş')
+                    # karma kombine (kullanıcı isteği, 2 Ocak 2027): sekme yerinde, oran sınırları ve en az 1,30 korunur
+                    if not g.evaluate("!!document.querySelector('.ksk [data-kf=krm]')"):H.append('telefon: karnede Kombine sekmesi yok')
+                    for x in g.evaluate("""async()=>{try{const r=await fetch('/karma.json?'+Date.now());if(!r.ok)return['karma.json alınamadı'];const d=await r.json(),S={g:[2,3],o:[3,6],r:[6,15]};return Object.entries(d.G||{}).flatMap(([k,v])=>[...(v.o<S[v.tr][0]-.011||v.o>S[v.tr][1]+.011?[k+' oran sınır dışı '+v.o]:[]),...(v.L.some(x=>x.o<1.3)?[k+' 1,30 altı seçim']:[])])}catch(e){return['karma.json okunamadı']}}"""):H.append('karma kombine: '+x)
                     # çeviri: öbür dillerde Türkçe cümle kalmamalı
                     for d in('en','de','fr','es','pt','it','ar'):
                         g.evaluate('d=>DIL.sec(d,0)',d);g.wait_for_timeout(1500)
