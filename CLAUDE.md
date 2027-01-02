@@ -24,6 +24,8 @@ Kod: `app.js` içinde `canliSecenek` (seçim), `window.CNTAH` (karta giden iki t
 - Ana sayfada ve Tahminler'de maç başına tek tahmin yazılır (`havuz`): önce merkezi karar ve seçki, yoksa ana tahmin.
 - Güven ile olasılık ayrı şeylerdir: güven `ajan.json`/`analiz.json` puanından (80 ve üstü Yüksek, 65 ve üstü Orta), olasılık tahminin kendisinden gelir. Gerekçe yalnız kayıttan yazılır.
 - Tahmin adları ekranda `sade.js` ile sade Türkçe yazılır (`SADE`); kayıtlar ve paylaşım metni değişmez.
+- **NBA oyuncu kartı** (`oyuncu.js` `oyKart`; kullanıcı isteği, 2 Ocak 2027): Oyuncular sekmesinde oyuncu adına dokununca açılır; bu maç, sezon ve kariyer ortalaması, son 5 maç. Veri ESPN'den anlık gelir, gelmezse "alınamadı" yazar. Tahmine girmez.
+- Canlı ekranında yaklaşan maçlar en üstte durur (kullanıcı isteği, 2 Ocak 2027).
 - Arama sayfalarının görünümü `m.css` sonundaki 4.0 bölümündedir.
 
 Önceki katman: `tema.css`. Kabuk, yan menü, İstatistikler, Ayarlar, Hakkında: `kabuk.js`. Çeviri: `dil.js` + `dil/*.json` (anahtar Türkçe metnin kendisi; yeni ekran metni `dil/kaynak.json` ve 7 dile eklenir, `node --test dil.test.mjs`).

@@ -2075,5 +2075,15 @@
 "{0} toplam {1} sayı alt": "{0} under {1} points",
 "{0} toplam {1} gol üst": "{0} over {1} goals",
 "{0} toplam {1} gol alt": "{0} under {1} goals",
-"1000 → 1M maçı, {0}. adım": "1000 → 1M match, step {0}"
+"1000 → 1M maçı, {0}. adım": "1000 → 1M match, step {0}",
+"Saha içi": "Field goals",
+"Bu maç": "This match",
+"Maç başına ortalamalar": "Averages per game",
+"Kariyer": "Career",
+"Üçlük isabet": "3-point %",
+"Serbest atış isabet": "Free throw %",
+"Rakip": "Opponent",
+"Dk": "Min",
+"Bu oyuncunun istatistikleri şu an alınamadı.": "This player's stats can't be loaded right now.",
+"Oyuncu istatistikleri için ada dokun.": "Tap a name for player stats."
 }

@@ -2075,5 +2075,15 @@
 "{0} toplam {1} sayı alt": "{0} under {1} punti",
 "{0} toplam {1} gol üst": "{0} over {1} gol",
 "{0} toplam {1} gol alt": "{0} under {1} gol",
-"1000 → 1M maçı, {0}. adım": "Partita 1000 → 1M, passo {0}"
+"1000 → 1M maçı, {0}. adım": "Partita 1000 → 1M, passo {0}",
+"Saha içi": "Tiri dal campo",
+"Bu maç": "Questa partita",
+"Maç başına ortalamalar": "Medie a partita",
+"Kariyer": "Carriera",
+"Üçlük isabet": "% da tre",
+"Serbest atış isabet": "% ai liberi",
+"Rakip": "Avversario",
+"Dk": "Min",
+"Bu oyuncunun istatistikleri şu an alınamadı.": "Le statistiche di questo giocatore non sono disponibili al momento.",
+"Oyuncu istatistikleri için ada dokun.": "Tocca un nome per le statistiche."
 }
