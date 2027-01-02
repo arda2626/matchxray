@@ -230,3 +230,6 @@ html body .skc em small,html body .skc>div em small{font-size:13.5px!important;f
 .v-h3>*{align-content:start}.v-met dd small{font-size:14px;font-weight:600}
 /* seri denemeleri */
 .v-dn>p{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0}.v-dn b{font-size:16px!important;font-weight:650}.v-dn small{font-size:14px;color:var(--y2)}.v-dn ul{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:0;list-style:none}.v-dn li{display:grid;gap:1px;padding:8px 14px;border-radius:14px;background:#ffffff0d}.v-dn li small{font-size:13px}.v-dn li b{font-size:15px!important}.v-dn .h_t{background:#3ddc971f}.v-dn .h_t b{color:var(--ok)}.v-dn .h_y{background:#ff8a8a1f}.v-dn .h_y b{color:#ff8a8a}.v-dn .h_b b{color:var(--m2)}.v-dn .es{margin-top:12px;padding-top:12px;border-top:1px solid #ffffff14}.v-dn .es b{font-weight:500;color:var(--y2)}
+/* rakamlar eşit genişlikte: alt alta sayılar kaymaz (kullanıcı bildirimi, 2 Ocak 2027) */
+html body :is(.tm,.hr,.kyk,.kst,.yr,.cvs,#score,.stb,.kcn,.v-t,.v-dk,.v-ks,.v-vs,.v-h3,.v-s3,.v-hks,.v-met,.ktg,.ksk,.zg,time) :is(b,u,i,em,small,td,span),html body :is(#score,.hr,time,.t3,.t4){font-variant-numeric:tabular-nums!important}
+html body #tl .tm{align-items:center}html body #tl .tm>b{min-width:1.1ch;text-align:end;line-height:1.1!important}html body #tl .tm u{align-self:center;line-height:1.5}
