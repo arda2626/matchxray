@@ -11,7 +11,8 @@ s=s.replace("def tur():","""def yerel(r):
 def tur():""",1)
 s=re.sub(r",\('bilgisayar',p\.chromium,\{[^}]*\{[^}]*\}\}\)\)","  ,)",s,1)
 s=s[:s.index("H=tur()\nif H:")]
-s=s.replace("H.append('telefon: ekran yenilenince sayfa kayıyor')","H.append('KAYMA '+str(g.evaluate(\"[YERINDE.y,YERINDE.ilk,YERINDE.dn,YERINDE.A.length,YERINDE.k,Date.now()-YERINDE.bas,scrollY,document.body.scrollTop,document.querySelector('#klist .sys-legs li').getBoundingClientRect().top]\"))+' once '+str(k))")
+s=s.replace("H.append('telefon: ekran yenilenince sayfa kayıyor')","H.append('KAYMA '+str(g.evaluate(\"[YERINDE.y,YERINDE.ilk,YERINDE.dn,YERINDE.A.length,YERINDE.k,Date.now()-YERINDE.bas,scrollY,document.body.scrollTop,window.__ky.getBoundingClientRect().top]\"))+' once '+str(k))")
 s=s.replace("g.evaluate(\"document.querySelector('.dn_')?.remove()\")","print('olcu',k,g.evaluate(\"[YERINDE.y,YERINDE.ilk,YERINDE.A.length,scrollY]\"));g.evaluate(\"document.querySelector('.dn_')?.remove()\")",1)
+if os.environ.get('KAPA'):s=s.replace("g.goto(U,timeout=60000)","(g.route(re.compile('yerinde.js'),lambda r:r.abort()),g.goto(U,timeout=60000))",1).replace('YERINDE.','(window.YERINDE||{}).')
 exec(compile(s,'s','exec'))
-for i in range(2):print('TUR',i,[x for x in tur() if 'sonucu gelmeyen' not in x],flush=True)
+for i in range(1):print('TUR',i,[x for x in tur() if 'sonucu gelmeyen' not in x],flush=True)

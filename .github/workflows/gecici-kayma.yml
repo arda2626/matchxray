@@ -5,9 +5,9 @@ jobs:
   d:
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    strategy: {fail-fast: false, matrix: {surum: [28d07a609, 0e018c185, HEAD]}}
+    strategy: {fail-fast: false, matrix: {kapa: ['', '1']}}
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 0}
       - run: pip install -q playwright && playwright install --with-deps webkit > /dev/null
-      - run: git worktree add -q /tmp/s ${{ matrix.surum }} && python3 .gecici/tam.py /tmp/s
+      - run: git worktree add -q /tmp/s HEAD && KAPA=${{ matrix.kapa }} python3 .gecici/tam.py /tmp/s

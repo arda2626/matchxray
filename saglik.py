@@ -129,9 +129,9 @@ def tur():
                     # kullanıcının bulduğu hatalar (2 Ocak 2027): yenilenince yer kaymaz, üst sekmeler başa dönmez; sistem satırı maçı açar; atak yazısı sahada görünür; başlamamış NBA kartında geçmiş sonuç yazmaz
                     g.evaluate("document.querySelector('.ksk [data-kf=si]')?.click()");g.wait_for_timeout(2500)
                     if g.evaluate("document.querySelectorAll('#klist .sys-legs li').length>0&&!document.querySelector('#klist .sysb[data-nbm]')"):H.append('telefon: karnede sistem maçına basılmıyor')
-                    g.evaluate("()=>{scrollTo(0,500);document.querySelector('.ksk').scrollLeft=70}");g.wait_for_timeout(2200)
-                    k=g.evaluate("()=>{const e=document.querySelector('#klist .sys-legs li');const t=e?.getBoundingClientRect().top;document.getElementById('klist').insertAdjacentHTML('afterbegin','<p class=\"dn_\" style=\"height:120px\">.</p>');const s=document.querySelector('.ksk');s.outerHTML=s.outerHTML;return e?t:null}");g.wait_for_timeout(400)
-                    if k is not None and abs(g.evaluate("document.querySelector('#klist .sys-legs li').getBoundingClientRect().top")-k)>3:H.append('telefon: ekran yenilenince sayfa kayıyor')
+                    g.evaluate("()=>{/* liste başı ekranın üstünde kalsın: eklenen yazı okunan yerin üstüne düşmeli */scrollTo(0,document.getElementById('klist').getBoundingClientRect().top+scrollY+250);document.querySelector('.ksk').scrollLeft=70}");g.wait_for_timeout(2200)
+                    k=g.evaluate("()=>{const e=[...document.querySelectorAll('#klist .sys-legs li')].find(e=>e.getBoundingClientRect().top>150);window.__ky=e;const t=e?.getBoundingClientRect().top;document.getElementById('klist').insertAdjacentHTML('afterbegin','<p class=\"dn_\" style=\"height:120px\">.</p>');const s=document.querySelector('.ksk');s.outerHTML=s.outerHTML;return e?t:null}");g.wait_for_timeout(400)
+                    if k is not None and abs(g.evaluate("window.__ky.getBoundingClientRect().top")-k)>3:H.append('telefon: ekran yenilenince sayfa kayıyor')
                     if abs(g.evaluate("document.querySelector('.ksk').scrollLeft")-70)>3:H.append('telefon: karne sekmeleri yenilenince başa dönüyor')
                     g.evaluate("document.querySelector('.dn_')?.remove()")
                     if g.evaluate("()=>{const e=document.createElement('div');e.id='sna_';e.className='yn_';document.body.append(e);const d=getComputedStyle(e).display;e.remove();return d==='none'}"):H.append('canlı saha: atak yazısı gizli')
