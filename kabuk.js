@@ -34,7 +34,7 @@ const SAY={
     ${kutu('Bildirimler','<button class="kln" data-kg="fav"><span>Takımlarım ve gol bildirimleri</span><i aria-hidden="true">›</i></button>')}
     ${kutu('Gizlilik','<button class="kln" data-mx-cookie-settings="1"><span>Çerez tercihleri</span><i aria-hidden="true">›</i></button><a class="kln" href="/gizlilik/">Gizlilik ayrıntıları<i aria-hidden="true">›</i></a>')}
     ${kutu('Veri',`<p class="kvr"><span>Son güncelleme</span><b>${x.at?new Date(x.at).toLocaleString(loc(),{timeZone:'Europe/Istanbul',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'-'}</b></p><p class="soft kn">Maçlar ve tahminler yaklaşık 3 saatte bir yenilenir.</p>`)}`},
-  hak(){return`<section class="khk"><img src="/top.webp?v=1" width="84" height="84" alt=""><h1 translate="no">Match<b>Xray</b></h1><p>Akıllı Analiz. Doğru Tahmin.</p></section>
+  hak(){return`<section class="khk"><img src="/top.webp?v=2" width="84" height="84" alt=""><h1 translate="no">Match<b>Xray</b></h1><p>Akıllı Analiz. Doğru Tahmin.</p></section>
     ${kutu('MatchXray nedir?','<p>Maçların olası sonuçlarını yüzdeyle gösteren bir spor analiz uygulaması. Üyelik istemez, ücretsizdir.</p>')}
     ${kutu('Veri ve analiz','<p>Yüzdeler, takımların geçmiş maçlarından ve maç öncesi piyasa beklentisinden hesaplanır. Kesinlik değildir; %70 verilen bir sonuç bile 10 maçın 3 tanesinde gelmez.</p><a class="kln" href="/nasil-calisir/">Nasıl çalışıyor?<i aria-hidden="true">›</i></a>')}
     ${kutu('Bizi takip et','<a class="kln" href="https://t.me/matchxray" target="_blank" rel="noopener">Telegram<i aria-hidden="true">›</i></a><a class="kln" href="https://x.com/MatchXrayAPP" target="_blank" rel="noopener">X<i aria-hidden="true">›</i></a>')}

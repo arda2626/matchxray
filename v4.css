@@ -296,3 +296,6 @@ html body .flt .su{color:var(--m1)!important;font-weight:750}
 
 /* kartta spor dalı ve lig (kullanıcı isteği, 2 Ocak 2027) */
 html body .v-t .t1{grid-row:2}html body .v-t .t3{grid-row:2}html body .v-t .t2{grid-row:3}html body .v-t .t4{grid-row:3}html body .v-t summary .t0{grid-area:1/1/2/-1;display:flex;align-items:center;gap:7px;min-width:0;font-size:13px;line-height:1.3;color:var(--y3)}.t0 svg{flex:none;width:17px;height:17px;fill:none;stroke:var(--m2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.t0 b{flex:none;font-size:13px!important;font-weight:700;color:var(--y1)}.t0>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* yeni logo (kullanıcı seçimi, 2 Ocak 2027): adın "Xray" kısmı fosforlu yeşil */
+html body :is(#ttl b,#pclo b,.khk h1 b,.kbn h1 b,#kmn header b i){color:var(--m1)!important;-webkit-text-fill-color:currentColor;text-shadow:none!important}
