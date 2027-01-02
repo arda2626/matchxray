@@ -27,6 +27,7 @@ Kod: `app.js` içinde `canliSecenek` (seçim), `window.CNTAH` (karta giden iki t
 - **NBA oyuncu kartı** (`oyuncu.js` `oyKart`; kullanıcı isteği, 2 Ocak 2027): Oyuncular sekmesinde oyuncu adına dokununca açılır; bu maç, sezon ve kariyer ortalaması, son 5 maç. Veri ESPN'den anlık gelir, gelmezse "alınamadı" yazar. Tahmine girmez.
 - **Faul ve bonus** (`faul.js`, `faul.test.mjs`; kullanıcı isteği, 2 Ocak 2027): basketbolda bu çeyreğin ve maçın faulleri, çeyrek tablosu, bonus. NBA bonusu yalnız ESPN kaydından yazılır, kaynak vermezse yazılmaz; öbür çeyrekli liglerde rakibin 4 faulü bonustur; NCAA erkeklerde bonus yazılmaz.
 - **Tek skor** (`denk.js`, `denk.test.mjs`; kullanıcı isteği, 2 Ocak 2027): basketbol ve hokeyde canlı saha, üst skor ve çeyrek tablosu aynı kaydı (`MX.skor`) okur, birlikte değişir (`canli.js` `esit`). Serbest atışta "2/2" yalnız ikisi de girdiyse yazılır: kaçıncı atış olduğu kelimeyle, isabet ayrı yazar (`ATIS`).
+- **Skorda ölçü ESPN** (`denk.js` `SAPMA`, `SURE`, `AKIS`; kullanıcı onayı, 2 Ocak 2027): ESPN kaydı olan basketbol maçında iki kaynak çelişirse, ESPN'in oyun saati öbür kaynağı 10 saniye geçtiği halde skoru düşükse fazla sayı çıkarılır; kaynak yalnızca yavaşsa dokunulmaz. Yüksek olan skor tek başına doğru sayılmaz (Bucks - 76ers: öbür kaynak 76, ESPN ve NBA 74).
 - Canlı ekranında yaklaşan maçlar en üstte durur (kullanıcı isteği, 2 Ocak 2027).
 - Arama sayfalarının görünümü `m.css` sonundaki 4.0 bölümündedir.
 
