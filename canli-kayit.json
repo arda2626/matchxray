@@ -236,5 +236,8 @@
 {"i":"vh-AAIKUR-0102","s":"vol","lg":"vh","z":1798876382205,"d":"2. set, 22-19","sk":[0,1],"t":["Aleeza Aichi (K)","Kurobe Aqua Fairies (K)"],"o":[["Aleeza Aichi (K) +1,5 set handikap",0.7082,"handikap",1],["Aleeza Aichi (K) kazanır",0.55,"sonuc",1]],"r":[3,2]},
 {"i":"va-KZBMAN","s":"vol","lg":"va","z":1798885135866,"d":"1. set, 21-11","sk":[0,0],"t":["Kuzeyboru","Manisa Büyükşehir"],"o":[["Kuzeyboru +1,5 set handikap",0.7939,"handikap",null],["Kuzeyboru -1,5 set handikap",0.4367,"handikap",null]]},
 {"i":"va-THYAFY","s":"vol","lg":"va","z":1798885135866,"d":"1. set, 19-10","sk":[0,0],"t":["Türk Hava Yolları","Afyon Belediye Yüntaş"],"o":[["Türk Hava Yolları -1,5 set handikap",0.7037,"handikap",null]]},
-{"i":"va-VKBGOZ","s":"vol","lg":"va","z":1798888308440,"d":"1. set, 12-9","sk":[0,0],"t":["VakıfBank","Göztepe"],"o":[["VakıfBank -1,5 set handikap",0.7831,"handikap",null],["VakıfBank -2,5 set handikap",0.4693,"handikap",null]]}
+{"i":"va-VKBGOZ","s":"vol","lg":"va","z":1798888308440,"d":"1. set, 12-9","sk":[0,0],"t":["VakıfBank","Göztepe"],"o":[["VakıfBank -1,5 set handikap",0.7831,"handikap",null],["VakıfBank -2,5 set handikap",0.4693,"handikap",null]]},
+{"i":"ln-WEAALD","s":"fut","lg":"ln","z":1798898621884,"d":45,"sk":[1,0],"t":["Wealdstone","Aldershot Town"],"o":[["Wealdstone 2,5 gol altı",0.7523,"takim",null],["2.5 gol alt",0.5578,"toplam",null]]},
+{"i":"hb-CHAKAS","s":"fut","lg":"hb","z":1798898621885,"d":45,"sk":[0,0],"t":["Chanmari FC","Real Kashmir"],"o":[["Chanmari FC 1,5 gol altı",0.7871,"takim",null],["Real Kashmir 0,5 gol altı",0.5041,"takim",null]]},
+{"i":"vd-LUKKED","s":"vol","lg":"vd","z":1798898621885,"d":"1. set, 4-2","sk":[0,0],"t":["LUK Lublin","ZAKSA"],"o":[["ZAKSA +2,5 set handikap",0.7194,"handikap",null]]}
 ]
