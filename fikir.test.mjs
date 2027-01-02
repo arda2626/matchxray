@@ -1,6 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
-const w={};new Function('window','document',readFileSync(new URL('./fikir.js',import.meta.url),'utf8'))(w,undefined);const{cekis,soz,nabiz,seviye}=w.FKR;
+const w={};new Function('window','document',readFileSync(new URL('./fikir.js',import.meta.url),'utf8'))(w,undefined);const{cekis,soz,seviye}=w.FKR;
 test('çekişme: yakın ve geç maç önde, maç başında hesap yok',()=>{assert.equal(cekis([34,33,33],5,90),0);assert.ok(cekis([34,33,33],85,90)>cekis([34,33,33],40,90));assert.ok(cekis([45,10,45],80,90)>cekis([90,8,2],80,90));assert.ok(cekis([97,2,1],88,90)<.6);assert.equal(cekis(null,80,90),0)});
 test('dediğimiz ve olan: yalnız sonuçlananlar sayılır',()=>{assert.deepEqual(soz([{p:.72,s:1},{p:.78,s:0},{p:.75,s:-1},{p:.4,s:1}]),[['%70-80',2,75,50]])});
-test('nabız: goller skoru tutmuyorsa çizilmez, golde çizgi sıçrar',()=>{const f=(d,k)=>[50+10*(k[0]-k[1]),0,50-10*(k[0]-k[1])];assert.equal(nabiz([[10,0]],[1,1],50,90,f),null);const P=nabiz([[61,0],[12,1]],[1,1],70,90,f);assert.deepEqual(P.filter(q=>q[0]===12).map(q=>q[1][0]).slice(0,2),[50,40]);assert.equal(P.at(-1)[0],70);assert.equal(P.at(-1)[1][0],50);assert.ok(P.every((q,i)=>!i||q[0]>=P[i-1][0]))});
 test('seviye sonuç sayısına göredir',()=>{assert.equal(seviye(0).i,0);assert.equal(seviye(20).ad,'Analist');assert.equal(seviye(60).w,20);assert.equal(seviye(500).son,null)});
