@@ -2097,5 +2097,18 @@
 "{0} ribaund": "{0} rebonds",
 "{0} asist": "{0} passes déc.",
 "{0} üçlük": "{0} à 3 pts",
-"{0} dk": "{0} min"
+"{0} dk": "{0} min",
+"Öne çıkan maçlar": "Matchs à la une",
+"Kazanma ihtimali": "Chances de gagner",
+"Canlı analizi aç": "Ouvrir l’analyse en direct",
+"Tahminimiz": "Notre pronostic",
+"Sen yokken": "Pendant votre absence",
+"Dün ne oldu?": "Que s’est-il passé hier ?",
+"Son sonuçlar": "Derniers résultats",
+"{0} tahmin sonuçlandı.": "{0} pronostics terminés.",
+"Maçı her açılışta burada en üstte dursun.": "Son prochain match s’affichera toujours ici.",
+"Filtre": "Filtre",
+"Sırala": "Trier",
+"Saat": "Heure",
+"{0} sa sonra": "dans {0} h"
 }

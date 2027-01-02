@@ -2097,5 +2097,18 @@
 "{0} ribaund": "{0} rebounds",
 "{0} asist": "{0} assists",
 "{0} üçlük": "{0} threes",
-"{0} dk": "{0} min"
+"{0} dk": "{0} min",
+"Öne çıkan maçlar": "Featured matches",
+"Kazanma ihtimali": "Chance to win",
+"Canlı analizi aç": "Open live analysis",
+"Tahminimiz": "Our pick",
+"Sen yokken": "While you were away",
+"Dün ne oldu?": "What happened yesterday?",
+"Son sonuçlar": "Latest results",
+"{0} tahmin sonuçlandı.": "{0} picks were settled.",
+"Maçı her açılışta burada en üstte dursun.": "See its next match here every time you open the app.",
+"Filtre": "Filter",
+"Sırala": "Sort",
+"Saat": "Time",
+"{0} sa sonra": "in {0} h"
 }

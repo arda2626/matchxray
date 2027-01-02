@@ -2097,5 +2097,18 @@
 "{0} ribaund": "{0} rimbalzi",
 "{0} asist": "{0} assist",
 "{0} üçlük": "{0} triple",
-"{0} dk": "{0} min"
+"{0} dk": "{0} min",
+"Öne çıkan maçlar": "Partite in evidenza",
+"Kazanma ihtimali": "Probabilità di vittoria",
+"Canlı analizi aç": "Apri analisi live",
+"Tahminimiz": "Il nostro pronostico",
+"Sen yokken": "Mentre non c’eri",
+"Dün ne oldu?": "Com’è andata ieri?",
+"Son sonuçlar": "Ultimi risultati",
+"{0} tahmin sonuçlandı.": "{0} pronostici conclusi.",
+"Maçı her açılışta burada en üstte dursun.": "La prossima partita sarà sempre qui in alto.",
+"Filtre": "Filtro",
+"Sırala": "Ordina",
+"Saat": "Ora",
+"{0} sa sonra": "tra {0} h"
 }
