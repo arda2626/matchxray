@@ -227,3 +227,4 @@ html body #duel .ksk{overflow-x:auto!important;overflow-y:hidden!important;max-w
 .v-dk li{grid-template-columns:10px minmax(0,1fr) minmax(66px,auto)}.v-dk li em{padding-inline:8px!important}
 html body #duel .kh2{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))!important;gap:0 12px!important}.v-hks,.v-hks p{min-width:0}
 html body .skc em small,html body .skc>div em small{font-size:13.5px!important;font-weight:500!important;line-height:1.4!important;letter-spacing:0!important}
+.v-h3>*{align-content:start}.v-met dd small{font-size:14px;font-weight:600}
