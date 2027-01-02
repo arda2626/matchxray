@@ -2160,5 +2160,15 @@
 "Her skorda yenilenir.": "Si aggiorna a ogni punto.",
 "Handikap, takıma eklenen ya da çıkarılan sayıdır.": "L'handicap è un numero di punti aggiunti o tolti a una squadra.",
 "Bugün yeni adım yok": "Nessun nuovo passo oggi",
-"Kurallara uyan seçim çıkmadı, yapay zekâ yarın öğlen yeniden bakacak.": "Nessuna scelta rispettava le regole. L’IA guarderà di nuovo domani a mezzogiorno."
+"Kurallara uyan seçim çıkmadı, yapay zekâ yarın öğlen yeniden bakacak.": "Nessuna scelta rispettava le regole. L’IA guarderà di nuovo domani a mezzogiorno.",
+"Başlayan tahminler": "Pronostici in corso",
+"Sistem tahmin listeleri": "Liste sistema",
+"Önceki listelerin sonuçları": "Risultati delle liste precedenti",
+"AI kombinesi başladı, tahminleri Karne’de gör": "La combinata IA è iniziata, pronostici in Bilancio",
+"Günün tahmin listeleri": "Liste di pronostici di oggi",
+"Sistem listesi": "Lista sistema",
+"Listedeki bütün tahminlerin tutması gerekir. Sistem listesinde bir kısmı yeter.": "Nella lista devono riuscire tutti. In un sistema ne basta una parte.",
+"Kendi tahmin listeni yap": "Crea la tua lista di pronostici",
+"Tahmin listesi": "Lista di pronostici",
+"Listedeki bütün tahminlerin tutması gerekir.": "Devono riuscire tutti i pronostici della lista."
 }

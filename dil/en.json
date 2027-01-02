@@ -2160,5 +2160,15 @@
 "Her skorda yenilenir.": "Updates with every score.",
 "Handikap, takıma eklenen ya da çıkarılan sayıdır.": "A handicap is points added to or taken from a team.",
 "Bugün yeni adım yok": "No new step today",
-"Kurallara uyan seçim çıkmadı, yapay zekâ yarın öğlen yeniden bakacak.": "No pick met the rules. The AI will look again tomorrow around noon."
+"Kurallara uyan seçim çıkmadı, yapay zekâ yarın öğlen yeniden bakacak.": "No pick met the rules. The AI will look again tomorrow around noon.",
+"Başlayan tahminler": "Picks in play",
+"Sistem tahmin listeleri": "System lists",
+"Önceki listelerin sonuçları": "Results of previous lists",
+"AI kombinesi başladı, tahminleri Karne’de gör": "AI combo has started, see its picks in Record",
+"Günün tahmin listeleri": "Today’s pick lists",
+"Sistem listesi": "System list",
+"Listedeki bütün tahminlerin tutması gerekir. Sistem listesinde bir kısmı yeter.": "Every pick in the list must land. In a system list, some are enough.",
+"Kendi tahmin listeni yap": "Make your own pick list",
+"Tahmin listesi": "Pick list",
+"Listedeki bütün tahminlerin tutması gerekir.": "Every pick in the list must land."
 }

@@ -2160,5 +2160,15 @@
 "Her skorda yenilenir.": "يتحدث مع كل نقطة.",
 "Handikap, takıma eklenen ya da çıkarılan sayıdır.": "الهانديكاب نقاط تضاف إلى الفريق أو تُخصم منه.",
 "Bugün yeni adım yok": "لا خطوة جديدة اليوم",
-"Kurallara uyan seçim çıkmadı, yapay zekâ yarın öğlen yeniden bakacak.": "لم يستوفِ أي اختيار القواعد. سيعيد الذكاء الاصطناعي البحث غدًا ظهرًا."
+"Kurallara uyan seçim çıkmadı, yapay zekâ yarın öğlen yeniden bakacak.": "لم يستوفِ أي اختيار القواعد. سيعيد الذكاء الاصطناعي البحث غدًا ظهرًا.",
+"Başlayan tahminler": "التوقعات الجارية",
+"Sistem tahmin listeleri": "قوائم الأنظمة",
+"Önceki listelerin sonuçları": "نتائج القوائم السابقة",
+"AI kombinesi başladı, tahminleri Karne’de gör": "بدأت تركيبة الذكاء الاصطناعي، شاهد توقعاتها في السجل",
+"Günün tahmin listeleri": "قوائم التوقعات اليوم",
+"Sistem listesi": "قائمة نظام",
+"Listedeki bütün tahminlerin tutması gerekir. Sistem listesinde bir kısmı yeter.": "في القائمة يجب أن تصيب كل التوقعات. في النظام يكفي بعضها.",
+"Kendi tahmin listeni yap": "أنشئ قائمة توقعاتك",
+"Tahmin listesi": "قائمة توقعات",
+"Listedeki bütün tahminlerin tutması gerekir.": "يجب أن تصيب كل توقعات القائمة."
 }

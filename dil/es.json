@@ -2160,5 +2160,15 @@
 "Her skorda yenilenir.": "Se actualiza con cada anotación.",
 "Handikap, takıma eklenen ya da çıkarılan sayıdır.": "El hándicap son puntos que se suman o restan a un equipo.",
 "Bugün yeni adım yok": "Hoy no hay paso nuevo",
-"Kurallara uyan seçim çıkmadı, yapay zekâ yarın öğlen yeniden bakacak.": "Ninguna selección cumplió las reglas. La IA volverá a mirar mañana al mediodía."
+"Kurallara uyan seçim çıkmadı, yapay zekâ yarın öğlen yeniden bakacak.": "Ninguna selección cumplió las reglas. La IA volverá a mirar mañana al mediodía.",
+"Başlayan tahminler": "Pronósticos en juego",
+"Sistem tahmin listeleri": "Listas de sistema",
+"Önceki listelerin sonuçları": "Resultados de listas anteriores",
+"AI kombinesi başladı, tahminleri Karne’de gör": "La combinada IA empezó, mira sus pronósticos en Historial",
+"Günün tahmin listeleri": "Listas de pronósticos de hoy",
+"Sistem listesi": "Lista de sistema",
+"Listedeki bütün tahminlerin tutması gerekir. Sistem listesinde bir kısmı yeter.": "En la lista deben acertarse todos. En un sistema basta una parte.",
+"Kendi tahmin listeni yap": "Crea tu lista de pronósticos",
+"Tahmin listesi": "Lista de pronósticos",
+"Listedeki bütün tahminlerin tutması gerekir.": "Deben acertarse todos los pronósticos de la lista."
 }

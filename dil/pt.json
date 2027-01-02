@@ -2160,5 +2160,15 @@
 "Her skorda yenilenir.": "Atualiza a cada ponto.",
 "Handikap, takıma eklenen ya da çıkarılan sayıdır.": "O handicap são pontos somados ou retirados de uma equipe.",
 "Bugün yeni adım yok": "Sem novo passo hoje",
-"Kurallara uyan seçim çıkmadı, yapay zekâ yarın öğlen yeniden bakacak.": "Nenhuma escolha cumpriu as regras. A IA voltará a olhar amanhã ao meio-dia."
+"Kurallara uyan seçim çıkmadı, yapay zekâ yarın öğlen yeniden bakacak.": "Nenhuma escolha cumpriu as regras. A IA voltará a olhar amanhã ao meio-dia.",
+"Başlayan tahminler": "Palpites em jogo",
+"Sistem tahmin listeleri": "Listas de sistema",
+"Önceki listelerin sonuçları": "Resultados das listas anteriores",
+"AI kombinesi başladı, tahminleri Karne’de gör": "A combinada de IA começou, veja os palpites no Histórico",
+"Günün tahmin listeleri": "Listas de palpites do dia",
+"Sistem listesi": "Lista de sistema",
+"Listedeki bütün tahminlerin tutması gerekir. Sistem listesinde bir kısmı yeter.": "Na lista, todos precisam acertar. No sistema, basta uma parte.",
+"Kendi tahmin listeni yap": "Monte sua lista de palpites",
+"Tahmin listesi": "Lista de palpites",
+"Listedeki bütün tahminlerin tutması gerekir.": "Todos os palpites da lista precisam acertar."
 }

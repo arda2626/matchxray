@@ -80,6 +80,7 @@ def tur():
                     g.evaluate("document.querySelector('#nav [data-v=ana]').click()");g.wait_for_timeout(800)
                     # tahmin kartında spor dalı yazmalı (2 Ocak 2027)
                     if g.evaluate("[...document.querySelectorAll('.v-t')].some(e=>!e.querySelector('.t0 b')?.textContent.trim()||!e.querySelector('.t0 svg')?.innerHTML)"):H.append('telefon: tahmin kartında spor dalı yazmıyor')
+                    if g.evaluate("/kupon/i.test(document.body.innerText)"):H.append('telefon: ekranda kupon sözü var')
                     # rakam hizası: dar "1" alt alta sayıları kaydırmamalı (2 Ocak 2027)
                     if g.evaluate("(()=>{const d=document.createElement('div');d.innerHTML='<div class=\"m\"><div class=\"tm\"><b>0</b></div><div class=\"tm\"><b>1</b></div></div>';document.querySelector('#tl').append(d);const[a,b]=[...d.querySelectorAll('b')].map(x=>x.getBoundingClientRect().width);d.remove();return Math.abs(a-b)>.5})()"):H.append('telefon: skor rakamları hizasız')
                     # fosforlu düğmede yazı koyu kalmalı (2 Ocak 2027)

@@ -2160,5 +2160,15 @@
 "Her skorda yenilenir.": "Aktualisiert sich bei jedem Korb.",
 "Handikap, takıma eklenen ya da çıkarılan sayıdır.": "Ein Handicap sind Punkte, die einem Team gegeben oder abgezogen werden.",
 "Bugün yeni adım yok": "Heute kein neuer Schritt",
-"Kurallara uyan seçim çıkmadı, yapay zekâ yarın öğlen yeniden bakacak.": "Kein Tipp erfüllte die Regeln. Die KI schaut morgen Mittag erneut."
+"Kurallara uyan seçim çıkmadı, yapay zekâ yarın öğlen yeniden bakacak.": "Kein Tipp erfüllte die Regeln. Die KI schaut morgen Mittag erneut.",
+"Başlayan tahminler": "Laufende Tipps",
+"Sistem tahmin listeleri": "System-Listen",
+"Önceki listelerin sonuçları": "Ergebnisse früherer Listen",
+"AI kombinesi başladı, tahminleri Karne’de gör": "KI-Kombi läuft, Tipps in der Bilanz",
+"Günün tahmin listeleri": "Tipplisten des Tages",
+"Sistem listesi": "System-Liste",
+"Listedeki bütün tahminlerin tutması gerekir. Sistem listesinde bir kısmı yeter.": "In der Liste müssen alle Tipps stimmen. Beim System genügt ein Teil.",
+"Kendi tahmin listeni yap": "Eigene Tippliste erstellen",
+"Tahmin listesi": "Tippliste",
+"Listedeki bütün tahminlerin tutması gerekir.": "Alle Tipps der Liste müssen stimmen."
 }
