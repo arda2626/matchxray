@@ -1,0 +1,14 @@
+import test from 'node:test';import assert from 'node:assert';import {createRequire} from 'node:module';import {readFileSync} from 'node:fs';
+const m={exports:{}};new Function('module',readFileSync('faul.js','utf8'))(m);const F=m.exports;
+const BO=[['1Q',[['Rebounds','14','12',''],['Fouls','4','2','']]],['2Q',[['Fouls','6','6','']]],['3Q',[['Fouls','3','5','']]]];
+test('bölüm faulleri kaynaktan okunur',()=>assert.deepEqual(F.oku(BO,'Fouls'),[[1,4,2],[2,6,6],[3,3,5]]));
+test('faul satırı olmayan bölüm uydurulmaz',()=>assert.deepEqual(F.oku([['1Q',[['Rebounds','1','2']]]],'Fouls'),[]));
+const D={homeFouls:{teamFouls:13,teamFoulsCurrent:3,foulsToGive:1,bonusState:'DOUBLE'},awayFouls:{teamFouls:13,teamFoulsCurrent:5,foulsToGive:0,bonusState:'NONE'}};
+test('NBA: bonus resmî durumdan gelir (gerçek kayıt, Detroit - Orlando)',()=>{const r=F.hesap({B:F.oku(BO,'Fouls'),T:[13,13],q:3,canli:true,D,nba:true});assert.deepEqual([r.su,r.bonus,r.top],[[3,5],[0,1],[13,13]])});
+test('NBA: resmî durum yoksa bonus yazılmaz, sayı yazılır',()=>{const r=F.hesap({B:F.oku(BO,'Fouls'),q:3,canli:true,nba:true});assert.equal(r.bonus,null);assert.deepEqual(r.su,[3,5]);assert.deepEqual(r.top,[13,13])});
+test('FIBA: rakibin dördüncü faulünden sonra bonus',()=>{const h=(a,b)=>F.hesap({B:[[1,a,b]],q:1,canli:true}).bonus;assert.deepEqual(h(3,4),[0,1]);assert.deepEqual(h(0,0),[4,4]);assert.deepEqual(h(4,7),[0,0])});
+test('yeni çeyrek sıfırdan başlar',()=>assert.deepEqual(F.hesap({B:[[1,5,6]],q:2,canli:true}),{S:[[1,5,6]],top:[5,6],su:[0,0],bonus:[4,4]}));
+test('uzatmada son çeyreğin faulleri sürer',()=>assert.deepEqual(F.hesap({B:[[1,1,1],[2,1,1],[3,1,1],[4,3,4],[5,0,0]],q:5,canli:true}).bonus,[0,1]));
+test('biten maçta bonus yazılmaz',()=>{const r=F.hesap({B:F.oku(BO,'Fouls'),T:[13,13],q:3,canli:false,D});assert.equal(r.su,null);assert.equal(r.bonus,null)});
+test('kuralı bilinmeyen ligde bonus yazılmaz; veri yoksa kutu çıkmaz',()=>{assert.equal(F.hesap({B:[[1,7,7]],q:1,canli:true,hak:null}).bonus,null);assert.equal(F.hesap({}),null)});
+test('sıfır dolu resmî kayıt sayılmaz',()=>{const s={teamFouls:0,teamFoulsCurrent:0,foulsToGive:0,bonusState:'NONE'};assert.deepEqual(F.hesap({B:[[1,2,1]],q:1,canli:true,nba:true,D:{homeFouls:s,awayFouls:s}}).su,[2,1])});

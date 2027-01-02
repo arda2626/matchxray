@@ -2,6 +2,8 @@
 import json,re,sys,time,urllib.request
 from playwright.sync_api import sync_playwright
 U='https://matchxray.app/'
+# basketbolda canlı saha, skor sütunu ve çeyrek toplamı aynı sayıyı yazmalı; yarım isabet "2/2 girdi" diye yazılmamalı (2 Ocak 2027)
+SKOR="""(()=>{const m=MX.cur();if(m?.s!=='bas')return'';if(/\\d\\/\\d girdi/.test(document.querySelector('#cvy')?.textContent||''))return'serbest atış sırası isabet gibi yazıyor';const c=document.querySelector('#cvq2 strong')?.textContent.replace(/\\s/g,''),t=[...document.querySelectorAll('#asd tr')].slice(1);if(!/\\d/.test(c||'')||t.length<2)return'';const s=t.map(r=>+r.lastElementChild.textContent).join(':'),h=t.map(r=>[...r.querySelectorAll('td')].slice(0,-1).reduce((a,x)=>a+ +x.textContent,0)).join(':');return s!==c?`canlı saha ${c}, çeyrek tablosu ${s}`:h!==s&&Math.abs(h.split(':').reduce((a,x)=>a+ +x,0)-s.split(':').reduce((a,x)=>a+ +x,0))<13?`çeyrek toplamı ${h}, skor ${s}`:''})()"""
 def oku(u,h={}):
     for i in range(3):
         try:
@@ -55,7 +57,7 @@ def tur():
                     g.evaluate('i=>MX.ac(i)',i);g.wait_for_timeout(2500);bak('maç '+i)
                     for q in range(g.locator('#tb button').count()):
                         if g.evaluate("q=>{const b=document.querySelectorAll('#tb button')[q];if(!b||b.hidden||!b.offsetWidth)return false;b.click();return true}",q):g.wait_for_timeout(500);bak(f'maç {i} sekme {q}')
-                    if g.locator('#shb').is_visible():g.evaluate("document.querySelector('#shb').click()");g.wait_for_timeout(1500);bak('canlı saha '+i);g.evaluate("document.querySelector('#usk').click()")
+                    if g.locator('#shb').is_visible():g.evaluate("document.querySelector('#shb').click()");g.wait_for_timeout(1500);bak('canlı saha '+i);d=g.evaluate(SKOR);d=d and (g.wait_for_timeout(1500),g.evaluate(SKOR))[1];d and H.append(f'{ad}: {i} {d}');g.evaluate("document.querySelector('#usk').click()")
                 print(ad,'gezilen maç',len(L))
                 if ad=='telefon':
                     # maçtan maça geçiş: başlamamış maçın sayfasında istatistik ve maç olayı bulunamaz (31 Aralık 2026: önceki maçınki asılı kalıyordu)

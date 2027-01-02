@@ -25,6 +25,8 @@ Kod: `app.js` içinde `canliSecenek` (seçim), `window.CNTAH` (karta giden iki t
 - Güven ile olasılık ayrı şeylerdir: güven `ajan.json`/`analiz.json` puanından (80 ve üstü Yüksek, 65 ve üstü Orta), olasılık tahminin kendisinden gelir. Gerekçe yalnız kayıttan yazılır.
 - Tahmin adları ekranda `sade.js` ile sade Türkçe yazılır (`SADE`); kayıtlar ve paylaşım metni değişmez.
 - **NBA oyuncu kartı** (`oyuncu.js` `oyKart`; kullanıcı isteği, 2 Ocak 2027): Oyuncular sekmesinde oyuncu adına dokununca açılır; bu maç, sezon ve kariyer ortalaması, son 5 maç. Veri ESPN'den anlık gelir, gelmezse "alınamadı" yazar. Tahmine girmez.
+- **Faul ve bonus** (`faul.js`, `faul.test.mjs`; kullanıcı isteği, 2 Ocak 2027): basketbolda bu çeyreğin ve maçın faulleri, çeyrek tablosu, bonus. NBA bonusu yalnız ESPN kaydından yazılır, kaynak vermezse yazılmaz; öbür çeyrekli liglerde rakibin 4 faulü bonustur; NCAA erkeklerde bonus yazılmaz.
+- **Tek skor** (`denk.js`, `denk.test.mjs`; kullanıcı isteği, 2 Ocak 2027): basketbol ve hokeyde canlı saha, üst skor ve çeyrek tablosu aynı kaydı (`MX.skor`) okur, birlikte değişir (`canli.js` `esit`). Serbest atışta "2/2" yalnız ikisi de girdiyse yazılır: kaçıncı atış olduğu kelimeyle, isabet ayrı yazar (`ATIS`).
 - Canlı ekranında yaklaşan maçlar en üstte durur (kullanıcı isteği, 2 Ocak 2027).
 - Arama sayfalarının görünümü `m.css` sonundaki 4.0 bölümündedir.
 

@@ -1,0 +1,12 @@
+import test from 'node:test';import assert from 'node:assert';import {readFileSync} from 'node:fs';
+const m={exports:{}};new Function('module',readFileSync('denk.js','utf8'))(m);const{DENK,ATIS,ATISY}=m.exports,top=r=>[0,1].map(i=>r.o.reduce((a,x)=>a+x[i],0));
+test('kullanıcının ekranı: hücreler 70, skor 72 (Raptors - Clippers)',()=>{const r=DENK([[33,29],[27,18],[26,23]],[86,72],3);assert.deepEqual(r,{o:[[33,29],[27,18],[26,25]],s:[86,72]});assert.deepEqual(top(r),r.s)});
+test('hücreler ilerideyse skor onlara uyar',()=>assert.deepEqual(DENK([[33,29],[27,18]],[58,47],2).s,[60,47]));
+test('eşitse dokunulmaz',()=>assert.deepEqual(DENK([[10,8]],[10,8],1),{o:[[10,8]],s:[10,8]}));
+test('yeni çeyreğin ilk sayısı yeni sütuna yazılır',()=>assert.deepEqual(DENK([[30,20]],[32,20],2).o,[[30,20],[2,0]]));
+test('eksik çeyrek uydurulmaz',()=>assert.deepEqual(DENK([[30,20]],[80,70],3),{o:[[30,20]],s:[80,70]}));
+const P=(no,kac,gir,x={})=>({sa:true,ev:true,kim:'J. Duren',q:2,z:'4:01',no,kac,gir,...x});
+test('ilk kaçar ikinci girerse 1/2 yazar, 2/2 değil',()=>{const L=[P(1,2,false),P(2,2,true)];assert.deepEqual(ATISY(ATIS(L,0),false),{on:'1. serbest atış',son:'1. serbest atış kaçtı',top:''});assert.deepEqual(ATISY(ATIS(L,1),true),{on:'2. serbest atış',son:'2. serbest atış girdi',top:'1/2 isabet'})});
+test('ikisi de girerse 2/2; üç atışta 2/3; araya başka olay girse de sayılır',()=>{assert.equal(ATISY(ATIS([P(1,2,true),P(2,2,true)],1),true).top,'2/2 isabet');assert.equal(ATISY(ATIS([P(1,3,true),P(2,3,false),{olay:'Oyuncu değişikliği'},P(3,3,true)],3),true).top,'2/3 isabet')});
+test('tek atış ve aynı anda iki ayrı faul karışmaz',()=>{assert.equal(ATISY(ATIS([P(1,1,true)],0),true).son,'Serbest atış girdi');const L=[P(1,2,true),P(2,2,true),P(1,2,false),P(2,2,true)];assert.equal(ATISY(ATIS(L,3),true).top,'1/2 isabet')});
+test('EuroLeague: kaynak sıra vermezse sıradan sayılır, toplam yazılmaz',()=>{const L=[P(0,0,false),P(0,0,true)];assert.deepEqual(ATISY(ATIS(L,1),true),{on:'2. serbest atış',son:'2. serbest atış girdi',top:''})});
