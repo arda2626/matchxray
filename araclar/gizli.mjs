@@ -1,5 +1,5 @@
 // DENEYSEL AI ALANI, yalnız futbol ve basketbol (kullanıcı kararı, 30 Aralık 2026). Sayfa: /ai/ (ai.json'u "gizli" dalından okur).
-// Sıra: Claude 5 maç -> kilit -> Gemini kalanlardan 10 maç -> kilit -> istatistik açılır -> karşılıklı denetim -> birleşik tahmin -> üç yönetici.
+// Sıra: Claude en çok 8 maç -> kilit -> Gemini kalanlardan 10 maç -> kilit -> istatistik açılır -> karşılıklı denetim -> birleşik tahmin -> üç yönetici.
 // Kayıtlar "gizli" dalında, GD klasöründe durur; main dalındaki veriye ve yayındaki tahminlere yazmaz. Kilitlenen dosyanın üzerine yazılmaz.
 // Gemini'ye yalnız buradaki kodun verdiği maç dosyası gider; Claude'un kaydını ancak kendi tahmini kilitlendikten sonra, denetim için görür.
 import{readFileSync,writeFileSync,appendFileSync,existsSync,mkdirSync,readdirSync}from'node:fs';import{createHash}from'node:crypto';import{oku,maclar,ihtimal,Fi}from'../hesap.mjs';import{iyYol,iyBul}from'../iy.mjs';
