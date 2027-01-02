@@ -1,6 +1,6 @@
 {
- "at": "2027-01-01T22:22:14.883Z",
- "veri": "2027-01-01T22:21Z",
+ "at": "2027-01-02T01:24:15.846Z",
+ "veri": "2027-01-02T01:23Z",
  "dunG": "2027-01-01",
  "dun": {
   "n": 5,
@@ -15,23 +15,23 @@
   "roiN": 5
  },
  "hafta": {
-  "n": 96,
-  "tuttu": 55,
-  "tutmadi": 41,
+  "n": 97,
+  "tuttu": 54,
+  "tutmadi": 40,
   "iptal": 0,
-  "bekleyen": 0,
-  "yuzde": 57.3,
-  "beklenen": 67.5,
+  "bekleyen": 3,
+  "yuzde": 57.4,
+  "beklenen": 68.2,
   "oran": 2.12,
   "roi": null,
   "roiN": 28
  },
  "ay": {
-  "n": 121,
+  "n": 124,
   "tuttu": 70,
   "tutmadi": 51,
   "iptal": 0,
-  "bekleyen": 0,
+  "bekleyen": 3,
   "yuzde": 57.9,
   "beklenen": 65.6,
   "oran": 2.12,
@@ -52,11 +52,11 @@
    "roiN": 6
   },
   "Basketbol": {
-   "n": 42,
+   "n": 45,
    "tuttu": 24,
    "tutmadi": 18,
    "iptal": 0,
-   "bekleyen": 0,
+   "bekleyen": 3,
    "yuzde": 57.1,
    "beklenen": 63.7,
    "oran": 2.3,
@@ -66,11 +66,11 @@
  },
  "lig": {
   "NBA": {
-   "n": 41,
+   "n": 44,
    "tuttu": 24,
    "tutmadi": 17,
    "iptal": 0,
-   "bekleyen": 0,
+   "bekleyen": 3,
    "yuzde": 58.5,
    "beklenen": 63.5,
    "oran": 2.3,
@@ -128,11 +128,11 @@
    "roiN": 0
   },
   "Toplam sayı": {
-   "n": 14,
+   "n": 17,
    "tuttu": 8,
    "tutmadi": 6,
    "iptal": 0,
-   "bekleyen": 0,
+   "bekleyen": 3,
    "yuzde": 57.1,
    "beklenen": 63.8,
    "oran": 1.9,
@@ -190,11 +190,11 @@
    "roiN": 3
   },
   "%50-59": {
-   "n": 20,
+   "n": 23,
    "tuttu": 11,
    "tutmadi": 9,
    "iptal": 0,
-   "bekleyen": 0,
+   "bekleyen": 3,
    "yuzde": 55,
    "beklenen": 56.4,
    "oran": 1.89,
@@ -228,18 +228,18 @@
  },
  "canli": {
   "ana": {
-   "n": 208,
-   "tuttu": 150,
+   "n": 220,
+   "tuttu": 159,
    "beklenen": 73,
-   "gercek": 72.1
+   "gercek": 72.3
   },
   "alt": {
-   "n": 147,
-   "tuttu": 76,
-   "beklenen": 54.5,
-   "gercek": 51.7
+   "n": 159,
+   "tuttu": 84,
+   "beklenen": 54.3,
+   "gercek": 52.8
   },
-  "at": "2027-01-01T15:49:40.063Z"
+  "at": "2027-01-01T22:24:55.807Z"
  },
  "dil": {
   "en": 16,
@@ -303,5 +303,5 @@
    "ms": 0
   }
  },
- "mac": 474
+ "mac": 553
 }
