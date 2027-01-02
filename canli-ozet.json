@@ -1,19 +1,19 @@
 {
- "at": "2027-01-01T22:24:55.807Z",
- "n": 220,
- "bekleyen": 9,
+ "at": "2027-01-02T02:57:11.122Z",
+ "n": 229,
+ "bekleyen": 2,
  "sonucsuz": 0,
  "ana": {
-  "n": 220,
-  "tuttu": 159,
+  "n": 229,
+  "tuttu": 166,
   "beklenen": 73,
-  "gercek": 72.3
+  "gercek": 72.5
  },
  "alternatif": {
-  "n": 159,
-  "tuttu": 84,
+  "n": 165,
+  "tuttu": 86,
   "beklenen": 54.3,
-  "gercek": 52.8
+  "gercek": 52.1
  },
  "dilim": {
   "35-50": {
@@ -23,27 +23,27 @@
    "gercek": 70.6
   },
   "50-60": {
-   "n": 128,
-   "tuttu": 65,
+   "n": 134,
+   "tuttu": 67,
    "beklenen": 53.4,
-   "gercek": 50.8
+   "gercek": 50
   },
   "60-70": {
-   "n": 59,
+   "n": 60,
    "tuttu": 38,
    "beklenen": 67.1,
-   "gercek": 64.4
+   "gercek": 63.3
   },
   "70-80": {
-   "n": 153,
-   "tuttu": 106,
+   "n": 160,
+   "tuttu": 112,
    "beklenen": 72.9,
-   "gercek": 69.3
+   "gercek": 70
   },
   "80-90": {
-   "n": 14,
-   "tuttu": 14,
-   "beklenen": 85.3,
+   "n": 15,
+   "tuttu": 15,
+   "beklenen": 85.1,
    "gercek": 100
   },
   "90-100": {
@@ -55,28 +55,28 @@
  },
  "piyasa": {
   "Maç sonucu": {
-   "n": 42,
-   "tuttu": 25,
+   "n": 45,
+   "tuttu": 26,
    "beklenen": 60.5,
-   "gercek": 59.5
+   "gercek": 57.8
   },
   "Toplam alt/üst": {
-   "n": 62,
-   "tuttu": 42,
+   "n": 64,
+   "tuttu": 43,
    "beklenen": 63.2,
-   "gercek": 67.7
+   "gercek": 67.2
   },
   "Takım toplamı": {
-   "n": 86,
-   "tuttu": 45,
-   "beklenen": 60.9,
-   "gercek": 52.3
+   "n": 88,
+   "tuttu": 47,
+   "beklenen": 60.8,
+   "gercek": 53.4
   },
   "Handikap": {
-   "n": 189,
-   "tuttu": 131,
+   "n": 197,
+   "tuttu": 136,
    "beklenen": 68.8,
-   "gercek": 69.3
+   "gercek": 69
   }
  }
 }
