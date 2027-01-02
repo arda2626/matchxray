@@ -6,7 +6,7 @@
   "enErken": "2027-01-28",
   "onay": "yönetici onayı yok"
  },
- "at": 1798842232103,
+ "at": 1798858553209,
  "G": {
   "2026-12-30 K2": {
    "tur": "K2",
@@ -1681,7 +1681,10 @@
      "o2": 2.1
     }
    ],
-   "d": "bekliyor"
+   "d": "geçersiz",
+   "gn": "seçim iptal edildi",
+   "gz": 1798858553209,
+   "gec": 1
   },
   "2027-01-02 S4/5": {
    "tur": "S4/5",
@@ -1795,16 +1798,19 @@
      "fp": 0.6266,
      "bel": 0.037,
      "s": null,
-     "o2": 1.556
+     "o2": 1.571
     }
    ],
-   "d": "bekliyor"
+   "d": "geçersiz",
+   "gn": "seçim iptal edildi",
+   "gz": 1798858553209,
+   "gec": 1
   }
  },
  "say": {
-  "yeni": 5,
+  "yeni": 0,
   "biten": 0,
-  "gecersiz": 4
+  "gecersiz": 2
  },
- "aday": 10
+ "aday": 8
 }
