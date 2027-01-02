@@ -2153,5 +2153,10 @@
 "Bu skorla en olası sonuç beraberlik, %{0}.",
 "Sakatlandı: {0}",
 "Bonusa 1 faul var",
-"Maç öncesi: {0}"
+"Maç öncesi: {0}",
+"En yeni maç üstte. Skorda önce oyuncunun seti yazar.",
+"Maç öncesi tahminler",
+"Şu an {0}, beklenen toplam {1} sayı.",
+"Her skorda yenilenir.",
+"Handikap, takıma eklenen ya da çıkarılan sayıdır."
 ]

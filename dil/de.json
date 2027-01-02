@@ -2153,5 +2153,10 @@
 "Bu skorla en olası sonuç beraberlik, %{0}.": "Bei diesem Stand ist ein Unentschieden am wahrscheinlichsten, %{0}.",
 "Sakatlandı: {0}": "Verletzt: {0}",
 "Bonusa 1 faul var": "1 Foul bis zum Bonus",
-"Maç öncesi: {0}": "Vor dem Spiel: {0}"
+"Maç öncesi: {0}": "Vor dem Spiel: {0}",
+"En yeni maç üstte. Skorda önce oyuncunun seti yazar.": "Neuestes Spiel zuerst. Im Ergebnis stehen die Sätze des Spielers vorn.",
+"Maç öncesi tahminler": "Prognosen vor dem Spiel",
+"Şu an {0}, beklenen toplam {1} sayı.": "Jetzt {0}, erwartet insgesamt {1} Punkte.",
+"Her skorda yenilenir.": "Aktualisiert sich bei jedem Korb.",
+"Handikap, takıma eklenen ya da çıkarılan sayıdır.": "Ein Handicap sind Punkte, die einem Team gegeben oder abgezogen werden."
 }

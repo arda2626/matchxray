@@ -2153,5 +2153,10 @@
 "Bu skorla en olası sonuç beraberlik, %{0}.": "With this score a draw is the most likely result, %{0}.",
 "Sakatlandı: {0}": "Injured: {0}",
 "Bonusa 1 faul var": "1 foul to the bonus",
-"Maç öncesi: {0}": "Pre-match: {0}"
+"Maç öncesi: {0}": "Pre-match: {0}",
+"En yeni maç üstte. Skorda önce oyuncunun seti yazar.": "Newest match first. The player's own sets come first in the score.",
+"Maç öncesi tahminler": "Pre-match predictions",
+"Şu an {0}, beklenen toplam {1} sayı.": "Now {0}, expected total {1} points.",
+"Her skorda yenilenir.": "Updates with every score.",
+"Handikap, takıma eklenen ya da çıkarılan sayıdır.": "A handicap is points added to or taken from a team."
 }

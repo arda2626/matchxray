@@ -78,6 +78,8 @@ def tur():
                     k=g.evaluate("""()=>{const K=[];for(const m of MX.MZ.filter(m=>m.s==='fut'&&!m.az&&m.l&&m.t>Date.now()).slice(0,12)){const c=MX.CN[m.id],a=JSON.stringify(MX.tekT(m));for(const s of[[0,0],[0,1],[1,0]]){MX.CN[m.id]={st:'in',s,d:'18’',min:18,an:Date.now(),z:Date.now()};MX.ac(m.id);if(JSON.stringify(MX.tekT(m))!==a){K.push(m.id);break}}if(c)MX.CN[m.id]=c;else delete MX.CN[m.id]}return K}""")
                     if k:H.append(f'telefon: maç öncesi tahmin skora göre değişiyor {k[:4]}')
                     g.evaluate("document.querySelector('#nav [data-v=ana]').click()");g.wait_for_timeout(800)
+                    # tahmin kartında spor dalı yazmalı (2 Ocak 2027)
+                    if g.evaluate("[...document.querySelectorAll('.v-t')].some(e=>!e.querySelector('.t0 b')?.textContent.trim()||!e.querySelector('.t0 svg')?.innerHTML)"):H.append('telefon: tahmin kartında spor dalı yazmıyor')
                     # rakam hizası: dar "1" alt alta sayıları kaydırmamalı (2 Ocak 2027)
                     if g.evaluate("(()=>{const d=document.createElement('div');d.innerHTML='<div class=\"m\"><div class=\"tm\"><b>0</b></div><div class=\"tm\"><b>1</b></div></div>';document.querySelector('#tl').append(d);const[a,b]=[...d.querySelectorAll('b')].map(x=>x.getBoundingClientRect().width);d.remove();return Math.abs(a-b)>.5})()"):H.append('telefon: skor rakamları hizasız')
                     # fosforlu düğmede yazı koyu kalmalı (2 Ocak 2027)

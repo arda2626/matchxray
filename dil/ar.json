@@ -2153,5 +2153,10 @@
 "Bu skorla en olası sonuç beraberlik, %{0}.": "بهذه النتيجة التعادل هو الأرجح، %{0}.",
 "Sakatlandı: {0}": "أُصيب: {0}",
 "Bonusa 1 faul var": "خطأ واحد حتى البونص",
-"Maç öncesi: {0}": "قبل المباراة: {0}"
+"Maç öncesi: {0}": "قبل المباراة: {0}",
+"En yeni maç üstte. Skorda önce oyuncunun seti yazar.": "أحدث مباراة في الأعلى. تُكتب مجموعات اللاعب أولًا في النتيجة.",
+"Maç öncesi tahminler": "توقعات ما قبل المباراة",
+"Şu an {0}, beklenen toplam {1} sayı.": "الآن {0}، المجموع المتوقع {1} نقطة.",
+"Her skorda yenilenir.": "يتحدث مع كل نقطة.",
+"Handikap, takıma eklenen ya da çıkarılan sayıdır.": "الهانديكاب نقاط تضاف إلى الفريق أو تُخصم منه."
 }
