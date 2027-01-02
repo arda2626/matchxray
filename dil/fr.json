@@ -2056,5 +2056,10 @@
 "İhtimal ↓": "Proba. ↓",
 "İhtimal %": "Chance %",
 "İhtimal % ↓": "Chance % ↓",
-"Adet": "Nombre"
+"Adet": "Nombre",
+"Şimdiki": "En cours",
+"İlk adım henüz seçilmedi.": "Première étape pas encore choisie.",
+"{0} adım tuttu, sonra bitti": "{0} gagnées, puis fin",
+"İlk adımda bitti": "Fin à la première étape",
+"En yüksek puan": "Meilleur score"
 }

@@ -2056,5 +2056,10 @@
 "İhtimal ↓": "Prob. ↓",
 "İhtimal %": "Prob. %",
 "İhtimal % ↓": "Prob. % ↓",
-"Adet": "Cantidad"
+"Adet": "Cantidad",
+"Şimdiki": "Actual",
+"İlk adım henüz seçilmedi.": "Aún no se eligió el primer paso.",
+"{0} adım tuttu, sonra bitti": "{0} acertados, luego terminó",
+"İlk adımda bitti": "Terminó en el primer paso",
+"En yüksek puan": "Puntuación máxima"
 }

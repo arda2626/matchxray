@@ -2056,5 +2056,10 @@
 "İhtimal ↓": "Chance ↓",
 "İhtimal %": "Chance %",
 "İhtimal % ↓": "Chance % ↓",
-"Adet": "Anzahl"
+"Adet": "Anzahl",
+"Şimdiki": "Aktuell",
+"İlk adım henüz seçilmedi.": "Erster Schritt noch offen.",
+"{0} adım tuttu, sonra bitti": "{0} richtig, dann beendet",
+"İlk adımda bitti": "Beim ersten Schritt beendet",
+"En yüksek puan": "Höchststand"
 }

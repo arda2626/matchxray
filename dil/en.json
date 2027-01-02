@@ -2056,5 +2056,10 @@
 "İhtimal ↓": "Chance ↓",
 "İhtimal %": "Chance %",
 "İhtimal % ↓": "Chance % ↓",
-"Adet": "Count"
+"Adet": "Count",
+"Şimdiki": "Current",
+"İlk adım henüz seçilmedi.": "First step not picked yet.",
+"{0} adım tuttu, sonra bitti": "{0} won, then ended",
+"İlk adımda bitti": "Ended at step one",
+"En yüksek puan": "Highest score"
 }
