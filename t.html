@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf-8><pre id=o>bekle</pre><script>
+const A='https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/',o=document.getElementById('o');o.textContent='';
+const kis=(x,d=0)=>Array.isArray(x)?[x.length,...x.slice(0,d>4?14:2).map(y=>kis(y,d+1))]:x&&typeof x==='object'?Object.fromEntries(Object.entries(x).filter(([k])=>!/links|news|logo/.test(k)).slice(0,14).map(([k,v])=>[k,kis(v,d+1)])):x;
+(async()=>{for(const u of['3112335/overview','3112335/overview?region=us&lang=en&contentorigin=espn','4395725/overview','3112335'])try{const t=performance.now(),r=await fetch(A+u,{referrerPolicy:'no-referrer'}),j=await r.json();o.textContent+=u+' '+r.status+' '+Math.round(performance.now()-t)+'ms\n'+Object.keys(j)+'\n'+JSON.stringify(u=='3112335/overview'?kis(j.gameLog):u=='3112335'?kis(j.athlete):j.statistics?.splits?.map(s=>[s.displayName,s.stats]))+'\n\n'}catch(e){o.textContent+=u+' HATA '+e+'\n'}
+})()</script>
