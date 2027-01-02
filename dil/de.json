@@ -2085,5 +2085,17 @@
 "Rakip": "Gegner",
 "Dk": "Min",
 "Bu oyuncunun istatistikleri şu an alınamadı.": "Die Statistiken dieses Spielers sind gerade nicht verfügbar.",
-"Oyuncu istatistikleri için ada dokun.": "Tippe auf einen Namen für Spielerstatistiken."
+"Oyuncu istatistikleri için ada dokun.": "Tippe auf einen Namen für Spielerstatistiken.",
+"Öne çıkan oyuncular": "Auffällige Spieler",
+"10 üzerinden not": "Note von 10",
+"Maçın öne çıkanları": "Beste Werte des Spiels",
+"Maç bilgisi": "Spielinfo",
+"Hakemler": "Schiedsrichter",
+"Sahada": "Auf dem Feld",
+"şu an sahada.": "gerade auf dem Feld.",
+"3’lük": "3er",
+"{0} ribaund": "{0} Rebounds",
+"{0} asist": "{0} Assists",
+"{0} üçlük": "{0} Dreier",
+"{0} dk": "{0} Min."
 }

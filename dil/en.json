@@ -2085,5 +2085,17 @@
 "Rakip": "Opponent",
 "Dk": "Min",
 "Bu oyuncunun istatistikleri şu an alınamadı.": "This player's stats can't be loaded right now.",
-"Oyuncu istatistikleri için ada dokun.": "Tap a name for player stats."
+"Oyuncu istatistikleri için ada dokun.": "Tap a name for player stats.",
+"Öne çıkan oyuncular": "Top players",
+"10 üzerinden not": "Rating out of 10",
+"Maçın öne çıkanları": "Match leaders",
+"Maç bilgisi": "Match info",
+"Hakemler": "Officials",
+"Sahada": "On court",
+"şu an sahada.": "on court now.",
+"3’lük": "3PT",
+"{0} ribaund": "{0} rebounds",
+"{0} asist": "{0} assists",
+"{0} üçlük": "{0} threes",
+"{0} dk": "{0} min"
 }

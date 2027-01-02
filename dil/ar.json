@@ -2085,5 +2085,17 @@
 "Rakip": "المنافس",
 "Dk": "د",
 "Bu oyuncunun istatistikleri şu an alınamadı.": "إحصاءات هذا اللاعب غير متاحة الآن.",
-"Oyuncu istatistikleri için ada dokun.": "اضغط على الاسم لعرض إحصاءات اللاعب."
+"Oyuncu istatistikleri için ada dokun.": "اضغط على الاسم لعرض إحصاءات اللاعب.",
+"Öne çıkan oyuncular": "أبرز اللاعبين",
+"10 üzerinden not": "التقييم من 10",
+"Maçın öne çıkanları": "الأبرز في المباراة",
+"Maç bilgisi": "معلومات المباراة",
+"Hakemler": "الحكام",
+"Sahada": "في الملعب",
+"şu an sahada.": "في الملعب الآن.",
+"3’lük": "ثلاثيات",
+"{0} ribaund": "{0} متابعات",
+"{0} asist": "{0} تمريرات حاسمة",
+"{0} üçlük": "{0} ثلاثيات",
+"{0} dk": "{0} د"
 }
